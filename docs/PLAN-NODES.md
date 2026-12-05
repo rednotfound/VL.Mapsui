@@ -20,7 +20,8 @@ below green, and a look in vvvv.
 | 2.1 - colour ramps | **done 2026-12-05**: `StyleByValue` gained `Colors` (Mapsui's `FillColorBlend`), help wired, seen in vvvv |
 | 2.2 - dash, caps, joins | **done 2026-12-05**: `VectorStyle` gained `Line Dash` (in line widths), `Line Cap`, `Line Join` (SkiaSharp enums, defaults Mapsui's: Butt, Round); help wired, seen in vvvv |
 | 2.3 - image marker | **done 2026-12-05**: new node `SymbolStyle (Image)` (Path, Scale, Rotation, Anchor; Status), help `HowTo Mark places with a picture`, seen in vvvv. PNG/JPG only: SVG is refused because vvvv 7.4's ExCSS 4.0.5 breaks Mapsui's SVG reader |
-| 2.4 - | next |
+| 2.4 - label halo, box, offset | **done 2026-12-05**: `LabelStyle` gained `Halo Color`, `Halo Width` (0 = none), `Background Color` (alpha 0 = none), `Offset` (pixels, y down, added to the marker clearance); defaults unchanged; help wired, seen in vvvv. Known gap: the clearance above a `SymbolStyle (Image)` marker uses the 32 px default, not the picture's height |
+| 2.5 - | next |
 
 Found on the way and fixed with phase 1: a Trigger on the first frame was overwritten by the map's
 first view (`ViewTrigger.cs`, NOTES.md 2026-12-05).

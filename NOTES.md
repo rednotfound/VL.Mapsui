@@ -5,6 +5,15 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — LabelStyle's halo, background and offset (PLAN-NODES 2.4)
+
+Rendered in Mapsui first (`LabelRenderingFacts`, "HHHH" at 20 pt): a red halo pen inks 568 pixels at
+width 2 and 1440 at width 6, none without; a blue `BackColor` fills 948; an absolute `Offset` (30, 40)
+moves the text's centre by (30, 40) - pixels, **y down**. Through the node the default white halo is
+drawn over the box around each letter, leaving 230 of those 948 blue: expected, recorded in the test.
+Defaults keep the old look (white halo at 2, no box). Seen in vvvv: `HowTo Label your data` with a
+yellow box and Offset (0, 30) drew both labels on yellow 30 px below their squares; 0 errors.
+
 ## 2026-12-05 — SymbolStyle (Image): a picture as a marker; SVG breaks inside vvvv (PLAN-NODES 2.3)
 
 Measured in Mapsui first (`ImageSymbolFacts`): a PNG registered in `BitmapRegistry` is drawn centred
