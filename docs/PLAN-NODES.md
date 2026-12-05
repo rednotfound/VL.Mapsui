@@ -130,6 +130,8 @@ writing the pin (three Mapsui properties have turned out to be inert: MAPSUI-SUR
 | 2.11 | more widgets | `MouseCoordinates`, `TextBox` | widgets | MouseCoordinates conflicts with routing the mouse through the patch |
 | 2.12 | moving points | `AnimatedPointLayer` | `AnimatedPointLayer` | vehicles, trails |
 | 2.13 | "my location" | a layer taking position, heading, accuracy | `MyLocationLayer` | drawing is easy; the position source is not ours (see below) |
+| 2.14 | view animation | a `Duration` pin (ms, 0 = jump) on `CenterOn`, `ZoomToLevel` and the 2.10 rotation | `Navigator` `duration` / `easing` arguments, `Mapsui.Animations` | added 2026-12-05 by the maintainer; six of Mapsui's samples (centre, fly to, zoom, zoom around a point, rotate). Measure first whether the animation runs without a `MapControl` driving `UpdateAnimations` |
+| 2.15 | rasterizing | a switch or a wrapping node over `FeatureLayer` | `RasterizingLayer`, `RasterizingTileLayer` | added 2026-12-05 by the maintainer; nine samples, one feature: many features drawn once into a picture. Measure the frame time with and without before choosing the shape |
 
 ### The services for 2.5 and 2.6 (surveyed and probed 2026-12-05; each tile/image LOOKED AT)
 

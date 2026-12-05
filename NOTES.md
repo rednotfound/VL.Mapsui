@@ -34,6 +34,8 @@ them do not belong here.
 - **2.11 widgets and 2.13 my location dropped** (the maintainer, after the remaining 49 samples were
   listed by theme): UI over the map is vvvv's own (ImGui, Skia), and a position source is not a map's.
   Without their eight samples: 31 of 72 (43%).
+- **ArcGIS and Bing not done; view animation and rasterizing to be done** (the maintainer): PLAN-NODES
+  2.14 and 2.15. Coverage now 31 of 70 (44%); 52 of 70 (74%) once 2.10, 2.12, 2.14 and 2.15 are built.
 
 ## 2026-12-05 — Pick's Features and Layers (PLAN-NODES 2.9); the help compiled on an 8.0 preview
 
