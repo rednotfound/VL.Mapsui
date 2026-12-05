@@ -5,6 +5,16 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — StyleByValue's Colors: a ramp through any number of colours (PLAN-NODES 2.1)
+
+Mapsui 4.1.9's `GradientTheme.FillColorBlend` was rendered before a pin was written: red / green /
+blue at 0, 0.5, 1 drew `#ff0000`, `#008000` (Mapsui's Green), `#0000ff` at values 0, 50, 100. Through
+the node, colours are evenly spaced from Min to Max: 25 drew `#7d8200`, half way from red to green.
+Fewer than two colours leave the two styles' fills to blend as before; the line colour and width
+always blend between the styles. A new spread with the same colours every frame builds one theme
+(compared by content). Seen in vvvv: `HowTo Style by a value` with cream / orange / dark red drew
+the four squares cream, light orange, dark orange, dark red; 0 errors in the log.
+
 ## 2026-12-05 — the nodes brought to the family's shape (docs/PLAN-NODES.md phase 1)
 
 The maintainer found `Graticule`, a layer, without an `Enabled` pin; the review that followed

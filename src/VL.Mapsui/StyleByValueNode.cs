@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Color4 = Stride.Core.Mathematics.Color4;
 using System.Globalization;
 using VL.Core.Import;
 
@@ -44,8 +47,12 @@ namespace VL.Mapsui;
 // bound the identity set, let the render cache actually hit, and sit below anything an eye can
 // resolve (at most 4 of 255 per colour channel between neighbouring steps).
 //
-// Not exposed yet: Mapsui's ColorBlend ramps (rainbow and friends) - two styles interpolate two
-// colours, which is a working choropleth; multi-stop ramps are the obvious next pin. Known upstream
+// Colors (2026-12-05) is Mapsui's FillColorBlend: two or more colours, evenly spaced from Min to Max,
+// replace the fill the two styles would blend - the multi-stop ramp of MapLibre's `interpolate` and
+// QGIS's graduated renderer. Evenly spaced rather than at values of their own: positions would be a
+// second spread to keep in step with the first, and Min/Max already say where the ramp lies.
+// Compared by content, not identity: a spread rebuilt every frame with the same colours must not
+// rebuild the theme. Known upstream
 // wart, measured: GradientTheme switches Enabled (and a SymbolStyle's BitmapId/SymbolOffset) at the
 // midpoint THE WRONG WAY ROUND - nearer Max takes the MIN side. Styles built by this package's own
 // nodes are always enabled and bitmap-free, so nothing here trips it; hand-built ones might.
@@ -69,6 +76,7 @@ public class StyleByValueNode
     double _max;
     IStyle? _minStyle;
     IStyle? _maxStyle;
+    Color4[] _colors = Array.Empty<Color4>();
 
     /// <summary>Themes built by this node. It should reach 1 and stay there.</summary>
     internal int StylesBuilt { get; private set; }
@@ -85,17 +93,22 @@ public class StyleByValueNode
     /// <param name="max">The attribute value drawn with Max Style. Higher values are drawn the same.</param>
     /// <param name="minStyle">The style at Min.</param>
     /// <param name="maxStyle">The style at Max.</param>
+    /// <param name="colors">Fill colours from Min to Max, evenly spaced. Fewer than two: the fill blends between the two styles.</param>
     /// <returns>A style for a layer, or for one of StyleByGeometry's pins.</returns>
-    public IStyle Update(string attribute = "", double min = 0, double max = 1, IStyle? minStyle = null, IStyle? maxStyle = null)
+    public IStyle Update(string attribute = "", double min = 0, double max = 1, IStyle? minStyle = null, IStyle? maxStyle = null,
+        IEnumerable<Color4>? colors = null)
     {
+        var ramp = colors?.ToArray() ?? Array.Empty<Color4>();
         if (_theme is null
+            || !ramp.AsSpan().SequenceEqual(_colors)
             || attribute != _attribute
             || min != _min
             || max != _max
             || !ReferenceEquals(minStyle, _minStyle)
             || !ReferenceEquals(maxStyle, _maxStyle))
         {
-            _theme = new ValueTheme(attribute, min, max, minStyle, maxStyle);
+            _theme = new ValueTheme(attribute, min, max, minStyle, maxStyle, ramp);
+            _colors = ramp;
             _attribute = attribute;
             _min = min;
             _max = max;

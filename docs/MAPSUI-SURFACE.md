@@ -238,8 +238,10 @@ twice.
 what a choropleth is. Five pins mirroring Mapsui's own constructor. Three raw behaviours were
 deliberately not shipped (a missing attribute styled as 0, mid-render exceptions, an
 all-transparent `Min == Max`), and the interpolated styles are quantized to 64 cached steps so
-their identities stay bounded — see NOTES.md, 2026-08-23. `ColorBlend` multi-stop ramps (Rainbow7
-and friends) remain unwrapped: the obvious next pin.
+their identities stay bounded — see NOTES.md, 2026-08-23. `ColorBlend` multi-stop ramps are wrapped
+since 2026-12-05 as the `Colors` pin (a spread, evenly spaced from Min to Max; rendered in
+`ColorRampTests`); Mapsui's named presets (Rainbow7 and friends) are not, since a spread IOBox holds
+any of them.
 
 **A style node is stateful, and the reason is worth carrying to the next one.** It holds no
 resource, but its *identity* is compared downstream twice: a layer treats a new style object as a

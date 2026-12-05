@@ -36,7 +36,7 @@ default** again (rule 2) and their `Cache Status` output is `Status`; pointer no
 a `Trigger`, held until the map's first view (`ViewTrigger.cs`); `MapWindow` has `Title` and
 `Enabled`. `NodeShapeTests` holds all of it. **These break links in saved patches** (renamed or
 retyped pins, static to process): the help was migrated by script, VL.Overworld's patches are not
-yet. 303 tests.
+yet. 303 tests (307 with phase 2's first item, `StyleByValue`'s `Colors`).
 
 **2026-11-18: `0.0.5-alpha` is on nuget.org; working version `0.0.6-alpha`** (nuspec + UserAgent).
 No node changed: this package offers OpenStreetMap tiles to VL.NetTopologySuite's GeometryEditor
@@ -372,7 +372,7 @@ vl-mapsui/
 
 ## Tests
 
-`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 303 tests, about two seconds. No
+`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 307 tests, about two seconds. No
 network and no vvvv: the tile source is faked, and the geometry tests use a MemoryLayer.
 
 They exist because the expensive bug here was a **lifetime** bug, not an arithmetic one, so
