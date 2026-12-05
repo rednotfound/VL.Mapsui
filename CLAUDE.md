@@ -30,7 +30,7 @@ a user has to delete by hand.
 is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
 
 **WHERE TO RESUME (2026-12-05):** phase 2 item **2.12** (moving points) in
-[docs/PLAN-NODES.md](docs/PLAN-NODES.md). **2.10 is done and merged into `main` (not pushed)**:
+[docs/PLAN-NODES.md](docs/PLAN-NODES.md). **2.10 is done, merged into `main` and pushed**:
 `Map`'s and `MapWindow`'s optional `Min Zoom Level`, `Max Zoom Level`, `Max Bounds` and a `Status` output; rotation
 dropped by the maintainer ("毕竟是纯粹的2d地图"). 2.5 TMS, 2.6 WMS, 2.8 ImageLayer and 2.9 (`Pick`'s
 `Features` and `Layers`) are merged into `main` and pushed, not published - the status table says what is done. **2.7 Shapefile
