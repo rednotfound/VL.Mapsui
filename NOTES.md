@@ -5,6 +5,24 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — the docs audited after phase 2's first items; Mapsui coverage measured
+
+- **Coverage**: 51 of Mapsui 4.1.9's 306 public types are used by `src\` (17%); without the 84 this
+  package will never wrap (UI hosts, renderer internals, WFS XML plumbing) 48 of 222 (22%). Measured by
+  reading the four assemblies' metadata (`System.Reflection.Metadata`, no load, so no resolver needed)
+  and matching each top-level public type's name as a whole word in `src\*.cs` without comments. The
+  first count was 53: five were same-name matches (`ImageLayer` - our node; `Layer`, `Mercator`,
+  `Size`, `Style` - words in identifiers), and two used types are never named (`ViewportExtensions`,
+  extension methods; `MapInfo`, through `var`). Per namespace: `Mapsui.Styles` 18 of 29,
+  `Mapsui.Layers` 5 of 22, `Mapsui.Widgets*` 8 of 27, the Mapsui.Nts assembly 1 of 58 (only
+  `GeometryFeature`; editing, Shapefile and WFS live there untouched), `Mapsui.Providers*` 0 of 42.
+- **Behind and brought up to date**: README (tile kinds, image overlay, Pick), GUIDE's status table
+  (34 nodes, 23 patches, 335 tests, and an ❌ line still listing WMS, TMS, image layers and layer
+  opacity as missing), READING-GUIDE.zh (written for 0.0.2: 32-node table with `CenterOn` and
+  `ZoomToLevel` as static, 284 tests, 19 patches), CLAUDE.md's layout lines (32 nodes, 21 HowTos),
+  MAPSUI-SURFACE's Interaction section (still "Pick returns the topmost"), the Overview's Pick note.
+  Left as they are, being dated records: RELEASE.md's "Where it stands (2026-09-26)", HELP-PATCH-PLAN.
+
 ## 2026-12-05 — Pick's Features and Layers (PLAN-NODES 2.9); the help compiled on an 8.0 preview
 
 - `PickAllFacts`: Mapsui's `GetMapInfo` already finds everything under the point - it renders each

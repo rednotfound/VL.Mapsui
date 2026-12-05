@@ -12,6 +12,12 @@ NetTopologySuite — which is most of the interesting ones.
 | `Mapsui.Tiling` | 17 |
 | **total** | **306** |
 
+**Measured 2026-12-05: 51 of Mapsui's 306 public types are used by `src\` (17%); 48 of the
+222 left after the three kinds this package will never wrap (UI hosts, renderer internals, WFS XML
+plumbing - 84 types) (22%).** Read from the assemblies' metadata, a type counting when `src\` names
+it; five same-name matches were removed by hand and two used without being named
+(`ViewportExtensions`, `MapInfo`) added.
+
 This document exists so "what is missing" is a list rather than a feeling. It is also how the
 boundary with VL.GIS gets decided: twice already, something we planned to build in VL.GIS turned
 out to be sitting in a Mapsui dependency we already ship.
@@ -225,7 +231,7 @@ Mapbox GL does with its symbol layers.
 
 `VectorStyle`, `LabelStyle`, `SymbolStyle`, `StyleByGeometry` and `StyleByValue` are their own
 nodes, which was the fix for the geometry layer's pin count and the Mapsui-idiomatic shape. Mapsui
-also has `CalloutStyle`, `RasterStyle`, plus `Pen`, `Brush`, `Font`, `Offset`, `Sprite`,
+also has `CalloutStyle`, `RasterStyle` (used inside `ImageLayer` since 2026-12-05, not a node), plus `Pen`, `Brush`, `Font`, `Offset`, `Sprite`,
 `SymbolType`, `PenStyle`, `PenStrokeCap`, `StrokeJoin`, `UnitType` - the last three's useful part is
 wrapped since 2026-12-05 as `VectorStyle`'s `Line Dash` (`PenStyle.UserDefined` + `DashArray`, in
 LINE WIDTHS: Mapsui multiplies by the width), `Line Cap` and `Line Join` (SkiaSharp's enums, as
@@ -410,9 +416,10 @@ Four things had to be measured first, and each is asserted in `MapsuiHitTestFact
 a geometry hit, and a miss still carries a world position. Details and dates in `NOTES.md`,
 2026-08-15.
 
-Not wrapped: `MapInfoWidget` (Mapsui's own on-map readout — a patch that has `Pick` can draw its own,
-and better), and `MapInfo.MapInfoRecords`, the full stack of everything under the point. `Pick`
-returns the topmost; the rest is one pin away the day something needs it.
+`MapInfo.MapInfoRecords`, the full stack of everything under the point, is `Pick`'s `Features` and
+`Layers` since 2026-12-05 (PLAN-NODES 2.9): topmost first, each feature once, though Mapsui gives
+one record per style (`PickAllFacts`). Not wrapped: `MapInfoWidget` (Mapsui's own on-map readout -
+a patch that has `Pick` can draw its own, and better).
 
 - `Mapsui.Nts.Editing` — `EditManager`, `EditMode`, `Geomorpher`, `AddInfo`, `DragInfo`,
   `RotateInfo`: drawing and editing geometry on the map with the mouse. Nine types, and it is the

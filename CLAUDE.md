@@ -105,7 +105,8 @@ that pid is the only one this repository may close. If a vvvv you did not start 
 it and wait; one of theirs was killed here on 2026-09-24.
 
 Node count is the honest measure of how far this is from finished: **Mapsui exposes 306 public
-types and we wrap a few dozen**. See [docs/MAPSUI-SURFACE.md](docs/MAPSUI-SURFACE.md) for what is
+types and `src\` uses 51 of them (17%; 22% of the 222 that could ever be wrapped), measured
+2026-12-05**. See [docs/MAPSUI-SURFACE.md](docs/MAPSUI-SURFACE.md) for what is
 wrapped, what is not, and what will not be.
 
 **The stray-tile bug is fixed, and its cause is worth carrying: an empty Path IOBox is not empty.**
@@ -340,7 +341,7 @@ vl-mapsui/
 ├── docs/NODE-READING.zh.html     # its sequel: seven nodes read line by line; quotes source WITH LINE NUMBERS as of 6e5f8b2 (FeatureLayer/Geometry moved on 2026-11-15)
 ├── LICENSE, .gitattributes       # MIT; .vl and Help.xml bytes pinned (-text)
 ├── VL.Mapsui.vl / .nuspec        # the package. .vl is hand-edited but never regenerated; it DEFINES MapWindow (a patch)
-├── src/VL.Mapsui/                # 32 nodes, one top-level type per file, FILE NAME = TYPE NAME (2026-10-17)
+├── src/VL.Mapsui/                # 36 nodes (28 process, 8 static; MapWindow is patched), one top-level type per file, FILE NAME = TYPE NAME (2026-10-17)
 │   │                             # node -> class -> file table: docs/ARCHITECTURE.md "Where each node lives"
 │   ├── MapNode.cs, MapInfoNodes.cs     # [ProcessNode] Map; static ViewportInfo, LayerInfo
 │   ├── MapInteraction.cs               # the built-in mouse: left drag, wheel, widget press; steps aside for wired nodes
@@ -370,7 +371,7 @@ vl-mapsui/
 │   ├── ToSkiaLayerNode.cs, MapsuiLayer.cs # [ProcessNode] ToSkiaLayer; the VL.Skia.ILayer that draws, + overlay
 │   ├── DebugNodes.cs, DiagnosticsLayer.cs # static DiagnosticsLayer (category Mapsui.Debug)
 │   └── PixelSpace.cs, FeatureHelper.cs, AssemblyInfo.cs # pixel/VL space bridge; NTS<->Mapsui feature helper
-├── help/VL.Mapsui/               # Explanation + 21 HowTos + Help.xml (9 domain topics); one High flag per node
+├── help/VL.Mapsui/               # Explanation + 26 HowTos + Help.xml (9 domain topics); one High flag per node
 ├── test/VL.Mapsui.Tests/         # 284 xunit tests, no network, no vvvv
 ├── build.ps1, pack.ps1           # build + stage dist\, pack into dist\feed\
 ├── NuGet.config                  # sources pinned to nuget.org
