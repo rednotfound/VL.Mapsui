@@ -24,6 +24,7 @@
 		<VLDocument link="HowTo Draw your own shapes.vl" tags="feature,featureLayer,vectorStyle,attributes,dictionary,add,geometry,wkt,polygon,nts,netTopologySuite,status" />
 		<VLDocument link="HowTo Label your data.vl" tags="label,labelStyle,text,attribute,attributes,dictionary,feature,style,halo" />
 		<VLDocument link="HowTo Draw many features.vl" tags="record,class,type,many,thousand,scale,spread,instance,feature,create,performance,symbol,marker,point,symbolStyle,label,forEach,pad" />
+		<VLDocument link="HowTo Lay a picture over the map.vl" tags="imageLayer,image,picture,overlay,raster,png,jpg,plan,scan,photo,drone,oldMap,georeference,bounds,extent,opacity" />
 	</Topic>
 	<Topic title="Styling">
 		<VLDocument link="HowTo Style mixed geometry.vl" tags="style,geometry,point,line,polygon,mixed,styleByGeometry,theme,symbolStyle,vectorStyle,dispatch,marker,status" />

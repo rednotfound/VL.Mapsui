@@ -26,9 +26,10 @@ already made untrue.) The retired `VL.GIS` lives only on GitHub now
 still declares BruTile 6 and conflicts with this package — the README's Install section says what
 a user has to delete by hand.
 
-**WHERE TO RESUME (2026-12-05):** phase 2 item **2.8 ImageLayer** in
-[docs/PLAN-NODES.md](docs/PLAN-NODES.md). 2.5 TMS and 2.6 WMS are done on branch
-`feature/tms-wms`, not merged - its status table says what is done. **2.7 Shapefile
+**WHERE TO RESUME (2026-12-05):** phase 2 item **2.9** (`Pick` returns everything under the
+pointer) in [docs/PLAN-NODES.md](docs/PLAN-NODES.md). 2.5 TMS and 2.6 WMS are merged into `main`
+(not pushed); 2.8 ImageLayer is done on branch `feature/image-layer`, not merged - the status
+table says what is done. **2.7 Shapefile
 is deferred** (the maintainer). Each item has gone: Mapsui fact test (render it) -> node with
 frame-loop tests -> help patch -> compile -> one look in vvvv -> NOTES entry -> commit. Still open,
 not forgotten: a label's clearance above an
@@ -47,7 +48,8 @@ a `Trigger`, held until the map's first view (`ViewTrigger.cs`); `MapWindow` has
 retyped pins, static to process): the help was migrated by script, VL.Overworld's patches are not
 yet. 303 tests; 335 with phase 2's first items (`StyleByValue`'s `Colors`, `VectorStyle`'s `Line Dash`/`Cap`/`Join`, the new
 `SymbolStyle (Image)` and its patch `HowTo Mark places with a picture`, `LabelStyle`'s halo/background/offset - 34 nodes,
-23 help patches); 363 with `TMS` and `WMS` (36 nodes, 25 help patches; XYZ, TMS and WMS share `UrlTileLayer.cs`).
+23 help patches); 363 with `TMS` and `WMS` (36 nodes, 25 help patches; XYZ, TMS and WMS share `UrlTileLayer.cs`);
+373 with `ImageLayer` (37 nodes, 26 help patches).
 
 **2026-11-18: `0.0.5-alpha` is on nuget.org; working version `0.0.6-alpha`** (nuspec + UserAgent).
 No node changed: this package offers OpenStreetMap tiles to VL.NetTopologySuite's GeometryEditor
@@ -346,6 +348,7 @@ vl-mapsui/
 │   ├── XyzTileLayerNode.cs             # [ProcessNode] XYZ - any slippy-map URL template
 │   ├── TmsTileLayerNode.cs, UrlTileLayer.cs # [ProcessNode] TMS - rows from the bottom; the tile layer XYZ, TMS and WMS share
 │   ├── WmsLayerNode.cs                 # [ProcessNode] WMS - a GetMap per tile (Leaflet's tileLayer.wms)
+│   ├── ImageLayerNode.cs               # [ProcessNode] ImageLayer - a picture over a geometry's bounding box
 │   ├── TileCacheNode.cs, TileDiskCache.cs, TileCache.cs # [ProcessNode] TileCache, the value it hands out, its helpers
 │   ├── GeometryLayerNode.cs            # [ProcessNode] Geometry - the shortcut: one geometry, one colour
 │   ├── FeatureLayerNode.cs             # [ProcessNode] FeatureLayer - THE NTS to Mapsui adapter, compares by value
@@ -386,7 +389,7 @@ vl-mapsui/
 
 ## Tests
 
-`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 335 tests, about two seconds. No
+`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 373 tests, about two seconds. No
 network and no vvvv: the tile source is faked, and the geometry tests use a MemoryLayer.
 
 They exist because the expensive bug here was a **lifetime** bug, not an arithmetic one, so

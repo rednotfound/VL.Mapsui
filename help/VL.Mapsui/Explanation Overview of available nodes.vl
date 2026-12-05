@@ -193,7 +193,23 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,538,110,19" Id="SLgDJ3TQ04FyxBbmIZAc4t">
+          <Node Bounds="60,538,110,19" Id="Tvcd6Shw5wlUOMtX24Nk8o">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="ImageLayer" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+          </Node>
+          <Pad Id="GYPa26MCem7Paysok2WjFW" Bounds="190,535,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; A picture stretched over a place: the bounding box of a geometry.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,582,110,19" Id="SLgDJ3TQ04FyxBbmIZAc4t">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Graticule" />
@@ -206,7 +222,7 @@
             <Pin Id="PA2rxYiZoeb9NkBDRK56Xe" Name="Result" Kind="OutputPin" />
             <Pin Id="B78mDXnnxy1YC2v4ztWgHK" Name="Lines Built" Kind="OutputPin" />
           </Node>
-          <Pad Id="OtRSZEKnAAW70zuL1tNc0L" Bounds="190,535,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; A lat/lon grid computed for the view. The offline basemap.">
+          <Pad Id="OtRSZEKnAAW70zuL1tNc0L" Bounds="190,579,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; A lat/lon grid computed for the view. The offline basemap.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -215,7 +231,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,582,110,19" Id="A8n4JxRIAzEEaJVpNTmwR3">
+          <Node Bounds="60,626,110,19" Id="A8n4JxRIAzEEaJVpNTmwR3">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="VisibleRange" />
@@ -227,7 +243,7 @@
             <Pin Id="FrBzi1j9CSmSYxaUQSpuhx" Name="Output" Kind="OutputPin" />
             <Pin Id="QidcbDF5QvvYD9JV0z3l8c" Name="Status" Kind="OutputPin" />
           </Node>
-          <Pad Id="SfPFuBzawb7MAzMtLk9LkI" Bounds="190,579,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The zoom levels a layer is drawn at. A hard cut.">
+          <Pad Id="SfPFuBzawb7MAzMtLk9LkI" Bounds="190,623,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The zoom levels a layer is drawn at. A hard cut.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -236,7 +252,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="JEpY3B9hIbR4P0N79M92Ao" Bounds="60,652,430,26" ShowValueBox="true" isIOBox="true" Value="Mapsui.Styles - how features look">
+          <Pad Id="JEpY3B9hIbR4P0N79M92Ao" Bounds="60,696,430,26" ShowValueBox="true" isIOBox="true" Value="Mapsui.Styles - how features look">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -245,7 +261,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,692,110,19" Id="QiqMmDslSzlAyona9uOIbi">
+          <Node Bounds="60,736,110,19" Id="QiqMmDslSzlAyona9uOIbi">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="VectorStyle" />
@@ -256,7 +272,7 @@
             <Pin Id="NUPosYw7BNAP5VvcQjJr4U" Name="Line Width" Kind="InputPin" />
             <Pin Id="O5PSlt2ytujRSXRsxYjOMG" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="HagfVl9m1DyOtFSLNskavx" Bounds="190,689,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Fill, outline, width - for lines and polygons.">
+          <Pad Id="HagfVl9m1DyOtFSLNskavx" Bounds="190,733,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Fill, outline, width - for lines and polygons.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -265,7 +281,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,736,110,19" Id="FLiGFXoS3pj0oHcVY75qFn">
+          <Node Bounds="60,780,110,19" Id="FLiGFXoS3pj0oHcVY75qFn">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="SymbolStyle" />
@@ -277,7 +293,7 @@
             <Pin Id="RJvb6Wxqc4K20EEuPRusWR" Name="Outline Color" Kind="InputPin" />
             <Pin Id="OjSQ6wUE422aFOJ1Pl8Bxk" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="BUkxtQVzJRBClVeGy28uHT" Bounds="190,733,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; What a point looks like: shape, scale, colours. Points only.">
+          <Pad Id="BUkxtQVzJRBClVeGy28uHT" Bounds="190,777,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; What a point looks like: shape, scale, colours. Points only.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -286,14 +302,14 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,780,153,19" Id="MBh0jY7mJtGsmyev2oxgBF">
+          <Node Bounds="60,824,153,19" Id="MBh0jY7mJtGsmyev2oxgBF">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="SymbolStyle (Image)" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
           </Node>
-          <Pad Id="OiT9tFQK1svnEchfQ2YJmw" Bounds="240,777,280,40" ShowValueBox="true" isIOBox="true" Value="&lt; A picture as the point marker: PNG or JPG, scaled and anchored.">
+          <Pad Id="OiT9tFQK1svnEchfQ2YJmw" Bounds="240,821,280,40" ShowValueBox="true" isIOBox="true" Value="&lt; A picture as the point marker: PNG or JPG, scaled and anchored.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -302,7 +318,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,824,110,19" Id="K1TIewTDTOeo44NnSVoRuw">
+          <Node Bounds="60,868,110,19" Id="K1TIewTDTOeo44NnSVoRuw">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="LabelStyle" />
@@ -314,7 +330,7 @@
             <Pin Id="SaZYeJFjTJ5UXmdAKB7HyH" Name="Size" Kind="InputPin" />
             <Pin Id="SmaNa7TSJZRF20X6uf7nD4" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="CUGiKSaOR3BQsKRDHyEWZs" Bounds="240,821,280,40" ShowValueBox="true" isIOBox="true" Value="&lt; Writes an attribute beside each feature. Rides on another style.">
+          <Pad Id="CUGiKSaOR3BQsKRDHyEWZs" Bounds="240,865,280,40" ShowValueBox="true" isIOBox="true" Value="&lt; Writes an attribute beside each feature. Rides on another style.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -323,7 +339,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,868,110,19" Id="ACsT9x6EZmH1Rf6mMy9vHd">
+          <Node Bounds="60,912,110,19" Id="ACsT9x6EZmH1Rf6mMy9vHd">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="StyleByGeometry" />
@@ -334,7 +350,7 @@
             <Pin Id="AWUUCJ42uslMbRmaeLT4Zk" Name="Polygon" Kind="InputPin" />
             <Pin Id="Gp5g0ZkuLxz8ni4k96GedS" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="H30TP8oWyqM0esiqe4X4Gw" Bounds="190,865,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; One style per geometry type, chosen per feature.">
+          <Pad Id="H30TP8oWyqM0esiqe4X4Gw" Bounds="190,909,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; One style per geometry type, chosen per feature.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -343,7 +359,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,912,110,19" Id="FkghawWRxMgMUvCYlRgQpc">
+          <Node Bounds="60,956,110,19" Id="FkghawWRxMgMUvCYlRgQpc">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="StyleByValue" />
@@ -356,7 +372,7 @@
             <Pin Id="EtVDRs4WwwyDDiHQtkWwoo" Name="Max Style" Kind="InputPin" />
             <Pin Id="KPIbEVeFoCAzpc5E8gYxc8" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Hvu7PHU8eZPUHtyegnqHBI" Bounds="190,909,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; A numeric attribute between two styles: the choropleth.">
+          <Pad Id="Hvu7PHU8eZPUHtyegnqHBI" Bounds="190,953,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; A numeric attribute between two styles: the choropleth.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -822,7 +838,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OkGLTnLCtop7IUdwdTlhfi" Bounds="60,1018,300,26" ShowValueBox="true" isIOBox="true" Value="Start here">
+          <Pad Id="OkGLTnLCtop7IUdwdTlhfi" Bounds="60,1062,300,26" ShowValueBox="true" isIOBox="true" Value="Start here">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -831,7 +847,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="LkBPKPZQeVbSoEGdFnZKl5" Bounds="60,1054,560,60" ShowValueBox="true" isIOBox="true" Value="HowTo Open a map window is the smallest complete map. The layer ladder: Geometry is a shape; FeatureLayer is a shape with attributes, which is what labels, picking and styling by a value all read.">
+          <Pad Id="LkBPKPZQeVbSoEGdFnZKl5" Bounds="60,1098,560,60" ShowValueBox="true" isIOBox="true" Value="HowTo Open a map window is the smallest complete map. The layer ladder: Geometry is a shape; FeatureLayer is a shape with attributes, which is what labels, picking and styling by a value all read.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -840,7 +856,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="QYioX5t7nl6EtU3LNIM8Uk" Bounds="660,1018,300,26" ShowValueBox="true" isIOBox="true" Value="Not here, on purpose">
+          <Pad Id="QYioX5t7nl6EtU3LNIM8Uk" Bounds="660,1062,300,26" ShowValueBox="true" isIOBox="true" Value="Not here, on purpose">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -849,7 +865,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="StYtSDxoah9SyZbXmWVoe0" Bounds="660,1054,660,96" ShowValueBox="true" isIOBox="true" Value="Geometry: VL.NetTopologySuite makes it (Point, Polygon, FromWKT) and defines Feature; this package only draws and picks them.&#xD;&#xA;Files and services: VL.NetTopologySuite.GeoJSON reads the format data arrives in.&#xD;&#xA;Manners: tiles come from donated servers. A tile layer fetches once it is drawn, only drawn tiles are kept, and requests name this package.&#xD;&#xA;If Layers Built ever climbs frame after frame, close vvvv.">
+          <Pad Id="StYtSDxoah9SyZbXmWVoe0" Bounds="660,1098,660,96" ShowValueBox="true" isIOBox="true" Value="Geometry: VL.NetTopologySuite makes it (Point, Polygon, FromWKT) and defines Feature; this package only draws and picks them.&#xD;&#xA;Files and services: VL.NetTopologySuite.GeoJSON reads the format data arrives in.&#xD;&#xA;Manners: tiles come from donated servers. A tile layer fetches once it is drawn, only drawn tiles are kept, and requests name this package.&#xD;&#xA;If Layers Built ever climbs frame after frame, close vvvv.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

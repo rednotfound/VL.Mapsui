@@ -5,6 +5,28 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — ImageLayer (PLAN-NODES 2.8): a picture over a place; Mapsui keeps every decoded copy
+
+- `RasterRenderingFacts`: a 4 x 4 PNG, red over blue, as a `RasterFeature(MRaster(bytes, MRect))` with
+  a `RasterStyle` in a `MemoryLayer` fills exactly its extent, north up, white outside.
+- **Mapsui's `RasterStyle` keeps the decoded bitmap of every raster it drew** (`TileCache`, keyed by
+  raster identity, trimmed to max(32, 3 x the rasters drawn this frame) - the decompiled
+  `RasterStyle.RemovedUnusedBitmapsFromCache`). A new placement is a new raster, so a picture moved 100
+  times kept 100 bitmaps in the test - not even 32, since trimming runs only for an iteration above 0.
+  The node empties and disposes the cache on every new placement: 1 kept. **The first version of that
+  test passed on the broken code**: its boxes lay outside the rendered viewport, so nothing was ever
+  decoded. Found only by reverting the fix; the boxes now sit inside the view.
+- **Seen in vvvv** (scratch copy of `HowTo Lay a picture over the map`, Enabled on): `plan.png` over
+  Kyoto between Shichijo and Hachijo, north arrow up, the map through it at 0.8, Status
+  `plan.png, 512 x 416 px, over x 135.752..135.764°, y 34.982..34.99°`, 0 errors. A variant with
+  `missing.png` showed only `nothing drawn: C:` - the message began with the full path. It now names
+  the file first (`missing.png does not exist in ...`), in `SymbolStyle (Image)` too, which shares the
+  check; seen again in vvvv.
+- The terms of the help's two services, read the same day (PLAN-NODES, "The services for 2.5 and
+  2.6"): IGN Argentina allows free reuse under Ley 27.275; terrestris is free for testing and
+  development, watermarked closer than about 1:25,000, and asks for a longer credit than the help
+  gave - the WMS patch's Attribution box now carries it.
+
 ## 2026-12-05 — WMS (PLAN-NODES 2.6): a GetMap per tile; terrestris refuses one without STYLES
 
 - BruTile 5.0.6's `WmscRequest` writes a tile's extent as BBOX over the schema the XYZ layer uses;

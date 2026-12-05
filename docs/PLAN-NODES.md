@@ -23,6 +23,7 @@ below green, and a look in vvvv.
 | 2.4 - label halo, box, offset | **done 2026-12-05**: `LabelStyle` gained `Halo Color`, `Halo Width` (0 = none), `Background Color` (alpha 0 = none), `Offset` (pixels, y down, added to the marker clearance); defaults unchanged; help wired, seen in vvvv. Known gap: the clearance above a `SymbolStyle (Image)` marker uses the 32 px default, not the picture's height |
 | 2.5 - TMS | **done 2026-12-05**: new node `TMS` (XYZ's pins; `{y}` counts from the bottom, `{-y}` read the same; XYZ refuses `{-y}` and names TMS). A node of its own by the maintainer's choice over `{-y}` in XYZ (OpenLayers/QGIS/JOSM) or a flag (Leaflet `tms`, MapLibre `scheme`). XYZ and TMS share `UrlTileLayer`; a TMS cache folder is keyed apart from XYZ's. Help `HowTo Use a TMS service` (IGN Argentina), seen in vvvv. Not `TmsTileSourceBuilder` (a TileMap document fetch first) |
 | 2.6 - WMS | **done 2026-12-05**: new node `WMS` (URL, Layers, Styles, Transparent + the layer switches), one GetMap per 256 px tile as Leaflet's `tileLayer.wms` (the maintainer's choice over Mapsui's one-image-per-view `WmsProvider`); WMS 1.1.1, EPSG:3857, PNG fixed; `STYLES=` always sent (terrestris refuses a GetMap without it); parameters it writes are taken out of a pasted URL. Help `HowTo Use a WMS service` (terrestris), seen in vvvv |
+| 2.8 - ImageLayer | **done 2026-12-05**: new node `ImageLayer` (Path, Bounds, Opacity, Name, Enabled; Status), a PNG/JPG stretched over the bounding box of a geometry - Leaflet's `imageOverlay`, OpenLayers' `ImageStatic`. Bounds read as `Geometry` reads SRIDs (0/4326 lon/lat, 3857 metres, others refused by name). Drawn as a Mapsui `RasterFeature` with a `RasterStyle`; Enabled ON (fetches nothing). Each new placement empties the style's bitmap cache, which otherwise keeps up to 32 decoded copies (measured: 100 kept after 100 moves). Help `HowTo Lay a picture over the map` (`plan.png`, drawn for it), seen in vvvv over Kyoto. Not offered: four corners (rotation), as MapLibre's image source |
 | 2.7 - Shapefile | **deferred** by the maintainer 2026-12-05: which package reads files is undecided |
 
 Found on the way and fixed with phase 1: a Trigger on the first frame was overwritten by the map's
@@ -137,11 +138,21 @@ imagery index (`https://josm.openstreetmap.de/maps`, every keyless `{-y}` source
   Zoom 10, x 345, TMS y 407 drew Tigre / San Isidro / Olivos with the city along the bottom edge -
   the area just north of Buenos Aires, so the flip is right. A TileMap document (origin bottom-left)
   sits at the same URL without the tile path, so Mapsui's `TmsTileSourceBuilder` can be tested too.
-  Attribution "Instituto Geográfico Nacional de la República Argentina". No official terms page was
-  found: check ign.gob.ar before release. Second source: NLS historic maps (`geo.nls.uk`, `{-y}`).
+  Attribution "Instituto Geográfico Nacional de la República Argentina" (JOSM's wording; IGN states
+  none). **Terms, read 2026-12-05:** no named licence. The GeoServer capabilities say Fees "none"
+  and AccessConstraints "Se permite buscar, acceder, ... reutilizar y redistribuir libremente la
+  información publicada por este servicio según el Artículo 2 de la Ley 27.275"; IGN's Argenmap page
+  calls it "un servicio libre y gratuito" for "cualquier visualizador de mapas web". No usage limit
+  stated, nothing against a published example. Second source: NLS historic maps (`geo.nls.uk`, `{-y}`).
 - **WMS: terrestris OSM-WMS.** `https://ows.terrestris.de/osm/service?`, layer `OSM-WMS`, EPSG:3857.
-  A 400 x 300 GetMap of Tokyo came back as a correct map. terrestris says free for anyone;
-  attribution "© OpenStreetMap contributors, © terrestris" (+ Natural Earth, GEBCO). Alternative:
+  A 400 x 300 GetMap of Tokyo came back as a correct map. **Terms, read 2026-12-05**
+  (terrestris.de/produkte/freier-osm-wms/): free, "Ideal zum Testen, Entwickeln und für den
+  allgemeinen Gebrauch", no promised availability, no fixed request limit; free access up to about
+  1:25,000 (closer, the free tiles carry a watermark - zoom 12 in the help is about 1:140,000);
+  productive business use is "Eingeschränkt", Premium recommended. The capabilities add that using
+  it accepts their privacy policy. Required credit (their OSM-WMS page): "© OpenStreetMap
+  contributors, © Natural Earth Data, © GEBCO Bathymetric Compilation Group 2019, © terrestris" -
+  the help's Attribution box carries it since 2026-12-05 (it had only OSM and terrestris). Alternative:
   NASA GIBS (`https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?`, imagery, free, credit NASA).
 - Dead on 2026-12-05: NYC map tiles (every tile is a "service has moved" picture - it matched
   itself as TMS and XYZ, a false proof caught by looking), mundialis WMS (404), PDOK WMS (404).

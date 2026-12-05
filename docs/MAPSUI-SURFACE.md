@@ -26,6 +26,7 @@ out to be sitting in a Mapsui dependency we already ship.
 | `XYZ` | `Mapsui.Layers` | any slippy-map URL template — the package stops being about one basemap |
 | `TMS` | `Mapsui.Layers` | the same, rows counted from the bottom (BruTile's `YAxis.TMS`); `{-y}` is read as `{y}` |
 | `WMS` | `Mapsui.Layers` | a WMS service, one GetMap per 256 px tile (BruTile's `WmscRequest`), as Leaflet's `tileLayer.wms` |
+| `ImageLayer` | `Mapsui.Layers` | a PNG or JPG stretched over the bounding box of a geometry, as Leaflet's `imageOverlay` |
 | `FeatureLayer` | `Mapsui.Layers` | features + a style → `MemoryLayer`. **The NTS → Mapsui adapter lives here** |
 | `VectorStyle` | `Mapsui.Styles` | fill, outline, width. Stateful on purpose — see below |
 | `LabelStyle` | `Mapsui.Styles` | writes an attribute of each feature. `LabelColumn` names an attribute, so one style labels a thousand features differently |
@@ -370,7 +371,9 @@ and wrong is the failure mode this file is most exposed to.
 
 ### Layers — 2 of ~10
 
-Wrapped: `MemoryLayer`, `TileLayer`. Not: `ImageLayer`, `RasterizingLayer`, `RasterizingTileLayer`,
+Wrapped: `MemoryLayer`, `TileLayer`; a `MemoryLayer` holding one `RasterFeature` is the `ImageLayer`
+node (2026-12-05) - a picture over an extent, which Mapsui's own `ImageLayer` (an image fetched
+per view from a provider) is not. Not: `ImageLayer`, `RasterizingLayer`, `RasterizingTileLayer`,
 `WritableLayer`, `MyLocationLayer`, `ObservableMemoryLayer<T>`, `GenericCollectionLayer<T>`,
 `VertexOnlyLayer`, `AnimatedPointLayer`.
 
