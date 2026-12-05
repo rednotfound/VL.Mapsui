@@ -22,6 +22,9 @@ them do not belong here.
   `ZoomToLevel` as static, 284 tests, 19 patches), CLAUDE.md's layout lines (32 nodes, 21 HowTos),
   MAPSUI-SURFACE's Interaction section (still "Pick returns the topmost"), the Overview's Pick note.
   Left as they are, being dated records: RELEASE.md's "Where it stands (2026-09-26)", HELP-PATCH-PLAN.
+- **Coverage by feature**: Mapsui 4.1.9's sample app (source tarball of the tag, `Samples\`, each
+  sample's `Name` and `Category`) has 98 samples; 31 doable here, 11 partly, 56 not (MAPSUI-SURFACE).
+  The type count undersells it: a sample is many types, and most of the 306 serve a few features.
 
 ## 2026-12-05 — Pick's Features and Layers (PLAN-NODES 2.9); the help compiled on an 8.0 preview
 

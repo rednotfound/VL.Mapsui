@@ -18,6 +18,13 @@ plumbing - 84 types) (22%).** Read from the assemblies' metadata, a type countin
 it; five same-name matches were removed by hand and two used without being named
 (`ViewportExtensions`, `MapInfo`) added.
 
+**By feature, against Mapsui's own sample app (4.1.9, 98 samples in 13 categories), judged
+2026-12-05: 31 can be done with this package (three of them with a sibling: GeoJSON, VL.PROJ), 11
+partly (a patch can get there with vvvv's own nodes, or a nearby service works), 56 not.** By
+category: Geometries 5/5, Demo 4/5, MapView 6/8, Projection 2/3, Data Formats 5/18, Styles 4/11,
+Navigation 2/7, Widgets 2/8, Special 1/3; nothing yet of Editing (9), Performance - rasterizing (10),
+Animations (9), Info - callouts (2). Judged from each sample's code, not run.
+
 This document exists so "what is missing" is a list rather than a feeling. It is also how the
 boundary with VL.GIS gets decided: twice already, something we planned to build in VL.GIS turned
 out to be sitting in a Mapsui dependency we already ship.
