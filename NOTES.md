@@ -5,6 +5,27 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — public TMS and WMS services for 2.5 and 2.6, probed; one false proof caught by looking
+
+Chosen with the maintainer for the help patches and the tests (details and URLs: docs/PLAN-NODES.md,
+"The services for 2.5 and 2.6"). Every candidate was asked once or twice, and every answer that
+came back as a picture was **opened and looked at**:
+
+- **IGN Argentina, Argenmap TMS** - zoom 10, x 345, TMS row 407 is Tigre / San Isidro / Olivos with
+  Buenos Aires along the bottom edge: the right place, so `{-y}` is right. Its TileMap document says
+  origin bottom-left, EPSG:3857. No official terms page found yet: check before release.
+- **terrestris OSM-WMS** - a 400 x 300 GetMap over Tokyo is a correct map. Free, attribution required.
+  terrestris's own TMS (`/osm/tms/1.0.0/`) holds one EPSG:4326 hiking layer only: not usable.
+- **NASA GIBS WMS** - capabilities answer (2.6 MB); imagery, the alternative.
+- **The false proof:** NYC's tile service returned the same bytes for a tile asked as XYZ and as TMS,
+  which looked like a perfect test pair. The picture says "Map Tile Service has moved": every tile
+  is that picture. Equal hashes proved only that both requests were refused alike.
+- Dead: mundialis WMS (404), PDOK WMS (404; PDOK's WMTS tiles answer).
+- Public Web Mercator TMS servers are rare now; JOSM's imagery index
+  (`https://josm.openstreetmap.de/maps`, 1615 entries, filter `{-y}` and no key) is where to look.
+
+2.7 (Shapefile) deferred by the maintainer the same day.
+
 ## 2026-12-05 — LabelStyle's halo, background and offset (PLAN-NODES 2.4)
 
 Rendered in Mapsui first (`LabelRenderingFacts`, "HHHH" at 20 pt): a red halo pen inks 568 pixels at

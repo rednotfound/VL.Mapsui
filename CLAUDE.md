@@ -26,7 +26,17 @@ already made untrue.) The retired `VL.GIS` lives only on GitHub now
 still declares BruTile 6 and conflicts with this package — the README's Install section says what
 a user has to delete by hand.
 
-**2026-12-05: the nodes reshaped, not yet published (branch `feature/node-shape`).** The review
+**WHERE TO RESUME (2026-12-05, end of session):** phase 2 item **2.5 TMS** in
+[docs/PLAN-NODES.md](docs/PLAN-NODES.md) - its status table says what is done, its section "The
+services for 2.5 and 2.6" names the probed public services (IGN Argentina TMS, terrestris WMS), which
+also go into the help patches, toggle wired and off. Then 2.6 WMS, then 2.8 onwards. **2.7 Shapefile
+is deferred** (the maintainer). Each item has gone: Mapsui fact test (render it) -> node with
+frame-loop tests -> help patch -> compile -> one look in vvvv -> NOTES entry -> commit. Still open,
+not forgotten: the Overview patch does not list `SymbolStyle (Image)`; a label's clearance above an
+image marker uses the 32 px default; VL.Overworld's patches are not migrated to the new pins. The
+maintainer reviews the whole of phase 2 at the end.
+
+**2026-12-05: the nodes reshaped, merged into `main`, not yet published (was branch `feature/node-shape`).** The review
 against the `vvvv-node-design` skill, its plan and its status are in
 [docs/PLAN-NODES.md](docs/PLAN-NODES.md); phase 1 (fix what exists) is done, phase 2 (new features)
 is next. In short: every layer node has `Opacity`, `Name` and `Enabled` last, plus a `Status`

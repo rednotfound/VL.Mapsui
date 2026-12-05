@@ -14,7 +14,7 @@ below green, and a look in vvvv.
 | phase | state |
 |---|---|
 | 0 - shape test | **done 2026-12-05**: `NodeShapeTests` (39 findings on the old code, 0 now) |
-| 1.1 - 1.5 | **done 2026-12-05**, branch `feature/node-shape`, not merged |
+| 1.1 - 1.5 | **done 2026-12-05**, branch `feature/node-shape`, merged into `main` the same day (PR), not published |
 | 1.6 - decisions | **all three taken by the maintainer 2026-12-05 and done**: Position (Vector2), CenterOn / ZoomToLevel on a Trigger; ZoomByWheel's five inputs left as they are |
 | 1.x - VL.Overworld | **open**: its patches use the old pins and depend on published 0.0.2-alpha; migrate when it moves to the next VL.Mapsui. Dry run: 6 patches migrate as they are; `Tutorial 1.1` has a Y pin with a value on it, which the script does not handle yet |
 | 2.1 - colour ramps | **done 2026-12-05**: `StyleByValue` gained `Colors` (Mapsui's `FillColorBlend`), help wired, seen in vvvv |
