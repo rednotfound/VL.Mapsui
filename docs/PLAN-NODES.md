@@ -25,6 +25,8 @@ below green, and a look in vvvv.
 | 2.6 - WMS | **done 2026-12-05**: new node `WMS` (URL, Layers, Styles, Transparent + the layer switches), one GetMap per 256 px tile as Leaflet's `tileLayer.wms` (the maintainer's choice over Mapsui's one-image-per-view `WmsProvider`); WMS 1.1.1, EPSG:3857, PNG fixed; `STYLES=` always sent (terrestris refuses a GetMap without it); parameters it writes are taken out of a pasted URL. Help `HowTo Use a WMS service` (terrestris), seen in vvvv |
 | 2.8 - ImageLayer | **done 2026-12-05**: new node `ImageLayer` (Path, Bounds, Opacity, Name, Enabled; Status), a PNG/JPG stretched over the bounding box of a geometry - Leaflet's `imageOverlay`, OpenLayers' `ImageStatic`. Bounds read as `Geometry` reads SRIDs (0/4326 lon/lat, 3857 metres, others refused by name). Drawn as a Mapsui `RasterFeature` with a `RasterStyle`; Enabled ON (fetches nothing). Each new placement empties the style's bitmap cache, which otherwise keeps up to 32 decoded copies (measured: 100 kept after 100 moves). Help `HowTo Lay a picture over the map` (`plan.png`, drawn for it), seen in vvvv over Kyoto. Not offered: four corners (rotation), as MapLibre's image source |
 | 2.9 - everything under the pointer | **done 2026-12-05**: `Pick` gained `Features` (every feature under the point, topmost first, each once though Mapsui reports one record per style) and `Layers` (the layer of each), from Mapsui's `MapInfoRecords`; `Result`, `Hit`, `Layer` unchanged, so saved links hold. The outputs keep their identity while the same features are under the point. Help `HowTo Pick everything under the pointer` (new; `Pick what you clicked` has no overlap and is the maintainer's), seen in vvvv. **VL.Globe's `Pick` returns the topmost only**: the family now differs there until it gains the same two outputs ([VL.Globe#1](https://github.com/rednotfound/VL.Globe/issues/1)) |
+| 2.11 - more widgets | **not done** (the maintainer, 2026-12-05): vvvv draws UI over the map itself (ImGui, Skia in a `Group`, as `HowTo Put UI over the map`); Mapsui's button, text box, mouse coordinates, hyperlink and performance widgets add nothing a patch lacks |
+| 2.13 - my location | **not done** (the maintainer, 2026-12-05): the position source is not a map's business, and a point plus an accuracy circle is a `FeatureLayer` |
 | 2.7 - Shapefile | **out of this package** (the maintainer, 2026-12-05): reading data files is not VL.Mapsui's goal. A reader package would output NTS `Feature`s for `FeatureLayer`, as VL.NetTopologySuite.GeoJSON does; which package is not decided |
 
 Found on the way and fixed with phase 1: a Trigger on the first frame was overwritten by the map's
@@ -168,7 +170,7 @@ imagery index (`https://josm.openstreetmap.de/maps`, every keyless `{-y}` source
   its user to draw.
 - Projection nodes: VL.PROJ's. UI hosts and renderer internals: never.
 
-### About "my location"
+### About "my location" (2.13, not done - kept for the reasoning)
 
 `MyLocationLayer` itself only draws: a point, a heading arrow, an accuracy circle, animated between
 updates. The hard part is where the position comes from, and none of it is a map's business: a

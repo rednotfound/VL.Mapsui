@@ -24,12 +24,13 @@ partly (a patch can get there with vvvv's own nodes, or a nearby service works),
 category: Geometries 5/5, Demo 4/5, MapView 6/8, Projection 2/3, Data Formats 5/18, Styles 4/11,
 Navigation 2/7, Widgets 2/8, Special 1/3; nothing yet of Editing (9), Performance - rasterizing (10),
 Animations (9), Info - callouts (2). Judged from each sample's code, not run.
-Without the 18 this package has said it will not do (Editing, "Not planned" in PLAN-NODES; a
+Without the 26 this package has said it will not do (Editing, "Not planned" in PLAN-NODES; a
 custom style and a custom widget, which are renderer internals; the WMS sample reprojecting through
 DotSpatial, which is VL.PROJ's work; the four whose point is reading a file - Shapefile with labels,
-Filtering on shapefile, Shapefile with projection, GeoTiff; the two MBTiles samples): 31 of 80 (39%),
-42 of 80 (53%) with the partial ones. With PLAN-NODES 2.10-2.13 built as well: 42 of 80 (53%),
-47 of 80 (59%).
+Filtering on shapefile, Shapefile with projection, GeoTiff; the two MBTiles samples; the five
+widgets of PLAN-NODES 2.11 and the three my-location samples of 2.13, both dropped 2026-12-05):
+31 of 72 (43%), 39 of 72 (54%) with the partial ones. With 2.10 and 2.12 built as well: 37 of 72
+(51%), 41 of 72 (57%).
 
 This document exists so "what is missing" is a list rather than a feeling. It is also how the
 boundary with VL.GIS gets decided: twice already, something we planned to build in VL.GIS turned

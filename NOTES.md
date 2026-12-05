@@ -31,6 +31,9 @@ them do not belong here.
   `ShapeFile` queries per view and hands out no features. Feature coverage without them: 31 of 82.
 - **MBTiles is out too** (the maintainer: Mapbox is not open source and they do not want to support
   it). Without its two samples: 31 of 80 (39%).
+- **2.11 widgets and 2.13 my location dropped** (the maintainer, after the remaining 49 samples were
+  listed by theme): UI over the map is vvvv's own (ImGui, Skia), and a position source is not a map's.
+  Without their eight samples: 31 of 72 (43%).
 
 ## 2026-12-05 — Pick's Features and Layers (PLAN-NODES 2.9); the help compiled on an 8.0 preview
 
