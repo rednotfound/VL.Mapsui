@@ -54,7 +54,7 @@ public class PickTests
         var (_, map) = MapOver(layer);
         var pick = new PickNode();
 
-        var found = pick.Update(map, out var hit, out var layerName, new Vector2(200, 200));
+        var found = pick.Update(map, out var hit, out var layerName, out _, out _, new Vector2(200, 200));
 
         Assert.True(hit);
         Assert.Equal("Features", layerName);
@@ -72,7 +72,7 @@ public class PickTests
         var pick = new PickNode();
 
         // Top-left corner: the square is centred, so this is well clear of it.
-        var found = pick.Update(map, out var hit, out _, new Vector2(5, 5));
+        var found = pick.Update(map, out var hit, out _, out _, out _, new Vector2(5, 5));
 
         Assert.False(hit);
         Assert.Null(found);
@@ -98,7 +98,7 @@ public class PickTests
         var (_, map) = MapOver(layer);
         var pick = new PickNode();
 
-        var found = pick.Update(map, out var hit, out _, new Vector2(200, 200));
+        var found = pick.Update(map, out var hit, out _, out _, out _, new Vector2(200, 200));
 
         Assert.False(hit);
         Assert.Null(found);
@@ -113,7 +113,7 @@ public class PickTests
         var (_, map) = MapOver(layer);
         var pick = new PickNode();
 
-        var found = pick.Update(map, out _, out _, new Vector2(200, 200))!;
+        var found = pick.Update(map, out _, out _, out _, out _, new Vector2(200, 200))!;
 
         // Degrees, not the millions of metres a mercator coordinate would be.
         var envelope = found.Geometry.EnvelopeInternal;
@@ -137,7 +137,7 @@ public class PickTests
         map.Navigator.ZoomTo(400);
 
         var pick = new PickNode();
-        var found = pick.Update(map, out _, out var layerName, new Vector2(200, 200))!;
+        var found = pick.Update(map, out _, out var layerName, out _, out _, new Vector2(200, 200))!;
 
         Assert.Equal("small", found.Attributes["name"]);
         Assert.Equal("upper", layerName);
@@ -162,7 +162,7 @@ public class PickTests
             map.Navigator.CenterOn(0, 0);
             map.Navigator.ZoomTo(400);
 
-            last = pick.Update(map, out var hit, out _, new Vector2(200, 200));
+            last = pick.Update(map, out var hit, out _, out _, out _, new Vector2(200, 200));
             Assert.True(hit);
         }
 
@@ -181,7 +181,7 @@ public class PickTests
         var map = mapNode.Update(new[] { layer });   // never sized: nothing has been drawn
 
         var pick = new PickNode();
-        var found = pick.Update(map, out var hit, out var layerName, new Vector2(200, 200));
+        var found = pick.Update(map, out var hit, out var layerName, out _, out _, new Vector2(200, 200));
 
         Assert.False(hit);
         Assert.Null(found);

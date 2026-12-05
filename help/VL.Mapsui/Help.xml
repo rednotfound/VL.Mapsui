@@ -42,6 +42,7 @@
 	</Topic>
 	<Topic title="Asking the map">
 		<VLDocument link="HowTo Pick what you clicked.vl" tags="pick,click,hit,hitTest,select,mapInfo,feature,attributes,split,tryGetValue,mouse" />
+		<VLDocument link="HowTo Pick everything under the pointer.vl" tags="pick,pickAll,features,layers,overlap,underPointer,hover,stack,mapInfo,hitTest" />
 		<VLDocument link="HowTo Convert screen and world.vl" tags="screenToWorld,worldToScreen,project,pixel,screen,world,coordinates,longitude,latitude,mouse,cursor,console,mouseState" />
 	</Topic>
 	<Topic title="Sharing the window">

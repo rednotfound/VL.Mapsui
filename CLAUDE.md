@@ -26,8 +26,9 @@ already made untrue.) The retired `VL.GIS` lives only on GitHub now
 still declares BruTile 6 and conflicts with this package — the README's Install section says what
 a user has to delete by hand.
 
-**WHERE TO RESUME (2026-12-05):** phase 2 item **2.9** (`Pick` returns everything under the
-pointer) in [docs/PLAN-NODES.md](docs/PLAN-NODES.md). 2.5 TMS, 2.6 WMS and 2.8 ImageLayer are merged
+**WHERE TO RESUME (2026-12-05):** phase 2 item **2.10** (navigation limits, rotation) in
+[docs/PLAN-NODES.md](docs/PLAN-NODES.md). 2.9 (`Pick`'s `Features` and `Layers`) is done on branch
+`feature/pick-all`, not merged. 2.5 TMS, 2.6 WMS and 2.8 ImageLayer are merged
 into `main` and pushed (be2e973), not published - the status table says what is done. **2.7 Shapefile
 is deferred** (the maintainer). Each item has gone: Mapsui fact test (render it) -> node with
 frame-loop tests -> help patch -> compile -> one look in vvvv -> NOTES entry -> commit. Still open,
@@ -48,7 +49,9 @@ retyped pins, static to process): the help was migrated by script, VL.Overworld'
 yet. 303 tests; 335 with phase 2's first items (`StyleByValue`'s `Colors`, `VectorStyle`'s `Line Dash`/`Cap`/`Join`, the new
 `SymbolStyle (Image)` and its patch `HowTo Mark places with a picture`, `LabelStyle`'s halo/background/offset - 34 nodes,
 23 help patches); 363 with `TMS` and `WMS` (36 nodes, 25 help patches; XYZ, TMS and WMS share `UrlTileLayer.cs`);
-373 with `ImageLayer` (37 nodes, 26 help patches).
+373 with `ImageLayer` (37 nodes, 26 help patches); 379 with `Pick`'s `Features`/`Layers` (27 help
+patches). **`tools\Find-Vvvv.ps1` is capped below 8.0 since 2026-12-05**: before that the help
+compiled on the 8.0 preview while vvvv itself ran 7.4.
 
 **2026-11-18: `0.0.5-alpha` is on nuget.org; working version `0.0.6-alpha`** (nuspec + UserAgent).
 No node changed: this package offers OpenStreetMap tiles to VL.NetTopologySuite's GeometryEditor
@@ -388,7 +391,7 @@ vl-mapsui/
 
 ## Tests
 
-`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 373 tests, about two seconds. No
+`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 379 tests, about two seconds. No
 network and no vvvv: the tile source is faked, and the geometry tests use a MemoryLayer.
 
 They exist because the expensive bug here was a **lifetime** bug, not an arithmetic one, so
