@@ -24,10 +24,10 @@ partly (a patch can get there with vvvv's own nodes, or a nearby service works),
 category: Geometries 5/5, Demo 4/5, MapView 6/8, Projection 2/3, Data Formats 5/18, Styles 4/11,
 Navigation 2/7, Widgets 2/8, Special 1/3; nothing yet of Editing (9), Performance - rasterizing (10),
 Animations (9), Info - callouts (2). Judged from each sample's code, not run.
-Without the 11 this package has said it will not do (Editing, "Not planned" in PLAN-NODES; a
+Without the 12 this package has said it will not do (Editing, "Not planned" in PLAN-NODES; a
 custom style and a custom widget, which are renderer internals; the WMS sample reprojecting through
-DotSpatial, which is VL.PROJ's work): 31 of 87 (36%), 42 of 87 with the partial ones. With PLAN-NODES
-2.10-2.13 built as well: 42 of 87 (48%), 47 of 87 with the partial ones.
+DotSpatial, which is VL.PROJ's work): 31 of 86 (36%), 42 of 86 (49%) with the partial ones. With PLAN-NODES
+2.10-2.13 built as well: 42 of 86 (49%), 47 of 86 (55%) with the partial ones.
 
 This document exists so "what is missing" is a list rather than a feeling. It is also how the
 boundary with VL.GIS gets decided: twice already, something we planned to build in VL.GIS turned
