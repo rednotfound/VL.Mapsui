@@ -96,8 +96,8 @@ public class NodeShapeTests
     [Fact]
     public void The_scan_sees_every_node()
     {
-        // 32 C# nodes (MapWindow is patched). A scan that silently found fewer would pass anything.
-        Assert.Equal(32, Nodes().Count());
+        // 33 C# nodes since SymbolStyle (Image), 2026-12-05 (MapWindow is patched). A scan that silently found fewer would pass anything.
+        Assert.Equal(33, Nodes().Count());
     }
 
     [Theory]

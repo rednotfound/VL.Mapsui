@@ -395,7 +395,7 @@ if (-not $Path) {
 # the node's Node Info. Measured 2026-09-24: 511 of vvvv 7.4's 689 shipped help patches carry flags.
 if (-not $Path) {
     Write-Host "`nvalidating help flags (F1)" -ForegroundColor Cyan
-    # The 33 public nodes of VL.Mapsui - 32 in C# plus MapWindow, patched in VL.Mapsui.vl since 2026-11-15 (src\VL.Mapsui; 36 until ToFeatures, ZoomAt and Refresh were removed 2026-09-25, and Attribution 2026-09-26): every [ProcessNode] and every
+    # The 34 public nodes of VL.Mapsui (33 until SymbolStyle (Image), 2026-12-05) - 33 in C# plus MapWindow, patched in VL.Mapsui.vl since 2026-11-15 (src\VL.Mapsui; 36 until ToFeatures, ZoomAt and Refresh were removed 2026-09-25, and Attribution 2026-09-26): every [ProcessNode] and every
     # public static method of a [Name]d static class. A node added to the package and not here is
     # invisible to this audit, so keep the two in step - docs\MAPSUI-SURFACE.md lists the same set.
     $ourNodes = @(
@@ -403,7 +403,7 @@ if (-not $Path) {
         'Mapsui.Project|ScreenToWorld', 'Mapsui.Project|WorldToScreen', 'Mapsui.Debug|DiagnosticsLayer',
         'Mapsui.Layers|OpenStreetMap', 'Mapsui.Layers|XYZ', 'Mapsui.Layers|FeatureLayer', 'Mapsui.Layers|Geometry',
         'Mapsui.Layers|TileCache', 'Mapsui.Layers|Graticule', 'Mapsui.Layers|VisibleRange',
-        'Mapsui.Styles|VectorStyle', 'Mapsui.Styles|SymbolStyle', 'Mapsui.Styles|LabelStyle',
+        'Mapsui.Styles|VectorStyle', 'Mapsui.Styles|SymbolStyle', 'Mapsui.Styles|SymbolStyle (Image)', 'Mapsui.Styles|LabelStyle',
         'Mapsui.Styles|StyleByGeometry', 'Mapsui.Styles|StyleByValue',
         'Mapsui.Navigate|CenterOn', 'Mapsui.Navigate|ZoomToLevel', 'Mapsui.Navigate|ZoomByWheel',
         'Mapsui.Navigate|DragBetween', 'Mapsui.Navigate|ZoomToLayer', 'Mapsui.Navigate|ZoomToLayers',

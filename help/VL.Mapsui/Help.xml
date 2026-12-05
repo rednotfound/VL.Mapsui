@@ -26,6 +26,7 @@
 	<Topic title="Styling">
 		<VLDocument link="HowTo Style mixed geometry.vl" tags="style,geometry,point,line,polygon,mixed,styleByGeometry,theme,symbolStyle,vectorStyle,dispatch,marker,status" />
 		<VLDocument link="HowTo Style by a value.vl" tags="style,value,attribute,choropleth,gradient,gradientTheme,styleByValue,theme,interpolate,graduated,thematic,numeric,min,max,clamp,status,offline" />
+		<VLDocument link="HowTo Mark places with a picture.vl" tags="image,picture,icon,marker,pin,png,svg,jpg,symbol,symbolStyle,bitmap,anchor,point,poi" />
 	</Topic>
 	<Topic title="Layers">
 		<VLDocument link="HowTo Stack several layers.vl" tags="layers,order,drawOrder,zorder,stacking,cons,spread,enabled,visible,switch,featureLayer" />

@@ -274,7 +274,11 @@ in `SymbolStyleTests` because antialiasing moves the exact count.
 
 `SymbolType.Image` is deliberately absent from our enum: it needs a `BitmapId` from Mapsui's
 `BitmapRegistry`, so loading, ownership and disposal of an image come with it, and none of that is a
-style decision. A marker made from a file is its own node when it exists.
+style decision. A marker made from a file is its own node when it exists - and since 2026-12-05 it
+does: `SymbolStyle (Image)` (`ImageSymbolStyleNode.cs`) takes a Path, registers each file version
+once under a key (path + write time) so Mapsui's never-evicted caches stay bounded by distinct files,
+and maps VL's `RectangleAnchor` onto a relative `SymbolOffset` (y up, measured). **SVG is refused**:
+Mapsui's `SvgHelper` needs ExCSS 4.2 and vvvv 7.4 loads its own 4.0.5 (NOTES.md 2026-12-05).
 
 **`UnitType` is in the list above but will not be wrapped, and the reason is measured rather than
 chosen.** It offers `Pixel` and `WorldUnit`, which is exactly the marker-versus-measurement switch a

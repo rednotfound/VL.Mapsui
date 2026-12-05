@@ -36,7 +36,8 @@ default** again (rule 2) and their `Cache Status` output is `Status`; pointer no
 a `Trigger`, held until the map's first view (`ViewTrigger.cs`); `MapWindow` has `Title` and
 `Enabled`. `NodeShapeTests` holds all of it. **These break links in saved patches** (renamed or
 retyped pins, static to process): the help was migrated by script, VL.Overworld's patches are not
-yet. 303 tests; 315 with phase 2's first items (`StyleByValue`'s `Colors`, `VectorStyle`'s `Line Dash`/`Cap`/`Join`).
+yet. 303 tests; 328 with phase 2's first items (`StyleByValue`'s `Colors`, `VectorStyle`'s `Line Dash`/`Cap`/`Join`, the new
+`SymbolStyle (Image)` and its patch `HowTo Mark places with a picture` - 34 nodes, 23 help patches).
 
 **2026-11-18: `0.0.5-alpha` is on nuget.org; working version `0.0.6-alpha`** (nuspec + UserAgent).
 No node changed: this package offers OpenStreetMap tiles to VL.NetTopologySuite's GeometryEditor
@@ -340,6 +341,7 @@ vl-mapsui/
 │   ├── VisibleRangeNodes.cs            # static VisibleRange - the zooms a layer is drawn at
 │   ├── VectorStyleNode.cs, Styles.cs, Colors.cs # [ProcessNode] VectorStyle; Styles.Combine FLATTENS (nested draws nothing)
 │   ├── SymbolStyleNode.cs, LabelStyleNode.cs    # [ProcessNode] SymbolStyle (+ SymbolShape enum), LabelStyle
+│   ├── ImageSymbolStyleNode.cs         # [ProcessNode] SymbolStyle (Image) - a PNG/JPG marker; SVG refused (vvvv's ExCSS)
 │   ├── StyleByGeometryNode.cs, GeometryTheme.cs # [ProcessNode] StyleByGeometry + the theme it builds
 │   ├── StyleByValueNode.cs, ValueTheme.cs       # [ProcessNode] StyleByValue - the choropleth
 │   ├── NavigateNodes.cs                # static ZoomByWheel, DragBetween (ZoomAt, Refresh internal)
@@ -372,7 +374,7 @@ vl-mapsui/
 
 ## Tests
 
-`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 315 tests, about two seconds. No
+`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 328 tests, about two seconds. No
 network and no vvvv: the tile source is faked, and the geometry tests use a MemoryLayer.
 
 They exist because the expensive bug here was a **lifetime** bug, not an arithmetic one, so

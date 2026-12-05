@@ -5,6 +5,31 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — SymbolStyle (Image): a picture as a marker; SVG breaks inside vvvv (PLAN-NODES 2.3)
+
+Measured in Mapsui first (`ImageSymbolFacts`): a PNG registered in `BitmapRegistry` is drawn centred
+and upright on the point; `SymbolScale` 2 doubles it; `SymbolRotation` 180 turns it; a RELATIVE
+`SymbolOffset` (0, 0.5) lifts it by half its height - y is up - so `BottomCenter` puts a pin's tip on
+the place. Decompiled: `BitmapRegistry` is process-wide and each renderer's `SymbolCache` keeps every
+decoded id forever, so the node registers a file once per (full path, write time) through Mapsui's own
+key lookup: two files switched back and forth stay two ids (`Switching_between_two_files...`).
+Bytes that are not a picture drew nothing and raised nothing in Mapsui; the node checks them with
+`SKCodec` and Status says "cannot read". `RectangleAnchor`'s names are TopLeft..BottomCenter..
+BottomRight - a guessed `Bottom` did not compile.
+
+**SVG passed every test and threw inside vvvv**, on every frame, in the renderer:
+`MissingMethodException: ExCSS.StylesheetParser..ctor(Boolean x7)` from `Mapsui.Utilities.SvgHelper`.
+vvvv 7.4 ships `ExCSS.dll` 4.0.5.0 in its own folder; Mapsui 4.1.9 is built against 4.2.3.0, which the
+test host loads. Assembly versions differ, and vvvv's copy wins - no test outside vvvv can show it.
+The node refuses `.svg` with the reason on Status and registers bytes only (a string with `<svg` would
+reach the SVG reader). Seen after the fix: the PNG pin on Kyoto Station, Status `pin.png, 24 x 36 px`;
+an SVG variant showing the refusal; 0 errors in either log. A route for SVG later: rasterize through
+vvvv's own SVG reader.
+
+The first pack left `pin.png` out: the nuspec took `help\**\*.vl` and `Help.xml` only, with no
+warning. The nuspec packs `*.png` from help\ now, and Test-VLPackage fails on any file under help\ that
+no `<file>` glob takes (it named pin.png before the nuspec line went in).
+
 ## 2026-12-05 — VectorStyle's Line Dash, Line Cap, Line Join (PLAN-NODES 2.2)
 
 Rendered in Mapsui 4.1.9 before any pin (`PenRenderingFacts`): a user-defined dash array {10, 10}
