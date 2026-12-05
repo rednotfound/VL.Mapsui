@@ -5,6 +5,9 @@ Written 2026-12-05 after reviewing all 33 nodes against the `vvvv-node-design` s
 line with it on 2026-11-23..28. The trigger was the maintainer's own find: **`Graticule` is a layer
 and has no `Enabled` pin.**
 
+**The goal and the items that make 0.1.0 are in [ROADMAP.md](ROADMAP.md)** (2026-12-05); this file is
+how each item is built.
+
 Order of work: **phase 1 changes no feature, only the shape of nodes that exist; phase 2 adds
 features.** Each item lands with its help patches fixed (`Compile-HelpPatches`), the shape test
 below green, and a look in vvvv.

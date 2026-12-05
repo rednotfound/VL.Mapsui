@@ -26,6 +26,9 @@ already made untrue.) The retired `VL.GIS` lives only on GitHub now
 still declares BruTile 6 and conflicts with this package — the README's Install section says what
 a user has to delete by hand.
 
+**THE GOAL: [docs/ROADMAP.md](docs/ROADMAP.md)** (2026-12-05, with the maintainer): what this package
+is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
+
 **WHERE TO RESUME (2026-12-05):** phase 2 item **2.10** (navigation limits, rotation) in
 [docs/PLAN-NODES.md](docs/PLAN-NODES.md). 2.5 TMS, 2.6 WMS, 2.8 ImageLayer and 2.9 (`Pick`'s
 `Features` and `Layers`) are merged into `main` and pushed, not published - the status table says what is done. **2.7 Shapefile
@@ -337,7 +340,8 @@ vl-mapsui/
 ├── NOTES.md                      # measurement log, with dates
 ├── docs/RULES.md                 # ⭐ the rules carried over from VL.GIS - read before any node
 ├── docs/ARCHITECTURE.md          # the pipeline, the NTS boundary, why a node holds state
-├── docs/MAPSUI-SURFACE.md        # what Mapsui offers, what we wrap, what we will not
+├── docs/ROADMAP.md               # ⭐ the goal, and what 0.1.0 needs (2026-12-05)
+├── docs/MAPSUI-SURFACE.md        # what Mapsui offers, what we wrap, what we will not; coverage measured
 ├── docs/VL-PATCH-XML.md          # ⭐ hand-authoring a .vl - read before editing one
 ├── docs/HELP-PATCH-STYLE.md      # ⭐ the community's help style, measured, + how 60 packs organize help
 ├── docs/HELP-PATCH-PLAN.md       # the 2026-09-24 help campaign: decisions, gate, what the patches found

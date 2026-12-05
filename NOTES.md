@@ -42,6 +42,8 @@ them do not belong here.
   degrees it needs from a global service, as `ICrsCatalog` already does. Read in Mapsui's source for
   this: `StackedLabelProvider` clusters per view and lists labels in a box; there is no general label
   collision. Coverage 31 of 65 (48%); 58 of 65 (89%) with the plan built.
+- **docs/ROADMAP.md written** from all of it: the goal, the measure, the items that make 0.1.0 (the
+  maintainer: when they are done, 0.1.0 is released), and what was decided not to do.
 
 ## 2026-12-05 — Pick's Features and Layers (PLAN-NODES 2.9); the help compiled on an 8.0 preview
 

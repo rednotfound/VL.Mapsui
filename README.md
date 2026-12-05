@@ -20,6 +20,7 @@ For use with vvvv, the visual live-programming environment for .NET: http://vvvv
 
 - Usage examples and more information are included in the pack and can be found via the [Help Browser](https://thegraybook.vvvv.org/reference/hde/findinghelp.html). Start with *Explanation Overview of available nodes*, then *HowTo Open a map window*; every node opens its own example with **F1**.
 - What changed in each version: [Releases](https://github.com/rednotfound/VL.Mapsui/releases)
+- What comes next, and what this package will not do: [the roadmap](https://github.com/rednotfound/VL.Mapsui/blob/main/docs/ROADMAP.md)
 
 ## Map tiles
 - Tiles are fetched from the internet as soon as a tile layer is drawn; **Enabled** switches a layer off. The help patches ship with it off: switch it on.
