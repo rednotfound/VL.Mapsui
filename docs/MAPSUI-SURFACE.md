@@ -24,6 +24,7 @@ out to be sitting in a Mapsui dependency we already ship.
 |---|---|---|
 | `OpenStreetMap` | `Mapsui.Layers` | `TileLayer` over the OSM tile source, taking a cache |
 | `XYZ` | `Mapsui.Layers` | any slippy-map URL template — the package stops being about one basemap |
+| `TMS` | `Mapsui.Layers` | the same, rows counted from the bottom (BruTile's `YAxis.TMS`); `{-y}` is read as `{y}` |
 | `FeatureLayer` | `Mapsui.Layers` | features + a style → `MemoryLayer`. **The NTS → Mapsui adapter lives here** |
 | `VectorStyle` | `Mapsui.Styles` | fill, outline, width. Stateful on purpose — see below |
 | `LabelStyle` | `Mapsui.Styles` | writes an attribute of each feature. `LabelColumn` names an attribute, so one style labels a thousand features differently |
@@ -384,9 +385,11 @@ Wrapped: `MemoryLayer`, `TileLayer`. Not: `ImageLayer`, `RasterizingLayer`, `Ras
 - **`Mapsui.Providers.Wfs`** — WFS, the vector equivalent (22 types of query-building machinery).
 - `MemoryProvider`, `ProjectingProvider`, `FilteringProvider`, `StackedLabelProvider`.
 
-Two tile sources are wrapped now — `OpenStreetMap` and the general `XYZ` template, which covers
-most public raster services. Still missing: TMS (`TmsTileSourceBuilder` exists, and its Y axis is
-flipped, which is the whole reason it is a separate thing) and WMS-as-tiles.
+Three tile sources are wrapped now — `OpenStreetMap`, the general `XYZ` template, which covers
+most public raster services, and `TMS` (2026-12-05), the same template with the Y axis flipped.
+`TMS` does not use `TmsTileSourceBuilder`, which reads the service's TileMap document first: a
+second request and a wait for an extent and zoom range a Web Mercator map does not need. Still
+missing: WMS-as-tiles.
 
 **Editing is now the largest gap.** Picking is done; drawing and editing geometry on the map is not.
 

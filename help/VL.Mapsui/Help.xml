@@ -14,6 +14,7 @@
 		<VLDocument link="HowTo Show a map.vl" tags="map,tiles,openstreetmap,osm,enabled,toSkiaLayer,renderer,viewportInfo,diagnostics,smallest,first" />
 		<VLDocument link="HowTo Cache tiles.vl" tags="cache,tileCache,disk,folder,tiles,size,offline,expire,localappdata,path,policy" />
 		<VLDocument link="HowTo Use any tile service.vl" tags="xyz,tiles,url,template,slippy,tileServer,basemap,terrain,satellite,opentopomap,attribution,enabled,policy" />
+		<VLDocument link="HowTo Use a TMS service.vl" tags="tms,tiles,url,template,yAxis,flipped,bottom,osgeo,tileMapService,argentina,ign,attribution,enabled,policy" />
 		<VLDocument link="HowTo Draw a graticule.vl" tags="graticule,grid,meridian,parallel,latitude,longitude,offline,noTiles,coordinateSystem,webMercator,layer,map,zoomToLevel" />
 	</Topic>
 	<Topic title="Your data on the map">

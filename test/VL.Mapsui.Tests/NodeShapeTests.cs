@@ -96,13 +96,14 @@ public class NodeShapeTests
     [Fact]
     public void The_scan_sees_every_node()
     {
-        // 33 C# nodes since SymbolStyle (Image), 2026-12-05 (MapWindow is patched). A scan that silently found fewer would pass anything.
-        Assert.Equal(33, Nodes().Count());
+        // 34 C# nodes since TMS, 2026-12-05 (MapWindow is patched). A scan that silently found fewer would pass anything.
+        Assert.Equal(34, Nodes().Count());
     }
 
     [Theory]
     [InlineData("OpenStreetMap")]
     [InlineData("XYZ")]
+    [InlineData("TMS")]
     public void A_layer_that_fetches_is_off_by_default(string name)
     {
         // The maintainer, 2026-11-28 ("我以为xyz什么的默认也是关的"), confirmed for this package 2026-12-05.

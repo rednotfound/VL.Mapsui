@@ -5,6 +5,20 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — TMS (PLAN-NODES 2.5): BruTile has no {-y}, but has a TMS axis; a cache key that was no URL
+
+- **BruTile 5.0.6 does not read `{-y}`.** Its `BasicRequest` replaces `{x}` `{y}` `{z}` `{s}` `{k}`
+  `{quadkey}` and nothing else (read with ilspycmd). `GlobalSphericalMercator(YAxis.TMS)` makes the
+  schema count rows from the bottom, and then `{y}` receives that row: `TmsAxisFacts` asserts the
+  tile looked at during the probe, z10 x345, row 616 from the top = 407 from the bottom.
+- **Seen in vvvv** (a scratch copy of `HowTo Use a TMS service` with Enabled on, `Shoot-Patch`):
+  IGN Argentina's map with Buenos Aires, Tigre and Olivos at the graticule's -58.5, -34.5, the
+  institute's credit bottom right, Layers Built 1, no error in the log; 29 tiles written.
+- **The first cache key was `"tms " + url`**, which is no URL, so `TileCache.Slug` found no host
+  and the folder was `source-53cf9a9a` - correct and unreadable. Now `url + "#tms"`: the folder
+  is `wms.ign.gob.ar-2105a090`, seen in the second run. `TmsLayerTests` holds both halves (apart
+  from XYZ's folder, named after the host); removing the axis from the key fails it.
+
 ## 2026-12-05 — public TMS and WMS services for 2.5 and 2.6, probed; one false proof caught by looking
 
 Chosen with the maintainer for the help patches and the tests (details and URLs: docs/PLAN-NODES.md,
