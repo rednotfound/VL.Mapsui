@@ -5,6 +5,18 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — VectorStyle's Line Dash, Line Cap, Line Join (PLAN-NODES 2.2)
+
+Rendered in Mapsui 4.1.9 before any pin (`PenRenderingFacts`): a user-defined dash array {10, 10}
+leaves gaps (150 of 280 px inked at width 4); square and round caps reach 10 px past the end of a
+20 px line, butt 0; only a miter join inks the outer corner of a right angle. **Two guesses were
+wrong and the tests said so:** the dash array is in LINE WIDTHS, not pixels (8 dash starts in 280 px
+at width 2, 2 at width 8 - MapLibre's convention), and Mapsui's `Pen` defaults to a ROUND join, not
+Miter - shipping Miter would have sharpened every existing outline. An odd dash list repeats (SVG's
+rule); an all-zero or negative one draws solid rather than nothing. Seen in vvvv: `HowTo Draw your
+own shapes` with Line Dash 3, 2 drew the square's outline dashed, 0 errors. That capture also found
+a Float32 spread IOBox written as `<Item>`s loading as one value 32 (docs/VL-PATCH-XML.md).
+
 ## 2026-12-05 — StyleByValue's Colors: a ramp through any number of colours (PLAN-NODES 2.1)
 
 Mapsui 4.1.9's `GradientTheme.FillColorBlend` was rendered before a pin was written: red / green /

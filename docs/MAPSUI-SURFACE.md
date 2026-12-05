@@ -223,7 +223,10 @@ Mapbox GL does with its symbol layers.
 `VectorStyle`, `LabelStyle`, `SymbolStyle`, `StyleByGeometry` and `StyleByValue` are their own
 nodes, which was the fix for the geometry layer's pin count and the Mapsui-idiomatic shape. Mapsui
 also has `CalloutStyle`, `RasterStyle`, plus `Pen`, `Brush`, `Font`, `Offset`, `Sprite`,
-`SymbolType`, `PenStyle`, `PenStrokeCap`, `StrokeJoin`, `UnitType`. `StyleCollection` is used but
+`SymbolType`, `PenStyle`, `PenStrokeCap`, `StrokeJoin`, `UnitType` - the last three's useful part is
+wrapped since 2026-12-05 as `VectorStyle`'s `Line Dash` (`PenStyle.UserDefined` + `DashArray`, in
+LINE WIDTHS: Mapsui multiplies by the width), `Line Cap` and `Line Join` (SkiaSharp's enums, as
+VL.Skia's Stroke shows them; Mapsui's `Pen` defaults to a Round join). `StyleCollection` is used but
 not exposed: it is how `LabelStyle` carries an upstream style through, since a layer takes one style
 and two were needed.
 

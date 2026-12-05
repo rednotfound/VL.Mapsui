@@ -18,7 +18,8 @@ below green, and a look in vvvv.
 | 1.6 - decisions | **all three taken by the maintainer 2026-12-05 and done**: Position (Vector2), CenterOn / ZoomToLevel on a Trigger; ZoomByWheel's five inputs left as they are |
 | 1.x - VL.Overworld | **open**: its patches use the old pins and depend on published 0.0.2-alpha; migrate when it moves to the next VL.Mapsui. Dry run: 6 patches migrate as they are; `Tutorial 1.1` has a Y pin with a value on it, which the script does not handle yet |
 | 2.1 - colour ramps | **done 2026-12-05**: `StyleByValue` gained `Colors` (Mapsui's `FillColorBlend`), help wired, seen in vvvv |
-| 2.2 - | next |
+| 2.2 - dash, caps, joins | **done 2026-12-05**: `VectorStyle` gained `Line Dash` (in line widths), `Line Cap`, `Line Join` (SkiaSharp enums, defaults Mapsui's: Butt, Round); help wired, seen in vvvv |
+| 2.3 - | next |
 
 Found on the way and fixed with phase 1: a Trigger on the first frame was overwritten by the map's
 first view (`ViewTrigger.cs`, NOTES.md 2026-12-05).
