@@ -27,31 +27,31 @@ Mapsui offers and what is wrapped in [MAPSUI-SURFACE.md](MAPSUI-SURFACE.md); wha
 ## The measure
 
 Against Mapsui 4.1.9's own sample app, 98 samples in 13 categories, of which 65 are within the goal
-above (the other 33 and why: [MAPSUI-SURFACE.md](MAPSUI-SURFACE.md), top).
+above (the other 34 and why: [MAPSUI-SURFACE.md](MAPSUI-SURFACE.md), top).
 
 | | samples within the goal |
 |---|---|
-| doable now (2026-12-05) | **31 of 65 (48%)**, 39 with the partial ones |
-| with everything below | **58 of 65 (89%)** |
-| still out after it | 7: SVG (3, blocked by vvvv's bundled ExCSS 4.0.5; Mapsui needs 4.2), an image atlas, animated symbols, a geometry-simplifying provider, a theme over a Shapefile |
+| doable now (2026-12-05) | **33 of 64 (52%)**, 43 with the partial ones |
+| with everything below | **55 of 64 (86%)** |
+| still out after it | 9: centre-only limits and a pan lock (partly: `Max Bounds` keeps the whole view, `ToSkiaLayer`'s Interactive stops all of the mouse), SVG (3, blocked by vvvv's bundled ExCSS 4.0.5; Mapsui needs 4.2), an image atlas, animated symbols, a geometry-simplifying provider, a theme over a Shapefile |
 
 Judged from each sample's code, not run. Re-measure when an item lands.
 
 ## What 0.1.0 needs
 
-Phase 1 (every node's shape) and phase 2 items 2.1-2.6, 2.8 and 2.9 are done and on `main`.
+Phase 1 (every node's shape) and phase 2 items 2.1-2.6, 2.8 and 2.9 are done and on `main`; 2.10
+(limits; rotation dropped) on `feature/limits`.
 
 | # | item | what the user gets | samples |
 |---|---|---|---|
-| 2.10 | navigation limits, rotation | keep the map inside an area and a zoom range; turn it | 4 |
 | 2.12 | moving points | vehicles, trails, things that move between updates | 2 |
-| 2.14 | view animation | `CenterOn`, `ZoomToLevel` and rotation glide over a `Duration` instead of jumping | 6 |
+| 2.14 | view animation | `CenterOn` and `ZoomToLevel` glide over a `Duration` instead of jumping | 5 |
 | 2.15 | rasterizing | many features drawn once into a picture, for speed | 9 |
 | 2.16 | `TileFolder` | tiles from a folder: maps offline, a big picture cut into tiles | 1 |
 | 2.17 | highlight and explain what was clicked | no node: `HowTo Pick what you clicked` gains a highlight layer and an info box drawn by Skia | 3 |
 | phase 3 | a map in another CRS | national grids (Japan's plane rectangular zones), the poles; the patch projects with VL.PROJ, the map draws | 2 |
 
-Order: as listed. 2.10 is next. Each item goes: Mapsui fact test -> node with frame-loop tests ->
+Order: as listed. 2.12 is next. Each item goes: Mapsui fact test -> node with frame-loop tests ->
 help patch -> compile -> a look in vvvv -> NOTES -> commit. Phase 3 starts by measuring Mapsui on a
 non-3857 map before any node changes.
 

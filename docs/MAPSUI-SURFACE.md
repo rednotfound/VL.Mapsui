@@ -19,21 +19,22 @@ it; five same-name matches were removed by hand and two used without being named
 (`ViewportExtensions`, `MapInfo`) added.
 
 **By feature, against Mapsui's own sample app (4.1.9, 98 samples in 13 categories), judged
-2026-12-05: 31 can be done with this package (three of them with a sibling: GeoJSON, VL.PROJ), 11
-partly (a patch can get there with vvvv's own nodes, or a nearby service works), 56 not.** By
+2026-12-05: 33 can be done with this package (three of them with a sibling: GeoJSON, VL.PROJ), 13
+partly (a patch can get there with vvvv's own nodes, or a nearby service works), 52 not.** By
 category: Geometries 5/5, Demo 4/5, MapView 6/8, Projection 2/3, Data Formats 5/18, Styles 4/11,
-Navigation 2/7, Widgets 2/8, Special 1/3; nothing yet of Editing (9), Performance - rasterizing (10),
+Navigation 4/7 (since 2.10's limits), Widgets 2/8, Special 1/3; nothing yet of Editing (9), Performance - rasterizing (10),
 Animations (9), Info - callouts (2). Judged from each sample's code, not run.
 Without the 33 this package has said it will not do (Editing, "Not planned" in PLAN-NODES; a
 custom style and a custom widget, which are renderer internals; the WMS sample reprojecting through
 DotSpatial, which is VL.PROJ's work; the four whose point is reading a file - Shapefile with labels,
 Filtering on shapefile, Shapefile with projection, GeoTiff; the two MBTiles samples; the five
 widgets of PLAN-NODES 2.11 and the three my-location samples of 2.13, both dropped 2026-12-05;
-ArcGIS image and Bing; WMTS (2), stacked labels and WFS (2), dropped the same day): 31 of 65 (48%),
-39 of 65 (60%) with the partial ones (the two callouts count as partial: vvvv draws them).
-**With the plan built** - 2.10 limits (4), 2.12 moving points (2), 2.14 view animation (6), 2.15
+ArcGIS image and Bing; WMTS (2), stacked labels and WFS (2), dropped the same day; the viewport
+rotation animation, with rotation, after 2.10): 33 of 64 (52%), 43 of 64 (67%) with the partial ones (the two callouts count as partial: vvvv draws them).
+**With the plan built** - 2.12 moving points (2), 2.14 view animation (5), 2.15
 rasterizing (9), 2.16 tile folder (1), 2.17's help (selection, callouts: 3) and phase 3 (the two WMS
-projection samples) - **58 of 65 (89%)**; 56 without phase 3. What stays out: SVG (3, vvvv's
+projection samples) - **55 of 64 (86%)**; 53 without phase 3. What stays out: centre-only limits
+and a pan lock (partly done: `KeepCenterInMap`, `PanLock`), SVG (3, vvvv's
 ExCSS), an image atlas, animated symbols, a geometry-simplifying provider, a theme over a Shapefile.
 
 This document exists so "what is missing" is a list rather than a feeling. It is also how the
@@ -57,7 +58,7 @@ out to be sitting in a Mapsui dependency we already ship.
 | `Geometry` | `Mapsui.Layers` | the shortcut: shapes and one colour, composed from the three above |
 | `TileCache` | `Mapsui.Layers` | the disk cache itself: where tiles go and how much is there |
 | `MapWindow` | `Mapsui` | nothing of Mapsui's: `Map` + `ToSkiaLayer` + VL.Skia's `Renderer` in one patched node. Mapsui's own equivalent, `MapControl`, is a UI-framework control and is not wrapped |
-| `Map` | `Mapsui` | the `Map` and its layer collection |
+| `Map` | `Mapsui` | the `Map` and its layer collection; optional `Min Zoom Level`, `Max Zoom Level`, `Max Bounds` set the Navigator's `OverrideZoomBounds`, `OverridePanBounds` and `ViewportLimiterKeepWithinExtent` |
 | `ViewportInfo`, `LayerInfo` | `Mapsui` | readers — centre, resolution, size; layer count and busy |
 | `CenterOn`, `ZoomToLevel`, `ZoomByWheel`, `DragBetween` | `Mapsui.Navigate` | the navigator |
 | `ZoomToLayer`, `ZoomToLayers` | `Mapsui.Navigate` | put the view where the data is, on a trigger. Framing every frame would pin the view and the map could not be moved |

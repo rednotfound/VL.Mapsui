@@ -110,7 +110,7 @@ public class LifetimeTests
         using var map = new MapNode();
 
         for (int frame = 0; frame < 100; frame++)
-            map.Update();
+            map.Update(out _);
 
         Assert.Equal(1, map.MapsBuilt);
     }
@@ -120,9 +120,9 @@ public class LifetimeTests
     {
         using var node = new MapNode();
 
-        var first = node.Update();
+        var first = node.Update(out _);
         for (int frame = 0; frame < 10; frame++)
-            Assert.Same(first, node.Update());
+            Assert.Same(first, node.Update(out _));
     }
 
     [Fact]
@@ -136,10 +136,10 @@ public class LifetimeTests
         var layer = layerNode.Update(out _, out _, enabled: true);
         var layers = new[] { layer! };
 
-        var map = mapNode.Update(layers);
+        var map = mapNode.Update(out _, layers);
         var before = map.Layers.First();
 
-        for (int frame = 0; frame < 20; frame++) mapNode.Update(layers);
+        for (int frame = 0; frame < 20; frame++) mapNode.Update(out _, layers);
 
         Assert.Single(map.Layers);
         Assert.Same(before, map.Layers.First());
@@ -151,11 +151,11 @@ public class LifetimeTests
         using var layerNode = new OpenStreetMapLayerNode();
         using var mapNode = new MapNode();
 
-        var map = mapNode.Update(System.Array.Empty<global::Mapsui.Layers.ILayer>());
+        var map = mapNode.Update(out _, System.Array.Empty<global::Mapsui.Layers.ILayer>());
         Assert.Empty(map.Layers);
 
         var layer = layerNode.Update(out _, out _, enabled: true);
-        mapNode.Update(new[] { layer! });
+        mapNode.Update(out _, new[] { layer! });
 
         Assert.Single(map.Layers);
     }
@@ -167,7 +167,7 @@ public class LifetimeTests
         // spread. Adding it would throw inside Mapsui on the next render.
         using var mapNode = new MapNode();
 
-        var map = mapNode.Update(new global::Mapsui.Layers.ILayer?[] { null }!);
+        var map = mapNode.Update(out _, new global::Mapsui.Layers.ILayer?[] { null }!);
 
         Assert.Empty(map.Layers);
     }

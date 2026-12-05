@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document xmlns:p="property" xmlns:r="reflection" Id="EA3fmuAJ9d52WdHkT6mccj" LanguageVersion="2025.7.4" Version="0.128">
+  <NugetDependency Id="CyDs7GdsNMjThcCxC6vkq4" Location="VL.CoreLib" Version="2025.7.4" />
+  <NugetDependency Id="UkjwmKBjki3XCRLH83lMt1" Location="VL.Skia" Version="2025.7.4" />
+  <NugetDependency Id="EuheE5whmPskLyqelfMA0Y" Location="VL.NetTopologySuite" Version="0.0.0" />
+  <Patch Id="CEH119KMjJAaTmgpfEl707">
+    <Canvas Id="O07K0JjfyGOtDw1gxyUFGF" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
+    <!--
+
+    ************************ Application ************************
+
+-->
+    <Node Name="Application" Bounds="100,100" Id="HtdbVW6ardwtjur0DdxhX3">
+      <p:NodeReference>
+        <Choice Kind="ContainerDefinition" Name="Process" />
+        <CategoryReference Kind="Category" Name="Primitive" />
+      </p:NodeReference>
+      <Patch Id="C9TTsiyLozHKaSJh5sYfja">
+        <Canvas Id="Jku7THNloJPjHUbeDZedyl" CanvasType="Group">
+          <Pad Id="S8seflP5JLikA2h2cluuU3" Bounds="60,40,435,41" ShowValueBox="true" isIOBox="true" Value="Keep the map inside an area">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">20</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="QpcYPcALR9CCwrmqjxVIL7" Bounds="60,90,480,64" ShowValueBox="true" isIOBox="true" Value="Min Zoom Level, Max Zoom Level and Max Bounds are optional pins of Map: right-click it, Configure. Switch Enabled on to fetch the tiles.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="L22DY4Sq6IH3nguErKFaDn" Comment="WKT" Bounds="60,170,400,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((138.9 35, 140.9 35, 140.9 36.4, 138.9 36.4, 138.9 35))">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Node Bounds="60,210,90,19" Id="IXl87eAFAXubj15w8T9eks">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="FromWKT" />
+            </p:NodeReference>
+            <Pin Id="Q7r8MZC0aggv8Hnie9THh8" Name="WKT" Kind="InputPin" />
+            <Pin Id="HBJQfCGiT3MwsVsME8mml6" Name="Factory" Kind="InputPin" />
+            <Pin Id="Pv0sLhHwZZeRRtEuhCBdjc" Name="Result" Kind="OutputPin" />
+            <Pin Id="ErAIXHBytW4W27eUlnojto" Name="Success" Kind="OutputPin" />
+          </Node>
+          <Pad Id="TIx9bHp159urbvoWLqLwL9" Bounds="560,165,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The view never leaves this box: drag or zoom out past it.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,260,39,19" Id="GmDYnu9Y9J2BUBNRSle1Qy">
+            <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Cons" />
+              <CategoryReference Kind="RecordType" Name="Spread" NeedsToBeDirectParent="true" />
+            </p:NodeReference>
+            <Pin Id="H688uAJdttjQGRe2pvY6eX" Name="Input" Kind="InputPin" />
+            <Pin Id="IyocA09IyiMe7UPuJSEJgE" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="ArmniaJOibOXLLSXYHrySY" Comment="Fill Color" Bounds="140,270,35,15" ShowValueBox="true" isIOBox="true" Value="0, 0, 0, 0">
+            <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="CoreLibBasics.vl">
+              <Choice Kind="TypeFlag" Name="RGBA" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Node Bounds="60,300,110,19" Id="F5odXqILfUqKCzpYgWyefI">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Geometry" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="Ad8GDF0roS38tK88BM7J19" Name="Geometries" Kind="InputPin" />
+            <Pin Id="Lkru8ZaYqgT5bBE86Qg0Oq" Name="Fill Color" Kind="InputPin" />
+            <Pin Id="SizqgE0kjEqh9RD3yVHDVG" Name="Result" Kind="OutputPin" />
+            <Pin Id="N8KQ2nW5ryRwLYz1YE6Hns" Name="Layers Built" Kind="OutputPin" />
+            <Pin Id="IL3HmhOrQEuvzEU2yDCMfH" Name="Status" Kind="OutputPin" />
+          </Node>
+          <Pad Id="BTfLhaCuae372hNDw0kkR8" Comment="Enabled" Bounds="300,260,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="300,300,110,19" Id="Cmd4Q17QcGXNXlL9bCxRa0">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="OpenStreetMap" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="EkpMBUFD2Ir1eTXi6z5fg9" Name="Enabled" Kind="InputPin" />
+            <Pin Id="H6SJTnqHFduZ4o4zWvcSo5" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="440,300,80,19" Id="HlKa7IsOPvAvbXTtjqr3H6">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Graticule" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="GLKirtenny2yhOhQFQeA27" Name="Result" Kind="OutputPin" />
+            <Pin Id="CP74WPX36doi7CCsexbeaM" Name="Lines Built" Kind="OutputPin" />
+            <Pin Id="OSZ4GMPGyoPjSsBzSHHPKz" Name="Status" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="60,350,39,19" Id="HIdjWTQWJNQt9Gsd59UFRY">
+            <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Cons" />
+              <CategoryReference Kind="RecordType" Name="Spread" NeedsToBeDirectParent="true" />
+            </p:NodeReference>
+            <Pin Id="Nbo4yqjpXOk0FfbtNNi9Ze" Name="Input" Kind="InputPin" />
+            <Pin Id="OZmtNn5DEaWdPaB3IqkvHy" Name="Input 2" Kind="InputPin" />
+            <Pin Id="BOfwwNEZCHAzKuxJ9P6IRF" Name="Input 3" Kind="InputPin" />
+            <Pin Id="TAQsk77ZThdOn54QtK76fW" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="RU6r3ECznfTw9Apk3uIvMQ" Comment="Min Zoom Level" Bounds="230,390,35,15" ShowValueBox="true" isIOBox="true" Value="10">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Integer32" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="E5ERo1TWxOgBBSddBvwL1I" Comment="Max Zoom Level" Bounds="230,420,35,15" ShowValueBox="true" isIOBox="true" Value="16">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Integer32" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="QB9wMFkelPUhqJoZINcVpN" Bounds="560,390,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Zoom stops at these levels. 0: as far as the layers go.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,470,300,19" Id="BDBw79xN5iYLBvGiIIlx7b">
+            <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Map" />
+              <PinReference Kind="InputPin" Name="Initial Center Latitude" />
+              <PinReference Kind="InputPin" Name="Initial Center Longitude" />
+              <PinReference Kind="InputPin" Name="Initial Zoom Level" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="DJqoSCmfjKHsTM5kyGjh76" Name="Layers" Kind="InputPin" />
+            <Pin Id="VwXK276zbA57uDldAfr5bu" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="139.7">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="JWAR7mFQsBbOq4pYDl3I9B" Name="Initial Center Latitude" Kind="InputPin" DefaultValue="35.68">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="IF1wMScplhLzb42WRSFRMu" Name="Initial Zoom Level" Kind="InputPin" DefaultValue="11">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Integer32" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="LZrFdm9DR49tshQlQraWhn" Name="Min Zoom Level" Kind="InputPin" />
+            <Pin Id="IXaH2jbEpYZgUyXCAM7Ysh" Name="Max Zoom Level" Kind="InputPin" />
+            <Pin Id="Se2IiOJ1gnsnaBlKNIEOQP" Name="Max Bounds" Kind="InputPin" />
+            <Pin Id="TDk35xRi1fdrv7m6WbdgLR" Name="Result" Kind="OutputPin" />
+            <Pin Id="InazEXKe074mkB6AXFUSS5" Name="Status" Kind="OutputPin" />
+          </Node>
+          <Pad Id="KFBCYTpiMgvcP4jzWHWt2L" Comment="Status" Bounds="380,510,300,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,540,130,19" Id="LbVoH0U5lWIjALNYwO27S7">
+            <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="ToSkiaLayer" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="KnVRIdCgkLqUwY81wuHwta" Name="Map" Kind="InputPin" />
+            <Pin Id="DtjPuY18RKuBhh8YgwoL6f" Name="Diagnostics" Kind="InputPin" />
+            <Pin Id="SbqCffIgNF6wKMUBQlIVnD" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="60,600,185,19" Id="Tib6o4Kp20Ya8oFyKZVj1F">
+            <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Renderer" />
+              <PinReference Kind="InputPin" Name="Bound to Document" />
+              <PinReference Kind="InputPin" Name="Bounds" />
+            </p:NodeReference>
+            <Pin Id="OiBEaJdLhzyBnPeBL2F7EG" Name="Bounds" Kind="InputPin" DefaultValue="926, 114, 900, 560">
+              <p:TypeAnnotation LastCategoryFullName="System.Drawing" LastDependency="System.Drawing.dll">
+                <Choice Kind="TypeFlag" Name="Rectangle" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="L4H6wSjpNNk99Gg5SbcDK3" Name="Bound to Document" Kind="InputPin" DefaultValue="True">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Boolean" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="HleZDCYbTCuzdoMm2dFMsf" Name="Input" Kind="InputPin" />
+          </Node>
+        </Canvas>
+        <Patch Id="E5MOWLxvQSArDyqyE38jar" Name="Create" />
+        <Patch Id="Ce0sxZIYr3xmOdBEm03t6Y" Name="Update" />
+        <ProcessDefinition Id="F12kl9zS658d71HMxM2Tr2">
+          <Fragment Id="JDZOsqHZIQp29KAHnlLEHe" Patch="E5MOWLxvQSArDyqyE38jar" Enabled="true" />
+          <Fragment Id="HjbCmLwKjJUxkEescZ7tbT" Patch="Ce0sxZIYr3xmOdBEm03t6Y" Enabled="true" />
+        </ProcessDefinition>
+        <Link Id="CJcGM4wn14wATFmedBbf4M" Ids="L22DY4Sq6IH3nguErKFaDn,Q7r8MZC0aggv8Hnie9THh8" />
+        <Link Id="BzP7fAn06BZttazgTjwxer" Ids="Pv0sLhHwZZeRRtEuhCBdjc,H688uAJdttjQGRe2pvY6eX" />
+        <Link Id="EJF7WLdXB5tsZeOt3rfyvL" Ids="IyocA09IyiMe7UPuJSEJgE,Ad8GDF0roS38tK88BM7J19" />
+        <Link Id="I52PVuHbyPzOhpvOurkw62" Ids="ArmniaJOibOXLLSXYHrySY,Lkru8ZaYqgT5bBE86Qg0Oq" />
+        <Link Id="JFlh2ML2ZtQjszGQBwksSl" Ids="BTfLhaCuae372hNDw0kkR8,EkpMBUFD2Ir1eTXi6z5fg9" />
+        <Link Id="OE0yY9gfKv6wv2ZPMx1VkO" Ids="H6SJTnqHFduZ4o4zWvcSo5,Nbo4yqjpXOk0FfbtNNi9Ze" />
+        <Link Id="KoR2toYLvHQNriWToDzJ50" Ids="GLKirtenny2yhOhQFQeA27,OZmtNn5DEaWdPaB3IqkvHy" />
+        <Link Id="UrH4X3CmmtbYKikC1iYuVq" Ids="SizqgE0kjEqh9RD3yVHDVG,BOfwwNEZCHAzKuxJ9P6IRF" />
+        <Link Id="UKkvp6VNpPRyuADpT4fZdt" Ids="TAQsk77ZThdOn54QtK76fW,DJqoSCmfjKHsTM5kyGjh76" />
+        <Link Id="Lw2QkD36RM133bwnY3xr7Y" Ids="RU6r3ECznfTw9Apk3uIvMQ,LZrFdm9DR49tshQlQraWhn" />
+        <Link Id="Kgkqk3cuY2xARAybynmSqY" Ids="E5ERo1TWxOgBBSddBvwL1I,IXaH2jbEpYZgUyXCAM7Ysh" />
+        <Link Id="BCiXaShJu5eH3FtiZH8Z5m" Ids="Pv0sLhHwZZeRRtEuhCBdjc,Se2IiOJ1gnsnaBlKNIEOQP" />
+        <Link Id="SQKX9VMs99unzuvcqzQqZ6" Ids="InazEXKe074mkB6AXFUSS5,KFBCYTpiMgvcP4jzWHWt2L" />
+        <Link Id="MEqPbM2zPlDj0aQa08vc3a" Ids="TDk35xRi1fdrv7m6WbdgLR,KnVRIdCgkLqUwY81wuHwta" />
+        <Link Id="DIBVP6cZrwllN5cnOF9uSO" Ids="SbqCffIgNF6wKMUBQlIVnD,HleZDCYbTCuzdoMm2dFMsf" />
+      </Patch>
+    </Node>
+  </Patch>
+  <NugetDependency Id="VdU5apMrmEQP3QCvdCDaej" Location="VL.Mapsui" Version="0.0.0" />
+</Document>

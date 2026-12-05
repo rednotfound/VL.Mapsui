@@ -18,7 +18,7 @@ public class NodeSwitchesTests
 {
     static Map SizedMap()
     {
-        var map = new MapNode().Update();
+        var map = new MapNode().Update(out _);
         map.Navigator.SetSize(800, 600);
         return Nav.Drawn(map);
     }
@@ -52,7 +52,7 @@ public class NodeSwitchesTests
     {
         // Seen in vvvv 2026-12-05: a Bang firing on the first frame moved nothing, because the map's
         // Home (its Initial pins) runs on the first draw and overwrote the move.
-        var map = new MapNode().Update();
+        var map = new MapNode().Update(out _);
         map.Navigator.SetSize(800, 600);
         var node = new CenterOnNode();
 
