@@ -32,7 +32,7 @@ namespace VL.Mapsui;
 [ProcessNode(Name = "TMS", Category = "Mapsui.Layers")]
 public class TmsTileLayerNode : IDisposable
 {
-    readonly UrlTileLayer _tiles = new(YAxis.TMS, "TMS");
+    readonly UrlTileLayer _tiles = new("TMS");
 
     /// <summary>Layers built by this node. It should reach 1 and stay there.</summary>
     internal int LayersBuilt => _tiles.LayersBuilt;
@@ -66,7 +66,7 @@ public class TmsTileLayerNode : IDisposable
         TileDiskCache? cache = null,
         bool enabled = false)
     {
-        var layer = _tiles.Update(urlTemplate, attribution, opacity, name, cache, enabled);
+        var layer = _tiles.UpdateTemplate(urlTemplate, attribution, YAxis.TMS, opacity, name, cache, enabled);
         layersBuilt = LayersBuilt;
         status = CacheStatus;
         return layer;

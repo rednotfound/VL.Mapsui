@@ -5,6 +5,20 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — WMS (PLAN-NODES 2.6): a GetMap per tile; terrestris refuses one without STYLES
+
+- BruTile 5.0.6's `WmscRequest` writes a tile's extent as BBOX over the schema the XYZ layer uses;
+  `WmsTileFacts` asserts zoom 1's north-west tile is the north-west quarter in EPSG:3857 metres.
+- **The first real request failed**: terrestris answered `missing parameters ['styles']`. WMS 1.1.1
+  makes STYLES mandatory (it may be empty), and `WmscRequest` leaves it out when no style is named.
+  The node passes one empty style then; with `&STYLES=` the same request for z12 x3638 y1612 came
+  back `image/png`, 101,622 bytes, Taito and Sumida with Tokyo station at the bottom edge - looked
+  at. `WmsLayerTests` holds it: without the empty style the STYLES test fails.
+- **Seen in vvvv** (scratch copy of `HowTo Use a WMS service`, Enabled on): Tokyo with the graticule's
+  139.8, 35.7 at Taito, terrestris's credit bottom right, Layers Built 1, 0 errors; 19 tiles in
+  `ows.terrestris.de-cea93c56`. The Overview lists WMS; its wide node pushed its note right, as
+  `SymbolStyle (Image)` and `LabelStyle` do.
+
 ## 2026-12-05 — ViewportInfo and LayerInfo threw on an unconnected Map, every frame
 
 Seen while adding `TMS` and `SymbolStyle (Image)` to the Overview patch, which lists every node

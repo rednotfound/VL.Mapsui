@@ -230,6 +230,7 @@ and the tests do — except `MapNodes`, which became `DebugNodes` to match its c
 | OpenStreetMap | Mapsui.Layers | process | `OpenStreetMapLayerNode` | `OpenStreetMapLayerNode.cs` |
 | XYZ | Mapsui.Layers | process | `XyzTileLayerNode` | `XyzTileLayerNode.cs` (its lifetime: `UrlTileLayer.cs`) |
 | TMS | Mapsui.Layers | process | `TmsTileLayerNode` | `TmsTileLayerNode.cs` (the same `UrlTileLayer`, rows from the bottom) |
+| WMS | Mapsui.Layers | process | `WmsLayerNode` | `WmsLayerNode.cs` (the same `UrlTileLayer`, a GetMap per tile) |
 | TileCache | Mapsui.Layers | process | `TileCacheNode` | `TileCacheNode.cs` |
 | Geometry | Mapsui.Layers | process | `GeometryLayerNode` | `GeometryLayerNode.cs` |
 | FeatureLayer | Mapsui.Layers | process | `FeatureLayerNode` | `FeatureLayerNode.cs` |
