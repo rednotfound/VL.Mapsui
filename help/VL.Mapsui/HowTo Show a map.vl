@@ -52,7 +52,7 @@
             <Pin Id="QJyAl256DoQPmVfgcvNSdb" Name="Cache" Kind="InputPin" />
             <Pin Id="E5EVBoCRU2JVnGpi5t6flN" Name="Result" Kind="OutputPin" />
             <Pin Id="KMkqs4rOCF5OHSdf3YS6rN" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="JVwvo5Ebko6Nig1dNkjZDk" Name="Cache Status" Kind="OutputPin" />
+            <Pin Id="JVwvo5Ebko6Nig1dNkjZDk" Name="Status" Kind="OutputPin" />
           </Node>
           <Pad Id="K2urXzHUi8TvAVi84yZkkG" Comment="Layers Built" Bounds="114,370,40,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="JKSePl9En70NtUtfgLmflc" Comment="Cache Status" Bounds="167,301,80,15" ShowValueBox="true" isIOBox="true" />

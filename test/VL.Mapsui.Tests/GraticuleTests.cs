@@ -30,7 +30,7 @@ public class GraticuleTests
 
     static ILayer Layer(GraticuleNode node, double spacing, bool labels = true)
     {
-        var layer = node.Update(out _, degreesSpacing: spacing, showLabels: labels);
+        var layer = node.Update(out _, out _, degreesSpacing: spacing, showLabels: labels);
         Assert.NotNull(layer);
         return layer!;
     }
@@ -132,9 +132,9 @@ public class GraticuleTests
     public void A_negative_spacing_is_no_layer_and_zero_means_automatic()
     {
         using var node = new GraticuleNode();
-        Assert.Null(node.Update(out var lines, degreesSpacing: -10));
+        Assert.Null(node.Update(out var lines, out _, degreesSpacing: -10));
         Assert.Equal(0, lines);
-        Assert.NotNull(node.Update(out _, degreesSpacing: 0));
+        Assert.NotNull(node.Update(out _, out _, degreesSpacing: 0));
     }
 
     [Fact]
@@ -161,7 +161,7 @@ public class GraticuleTests
     static int Pixels(double spacing, bool showLabels)
     {
         using var node = new GraticuleNode();
-        var layer = node.Update(out _, degreesSpacing: spacing, showLabels: showLabels);
+        var layer = node.Update(out _, out _, degreesSpacing: spacing, showLabels: showLabels);
 
         using var surface = SKSurface.Create(new SKImageInfo(400, 400));
         surface.Canvas.Clear(SKColors.White);

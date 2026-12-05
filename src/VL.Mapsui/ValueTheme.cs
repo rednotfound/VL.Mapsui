@@ -5,6 +5,8 @@ using VL.Core.Import;
 using IStyle = global::Mapsui.Styles.IStyle;
 using ThemeStyle = global::Mapsui.Styles.Thematics.ThemeStyle;
 using GradientTheme = global::Mapsui.Styles.Thematics.GradientTheme;
+using ColorBlend = global::Mapsui.Styles.Thematics.ColorBlend;
+using Color4 = Stride.Core.Mathematics.Color4;
 using MapsuiFeature = global::Mapsui.IFeature;
 using PointFeature = global::Mapsui.Layers.PointFeature;
 using IAttributesTable = NetTopologySuite.Features.IAttributesTable;
@@ -32,14 +34,15 @@ public sealed class ValueTheme : ThemeStyle
     /// <summary>How many distinct interpolated styles exist between the two ends. See the node's remarks.</summary>
     internal const int Steps = 64;
 
-    internal ValueTheme(string attribute, double min, double max, IStyle? minStyle, IStyle? maxStyle)
-        : base(MakeDispatch(attribute, min, max, minStyle, maxStyle))
+    internal ValueTheme(string attribute, double min, double max, IStyle? minStyle, IStyle? maxStyle, Color4[]? colors = null)
+        : base(MakeDispatch(attribute, min, max, minStyle, maxStyle, colors))
     {
         Attribute = attribute;
         Min = min;
         Max = max;
         MinStyle = minStyle;
         MaxStyle = maxStyle;
+        Colors = colors ?? Array.Empty<Color4>();
     }
 
     /// <summary>The attribute whose value picks the style.</summary>
@@ -57,7 +60,10 @@ public sealed class ValueTheme : ThemeStyle
     /// <summary>What the high end of the range is drawn with.</summary>
     public IStyle? MaxStyle { get; }
 
-    static Func<MapsuiFeature, IStyle> MakeDispatch(string attribute, double min, double max, IStyle? minStyle, IStyle? maxStyle)
+    /// <summary>The fill colours from Min to Max, or none when the fill blends between the two styles.</summary>
+    public Color4[] Colors { get; }
+
+    static Func<MapsuiFeature, IStyle> MakeDispatch(string attribute, double min, double max, IStyle? minStyle, IStyle? maxStyle, Color4[]? colors)
     {
         // Theme-level refusals, decided once. Draw nothing; FeatureLayer's Status names the reason.
         if (string.IsNullOrWhiteSpace(attribute)
@@ -73,6 +79,16 @@ public sealed class ValueTheme : ThemeStyle
             return feature => (TryRead(feature, attribute, out _) ? minStyle : null)!;
 
         var inner = new GradientTheme(attribute, min, max, minStyle, maxStyle);
+
+        // Colors (2026-12-05, docs/PLAN-NODES.md 2.1): two or more give the fill a ramp, evenly
+        // spaced from Min to Max, through Mapsui's own FillColorBlend (rendered in ColorRampTests).
+        // Line colour and width still blend between the two styles.
+        if (colors is { Length: >= 2 })
+        {
+            var positions = new double[colors.Length];
+            for (int i = 0; i < colors.Length; i++) positions[i] = (double)i / (colors.Length - 1);
+            inner.FillColorBlend = new ColorBlend(Array.ConvertAll(colors, global::VL.Mapsui.Colors.ToMapsui), positions);
+        }
         var cache = new IStyle?[Steps];
 
         return feature =>

@@ -42,7 +42,7 @@ public class InteractionTests
         for (int level = 0; level <= 20; level++) ladder.Add(156543.033928 / Math.Pow(2, level));
         map.Navigator.OverrideResolutions = ladder;
         map.Navigator.OverridePanBounds = new MRect(-20037508, -20037508, 20037508, 20037508);
-        NavigateNodes.ZoomToLevel(map, 12);
+        Nav.ZoomToLevel(map, 12);
         map.Navigator.MouseWheelAnimation.Duration = 0;
 
         var node = new ToSkiaLayerNode();
@@ -203,13 +203,13 @@ public class InteractionTests
         var drag = new DragNode();
         var before = map.Navigator.Viewport;
 
-        drag.Update(map, 400, 300, dragging: false);            // the node has been running
+        drag.Update(map, new Vector2(400, 300), dragging: false);            // the node has been running
         Send(layer, Down(400, 300));
-        drag.Update(map, 400, 300, dragging: true);
+        drag.Update(map, new Vector2(400, 300), dragging: true);
         Send(layer, Move(500, 300));
-        drag.Update(map, 500, 300, dragging: true);
+        drag.Update(map, new Vector2(500, 300), dragging: true);
         Send(layer, Up(500, 300));
-        drag.Update(map, 500, 300, dragging: false);
+        drag.Update(map, new Vector2(500, 300), dragging: false);
 
         Assert.Equal(before.CenterX - 100 * before.Resolution, map.Navigator.Viewport.CenterX, 3);
     }
@@ -221,9 +221,9 @@ public class InteractionTests
         var (map, layer, _) = Scene(mapNode);
         var before = map.Navigator.Viewport.Resolution;
 
-        NavigateNodes.ZoomByWheel(map, 400, 300, wheelDelta: 0f);   // the node has been running
+        NavigateNodes.ZoomByWheel(map, new Vector2(400, 300), wheelDelta: 0f);   // the node has been running
         Send(layer, Wheel(400, 300, 120));
-        NavigateNodes.ZoomByWheel(map, 400, 300, wheelDelta: 1f);
+        NavigateNodes.ZoomByWheel(map, new Vector2(400, 300), wheelDelta: 1f);
         mapNode.Update(NoLayers);
 
         Assert.Equal(before / 2, map.Navigator.Viewport.Resolution, 6);
@@ -236,7 +236,7 @@ public class InteractionTests
         var (map, layer, _) = Scene(mapNode);
         var before = map.Navigator.Viewport;
 
-        NavigateNodes.ZoomByWheel(map, 400, 300, wheelDelta: 0f);   // the patch owns the wheel only
+        NavigateNodes.ZoomByWheel(map, new Vector2(400, 300), wheelDelta: 0f);   // the patch owns the wheel only
         Send(layer, Down(400, 300), Move(500, 300), Up(500, 300));
 
         Assert.Equal(before.CenterX - 100 * before.Resolution, map.Navigator.Viewport.CenterX, 3);
@@ -251,7 +251,7 @@ public class InteractionTests
         var (mapB, layerB, _) = Scene(mapNodeB);
         var before = mapB.Navigator.Viewport.CenterX;
 
-        new DragNode().Update(mapA, 0, 0, dragging: false);
+        new DragNode().Update(mapA, Vector2.Zero, dragging: false);
         Send(layerB, Down(400, 300), Move(500, 300), Up(500, 300));
 
         Assert.NotEqual(before, mapB.Navigator.Viewport.CenterX);
@@ -268,7 +268,7 @@ public class InteractionTests
         var interaction = new MapInteraction();
         var before = map.Navigator.Viewport.CenterX;
 
-        new DragNode().Update(map, 0, 0, dragging: false);
+        new DragNode().Update(map, new Vector2(0, 0), dragging: false);
         interaction.Handle(map, Down(400, 300), Client.X, Client.Y);
         interaction.Handle(map, Move(500, 300), Client.X, Client.Y);
         interaction.Handle(map, Up(500, 300), Client.X, Client.Y);

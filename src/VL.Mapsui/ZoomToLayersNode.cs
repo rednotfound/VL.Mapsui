@@ -24,7 +24,7 @@ namespace VL.Mapsui;
 [ProcessNode(Name = "ZoomToLayers", Category = "Mapsui.Navigate")]
 public class ZoomToLayersNode
 {
-    bool _was;
+    readonly ViewTrigger _trigger = new();
 
     /// <summary>How many times this node has actually framed something.</summary>
     internal int Framings { get; private set; }
@@ -35,14 +35,14 @@ public class ZoomToLayersNode
     /// Frames all layers on the rising edge of Trigger.
     /// </summary>
     /// <param name="map">The map to move.</param>
-    /// <param name="trigger">Frames the layers once when this turns on.</param>
     /// <param name="margin">Room left around the layers, as a fraction of their size.</param>
+    /// <param name="trigger">Frames the layers once when this turns on.</param>
     /// <returns>The same map.</returns>
-    public Map Update(Map map, bool trigger = false, float margin = 0.1f)
+    public Map Update(Map map, float margin = 0.1f, bool trigger = false)
     {
         if (map is null) return map!;
 
-        if (trigger && !_was)
+        if (_trigger.Fire(map, trigger))
         {
             var extents = map.Layers.Select(l => l.Extent).OfType<MRect>().ToArray();
             if (extents.Length > 0)
@@ -53,7 +53,6 @@ public class ZoomToLayersNode
             }
         }
 
-        _was = trigger;
         return map;
     }
 }

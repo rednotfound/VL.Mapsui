@@ -60,18 +60,18 @@ public class TileCacheNode
     /// <remarks>
     /// Reads the disk only, never the network, so it is safe to leave in a patch.
     /// </remarks>
-    /// <param name="status">The folder in use and how much is in it, or why the cache is off.</param>
     /// <param name="tiles">How many tiles are in the folder.</param>
     /// <param name="sizeMB">How much disk the tiles take, in megabytes.</param>
-    /// <param name="enabled">Keeps drawn tiles on disk. On by default.</param>
+    /// <param name="status">The folder in use and how much is in it, or why the cache is off.</param>
     /// <param name="folder">Where tiles go. Unconnected uses %LOCALAPPDATA%\VL.Mapsui\tiles.</param>
+    /// <param name="enabled">Keeps drawn tiles on disk. On by default.</param>
     /// <returns>The cache, for a tile layer's Cache pin.</returns>
     public TileDiskCache Update(
-        out string status,
         out int tiles,
         out float sizeMB,
-        bool enabled = true,
-        VLPath? folder = null)
+        out string status,
+        VLPath? folder = null,
+        bool enabled = true)
     {
         // Resolved even when disabled, so Tiles and Size MB still answer "how much is cached?"
         // without anything being switched on.

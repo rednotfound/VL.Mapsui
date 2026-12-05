@@ -34,7 +34,7 @@ namespace VL.Mapsui;
 [ProcessNode(Name = "ZoomToLayer", Category = "Mapsui.Navigate")]
 public class ZoomToLayerNode
 {
-    bool _was;
+    readonly ViewTrigger _trigger = new();
 
     /// <summary>
     /// How many times this node has actually framed something. A test asserts on this rather than
@@ -53,21 +53,20 @@ public class ZoomToLayerNode
     /// </summary>
     /// <param name="map">The map to move.</param>
     /// <param name="layer">The layer to frame.</param>
-    /// <param name="trigger">Frames the layer once when this turns on.</param>
     /// <param name="margin">Room left around the layer, as a fraction of its size.</param>
+    /// <param name="trigger">Frames the layer once when this turns on.</param>
     /// <returns>The same map.</returns>
-    public Map Update(Map map, ILayer? layer = null, bool trigger = false, float margin = 0.1f)
+    public Map Update(Map map, ILayer? layer = null, float margin = 0.1f, bool trigger = false)
     {
         if (map is null) return map!;
 
-        if (trigger && !_was && layer?.Extent is { } extent)
+        if (_trigger.Fire(map, trigger) && layer?.Extent is { } extent)
         {
             map.Navigator.ZoomToBox(Grown(extent, margin));
             NavigateNodes.Refresh(map, continuous: false);
             Framings++;
         }
 
-        _was = trigger;
         return map;
     }
 

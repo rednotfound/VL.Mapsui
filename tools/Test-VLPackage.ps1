@@ -363,6 +363,27 @@ if ($strays.Count -gt 0) {
     Ok "no {zoom}\{x}\{y}.png under help\ or dist\"
 }
 
+# Every file under help\ is meant for the user - a patch, Help.xml, or a picture a patch opens by a
+# relative Path. The nuspec packs help\ by glob, and a file no glob takes is dropped with no
+# warning: on 2026-12-05 HowTo Mark places with a picture was packed and its pin.png was not, so
+# the installed patch would have shown "does not exist" on a map without its marker.
+$nuspecRaw = Get-Content $Nuspec -Raw
+$helpGlobs = @([regex]::Matches($nuspecRaw, '<file\s+src="(help\\[^"]+)"') | ForEach-Object {
+    $g = [regex]::Escape($_.Groups[1].Value) -replace '\\\*\\\*\\\\', '(?:.*\\)?' -replace '\\\*', '[^\\]*'
+    "^$g$"
+})
+$unpacked = @(if (Test-Path $helpDir) {
+    Get-ChildItem $helpDir -File -Recurse | ForEach-Object {
+        $rel = $_.FullName.Substring($RepoRoot.Length).TrimStart('\')
+        if (-not ($helpGlobs | Where-Object { $rel -match $_ })) { $rel }
+    }
+})
+if ($unpacked.Count -gt 0) {
+    Fail "$($unpacked.Count) file(s) under help\ that no <file> in the nuspec packs: $($unpacked -join ', '). Add a glob for them, or move them out of help\."
+} else {
+    Ok "every file under help\ is packed by a nuspec glob"
+}
+
 # ---------------------------------------------------------------------------
 Write-Host ''
 if ($errors.Count -gt 0) {

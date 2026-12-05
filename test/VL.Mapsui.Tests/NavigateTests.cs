@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Stride.Core.Mathematics;
+using System;
 using System.Collections.Generic;
 using Mapsui;
 using VL.Mapsui;
@@ -38,7 +39,7 @@ public class NavigateTests
         var map = node.Update(initialZoomLevel: 11);   // no layers at all
 
         map.Navigator.SetSize(896, 752);
-        map.Home!(map.Navigator);
+        Nav.Drawn(map);
 
         // Standard WebMercator resolution for level 11, 256-pixel tiles - the same value an OSM
         // tile schema supplies, so the level means one thing whether or not tiles are present.
@@ -59,7 +60,7 @@ public class NavigateTests
         var map = node.Update();                 // no layers, no OverrideResolutions from the test
         map.Navigator.SetSize(800f, 600f);
         map.Navigator.MouseWheelAnimation.Duration = 0;
-        map.Home!(map.Navigator);
+        Nav.Drawn(map);
         return map;
     }
 
@@ -72,7 +73,7 @@ public class NavigateTests
         using var node = new MapNode();
         var map = TileLessMap(node);
 
-        NavigateNodes.ZoomToLevel(map, level);
+        Nav.ZoomToLevel(map, level);
 
         Assert.Equal(156543.03392804097 / Math.Pow(2, level), map.Navigator.Viewport.Resolution, precision: 6);
     }
@@ -129,7 +130,7 @@ public class NavigateTests
                               initialZoomLevel: 2);
 
         map.Navigator.SetSize(896, 752);
-        map.Home!(map.Navigator);
+        Nav.Drawn(map);
 
         var (lon, lat) = global::Mapsui.Projections.SphericalMercator.ToLonLat(
             map.Navigator.Viewport.CenterX, map.Navigator.Viewport.CenterY);
@@ -146,7 +147,7 @@ public class NavigateTests
 
         for (int frame = 0; frame < 200; frame++)
         {
-            NavigateNodes.CenterOn(map, Lon + frame * 0.001, Lat + frame * 0.001);
+            Nav.CenterOn(map, Lon + frame * 0.001, Lat + frame * 0.001);
             node.Update();
         }
 
@@ -162,7 +163,7 @@ public class NavigateTests
         var map = node.Update();
 
         for (int frame = 0; frame < 100; frame++)
-            NavigateNodes.DragBetween(map, 100f + frame, 100f, 100f + frame - 1, 100f);
+            NavigateNodes.DragBetween(map, new Vector2(100f + frame, 100f), new Vector2(100f + frame - 1, 100f));
 
         Assert.Equal(1, node.MapsBuilt);
     }
@@ -176,11 +177,11 @@ public class NavigateTests
         using var node = new MapNode();
         var map = node.Update();
 
-        NavigateNodes.CenterOn(map, Lon, Lat);
+        Nav.CenterOn(map, Lon, Lat);
         var before = map.Navigator.Viewport;
 
         for (int frame = 0; frame < 50; frame++)
-            NavigateNodes.DragBetween(map, 100f, 100f, 100f, 100f);
+            NavigateNodes.DragBetween(map, new Vector2(100f, 100f), new Vector2(100f, 100f));
 
         Assert.Equal(before.CenterX, map.Navigator.Viewport.CenterX, 9);
         Assert.Equal(before.CenterY, map.Navigator.Viewport.CenterY, 9);
@@ -193,11 +194,11 @@ public class NavigateTests
         // to be from wherever it was last time.
         using var node = new MapNode();
         var map = node.Update();
-        NavigateNodes.CenterOn(map, Lon, Lat);
+        Nav.CenterOn(map, Lon, Lat);
         var before = map.Navigator.Viewport;
 
         var drag = new DragNode();
-        drag.Update(map, 500f, 400f, dragging: true);
+        drag.Update(map, new Vector2(500f, 400f), dragging: true);
 
         Assert.Equal(before.CenterX, map.Navigator.Viewport.CenterX, 9);
         Assert.Equal(before.CenterY, map.Navigator.Viewport.CenterY, 9);
@@ -209,12 +210,12 @@ public class NavigateTests
         // The pointer moves across the window all the time. Only the gate decides.
         using var node = new MapNode();
         var map = node.Update();
-        NavigateNodes.CenterOn(map, Lon, Lat);
+        Nav.CenterOn(map, Lon, Lat);
         var before = map.Navigator.Viewport;
 
         var drag = new DragNode();
         for (int frame = 0; frame < 50; frame++)
-            drag.Update(map, 100f + frame * 5f, 200f, dragging: false);
+            drag.Update(map, new Vector2(100f + frame * 5f, 200f), dragging: false);
 
         Assert.Equal(before.CenterX, map.Navigator.Viewport.CenterX, 9);
     }
@@ -228,13 +229,13 @@ public class NavigateTests
         var map = node.Update();
         var drag = new DragNode();
 
-        drag.Update(map, 100f, 100f, dragging: true);
-        drag.Update(map, 110f, 100f, dragging: true);
-        drag.Update(map, 900f, 900f, dragging: false);   // pointer wanders away, button up
-        NavigateNodes.CenterOn(map, Lon, Lat);
+        drag.Update(map, new Vector2(100f, 100f), dragging: true);
+        drag.Update(map, new Vector2(110f, 100f), dragging: true);
+        drag.Update(map, new Vector2(900f, 900f), dragging: false);   // pointer wanders away, button up
+        Nav.CenterOn(map, Lon, Lat);
         var before = map.Navigator.Viewport;
 
-        drag.Update(map, 900f, 900f, dragging: true);    // press again, far away
+        drag.Update(map, new Vector2(900f, 900f), dragging: true);    // press again, far away
 
         Assert.Equal(before.CenterX, map.Navigator.Viewport.CenterX, 9);
     }
@@ -280,7 +281,7 @@ public class NavigateTests
         // about the thing that actually matters rather than about an animation being in flight.
         map.Navigator.MouseWheelAnimation.Duration = 0;
 
-        NavigateNodes.ZoomToLevel(map, 12);
+        Nav.ZoomToLevel(map, 12);
         return map;
     }
 
@@ -294,7 +295,7 @@ public class NavigateTests
         var before = map.Navigator.Viewport.Resolution;
 
         for (int frame = 0; frame < 50; frame++)
-            NavigateNodes.ZoomByWheel(map, 100f, 100f, wheelDelta: 0f);
+            NavigateNodes.ZoomByWheel(map, new Vector2(100f, 100f), wheelDelta: 0f);
 
         Assert.Equal(before, map.Navigator.Viewport.Resolution, 9);
     }
@@ -337,12 +338,12 @@ public class NavigateTests
         var ladder = new List<double>();
         for (int level = 0; level <= 20; level++) ladder.Add(156543.033928 / Math.Pow(2, level));
         map.Navigator.OverrideResolutions = ladder;
-        NavigateNodes.ZoomToLevel(map, 12);
+        Nav.ZoomToLevel(map, 12);
 
         var duration = map.Navigator.MouseWheelAnimation.Duration;
         var before = map.Navigator.Viewport.Resolution;
 
-        NavigateNodes.ZoomByWheel(map, 400f, 300f, wheelDelta: 1f);
+        NavigateNodes.ZoomByWheel(map, new Vector2(400f, 300f), wheelDelta: 1f);
 
         // Drive frames the way the patch does, for a little longer than the animation lasts.
         var deadline = DateTime.UtcNow.AddMilliseconds(Math.Max(duration, 100) * 3 + 500);
@@ -370,7 +371,7 @@ public class NavigateTests
         var map = SizedMap(node);
         var before = map.Navigator.Viewport.Resolution;
 
-        NavigateNodes.ZoomByWheel(map, 400f, 300f, wheelDelta: 1f);
+        NavigateNodes.ZoomByWheel(map, new Vector2(400f, 300f), wheelDelta: 1f);
         map.UpdateAnimations();
 
         Assert.True(map.Navigator.Viewport.Resolution < before,
@@ -384,7 +385,7 @@ public class NavigateTests
         var map = SizedMap(node);
         var before = map.Navigator.Viewport.Resolution;
 
-        NavigateNodes.ZoomByWheel(map, 400f, 300f, wheelDelta: -1f);
+        NavigateNodes.ZoomByWheel(map, new Vector2(400f, 300f), wheelDelta: -1f);
         map.UpdateAnimations();
 
         Assert.True(map.Navigator.Viewport.Resolution > before,
@@ -447,7 +448,7 @@ public class NavigateTests
 
         for (int frame = 0; frame < 100; frame++)
         {
-            NavigateNodes.ZoomByWheel(map, 100f, 100f, wheelDelta: frame % 2 == 0 ? 120f : -120f);
+            NavigateNodes.ZoomByWheel(map, new Vector2(100f, 100f), wheelDelta: frame % 2 == 0 ? 120f : -120f);
             zin.Update(map, trigger: frame % 4 == 0);
             zout.Update(map, trigger: frame % 5 == 0);
             node.Update();
@@ -465,7 +466,7 @@ public class NavigateTests
         using var node = new MapNode();
         var map = node.Update();
 
-        NavigateNodes.CenterOn(map, Lon, Lat);
+        Nav.CenterOn(map, Lon, Lat);
         MapInfoNodes.ViewportInfo(map, out var lon, out var lat, out _, out _, out _);
 
         Assert.Equal(Lon, lon, 6);
@@ -480,7 +481,7 @@ public class NavigateTests
         using var node = new MapNode();
         var map = node.Update();
 
-        NavigateNodes.CenterOn(map, Lon, Lat);
+        Nav.CenterOn(map, Lon, Lat);
         MapInfoNodes.ViewportInfo(map, out var lon, out var lat, out _, out _, out _);
 
         Assert.True(lon > 100, $"longitude came back as {lon}, which looks like the latitude");
@@ -494,8 +495,8 @@ public class NavigateTests
         using var node = new MapNode();
         var map = node.Update();
 
-        NavigateNodes.ZoomToLevel(map, -5);
-        NavigateNodes.ZoomToLevel(map, 999);
+        Nav.ZoomToLevel(map, -5);
+        Nav.ZoomToLevel(map, 999);
 
         Assert.Equal(1, node.MapsBuilt);
     }
@@ -521,7 +522,7 @@ public class NavigateTests
         using var node = new MapNode();
         var map = node.Update();
 
-        var chained = NavigateNodes.ZoomToLevel(NavigateNodes.CenterOn(map, Lon, Lat), 10);
+        var chained = Nav.ZoomToLevel(Nav.CenterOn(map, Lon, Lat), 10);
 
         Assert.Same(map, chained);
     }

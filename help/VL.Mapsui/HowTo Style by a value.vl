@@ -295,6 +295,7 @@
             <Pin Id="Tia1rAhW1KwR0zgP5JWJRv" Name="Max" Kind="InputPin" />
             <Pin Id="ElTO2wn1Xv9SVHVAY2MhF1" Name="Min Style" Kind="InputPin" />
             <Pin Id="VeX1JEiZMwZEs5epFaRIYC" Name="Max Style" Kind="InputPin" />
+            <Pin Id="HrlGD4qIo0RDsulYFNyGUD" Name="Colors" Kind="InputPin" />
             <Pin Id="IE7VqWqQTxWRSvQVgTfWKy" Name="Result" Kind="OutputPin" />
           </Node>
           <Node Bounds="66,730,110,19" Id="UtqIpeydxKCueiTT9AVqou">
@@ -374,7 +375,22 @@
             </Pin>
             <Pin Id="SjnNBit43DneVnUCAGGUuc" Name="Map" Kind="OutputPin" />
           </Node>
-          <Pad Id="MBfPySLddqofNhWpPAjWq0" Bounds="786,470,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Two VectorStyles are the ends of the ramp; everything between is interpolated - fill, outline and width. Between two SymbolStyles the scale interpolates instead.">
+          <Pad Id="QRfNT9qV9oNHJ3cndEi3Hz" Comment="Colors" Bounds="560,600,20,49" ShowValueBox="true" isIOBox="true">
+            <p:TypeAnnotation LastCategoryFullName="Collections" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Spread" />
+              <p:TypeArguments>
+                <TypeReference LastCategoryFullName="Color" LastDependency="CoreLibBasics.vl">
+                  <Choice Kind="TypeFlag" Name="RGBA" />
+                </TypeReference>
+              </p:TypeArguments>
+            </p:TypeAnnotation>
+            <p:Value>
+              <Item>1, 0.96, 0.8, 0.9</Item>
+              <Item>1, 0.55, 0.1, 0.9</Item>
+              <Item>0.6, 0, 0.05, 0.9</Item>
+            </p:Value>
+          </Pad>
+          <Pad Id="MBfPySLddqofNhWpPAjWq0" Bounds="786,470,320,90" ShowValueBox="true" isIOBox="true" Value="&lt; Two VectorStyles are the ends of the ramp; everything between is interpolated - fill, outline and width. Between two SymbolStyles the scale interpolates instead. Colors, with two or more, is the fill from Min to Max instead.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -417,6 +433,7 @@
           <Fragment Id="BqGMkGrviwi77MMjBctwDN" Patch="LChU6gRZGMtFkcj3lJeC1I" Enabled="true" />
           <Fragment Id="DNMbsGgSac5D9S7mHKMDLy" Patch="By39AsRKxOGSUdC5JjJdIX" Enabled="true" />
         </ProcessDefinition>
+        <Link Id="I09C5momfTpqmrWqExZwiJ" Ids="QRfNT9qV9oNHJ3cndEi3Hz,HrlGD4qIo0RDsulYFNyGUD" />
         <Link Id="PYlVTvJidshIcXsJrbdfA5" Ids="FOHZrakie9FFYfFnHqPPa6,C2H3SUjguC9gumNxV898nE" />
         <Link Id="Q0AJA234jmfpJ0eIiYHzkt" Ids="UJ2IJml3X4JDhC4b5FoRSK,HCtmEAooUg0mfktLhtYhn1" />
         <Link Id="TaVUi1vDmnJ50Ka8klyqhc" Ids="J3HLcD6SuTA2IiAxMYIuzu,Ac00I2fW6PcqG0DXcYsdV3" />

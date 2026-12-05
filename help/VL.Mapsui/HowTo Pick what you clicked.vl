@@ -303,16 +303,6 @@
             <Pin Id="LQPaUhNcNRnMWbvTnPEAMK" Name="Client Area" Kind="OutputPin" />
             <Pin Id="JoisTg1WRjuOaimELOtpFk" Name="Sender" Kind="OutputPin" />
           </Node>
-          <Node Bounds="586,540,46,19" Id="D9Pybt3M9QDVwU3P4190Fq">
-            <p:NodeReference LastCategoryFullName="2D.Vector2" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="Vector (Split)" />
-              <CategoryReference Kind="Vector2Type" Name="Vector2" NeedsToBeDirectParent="true" />
-            </p:NodeReference>
-            <Pin Id="ARVMgr7RJWyupQVnYU2xSB" Name="Input" Kind="StateInputPin" />
-            <Pin Id="OxXkvok6vAPCxCBu3aWQz1" Name="X" Kind="OutputPin" />
-            <Pin Id="LCzwWo6okLew1IWA1u5mZZ" Name="Y" Kind="OutputPin" />
-          </Node>
           <Node Bounds="534,600,110,19" Id="NCM4Pn8mSMsNL2yt5ZThUK">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -320,8 +310,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
             <Pin Id="Ngmtpev61WxTBkNAlycaNS" Name="Map" Kind="InputPin" />
-            <Pin Id="Kok0hIHAlblGG8MBqZly0Z" Name="X" Kind="InputPin" />
-            <Pin Id="VmRPmo4DyVLraanZesOvyj" Name="Y" Kind="InputPin" />
+            <Pin Id="Kok0hIHAlblGG8MBqZly0Z" Name="Position" Kind="InputPin" />
             <Pin Id="NJrb4xaaHczJnDhRmTgJql" Name="Result" Kind="OutputPin" />
             <Pin Id="Pwe4lBPco6AWuMwQjdlYMw" Name="Hit" Kind="OutputPin" />
             <Pin Id="PfsNRqPUmwj1UFKbFkEseL" Name="Layer" Kind="OutputPin" />
@@ -421,10 +410,8 @@
         <Link Id="OHmru63FacSjbeYJkto4es" Ids="Td2TjXFjqWhehtAkeNK64f,J95X0Ev5gJtTNFw7sRu5wO" />
         <Link Id="TMXYXMveg13cbiDN1x7aRX" Ids="IJbE5bgpujs67xnaFIUXWQ,MoPkw0HxEQhNm6kn9hlMMM" />
         <Link Id="QcI9mEZoy087KxNCpYVIHS" Ids="AV9qsgIafeXQJi0QxlYAK1,L5M9XwabFBaYj5RCNvQkXZ" />
-        <Link Id="OuvIKHPtNaPr48Gl5R6eTF" Ids="KImO5nmet9o3XxHEtqalOR,ARVMgr7RJWyupQVnYU2xSB" />
         <Link Id="Souh44axC6OCTPXPi0Lcyq" Ids="G8uf01s7MvbszQaUFdFreH,Ngmtpev61WxTBkNAlycaNS" />
-        <Link Id="Hz31Up5V76Jwr3eynOYfty" Ids="OxXkvok6vAPCxCBu3aWQz1,Kok0hIHAlblGG8MBqZly0Z" />
-        <Link Id="IQjw6dQrdcmMfQvPRyUtVT" Ids="LCzwWo6okLew1IWA1u5mZZ,VmRPmo4DyVLraanZesOvyj" />
+        <Link Id="Hz31Up5V76Jwr3eynOYfty" Ids="KImO5nmet9o3XxHEtqalOR,Kok0hIHAlblGG8MBqZly0Z" />
         <Link Id="KoeC6svB4h4YbcuA54lv9A" Ids="Pwe4lBPco6AWuMwQjdlYMw,UEdjbevUUR9XrtPcbOdgub" />
         <Link Id="Rh9wrSzBi0JBtz2So11AMv" Ids="PfsNRqPUmwj1UFKbFkEseL,MejbOPeWj35E1zC1YQrPOq" />
         <Link Id="FjVTQ7DdDYGvKHd1dkCIM5" Ids="NJrb4xaaHczJnDhRmTgJql,NVimtQPGZaB11xlHNACnA7" />

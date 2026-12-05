@@ -217,6 +217,17 @@ Measured across the 45 packs shipped with vvvv 7.4 and 17 community packages.
   field is called `<MemoryCache>k__BackingField`. And a batch of tile URLs all timed out, which
   looked like the servers until the same command failed against `example.com` — the shell had no
   network at all. **Before believing a negative, prove the instrument can produce a positive.**
+- **Iterate where a round is seconds; go to vvvv once.** A look in vvvv costs a build, a pack, a
+  launch and a load - about two minutes - and a feature that took eight of them took 35 minutes
+  (VL.Globe's ground halo, 2026-11-28; half of it rework). Iterate on one test class
+  (`dotnet test --filter "FullyQualifiedName~X"`) and, where the library can draw offscreen, on that
+  (VL.Globe: `tools\Probe-View.ps1`, a view and its baseline in 28 s). vvvv is for the final look:
+  `D:\2026_Projects\vvvv-dev\tools\Shoot-Patch.ps1 -Repo <vl-*> -Path <scratch .vl> -Out <dir>` opens,
+  captures, prints the log and closes its own vvvv in one call.
+- **"It shows" is a count against a baseline of the same build.** Give the change a switch (an
+  environment variable the code reads), capture with and without, and run
+  `vvvv-dev\tools\Compare-Captures.ps1 -A base -B changed -Out crop.png`: pixels darker, lighter, where.
+  One wrong build looked "subtle" and was identical to its baseline to the pixel.
 - **A request that succeeds tells you nothing about whether you were allowed to make it.** CARTO's
   and Esri's basemaps both return a correct, good-looking tile; neither permits the use. Reachability
   and permission are different questions and only one of them has an error code.

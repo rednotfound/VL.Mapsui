@@ -1,3 +1,4 @@
+using Stride.Core.Mathematics;
 using System;
 using System.Linq;
 using Xunit;
@@ -53,7 +54,7 @@ public class PickTests
         var (_, map) = MapOver(layer);
         var pick = new PickNode();
 
-        var found = pick.Update(map, out var hit, out var layerName, 200, 200);
+        var found = pick.Update(map, out var hit, out var layerName, new Vector2(200, 200));
 
         Assert.True(hit);
         Assert.Equal("Features", layerName);
@@ -71,7 +72,7 @@ public class PickTests
         var pick = new PickNode();
 
         // Top-left corner: the square is centred, so this is well clear of it.
-        var found = pick.Update(map, out var hit, out _, 5, 5);
+        var found = pick.Update(map, out var hit, out _, new Vector2(5, 5));
 
         Assert.False(hit);
         Assert.Null(found);
@@ -97,7 +98,7 @@ public class PickTests
         var (_, map) = MapOver(layer);
         var pick = new PickNode();
 
-        var found = pick.Update(map, out var hit, out _, 200, 200);
+        var found = pick.Update(map, out var hit, out _, new Vector2(200, 200));
 
         Assert.False(hit);
         Assert.Null(found);
@@ -112,7 +113,7 @@ public class PickTests
         var (_, map) = MapOver(layer);
         var pick = new PickNode();
 
-        var found = pick.Update(map, out _, out _, 200, 200)!;
+        var found = pick.Update(map, out _, out _, new Vector2(200, 200))!;
 
         // Degrees, not the millions of metres a mercator coordinate would be.
         var envelope = found.Geometry.EnvelopeInternal;
@@ -136,7 +137,7 @@ public class PickTests
         map.Navigator.ZoomTo(400);
 
         var pick = new PickNode();
-        var found = pick.Update(map, out _, out var layerName, 200, 200)!;
+        var found = pick.Update(map, out _, out var layerName, new Vector2(200, 200))!;
 
         Assert.Equal("small", found.Attributes["name"]);
         Assert.Equal("upper", layerName);
@@ -161,7 +162,7 @@ public class PickTests
             map.Navigator.CenterOn(0, 0);
             map.Navigator.ZoomTo(400);
 
-            last = pick.Update(map, out var hit, out _, 200, 200);
+            last = pick.Update(map, out var hit, out _, new Vector2(200, 200));
             Assert.True(hit);
         }
 
@@ -180,7 +181,7 @@ public class PickTests
         var map = mapNode.Update(new[] { layer });   // never sized: nothing has been drawn
 
         var pick = new PickNode();
-        var found = pick.Update(map, out var hit, out var layerName, 200, 200);
+        var found = pick.Update(map, out var hit, out var layerName, new Vector2(200, 200));
 
         Assert.False(hit);
         Assert.Null(found);
@@ -194,7 +195,7 @@ public class PickTests
         var layer = layerNode.Update(out _, out _, new[] { Square("probe") })!;
         var (_, map) = MapOver(layer);
 
-        ProjectNodes.ScreenToWorld(map, out var longitude, out var latitude, 5, 5);
+        ProjectNodes.ScreenToWorld(map, out var longitude, out var latitude, new Vector2(5, 5));
 
         // Nothing is drawn in the corner, but it still has coordinates - and they are north-west
         // of the centre, because screen y counts down and latitude counts up.
@@ -209,8 +210,9 @@ public class PickTests
         var layer = layerNode.Update(out _, out _, new[] { Square("probe") })!;
         var (_, map) = MapOver(layer);
 
-        ProjectNodes.ScreenToWorld(map, out var longitude, out var latitude, 137, 251);
-        ProjectNodes.WorldToScreen(map, out var x, out var y, longitude, latitude);
+        ProjectNodes.ScreenToWorld(map, out var longitude, out var latitude, new Vector2(137, 251));
+        ProjectNodes.WorldToScreen(map, out var position, longitude, latitude);
+        var (x, y) = (position.X, position.Y);
 
         Assert.Equal(137f, x, precision: 2);
         Assert.Equal(251f, y, precision: 2);

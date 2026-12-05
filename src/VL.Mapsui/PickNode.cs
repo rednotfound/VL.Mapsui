@@ -1,3 +1,4 @@
+using Stride.Core.Mathematics;
 using System.Collections.Generic;
 using System.Linq;
 using Mapsui;
@@ -53,8 +54,8 @@ public class PickNode
     // a fresh MapRenderer over a layer that has never been rendered returns hits.
     readonly MapRenderer _renderer = new();
 
-    // X and Y are pixels from the top-left of the view, the same ones Drag and Click take and the
-    // same ones ToSkiaLayer draws in - MouseState's Position, split.
+    // Position is pixels from the top-left of the view, the same ones Drag and Click take and the
+    // same ones ToSkiaLayer draws in - Mouse's Position, as it comes (one Vector2 since 2026-12-05).
     //
     // The hit is exact, with no tolerance. Measured on a square spanning screen x 100..300: x 300
     // hits and 301 misses. Mapsui's margin parameter does not widen it for geometry - 0, 4, 8 and 32
@@ -73,10 +74,9 @@ public class PickNode
     /// <param name="map">The map to look in.</param>
     /// <param name="hit">True when a feature is under the point.</param>
     /// <param name="layer">The name of the layer the feature is on, or why nothing was found.</param>
-    /// <param name="x">Pixels from the left of the view, as MouseState's Position gives them.</param>
-    /// <param name="y">Pixels from the top of the view.</param>
+    /// <param name="position">Pixels from the top-left of the view, as Mouse gives them.</param>
     /// <returns>The feature, in longitude/latitude.</returns>
-    public NtsFeature? Update(Map? map, out bool hit, out string layer, float x = 0f, float y = 0f)
+    public NtsFeature? Update(Map? map, out bool hit, out string layer, Vector2 position = default)
     {
         hit = false;
         layer = string.Empty;
@@ -93,7 +93,7 @@ public class PickNode
             return null;
         }
 
-        var info = _renderer.GetMapInfo(x, y, viewport, map.Layers, margin: 0);
+        var info = _renderer.GetMapInfo(position.X, position.Y, viewport, map.Layers, margin: 0);
         if (info?.Feature is not { } found) return null;
 
         hit = true;

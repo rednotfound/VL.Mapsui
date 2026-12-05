@@ -1,0 +1,166 @@
+﻿# Node plan, 2026-12: fix the existing nodes, then add features
+
+Written 2026-12-05 after reviewing all 33 nodes against the `vvvv-node-design` skill
+(`~/.claude/skills/vvvv-node-design/SKILL.md`) and against VL.Globe, the sibling that was brought in
+line with it on 2026-11-23..28. The trigger was the maintainer's own find: **`Graticule` is a layer
+and has no `Enabled` pin.**
+
+Order of work: **phase 1 changes no feature, only the shape of nodes that exist; phase 2 adds
+features.** Each item lands with its help patches fixed (`Compile-HelpPatches`), the shape test
+below green, and a look in vvvv.
+
+## Status
+
+| phase | state |
+|---|---|
+| 0 - shape test | **done 2026-12-05**: `NodeShapeTests` (39 findings on the old code, 0 now) |
+| 1.1 - 1.5 | **done 2026-12-05**, branch `feature/node-shape`, merged into `main` the same day (PR), not published |
+| 1.6 - decisions | **all three taken by the maintainer 2026-12-05 and done**: Position (Vector2), CenterOn / ZoomToLevel on a Trigger; ZoomByWheel's five inputs left as they are |
+| 1.x - VL.Overworld | **open**: its patches use the old pins and depend on published 0.0.2-alpha; migrate when it moves to the next VL.Mapsui. Dry run: 6 patches migrate as they are; `Tutorial 1.1` has a Y pin with a value on it, which the script does not handle yet |
+| 2.1 - colour ramps | **done 2026-12-05**: `StyleByValue` gained `Colors` (Mapsui's `FillColorBlend`), help wired, seen in vvvv |
+| 2.2 - dash, caps, joins | **done 2026-12-05**: `VectorStyle` gained `Line Dash` (in line widths), `Line Cap`, `Line Join` (SkiaSharp enums, defaults Mapsui's: Butt, Round); help wired, seen in vvvv |
+| 2.3 - image marker | **done 2026-12-05**: new node `SymbolStyle (Image)` (Path, Scale, Rotation, Anchor; Status), help `HowTo Mark places with a picture`, seen in vvvv. PNG/JPG only: SVG is refused because vvvv 7.4's ExCSS 4.0.5 breaks Mapsui's SVG reader |
+| 2.4 - label halo, box, offset | **done 2026-12-05**: `LabelStyle` gained `Halo Color`, `Halo Width` (0 = none), `Background Color` (alpha 0 = none), `Offset` (pixels, y down, added to the marker clearance); defaults unchanged; help wired, seen in vvvv. Known gap: the clearance above a `SymbolStyle (Image)` marker uses the 32 px default, not the picture's height |
+| 2.5 - TMS | **next**. Test and help-patch service chosen with the maintainer 2026-12-05 (below) |
+| 2.6 - WMS | after 2.5, same |
+| 2.7 - Shapefile | **deferred** by the maintainer 2026-12-05: which package reads files is undecided |
+
+Found on the way and fixed with phase 1: a Trigger on the first frame was overwritten by the map's
+first view (`ViewTrigger.cs`, NOTES.md 2026-12-05).
+
+---
+
+## Phase 0: a test that holds the shape
+
+Before moving any pin, add `NodeShapeTests` (reflection over the built assembly, like
+`NodeDocsTests`), so the order cannot drift again:
+
+- an input named `Enabled` is the **last** input;
+- an input named `Trigger` is the last input, or the last before `Enabled`;
+- an output named `Status` is the **last** output;
+- every node whose main output is `Mapsui.Layers.ILayer` has `Enabled`, `Opacity` and `Name`;
+- `OpenStreetMap` and `XYZ` default `Enabled` to the value decided in 1.3.
+
+It goes red on today's code: that is its negative test.
+
+## Phase 1: the existing nodes
+
+### 1.1 Every layer node has the same three switches (`Enabled`, `Opacity`, `Name`)
+
+They are three properties of Mapsui's `ILayer` and of every map library's layer (MapLibre
+`visibility` / `*-opacity` / `id`; OpenLayers `setVisible` / `setOpacity`). `Enabled` costs nothing
+when off: the Skia renderer skips the layer, and a tile layer keeps its memory cache
+(MAPSUI-SURFACE.md, "Layers - draw order and visibility"). `Opacity` was listed there as "not
+wrapped yet".
+
+| node | today's inputs | missing |
+|---|---|---|
+| `Graticule` | Degrees Spacing, Show Labels, Line Color, Line Width | **Enabled**, Opacity, Name, a `Status` output |
+| `Geometry` | Geometries, Fill Color, Line Color, Line Width | **Enabled**, Opacity, Name |
+| `FeatureLayer` | Features, Style, Enabled, Name | Opacity; Enabled is not last |
+| `OpenStreetMap` | Enabled, Cache | Opacity, Name; Enabled is not last |
+| `XYZ` | URL Template, Attribution, Enabled, Cache | Opacity, Name; Enabled is not last |
+
+Target shape: `main input(s), configuration, Opacity, Name, Enabled` (VL.Globe's tile nodes:
+`url, attribution, opacity, cache, enabled`). `Name` is what `Pick`'s `Layer` output and
+`LayerInfo`'s `Names` print.
+
+### 1.2 `Enabled` last everywhere else
+
+`TileCache` (Enabled, Folder), `ScaleBar` (Map, Enabled, Units, Corner), `ZoomButtons`
+(Map, Enabled, Corner). Pins link by name, so a saved patch keeps its links; only the layout of the
+node changes.
+
+### 1.3 The default of `Enabled` on the fetching layers
+
+The skill records the maintainer's decision of 2026-11-28 ("我以为xyz什么的默认也是关的，只有render默认是开就行"):
+anything that fetches is OFF by default, as vvvv's UdpClient, VideoPlayer, SerialPort are; VL.Globe
+changed that day. VL.Mapsui's `OpenStreetMap` and `XYZ` are still ON (CLAUDE.md rule 2, decided
+2026-11-15) and published that way. Confirmed by the maintainer 2026-12-05, and done: default OFF, `Status` says "off - switch
+Enabled on to fetch", rule 2 in CLAUDE.md and docs/RULES.md rewritten, help patches unchanged
+(they already ship the toggle wired and off).
+
+### 1.4 `Trigger` last on the Navigate nodes
+
+`ZoomToLayer` (Map, Layer, **Trigger**, Margin) and `ZoomToLayers` (Map, **Trigger**, Margin):
+move Margin before Trigger, as VL.Globe's `ZoomTo (Geometry, Margin, Trigger)`.
+
+### 1.5 `MapWindow` gets `Title` and `Enabled`
+
+Skia's `Renderer` and `SceneWindow` have both; the skill's window shape is
+`Bounds, Bound to Document, Input, Title, configuration, Enabled`. `MapWindow` has neither: the
+title is fixed to "Map". Enabled ON by default (a window). Patched definition: after the change,
+decompile `VL.Mapsui.vl.dll` and read `MapWindow_P.Update` (links into a patched definition can be
+dropped in silence).
+
+### 1.6 Decisions for the maintainer (each breaks saved patches' links; all agreed 2026-12-05)
+
+- **Mouse positions as one `Position` (Vector2)** instead of `X`, `Y` floats: `Pick`, `Click`,
+  `Drag`, `DragBetween`, `ZoomByWheel`, `ScreenToWorld`, `WorldToScreen`. vvvv's `Mouse` node
+  outputs `Position` as a Vector2 (VL.Skia.vl), and VL.Globe's `Pick` takes `Position`. Today a
+  patch needs a `Vector (Split)` before every one of these nodes. A renamed pin drops the link in a
+  user's patch, so this is a one-time break, best before 0.1.
+- **`CenterOn` / `ZoomToLevel` apply every frame.** Wired to an IOBox they hold the view and the
+  mouse cannot move the map. VL.Globe made them process nodes with a `Trigger`. Same choice here, or
+  keep the static form and teach a `Changed` in the help.
+- `ZoomByWheel` has five inputs (docs/RULES.md's to-do list); `NotchSize` could become an optional
+  pin.
+
+## Phase 2: new features
+
+Ordered by value for the effort. Each starts with rendering the Mapsui property in a test before
+writing the pin (three Mapsui properties have turned out to be inert: MAPSUI-SURFACE.md).
+
+| # | feature | node(s) | Mapsui type | note |
+|---|---|---|---|---|
+| 2.1 | colour ramps for choropleths | `StyleByValue` gains stops, or a `ColorRamp` | `ColorBlend` | Rainbow7 and friends; the obvious next pin |
+| 2.2 | line dash, caps, joins | `VectorStyle` pins or a `Pen` node | `Pen`, `PenStyle`, `PenStrokeCap`, `StrokeJoin` | render each first |
+| 2.3 | an image as a point marker | `SymbolStyle (Image)` | `SymbolType.Image`, `BitmapRegistry` | owns a bitmap: a process node, disposes it |
+| 2.4 | label halo, background, offset | `LabelStyle` pins | `LabelStyle` | today the halo is fixed inside the node and the background box is switched off |
+| 2.5 | TMS tiles | `TMS` layer | `TmsTileSourceBuilder` | Y axis flipped; same cache and User-Agent rules |
+| 2.6 | WMS | `WMS` layer | `WmsProvider` / WMS as tiles | the public-authority raster standard |
+| 2.7 | Shapefile | `Shapefile` (reads to NTS features) | `Mapsui.Nts.Providers.Shapefile` | data, not drawing: may belong to a reader package (decide where first) |
+| 2.8 | an image on the map | `ImageLayer` | `ImageLayer` / `RasterizingLayer` | a picture with a world extent |
+| 2.9 | everything under the pointer | `Pick` gains a spread output | `MapInfo.MapInfoRecords` | `Pick` returns the topmost today |
+| 2.10 | navigation limits, rotation | `Map` pins or a `Limit` node | `Mapsui.Limiting`, `Navigator.RotateTo` | keep the map inside an area / zoom range |
+| 2.11 | more widgets | `MouseCoordinates`, `TextBox` | widgets | MouseCoordinates conflicts with routing the mouse through the patch |
+| 2.12 | moving points | `AnimatedPointLayer` | `AnimatedPointLayer` | vehicles, trails |
+| 2.13 | "my location" | a layer taking position, heading, accuracy | `MyLocationLayer` | drawing is easy; the position source is not ours (see below) |
+
+### The services for 2.5 and 2.6 (surveyed and probed 2026-12-05; each tile/image LOOKED AT)
+
+Chosen with the maintainer; each goes into its help patch, toggle wired and OFF (rule 2), so the
+help is also the test. Public Web Mercator TMS servers are rare now: the candidates came from JOSM's
+imagery index (`https://josm.openstreetmap.de/maps`, every keyless `{-y}` source).
+
+- **TMS: IGN Argentina, Argenmap.** `https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/capabaseargenmap@EPSG:3857@png/{z}/{x}/{-y}.png`.
+  Zoom 10, x 345, TMS y 407 drew Tigre / San Isidro / Olivos with the city along the bottom edge -
+  the area just north of Buenos Aires, so the flip is right. A TileMap document (origin bottom-left)
+  sits at the same URL without the tile path, so Mapsui's `TmsTileSourceBuilder` can be tested too.
+  Attribution "Instituto Geográfico Nacional de la República Argentina". No official terms page was
+  found: check ign.gob.ar before release. Second source: NLS historic maps (`geo.nls.uk`, `{-y}`).
+- **WMS: terrestris OSM-WMS.** `https://ows.terrestris.de/osm/service?`, layer `OSM-WMS`, EPSG:3857.
+  A 400 x 300 GetMap of Tokyo came back as a correct map. terrestris says free for anyone;
+  attribution "© OpenStreetMap contributors, © terrestris" (+ Natural Earth, GEBCO). Alternative:
+  NASA GIBS (`https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?`, imagery, free, credit NASA).
+- Dead on 2026-12-05: NYC map tiles (every tile is a "service has moved" picture - it matched
+  itself as TMS and XYZ, a false proof caught by looking), mundialis WMS (404), PDOK WMS (404).
+
+### Not planned
+
+- **Editing geometry on the map** (`Mapsui.Nts.Editing`). VL.NetTopologySuite's `GeometryEditor`
+  already edits geometry, at authoring time in an editor window, with the OSM basemap from this
+  package behind it. Mapsui's editing is the other thing: editing at **run time**, inside the
+  running map, by the end user of the vvvv program (add point / line / polygon, drag and insert
+  vertices, rotate, scale features in a `WritableLayer`). Only worth building when a program needs
+  its user to draw.
+- Projection nodes: VL.PROJ's. UI hosts and renderer internals: never.
+
+### About "my location"
+
+`MyLocationLayer` itself only draws: a point, a heading arrow, an accuracy circle, animated between
+updates. The hard part is where the position comes from, and none of it is a map's business: a
+desktop has no GPS; Windows' location API needs a Windows-specific target and the user's location
+permission; IP location is city-coarse. A layer that takes `Longitude`, `Latitude`, `Heading`,
+`Accuracy` pins and leaves the source to the patch (a serial GPS, a phone over OSC) is small. To be
+measured: whether Mapsui 4.1.9's `MyLocationLayer` animates without a `MapControl`.

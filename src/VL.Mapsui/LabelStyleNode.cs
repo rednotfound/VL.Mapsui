@@ -9,6 +9,7 @@ using StyleCollection = global::Mapsui.Styles.StyleCollection;
 using Font = global::Mapsui.Styles.Font;
 using Pen = global::Mapsui.Styles.Pen;
 using Offset = global::Mapsui.Styles.Offset;
+using Brush = global::Mapsui.Styles.Brush;
 
 namespace VL.Mapsui;
 
@@ -42,6 +43,13 @@ namespace VL.Mapsui;
 // Stateful for its identity, exactly like VectorStyle: a layer treats a new style object as a
 // change, and Mapsui keys its rendered-geometry cache on the style object itself.
 
+// Halo Color, Halo Width, Background Color, Offset (2026-12-05, docs/PLAN-NODES.md 2.4), each
+// rendered first in LabelRenderingFacts. The halo was fixed white at width 2 and stays the default;
+// width 0 switches it off. The background box stays off (see BackColor below) unless a colour with
+// any alpha is given. Offset is in pixels with y DOWN, measured - Mapsui's absolute label offset,
+// and the same pixel space as the mouse Position the pointer nodes take; it is added to the
+// automatic clearance above a SymbolStyle marker, so wiring it does not undo that.
+
 /// <summary>
 /// Writes an attribute of each feature on the map as text.
 /// </summary>
@@ -56,6 +64,10 @@ public class LabelStyleNode
     string _attribute = string.Empty;
     Color4 _color;
     float _size = -1f;
+    Color4 _halo;
+    float _haloWidth = -1f;
+    Color4 _back;
+    Vector2 _offset;
 
     /// <summary>Styles built by this node. It should reach 1 and stay there.</summary>
     internal int StylesBuilt { get; private set; }
@@ -67,22 +79,29 @@ public class LabelStyleNode
     /// <summary>
     /// Configures the labels.
     /// </summary>
-    /// <remarks>
-    /// Text has a white halo so it stays readable over any background.
-    /// </remarks>
     /// <param name="style">An optional style to draw under the labels, for example a VectorStyle.</param>
     /// <param name="attribute">The name of the attribute to write. Empty passes Style through unchanged.</param>
     /// <param name="color">Text colour. Unconnected gives black.</param>
     /// <param name="size">Text size.</param>
+    /// <param name="haloColor">The outline around the text. Unconnected gives white.</param>
+    /// <param name="haloWidth">Halo width in pixels; 0 draws none.</param>
+    /// <param name="backgroundColor">A box behind the text. Unconnected or transparent draws none.</param>
+    /// <param name="offset">Moves the label, in pixels, y down.</param>
     /// <returns>A style for a layer, labels included.</returns>
     public IStyle? Update(
         IStyle? style = null,
         string attribute = "",
         Color4? color = null,
-        float size = 12f)
+        float size = 12f,
+        Color4? haloColor = null,
+        float haloWidth = 2f,
+        Color4? backgroundColor = null,
+        Vector2 offset = default)
     {
         var name = (attribute ?? string.Empty).Trim();
         var ink = color ?? new Color4(0f, 0f, 0f, 1f);
+        var halo = haloColor ?? new Color4(1f, 1f, 1f, 0.9f);
+        var back = backgroundColor ?? new Color4(0f, 0f, 0f, 0f);
 
         // Nothing named, nothing to write. Passing the upstream style through is the honest answer:
         // the patch keeps whatever it had rather than silently losing its fill.
@@ -99,14 +118,15 @@ public class LabelStyleNode
             || !ReferenceEquals(style, _upstream)
             || !string.Equals(name, _attribute, StringComparison.Ordinal)
             || ink != _color
-            || size != _size)
+            || size != _size
+            || halo != _halo || haloWidth != _haloWidth || back != _back || offset != _offset)
         {
             var label = new MapsuiLabelStyle
             {
                 LabelColumn = name,
                 ForeColor = Colors.ToMapsui(ink),
                 Font = new Font { Size = size },
-                Halo = new Pen(Colors.ToMapsui(new Color4(1f, 1f, 1f, 0.9f)), 2),
+                Halo = haloWidth > 0 && halo.A > 0 ? new Pen(Colors.ToMapsui(halo), haloWidth) : null,
 
                 // Mapsui's LabelStyle ships with BackColor = OPAQUE WHITE, so every label paints a
                 // solid box behind its text, centred on the feature. A halo and a box are two ways
@@ -114,7 +134,7 @@ public class LabelStyleNode
                 // label covered the thing it was labelling. Two hundred markers disappeared behind
                 // two hundred white rectangles - measured 2026-08-16, adding a label REDUCED the
                 // drawn pixels by 71%, which is the shape of a bug: a label can only add ink.
-                BackColor = null,
+                BackColor = back.A > 0 ? new Brush(Colors.ToMapsui(back)) : null,
 
                 // CollisionDetection is NOT set, and its absence is deliberate. Mapsui has the
                 // property and our renderer ignores it: eight labels three pixels apart draw 763
@@ -124,12 +144,17 @@ public class LabelStyleNode
             };
 
             Place(label, style);
+            label.Offset = new Offset(label.Offset.X + offset.X, label.Offset.Y + offset.Y, false);
 
             _built = style is null ? label : Styles.Combine(style, label);
             _upstream = style;
             _attribute = name;
             _color = ink;
             _size = size;
+            _halo = halo;
+            _haloWidth = haloWidth;
+            _back = back;
+            _offset = offset;
             StylesBuilt++;
         }
 

@@ -85,16 +85,18 @@ public class FeatureLayerNode : IDisposable
     /// <param name="status">The number of features, and any that the style will not draw.</param>
     /// <param name="features">The features to draw, in longitude and latitude.</param>
     /// <param name="style">How to draw them. Unconnected gives a default style.</param>
+    /// <param name="opacity">0 is invisible, 1 is opaque.</param>
+    /// <param name="name">The layer's name, as Pick and LayerInfo report it.</param>
     /// <param name="enabled">Hides the layer while off, without rebuilding it.</param>
-    /// <param name="name">The layer's name.</param>
     /// <returns>The layer, for a Map's Layers, or nothing while there are no features.</returns>
     public ILayer? Update(
         out int layersBuilt,
         out string status,
         IEnumerable<NtsFeature>? features = null,
         IStyle? style = null,
-        bool enabled = true,
-        string name = "Features")
+        float opacity = 1f,
+        string name = "Features",
+        bool enabled = true)
     {
         // Empty geometries are skipped as nulls are: see GeometryLayerNode (an empty one stretches the
         // layer's extent to the mercator origin in Mapsui 4.1.9, measured 2026-11-14).
@@ -157,6 +159,7 @@ public class FeatureLayerNode : IDisposable
         // them. It is also why this is a pin at all - a patch should be able to hide a layer
         // without dismantling it.
         _layer.Enabled = enabled;
+        _layer.Opacity = Math.Clamp(opacity, 0f, 1f);
 
         layersBuilt = LayersBuilt;
         return _layer;

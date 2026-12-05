@@ -208,8 +208,9 @@ Three things make this worth writing down rather than leaving to instinct:
 `IDisposable`, and is never released; one per rebuild is a leaked connection pool per rebuild. Both
 layer nodes cache their sources for this reason — see NOTES.md, 2026-08-17.
 
-**`Layer.Opacity` is not wrapped yet.** It is the third dimension of stacking after order and
-visibility, and it is one settable double.
+**`Layer.Opacity` is wrapped since 2026-12-05**, as the `Opacity` pin of every layer node, beside
+`Name` and `Enabled` (docs/PLAN-NODES.md 1.1). Rendered first (`OpacityRenderingFacts`): a black
+square's centre over white reads red 0 at 1, 128 at 0.5 and 255 at 0.
 
 **Labels do not rise to the top, and no ordering will make them.** A label is part of a feature's
 style inside a layer, so a layer above covers the labels of a layer below — measured 2026-08-16,
@@ -222,7 +223,10 @@ Mapbox GL does with its symbol layers.
 `VectorStyle`, `LabelStyle`, `SymbolStyle`, `StyleByGeometry` and `StyleByValue` are their own
 nodes, which was the fix for the geometry layer's pin count and the Mapsui-idiomatic shape. Mapsui
 also has `CalloutStyle`, `RasterStyle`, plus `Pen`, `Brush`, `Font`, `Offset`, `Sprite`,
-`SymbolType`, `PenStyle`, `PenStrokeCap`, `StrokeJoin`, `UnitType`. `StyleCollection` is used but
+`SymbolType`, `PenStyle`, `PenStrokeCap`, `StrokeJoin`, `UnitType` - the last three's useful part is
+wrapped since 2026-12-05 as `VectorStyle`'s `Line Dash` (`PenStyle.UserDefined` + `DashArray`, in
+LINE WIDTHS: Mapsui multiplies by the width), `Line Cap` and `Line Join` (SkiaSharp's enums, as
+VL.Skia's Stroke shows them; Mapsui's `Pen` defaults to a Round join). `StyleCollection` is used but
 not exposed: it is how `LabelStyle` carries an upstream style through, since a layer takes one style
 and two were needed.
 
@@ -237,8 +241,10 @@ twice.
 what a choropleth is. Five pins mirroring Mapsui's own constructor. Three raw behaviours were
 deliberately not shipped (a missing attribute styled as 0, mid-render exceptions, an
 all-transparent `Min == Max`), and the interpolated styles are quantized to 64 cached steps so
-their identities stay bounded — see NOTES.md, 2026-08-23. `ColorBlend` multi-stop ramps (Rainbow7
-and friends) remain unwrapped: the obvious next pin.
+their identities stay bounded — see NOTES.md, 2026-08-23. `ColorBlend` multi-stop ramps are wrapped
+since 2026-12-05 as the `Colors` pin (a spread, evenly spaced from Min to Max; rendered in
+`ColorRampTests`); Mapsui's named presets (Rainbow7 and friends) are not, since a spread IOBox holds
+any of them.
 
 **A style node is stateful, and the reason is worth carrying to the next one.** It holds no
 resource, but its *identity* is compared downstream twice: a layer treats a new style object as a
@@ -268,7 +274,11 @@ in `SymbolStyleTests` because antialiasing moves the exact count.
 
 `SymbolType.Image` is deliberately absent from our enum: it needs a `BitmapId` from Mapsui's
 `BitmapRegistry`, so loading, ownership and disposal of an image come with it, and none of that is a
-style decision. A marker made from a file is its own node when it exists.
+style decision. A marker made from a file is its own node when it exists - and since 2026-12-05 it
+does: `SymbolStyle (Image)` (`ImageSymbolStyleNode.cs`) takes a Path, registers each file version
+once under a key (path + write time) so Mapsui's never-evicted caches stay bounded by distinct files,
+and maps VL's `RectangleAnchor` onto a relative `SymbolOffset` (y up, measured). **SVG is refused**:
+Mapsui's `SvgHelper` needs ExCSS 4.2 and vvvv 7.4 loads its own 4.0.5 (NOTES.md 2026-12-05).
 
 **`UnitType` is in the list above but will not be wrapped, and the reason is measured rather than
 chosen.** It offers `Pixel` and `WorldUnit`, which is exactly the marker-versus-measurement switch a

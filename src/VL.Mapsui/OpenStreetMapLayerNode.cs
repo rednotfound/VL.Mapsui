@@ -48,7 +48,7 @@ public class OpenStreetMapLayerNode : IDisposable
 
     TileLayer? _layer;
     TileDiskCache? _attached;
-    string _status = "off";
+    string _status = "off - switch Enabled on to fetch";
 
     /// <summary>
     /// The OSM tile source, built once and reused for every layer this node makes.
@@ -98,42 +98,45 @@ public class OpenStreetMapLayerNode : IDisposable
     // is an output pin rather than something hidden in an overlay so a patch can watch it, or act
     // on it.
 
-    // ENABLED IS ON BY DEFAULT since 2026-11-15, the maintainer's decision, reversing the rule this
-    // package was written under ("off by default on anything that fetches"). The reasoning: a tile
-    // layer placed in a patch can only mean "show me these tiles", every map library in the field
-    // fetches the moment a layer is added, and a map that draws nothing until a switch is found is
-    // the first thing a newcomer meets. What the old rule protected is kept by other means: one
-    // tile source per node however often the layer is rebuilt, only tiles that are drawn are
-    // requested, they are cached on disk for a week, and the User-Agent names this package. The
-    // 2026-08 incident was a per-frame REBUILD, which the tests still lock out; it was never the
-    // default. Nothing is requested until the layer is on a map that is drawn.
+    // ENABLED IS OFF BY DEFAULT again since 2026-12-05 (docs/PLAN-NODES.md 1.3), the maintainer's
+    // decision of 2026-11-28 for the whole family ("我以为xyz什么的默认也是关的，只有render默认是开就行"),
+    // measured against vvvv's own packs: UdpClient, VideoPlayer, SerialPort and the like are off,
+    // renderers are on. From 2026-11-15 to 12-05 it was on, by the map libraries' habit. Opening a
+    // document runs it, and whoever opened it has agreed to nothing yet. Status says how to switch
+    // it on. What protects OSM's servers once it is on is unchanged: one tile source per node however
+    // often the layer is rebuilt, only drawn tiles requested, a week's disk cache, a User-Agent
+    // naming this package.
     //
-    // This package's own help patches still ship with the toggle wired and off
-    // (Normalize-HelpPatches sets it): browsing help should not fetch on every F1.
+    // Opacity and Name are set on the layer every frame rather than rebuilt: they are properties,
+    // and a rebuild is a new round of tile requests.
 
     /// <summary>
     /// Configures the OpenStreetMap layer.
     /// </summary>
     /// <remarks>
-    /// Fetches as soon as it is on a map that is drawn; Enabled switches it off.
+    /// Off until Enabled is switched on; then fetches the tiles a drawn map shows.
     /// Tiles that were drawn are kept in %LOCALAPPDATA%\VL.Mapsui\tiles unless a TileCache node says otherwise.
     /// </remarks>
     /// <param name="layersBuilt">How many times the layer was built. It should stay at 1.</param>
-    /// <param name="cacheStatus">The folder tiles are kept in and how much is there, or why nothing is kept.</param>
-    /// <param name="enabled">Fetches tiles while on. Off gives no layer.</param>
+    /// <param name="status">The folder tiles are kept in and how much is there, or why nothing is fetched.</param>
+    /// <param name="opacity">0 is invisible, 1 is opaque.</param>
+    /// <param name="name">The layer's name, as LayerInfo reports it.</param>
     /// <param name="cache">The output of a TileCache node. Unconnected uses the default folder.</param>
+    /// <param name="enabled">Fetches tiles while on. Off gives no layer.</param>
     /// <returns>The layer, for a Map's Layers, or nothing while Enabled is off.</returns>
     public ILayer? Update(
         out int layersBuilt,
-        out string cacheStatus,
-        bool enabled = true,
-        TileDiskCache? cache = null)
+        out string status,
+        float opacity = 1f,
+        string name = "OpenStreetMap",
+        TileDiskCache? cache = null,
+        bool enabled = false)
     {
         if (!enabled)
         {
             Release();
             layersBuilt = LayersBuilt;
-            cacheStatus = CacheStatus;
+            status = CacheStatus;
             return null;
         }
 
@@ -154,8 +157,11 @@ public class OpenStreetMapLayerNode : IDisposable
             LayersBuilt++;
         }
 
+        _layer.Opacity = Math.Clamp(opacity, 0f, 1f);
+        if (_layer.Name != name) _layer.Name = name;
+
         layersBuilt = LayersBuilt;
-        cacheStatus = CacheStatus;
+        status = CacheStatus;
         return _layer;
     }
 
@@ -215,7 +221,7 @@ public class OpenStreetMapLayerNode : IDisposable
         _layer?.Dispose();
         _layer = null;
         _attached = null;
-        _status = "off";
+        _status = "off - switch Enabled on to fetch";
     }
 
     /// <summary>Releases the layer and aborts any tile fetch still in flight.</summary>

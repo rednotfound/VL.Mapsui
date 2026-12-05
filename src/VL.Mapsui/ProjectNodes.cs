@@ -1,3 +1,4 @@
+using Stride.Core.Mathematics;
 using System.Collections.Generic;
 using System.Linq;
 using Mapsui;
@@ -30,7 +31,7 @@ namespace VL.Mapsui;
 [Name("Project")]
 public static class ProjectNodes
 {
-    // x first, as everywhere else here. Both are 0 until the map has been drawn once, because a
+    // Longitude first, as everywhere else here. Both are 0 until the map has been drawn once, because a
     // viewport with no size has no coordinates to convert into - the same reason Home cannot run
     // before the first frame.
 
@@ -43,9 +44,8 @@ public static class ProjectNodes
     /// <param name="map">The map whose view is used.</param>
     /// <param name="longitude">Degrees east, WGS84.</param>
     /// <param name="latitude">Degrees north, WGS84.</param>
-    /// <param name="x">Pixels from the left of the view.</param>
-    /// <param name="y">Pixels from the top of the view.</param>
-    public static void ScreenToWorld(Map? map, out double longitude, out double latitude, float x = 0f, float y = 0f)
+    /// <param name="position">Pixels from the top-left of the view, as Mouse gives them.</param>
+    public static void ScreenToWorld(Map? map, out double longitude, out double latitude, Vector2 position = default)
     {
         longitude = 0;
         latitude = 0;
@@ -55,7 +55,7 @@ public static class ProjectNodes
         var viewport = map.Navigator.Viewport;
         if (!viewport.HasSize()) return;
 
-        var world = viewport.ScreenToWorld(x, y);
+        var world = viewport.ScreenToWorld(position.X, position.Y);
         (longitude, latitude) = SphericalMercator.ToLonLat(world.X, world.Y);
     }
 
@@ -68,14 +68,12 @@ public static class ProjectNodes
     /// Use it to draw something of your own on top of the map.
     /// </remarks>
     /// <param name="map">The map whose view is used.</param>
-    /// <param name="x">Pixels from the left of the view.</param>
-    /// <param name="y">Pixels from the top of the view.</param>
+    /// <param name="position">Pixels from the top-left of the view.</param>
     /// <param name="longitude">Degrees east, WGS84.</param>
     /// <param name="latitude">Degrees north, WGS84.</param>
-    public static void WorldToScreen(Map? map, out float x, out float y, double longitude = 0, double latitude = 0)
+    public static void WorldToScreen(Map? map, out Vector2 position, double longitude = 0, double latitude = 0)
     {
-        x = 0;
-        y = 0;
+        position = default;
 
         if (map is null) return;
 
@@ -84,7 +82,6 @@ public static class ProjectNodes
 
         var (mercatorX, mercatorY) = SphericalMercator.FromLonLat(longitude, latitude);
         var screen = viewport.WorldToScreen(mercatorX, mercatorY);
-        x = (float)screen.X;
-        y = (float)screen.Y;
+        position = new Vector2((float)screen.X, (float)screen.Y);
     }
 }

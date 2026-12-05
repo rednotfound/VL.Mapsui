@@ -39,13 +39,13 @@ public class ZoomButtonsWidgetNode
     /// Configures the zoom buttons on the map.
     /// </summary>
     /// <param name="map">The map to put them on.</param>
-    /// <param name="enabled">Nothing is drawn while off.</param>
     /// <param name="corner">The corner of the map they sit in.</param>
+    /// <param name="enabled">Nothing is drawn while off.</param>
     /// <returns>The same map, for the chain between Map and ToSkiaLayer.</returns>
     public Map? Update(
         Map? map,
-        bool enabled = true,
-        WidgetCorner corner = WidgetCorner.TopRight)
+        WidgetCorner corner = WidgetCorner.TopRight,
+        bool enabled = true)
     {
         if (map is null) return null;
 

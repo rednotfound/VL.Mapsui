@@ -318,18 +318,16 @@ function MapWindow($d, [int]$X, [int]$Y, [string]$Layers,
            Add-Member -NotePropertyName Group -NotePropertyValue $group -PassThru
 }
 
-# The mouse read off the map window: MouseState fed from MapWindow -WithConsole's Console, and
-# its Position split into the X and Y every Navigate/Pick node takes. Returns an object with
-# .X, .Y, .LeftPressed, .WheelState pin ids. Laid out down one column from X,Y.
+# The mouse read off the map window: MouseState fed from MapWindow -WithConsole's Console. Its
+# Position goes straight into every pointer node's Position (one Vector2 since 2026-12-05; this
+# used to add a Vector (Split) for X and Y). Returns an object with .Position, .LeftPressed,
+# .WheelState pin ids.
 function MouseXY($d, [int]$X, [int]$Y, $Window) {
     if (-not $Window.Console) { throw 'MouseXY needs a MapWindow made with -WithConsole' }
     $state = Node $d 'MouseState' 'IO.Mouse' "$X,$Y,80,19" -Kind ProcessAppFlag -Dependency 'CoreLibBasics.vl' `
         -In 'Mouse Device' -Out 'Position','Left Pressed','Wheel State'
     Link $d $Window.Console.Mouse $state.MouseDevice
-    $split = Node $d 'Vector (Split)' '2D.Vector2' "$X,$($Y + 50),46,19" -Dependency 'VL.CoreLib.vl' `
-        -StateIn 'Input' -Out 'X','Y' -CategoryRef '<CategoryReference Kind="Vector2Type" Name="Vector2" NeedsToBeDirectParent="true" />'
-    Link $d $state.Position $split.Input
-    [pscustomobject]@{ X = $split.X; Y = $split.Y; LeftPressed = $state.LeftPressed; WheelState = $state.WheelState }
+    [pscustomobject]@{ Position = $state.Position; LeftPressed = $state.LeftPressed; WheelState = $state.WheelState }
 }
 
 # Every map patch declares VL.Skia (it ships inside vvvv; the Renderer needs it) and VL.Mapsui at

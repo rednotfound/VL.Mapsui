@@ -70,21 +70,30 @@ public class GraticuleNode : IDisposable
     /// Configures the graticule layer, ready to hand to a Map.
     /// </summary>
     /// <param name="linesBuilt">The lines in the most recently drawn view.</param>
+    /// <param name="status">The spacing the last view was drawn at, or why there is no grid.</param>
     /// <param name="degreesSpacing">Degrees between lines. 0 picks a round spacing for the zoom; negative gives no layer.</param>
     /// <param name="showLabels">Labels the line crossings with their coordinates.</param>
     /// <param name="lineColor">Unconnected gives a translucent grey.</param>
     /// <param name="lineWidth">Line width in pixels.</param>
+    /// <param name="opacity">0 is invisible, 1 is opaque.</param>
+    /// <param name="name">The layer's name, as LayerInfo reports it.</param>
+    /// <param name="enabled">Hides the grid while off, without rebuilding it.</param>
     /// <returns>The layer, for a Map's Layers.</returns>
     public ILayer? Update(
         out int linesBuilt,
+        out string status,
         double degreesSpacing = 0,
         bool showLabels = true,
         Color4? lineColor = null,
-        float lineWidth = 1f)
+        float lineWidth = 1f,
+        float opacity = 1f,
+        string name = "Graticule",
+        bool enabled = true)
     {
         if (degreesSpacing < 0)
         {
             linesBuilt = 0;
+            status = "no grid: Degrees Spacing is negative";
             return null;
         }
 
@@ -104,7 +113,17 @@ public class GraticuleNode : IDisposable
         }
 
         _layer.Configure(degreesSpacing, showLabels);
+
+        // Mapsui's own switches, set rather than rebuilt (added 2026-12-05, docs/PLAN-NODES.md 1.1):
+        // the renderer skips a disabled layer, so off costs nothing and on again is instant.
+        _layer.Enabled = enabled;
+        _layer.Opacity = Math.Clamp(opacity, 0f, 1f);
+        if (_layer.Name != name) _layer.Name = name;
+
         linesBuilt = _layer.LinesInView;
+        status = !enabled ? "off"
+            : linesBuilt == 0 ? "not drawn yet"
+            : string.Create(CultureInfo.InvariantCulture, $"{linesBuilt} lines, {_layer.EffectiveSpacing:0.###} degrees apart");
         return _layer;
     }
 

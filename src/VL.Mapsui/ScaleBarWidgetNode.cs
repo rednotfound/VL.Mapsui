@@ -49,15 +49,15 @@ public class ScaleBarWidgetNode
     /// Configures the scale bar on the map.
     /// </summary>
     /// <param name="map">The map to put it on.</param>
-    /// <param name="enabled">Nothing is drawn while off.</param>
     /// <param name="units">Metric, imperial or nautical.</param>
     /// <param name="corner">The corner of the map it sits in.</param>
+    /// <param name="enabled">Nothing is drawn while off.</param>
     /// <returns>The same map, for the chain between Map and ToSkiaLayer.</returns>
     public Map? Update(
         Map? map,
-        bool enabled = true,
         ScaleBarUnits units = ScaleBarUnits.Metric,
-        WidgetCorner corner = WidgetCorner.BottomLeft)
+        WidgetCorner corner = WidgetCorner.BottomLeft,
+        bool enabled = true)
     {
         if (map is null) return null;
 

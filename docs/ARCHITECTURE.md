@@ -236,10 +236,13 @@ and the tests do — except `MapNodes`, which became `DebugNodes` to match its c
 | VisibleRange | Mapsui.Layers | static | `VisibleRangeNodes` | `VisibleRangeNodes.cs` |
 | VectorStyle | Mapsui.Styles | process | `VectorStyleNode` | `VectorStyleNode.cs` |
 | SymbolStyle | Mapsui.Styles | process | `SymbolStyleNode` | `SymbolStyleNode.cs` |
+| SymbolStyle (Image) | Mapsui.Styles | process | `ImageSymbolStyleNode` | `ImageSymbolStyleNode.cs` |
 | LabelStyle | Mapsui.Styles | process | `LabelStyleNode` | `LabelStyleNode.cs` |
 | StyleByGeometry | Mapsui.Styles | process | `StyleByGeometryNode` | `StyleByGeometryNode.cs` |
 | StyleByValue | Mapsui.Styles | process | `StyleByValueNode` | `StyleByValueNode.cs` |
-| CenterOn, ZoomToLevel, ZoomByWheel, DragBetween | Mapsui.Navigate | static | `NavigateNodes` | `NavigateNodes.cs` |
+| CenterOn | Mapsui.Navigate | process | `CenterOnNode` | `CenterOnNode.cs` |
+| ZoomToLevel | Mapsui.Navigate | process | `ZoomToLevelNode` | `ZoomToLevelNode.cs` |
+| ZoomByWheel, DragBetween | Mapsui.Navigate | static | `NavigateNodes` | `NavigateNodes.cs` |
 | Drag | Mapsui.Navigate | process | `DragNode` | `DragNode.cs` |
 | ZoomIn | Mapsui.Navigate | process | `ZoomInNode` | `ZoomInNode.cs` |
 | ZoomOut | Mapsui.Navigate | process | `ZoomOutNode` | `ZoomOutNode.cs` |

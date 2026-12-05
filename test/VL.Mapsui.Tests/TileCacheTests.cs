@@ -194,7 +194,7 @@ public class TileCacheTests
         using var layerNode = new OpenStreetMapLayerNode();
         var mine = Path.Combine(Path.GetTempPath(), "vl-mapsui-cache-status");
 
-        var cache = cacheNode.Update(out var cacheStatus, out _, out _, folder: new VLPath(mine));
+        var cache = cacheNode.Update(out _, out _, out var cacheStatus, folder: new VLPath(mine));
         layerNode.Update(out _, out var layerStatus, enabled: true, cache: cache);
 
         // Both nodes report, and they cannot disagree: there is one folder and one cache object.
@@ -211,7 +211,7 @@ public class TileCacheTests
         var cacheNode = new TileCacheNode();
         using var layerNode = new OpenStreetMapLayerNode();
 
-        var cache = cacheNode.Update(out var status, out _, out _, folder: new VLPath(@"Z:\no\such\drive\tiles"));
+        var cache = cacheNode.Update(out _, out _, out var status, folder: new VLPath(@"Z:\no\such\drive\tiles"));
         var layer = layerNode.Update(out _, out var layerStatus, enabled: true, cache: cache);
 
         Assert.False(cache.IsOn);
@@ -235,7 +235,7 @@ public class TileCacheTests
         // tiles written somewhere nobody could predict, silently.
         var node = new TileCacheNode();
 
-        var cache = node.Update(out var status, out _, out _, folder: new VLPath(@"tiles\"));
+        var cache = node.Update(out _, out _, out var status, folder: new VLPath(@"tiles\"));
 
         Assert.False(cache.IsOn);
         Assert.Contains("relative", status);
@@ -263,7 +263,7 @@ public class TileCacheTests
     {
         // The reason this node exists: the default cannot be the pin's initial value, so it has to
         // be reachable some other way. Unconnected in, default out.
-        var cache = new TileCacheNode().Update(out var status, out _, out _);
+        var cache = new TileCacheNode().Update(out _, out _, out var status);
 
         Assert.Equal(TileCache.DefaultDirectory, cache.Folder);
         Assert.StartsWith(TileCache.DefaultDirectory, status);
@@ -278,7 +278,7 @@ public class TileCacheTests
         Directory.CreateDirectory(dir);
         File.WriteAllBytes(Path.Combine(dir, "tile.png"), new byte[2048]);
 
-        new TileCacheNode().Update(out _, out var tiles, out var sizeMB, folder: new VLPath(dir));
+        new TileCacheNode().Update(out var tiles, out var sizeMB, out _, folder: new VLPath(dir));
 
         Assert.True(tiles > 0);
         Assert.True(sizeMB > 0f);
@@ -293,7 +293,7 @@ public class TileCacheTests
         Directory.CreateDirectory(dir);
         File.WriteAllBytes(Path.Combine(dir, "tile.png"), new byte[4096]);
 
-        var cache = new TileCacheNode().Update(out var status, out var tiles, out _,
+        var cache = new TileCacheNode().Update(out var tiles, out _, out var status,
             enabled: false, folder: new VLPath(dir));
 
         Assert.False(cache.IsOn);         // off is a value, not an absence

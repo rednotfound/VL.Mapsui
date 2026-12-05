@@ -46,6 +46,7 @@
               <Pin Id="DCxuyIVvqQDaQs7SSHxmkW" Name="Bounds" Kind="InputPin" />
               <Pin Id="At27ZwnyL37E7S70VUGPPL" Name="Bound to Document" Kind="InputPin" />
               <Pin Id="LeJhRAaISMDwPOXpW85iDp" Name="Input" Kind="InputPin" />
+              <Pin Id="OnS2dGUSgAW6cSeKorSlBt" Name="Enabled" Kind="InputPin" />
               <Pin Id="B0nEDnXTHgAluSn75ZURmR" Name="Title" Kind="InputPin" DefaultValue="Map">
                 <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                   <Choice Kind="TypeFlag" Name="String" />
@@ -53,7 +54,7 @@
               </Pin>
             </Node>
           </Canvas>
-          <Patch Id="RpyQI6nnzkMBkLhuaJYmK6" Name="Create">
+          <Patch Id="RpyQI6nnzkMBkLhuaJYmK6" Name="Create" ManuallySortedPins="true">
             <Pin Id="PbfViCxfJPXbbyhxodGHHD" Name="Bounds" Kind="InputPin" Bounds="420,80" DefaultValue="1000, 40, 900, 560" Visibility="Optional">
               <p:TypeAnnotation LastCategoryFullName="System.Drawing" LastDependency="System.Drawing.dll">
                 <Choice Kind="TypeFlag" Name="Rectangle" />
@@ -65,7 +66,7 @@
               </p:TypeAnnotation>
             </Pin>
           </Patch>
-          <Patch Id="UdjUtF2QrhFjWJ1EGzbQ8s" Name="Update">
+          <Patch Id="UdjUtF2QrhFjWJ1EGzbQ8s" Name="Update" ManuallySortedPins="true">
             <Pin Id="LJyYxviIYMqcb12bCE7QZ1" Name="Layers" Kind="InputPin" Bounds="100,80">
               <p:TypeAnnotation LastCategoryFullName="Collections" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Sequence" />
@@ -74,6 +75,11 @@
                     <Choice Kind="TypeFlag" Name="ILayer" />
                   </TypeReference>
                 </p:TypeArguments>
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="JHbuQGqNf0SHUt7QLYxGnC" Name="Title" Kind="InputPin" Bounds="460,120" DefaultValue="Map">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="String" />
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="MQwoLEekibLvzWzut8sukG" Name="Initial Center Longitude" Kind="InputPin" Bounds="180,80" DefaultValue="139.7">
@@ -92,6 +98,11 @@
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="Ns1sPymuSoC1Rb62AvyjMU" Name="Interactive" Kind="InputPin" Bounds="380,120" DefaultValue="True">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Boolean" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="QvrNGjKYCohuUx0l0J7yAd" Name="Enabled" Kind="InputPin" Bounds="540,120" DefaultValue="True">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Boolean" />
               </p:TypeAnnotation>
@@ -116,6 +127,8 @@
           <Link Id="HA9fHQ0A2jiZDWWb7LClGY" Ids="NqmZ6Krn614jfV40wMEaHX,OONoYBehUPZuWALFetJ2Ig" IsHidden="true" />
           <Link Id="UQd0nKYBNHwDkT6wVQyN1r" Ids="PbfViCxfJPXbbyhxodGHHD,DCxuyIVvqQDaQs7SSHxmkW" IsHidden="true" />
           <Link Id="CjWmkVwbHBKKS2gfPzDTPp" Ids="C9v0pLzA177o5U6KWNsvJq,At27ZwnyL37E7S70VUGPPL" IsHidden="true" />
+          <Link Id="VlwJpkzMTMWwZQWd0AuL7h" Ids="JHbuQGqNf0SHUt7QLYxGnC,B0nEDnXTHgAluSn75ZURmR" IsHidden="true" />
+          <Link Id="AZ2j6NIU83RQoPGE1dPKAY" Ids="QvrNGjKYCohuUx0l0J7yAd,OnS2dGUSgAW6cSeKorSlBt" IsHidden="true" />
         </Patch>
       </Node>
     </Canvas>

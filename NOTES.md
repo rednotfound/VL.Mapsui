@@ -5,6 +5,114 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — public TMS and WMS services for 2.5 and 2.6, probed; one false proof caught by looking
+
+Chosen with the maintainer for the help patches and the tests (details and URLs: docs/PLAN-NODES.md,
+"The services for 2.5 and 2.6"). Every candidate was asked once or twice, and every answer that
+came back as a picture was **opened and looked at**:
+
+- **IGN Argentina, Argenmap TMS** - zoom 10, x 345, TMS row 407 is Tigre / San Isidro / Olivos with
+  Buenos Aires along the bottom edge: the right place, so `{-y}` is right. Its TileMap document says
+  origin bottom-left, EPSG:3857. No official terms page found yet: check before release.
+- **terrestris OSM-WMS** - a 400 x 300 GetMap over Tokyo is a correct map. Free, attribution required.
+  terrestris's own TMS (`/osm/tms/1.0.0/`) holds one EPSG:4326 hiking layer only: not usable.
+- **NASA GIBS WMS** - capabilities answer (2.6 MB); imagery, the alternative.
+- **The false proof:** NYC's tile service returned the same bytes for a tile asked as XYZ and as TMS,
+  which looked like a perfect test pair. The picture says "Map Tile Service has moved": every tile
+  is that picture. Equal hashes proved only that both requests were refused alike.
+- Dead: mundialis WMS (404), PDOK WMS (404; PDOK's WMTS tiles answer).
+- Public Web Mercator TMS servers are rare now; JOSM's imagery index
+  (`https://josm.openstreetmap.de/maps`, 1615 entries, filter `{-y}` and no key) is where to look.
+
+2.7 (Shapefile) deferred by the maintainer the same day.
+
+## 2026-12-05 — LabelStyle's halo, background and offset (PLAN-NODES 2.4)
+
+Rendered in Mapsui first (`LabelRenderingFacts`, "HHHH" at 20 pt): a red halo pen inks 568 pixels at
+width 2 and 1440 at width 6, none without; a blue `BackColor` fills 948; an absolute `Offset` (30, 40)
+moves the text's centre by (30, 40) - pixels, **y down**. Through the node the default white halo is
+drawn over the box around each letter, leaving 230 of those 948 blue: expected, recorded in the test.
+Defaults keep the old look (white halo at 2, no box). Seen in vvvv: `HowTo Label your data` with a
+yellow box and Offset (0, 30) drew both labels on yellow 30 px below their squares; 0 errors.
+
+## 2026-12-05 — SymbolStyle (Image): a picture as a marker; SVG breaks inside vvvv (PLAN-NODES 2.3)
+
+Measured in Mapsui first (`ImageSymbolFacts`): a PNG registered in `BitmapRegistry` is drawn centred
+and upright on the point; `SymbolScale` 2 doubles it; `SymbolRotation` 180 turns it; a RELATIVE
+`SymbolOffset` (0, 0.5) lifts it by half its height - y is up - so `BottomCenter` puts a pin's tip on
+the place. Decompiled: `BitmapRegistry` is process-wide and each renderer's `SymbolCache` keeps every
+decoded id forever, so the node registers a file once per (full path, write time) through Mapsui's own
+key lookup: two files switched back and forth stay two ids (`Switching_between_two_files...`).
+Bytes that are not a picture drew nothing and raised nothing in Mapsui; the node checks them with
+`SKCodec` and Status says "cannot read". `RectangleAnchor`'s names are TopLeft..BottomCenter..
+BottomRight - a guessed `Bottom` did not compile.
+
+**SVG passed every test and threw inside vvvv**, on every frame, in the renderer:
+`MissingMethodException: ExCSS.StylesheetParser..ctor(Boolean x7)` from `Mapsui.Utilities.SvgHelper`.
+vvvv 7.4 ships `ExCSS.dll` 4.0.5.0 in its own folder; Mapsui 4.1.9 is built against 4.2.3.0, which the
+test host loads. Assembly versions differ, and vvvv's copy wins - no test outside vvvv can show it.
+The node refuses `.svg` with the reason on Status and registers bytes only (a string with `<svg` would
+reach the SVG reader). Seen after the fix: the PNG pin on Kyoto Station, Status `pin.png, 24 x 36 px`;
+an SVG variant showing the refusal; 0 errors in either log. A route for SVG later: rasterize through
+vvvv's own SVG reader.
+
+The first pack left `pin.png` out: the nuspec took `help\**\*.vl` and `Help.xml` only, with no
+warning. The nuspec packs `*.png` from help\ now, and Test-VLPackage fails on any file under help\ that
+no `<file>` glob takes (it named pin.png before the nuspec line went in).
+
+## 2026-12-05 — VectorStyle's Line Dash, Line Cap, Line Join (PLAN-NODES 2.2)
+
+Rendered in Mapsui 4.1.9 before any pin (`PenRenderingFacts`): a user-defined dash array {10, 10}
+leaves gaps (150 of 280 px inked at width 4); square and round caps reach 10 px past the end of a
+20 px line, butt 0; only a miter join inks the outer corner of a right angle. **Two guesses were
+wrong and the tests said so:** the dash array is in LINE WIDTHS, not pixels (8 dash starts in 280 px
+at width 2, 2 at width 8 - MapLibre's convention), and Mapsui's `Pen` defaults to a ROUND join, not
+Miter - shipping Miter would have sharpened every existing outline. An odd dash list repeats (SVG's
+rule); an all-zero or negative one draws solid rather than nothing. Seen in vvvv: `HowTo Draw your
+own shapes` with Line Dash 3, 2 drew the square's outline dashed, 0 errors. That capture also found
+a Float32 spread IOBox written as `<Item>`s loading as one value 32 (docs/VL-PATCH-XML.md).
+
+## 2026-12-05 — StyleByValue's Colors: a ramp through any number of colours (PLAN-NODES 2.1)
+
+Mapsui 4.1.9's `GradientTheme.FillColorBlend` was rendered before a pin was written: red / green /
+blue at 0, 0.5, 1 drew `#ff0000`, `#008000` (Mapsui's Green), `#0000ff` at values 0, 50, 100. Through
+the node, colours are evenly spaced from Min to Max: 25 drew `#7d8200`, half way from red to green.
+Fewer than two colours leave the two styles' fills to blend as before; the line colour and width
+always blend between the styles. A new spread with the same colours every frame builds one theme
+(compared by content). Seen in vvvv: `HowTo Style by a value` with cream / orange / dark red drew
+the four squares cream, light orange, dark orange, dark red; 0 errors in the log.
+
+## 2026-12-05 — the nodes brought to the family's shape (docs/PLAN-NODES.md phase 1)
+
+The maintainer found `Graticule`, a layer, without an `Enabled` pin; the review that followed
+compared all 33 nodes with the `vvvv-node-design` skill and with VL.Globe. What was measured:
+
+- **`NodeShapeTests` reported 39 problems on the old code** and none after: `Enabled` not the last
+  input on 6 nodes, missing on 2 layers; `Opacity` on no layer; `Trigger` not last on 2; `Status`
+  first on `TileCache`; X/Y pairs on 7 pointer nodes; `CenterOn` / `ZoomToLevel` static.
+  **Its first version found none of the layer problems**: the test file aliased Mapsui's `ILayer` as
+  `MapsuiLayer`, and VL.Mapsui has an internal type of that name, which C# resolves before a
+  file-level alias - so the check compared against the wrong type and passed. `The_scan_sees_every_node`
+  (32 C# nodes) would not have caught that; reading the report for the expected findings did.
+- **`Layer.Opacity` is honoured by Mapsui 4.1.9's Skia renderer**: a black square over white, centre
+  pixel red 0 / 128 / 255 at opacity 1 / 0.5 / 0 (`OpacityRenderingFacts`).
+- **A Trigger on the first frame moved nothing, seen in vvvv**: `HowTo Set the view` with both Bangs
+  set to fire at once opened on the Initial view (zoom 5 over 139.7, 35.68; 0 pixels differ from the
+  baseline). `MapsuiLayer.Render` runs `Map.Home` - the Initial pins - the first time the map is drawn
+  with a size, and that overwrote the move; the static `CenterOn` had hidden it by applying every
+  frame. `ViewTrigger` holds an edge until `HomeIsCalledOnce`. After it: the window opened at
+  140.85, 36.25, zoom 9 (3717 pixels differ). `ZoomToLayer(s)` had the same flaw and use it too.
+  `A_trigger_on_the_first_frame_survives_the_maps_first_view` goes red without the `HomeIsCalledOnce`
+  condition.
+- Seen in vvvv with scratch copies (`vvvv-dev\tools\Shoot-Patch.ps1`, which needed `-Log` on this
+  repository's launcher): `MapWindow`'s Title reached the window ("Title Test 1205"); `Graticule`
+  with Enabled off drew none of its lines (2817 pixels lighter); `HowTo Convert screen and world`
+  read `Position` 442, 260.5 for the map's centre in an 884 x 521 view, MouseState's Position
+  wired straight into ScreenToWorld. Not driven in vvvv: a real mouse on Pick, Click, Drag.
+- Help migrated by a script (12 patches, every anchor matched once, 5 `Vector (Split)` removed),
+  then Test-VLPatch, Test-VLPackage and Compile-HelpPatches (22 of 22, every process node in
+  Create) passed; MapWindow's links checked in the decompiled `VL.Mapsui.0.0.6-alpha.vl.dll`.
+
 ## 2026-11-15 — the map answers the mouse by default; the nodes are the override. A default basemap was built and withdrawn
 
 The maintainer's observation, the same day as the SRID work: the package had been built as parts,

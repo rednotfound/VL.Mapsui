@@ -45,7 +45,7 @@ public class XyzTileLayerNode : IDisposable
     TileDiskCache? _attached;
     string _url = string.Empty;
     string _attribution = string.Empty;
-    string _status = "off";
+    string _status = "off - switch Enabled on to fetch";
 
     /// <summary>
     /// One tile source per URL this node has been given, kept for reuse.
@@ -82,8 +82,8 @@ public class XyzTileLayerNode : IDisposable
         : _status;
 
     // Enabled defaults to off because opening a document in vvvv runs it, and whoever opened it has
-    // agreed to nothing yet - the same rule as everywhere else here, and it matters more for a
-    // source you chose than for one this package suggested.
+    // agreed to nothing yet. The comment said so from the start while the default said on (from
+    // 2026-11-15); both agree again since 2026-12-05 - see OpenStreetMapLayerNode.
     //
     // A template without {x}, {y} and {z} is refused rather than used: every tile would resolve to
     // the same URL, so the map would quietly fill with one image repeated, and the server would be
@@ -95,31 +95,35 @@ public class XyzTileLayerNode : IDisposable
     /// Configures the XYZ tile layer.
     /// </summary>
     /// <remarks>
-    /// Fetches as soon as it is on a map that is drawn; Enabled switches it off.
-    /// A template without {x}, {y} and {z} is refused, and Cache Status says why.
+    /// Off until Enabled is switched on; then fetches the tiles a drawn map shows.
+    /// A template without {x}, {y} and {z} is refused, and Status says why.
     /// </remarks>
     /// <param name="layersBuilt">How many times the layer was built. It should stay at 1 until an input changes.</param>
-    /// <param name="cacheStatus">The folder tiles are kept in and how much is there, or why nothing is kept.</param>
+    /// <param name="status">The folder tiles are kept in and how much is there, or why nothing is fetched.</param>
     /// <param name="urlTemplate">The tile URL with {z}, {x} and {y} placeholders.</param>
     /// <param name="attribution">The credit the tile service requires. It is printed bottom right on the map.</param>
-    /// <param name="enabled">Fetches tiles while on. Off gives no layer.</param>
+    /// <param name="opacity">0 is invisible, 1 is opaque.</param>
+    /// <param name="name">The layer's name, as LayerInfo reports it.</param>
     /// <param name="cache">The output of a TileCache node. Unconnected uses the default folder.</param>
+    /// <param name="enabled">Fetches tiles while on. Off gives no layer.</param>
     /// <returns>The layer, for a Map's Layers, or nothing while Enabled is off or the template is unusable.</returns>
     public ILayer? Update(
         out int layersBuilt,
-        out string cacheStatus,
+        out string status,
         // Without this the pin reads "Url Template": VL builds a pin name by splitting the
         // parameter at its capitals, and the C# name cannot carry an acronym through that.
         [Pin(Name = "URL Template")] string urlTemplate = "",
         string attribution = "",
-        bool enabled = true,
-        TileDiskCache? cache = null)
+        float opacity = 1f,
+        string name = "XYZ",
+        TileDiskCache? cache = null,
+        bool enabled = false)
     {
         if (!enabled)
         {
             Release();
             layersBuilt = LayersBuilt;
-            cacheStatus = CacheStatus;
+            status = CacheStatus;
             return null;
         }
 
@@ -132,7 +136,7 @@ public class XyzTileLayerNode : IDisposable
             Release();
             _status = problem!;
             layersBuilt = LayersBuilt;
-            cacheStatus = CacheStatus;
+            status = CacheStatus;
             return null;
         }
 
@@ -150,8 +154,11 @@ public class XyzTileLayerNode : IDisposable
             LayersBuilt++;
         }
 
+        _layer.Opacity = Math.Clamp(opacity, 0f, 1f);
+        if (_layer.Name != name) _layer.Name = name;
+
         layersBuilt = LayersBuilt;
-        cacheStatus = CacheStatus;
+        status = CacheStatus;
         return _layer;
     }
 
@@ -236,7 +243,7 @@ public class XyzTileLayerNode : IDisposable
         _attached = null;
         _url = string.Empty;
         _attribution = string.Empty;
-        _status = "off";
+        _status = "off - switch Enabled on to fetch";
     }
 
     /// <summary>Releases the layer and aborts any tile fetch still in flight.</summary>

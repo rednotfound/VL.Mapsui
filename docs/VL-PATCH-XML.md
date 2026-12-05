@@ -212,9 +212,15 @@ literal. A compile proving a pin exists proves nothing about whether anyone can 
   `<p:ValueBoxSettings><p:buttonmode p:Assembly="VL.UI.Forms"
   p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode></p:ValueBoxSettings>`
   (`Bang` for one frame). `tools\HelpPatchGen.ps1`'s `Button` writes it.
+- **A Spread IOBox** is a Pad typed `Spread` with a `<p:TypeArguments>` element type, and its
+  value is written two ways, as vvvv's own help does: a spread of NUMBERS is `Value="3, 2"` on the
+  Pad; a spread of colours is `<p:Value><Item>1, 0, 0, 1</Item>...</p:Value>`, since one item holds
+  commas. Measured 2026-12-05: `<Item>3</Item><Item>2</Item>` on a Float32 spread loaded as ONE
+  value, 32 - no error anywhere; the map's dashes were simply ten times too long.
 - **The mouse idiom** vvvv's own help uses: a `Console [Graphics.Skia]` grouped into the `Renderer`
-  with the map layer, its `Mouse` pin feeding `MouseState [IO.Mouse]`, `Position` through
-  `Vector (Split)`. `MapWindow -WithConsole` + `MouseXY` in the scaffold write it.
+  with the map layer, its `Mouse` pin feeding `MouseState [IO.Mouse]`, whose `Position` goes
+  straight into the pointer nodes' `Position` (one Vector2 since 2026-12-05; a `Vector (Split)`
+  sat between them before). `MapWindow -WithConsole` + `MouseXY` in the scaffold write it.
 
 Both naming rules were established by `vvvvc` rejecting the wrong one, not by reading anything.
 

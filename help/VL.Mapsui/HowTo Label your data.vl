@@ -151,12 +151,32 @@
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
+          <Pad Id="GysXNxcBTgQswvOOHp1Nlv" Comment="Halo Color" Bounds="340,480,80,15" ShowValueBox="true" isIOBox="true" Value="1, 1, 1, 0.9">
+            <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="CoreLibBasics.vl">
+              <Choice Kind="TypeFlag" Name="RGBA" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="NoXiKzUnPBIlyKygdDLNFZ" Comment="Halo Width" Bounds="505,480,35,15" ShowValueBox="true" isIOBox="true" Value="2">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Float32" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="NKGSZNZMctweQ5e1e2jnPa" Comment="Background Color" Bounds="340,440,80,15" ShowValueBox="true" isIOBox="true" Value="0, 0, 0, 0">
+            <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="CoreLibBasics.vl">
+              <Choice Kind="TypeFlag" Name="RGBA" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="I9SBDQVtse0lsvBIZSpWCN" Comment="Offset" Bounds="625,465,33,30" ShowValueBox="true" isIOBox="true" Value="0, 0">
+            <p:TypeAnnotation LastCategoryFullName="2D" LastDependency="CoreLibBasics.vl">
+              <Choice Kind="TypeFlag" Name="Vector2" />
+            </p:TypeAnnotation>
+          </Pad>
           <Pad Id="QNMEVQYR7RRDo0JFJIlYxE" Comment="Size" Bounds="246,480,40,15" ShowValueBox="true" isIOBox="true" Value="16">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="139,510,110,19" Id="DkP62fTgXMjBamLRYRmr4U">
+          <Node Bounds="139,510,240,19" Id="DkP62fTgXMjBamLRYRmr4U">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="LabelStyle" />
@@ -166,6 +186,10 @@
             <Pin Id="CyLJziG9qpTJHt4Y26NmpM" Name="Attribute" Kind="InputPin" />
             <Pin Id="JEHhuYWDM5WIKM0vLX7sJs" Name="Color" Kind="InputPin" />
             <Pin Id="KsibbYhsmEHg5SCza9OVdH" Name="Size" Kind="InputPin" />
+            <Pin Id="B0ItvR70K4jTAKapJw1uSC" Name="Halo Color" Kind="InputPin" />
+            <Pin Id="O8ez73idzGDXeoxwJ8n5cK" Name="Halo Width" Kind="InputPin" />
+            <Pin Id="ACqzYgWZajG4WWwur6OpJP" Name="Background Color" Kind="InputPin" />
+            <Pin Id="GTXun3ZznMDKlvBHEEFiPe" Name="Offset" Kind="InputPin" />
             <Pin Id="K5oqksz4KNQzAKb8yPwMep" Name="Result" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,550,110,19" Id="DDgPeWpsyTb5K0VlFCYtis">
@@ -272,7 +296,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TKKOg3NMtWDhpxqcVmxhAY" Bounds="940,510,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Attribute names the column to write; Color and Size are the text. The halo is on by default, and a label over a point lifts itself clear of the marker.">
+          <Pad Id="TKKOg3NMtWDhpxqcVmxhAY" Bounds="940,510,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Attribute names the column; Color and Size are the text. Halo Width 0 drops the halo, a Background Color with alpha draws a box, Offset moves it in pixels, y down.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -306,6 +330,10 @@
           <Fragment Id="UvZ0zxOyZxEkKE9g7rBZZF" Patch="EmStJ3P96vEsy8xMwQLTu9" Enabled="true" />
           <Fragment Id="FD5UJoNwyekqhgm0JikjAG" Patch="PS0gvcmM9rHPR3NwDUogDr" Enabled="true" />
         </ProcessDefinition>
+        <Link Id="NCNwiBoWmouiTwnwzKNeFZ" Ids="GysXNxcBTgQswvOOHp1Nlv,B0ItvR70K4jTAKapJw1uSC" />
+        <Link Id="MDj7AmToNXbKD2qhUJzbdt" Ids="NoXiKzUnPBIlyKygdDLNFZ,O8ez73idzGDXeoxwJ8n5cK" />
+        <Link Id="GrxjGy4L0ComYPBkFTGHff" Ids="NKGSZNZMctweQ5e1e2jnPa,ACqzYgWZajG4WWwur6OpJP" />
+        <Link Id="Nx2GcknvH8B5JtVYn9OZmG" Ids="I9SBDQVtse0lsvBIZSpWCN,GTXun3ZznMDKlvBHEEFiPe" />
         <Link Id="MslP93d9Ju2BB9SklPU1nH" Ids="FXhFii2LTQ9kQzbjntPil5,JFTvOcsFPFYVkzWKjTw3dE" />
         <Link Id="AB6VhvlbxcgDBCA0vAWHzo" Ids="RCEvb7eBBrHTAqCG74TgTJ,LgsFNTU3gg3mUooACPKKj3" />
         <Link Id="QsVajxNzbiLFEu8AcRRvhb" Ids="HA1CyQ8ctxxwaH6KOGTQTk,QKQ5ipECphp1ZuaJ0Z54JZ" />

@@ -94,12 +94,32 @@
               <Choice Kind="TypeFlag" Name="RGBA" />
             </p:TypeAnnotation>
           </Pad>
+          <Pad Id="GOJ2mTs3LKwObE1h9v0sP5" Comment="Line Dash" Bounds="470,415,35,30" ShowValueBox="true" isIOBox="true" Value="3, 2">
+            <p:TypeAnnotation LastCategoryFullName="Collections" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Spread" />
+              <p:TypeArguments>
+                <TypeReference LastCategoryFullName="Primitive" LastDependency="CoreLibBasics.vl">
+                  <Choice Kind="TypeFlag" Name="Float32" />
+                </TypeReference>
+              </p:TypeArguments>
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="QufPnTAm6wOWa2SfWRBLQ0" Comment="Line Cap" Bounds="200,400,59,15" ShowValueBox="true" isIOBox="true" Value="Butt">
+            <p:TypeAnnotation LastCategoryFullName="Graphics.Skia.Unwrapped.Enums" LastDependency="VL.Skia.vl">
+              <Choice Kind="TypeFlag" Name="SKStrokeCap" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="SuuwtislR3T01OVfpN8NlH" Comment="Line Join" Bounds="330,400,59,15" ShowValueBox="true" isIOBox="true" Value="Round">
+            <p:TypeAnnotation LastCategoryFullName="Graphics.Skia.Unwrapped.Enums" LastDependency="VL.Skia.vl">
+              <Choice Kind="TypeFlag" Name="SKStrokeJoin" />
+            </p:TypeAnnotation>
+          </Pad>
           <Pad Id="RgxruYtuWYuLZMmYisvSYE" Comment="Line Width" Bounds="291,430,40,15" ShowValueBox="true" isIOBox="true" Value="3">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="94,460,110,19" Id="UMuDUfS0qZ17arnhuwLbaX">
+          <Node Bounds="94,460,190,19" Id="UMuDUfS0qZ17arnhuwLbaX">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="VectorStyle" />
@@ -108,6 +128,9 @@
             <Pin Id="A85a5kK7QtCsQxOCtgZQer" Name="Fill Color" Kind="InputPin" />
             <Pin Id="LD2vQmZdIISxTO8kJ9VrdV" Name="Line Color" Kind="InputPin" />
             <Pin Id="NqvanmiMJaciolSuemgvEB" Name="Line Width" Kind="InputPin" />
+            <Pin Id="G9rwMxWlvgq9p90S8Tjd4f" Name="Line Dash" Kind="InputPin" />
+            <Pin Id="E0ckqn1OerwyzXj1IvNBHu" Name="Line Cap" Kind="InputPin" />
+            <Pin Id="BHs9CnMFtPTVC8QQSnMplj" Name="Line Join" Kind="InputPin" />
             <Pin Id="PWm86r791FiBtpvStxFtDz" Name="Result" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,630,110,19" Id="OMJFtXLy4scYJcUSKKFuPd">
@@ -215,7 +238,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="GZVuQoDbH20P2RzqsmvpXU" Bounds="568,458,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; VectorStyle draws lines and polygons: fill, outline, width. A point wants SymbolStyle - see HowTo Style mixed geometry.">
+          <Pad Id="GZVuQoDbH20P2RzqsmvpXU" Bounds="568,458,320,110" ShowValueBox="true" isIOBox="true" Value="&lt; VectorStyle draws lines and polygons: fill, outline, width. A point wants SymbolStyle - see HowTo Style mixed geometry. Line Dash is in line widths: 3, 2 draws dashes three widths long with gaps of two. Line Cap shapes the ends of open lines, Line Join the corners.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -263,6 +286,9 @@
           <Fragment Id="MUrdkBoV24BFZUgVHHmGlC" Patch="SSvGQrlnIsvLAMejlKibdg" Enabled="true" />
           <Fragment Id="QnL6AY0tmMcn8wbbtjfxqp" Patch="LZXLqSIIVcpoGif9iu68p4" Enabled="true" />
         </ProcessDefinition>
+        <Link Id="NqlhSMzn48aOIZVRutrhc8" Ids="GOJ2mTs3LKwObE1h9v0sP5,G9rwMxWlvgq9p90S8Tjd4f" />
+        <Link Id="CK3zs5TUQn95cMd2zogqwk" Ids="QufPnTAm6wOWa2SfWRBLQ0,E0ckqn1OerwyzXj1IvNBHu" />
+        <Link Id="ORKQE0MVEBeKNzocdWEPrr" Ids="SuuwtislR3T01OVfpN8NlH,BHs9CnMFtPTVC8QQSnMplj" />
         <Link Id="GXZLQbY0M9nTnzm81ewOO4" Ids="NmkzT8N1D4nCUAdNYb5VFs,SzQ5Z0b8UYgu74zSSGiSzj" />
         <Link Id="NWM4TUeLBjygqJyEa6wXen" Ids="H55vYaGPe5qK585nbx0IVN,P5TtNwAyZWM0GQsc84aiUB" />
         <Link Id="RMLBywIouiL4l1b7GfSzel" Ids="Dkj4h29owhqR0c0wlyckE5,DTI1juPjymsaec4ElH4dbI" />

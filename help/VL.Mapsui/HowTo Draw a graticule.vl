@@ -154,13 +154,22 @@
           <Node Bounds="56,710,110,19" Id="DN9rcmH13ELlygDGV1exYg">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="ZoomToLevel" />
+              <Choice Kind="ProcessAppFlag" Name="ZoomToLevel" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="JIa2AMKx0vFj1vv82TPSgW" Name="Map" Kind="InputPin" />
             <Pin Id="AXsPrzDeTtYMmS8p3Vxarh" Name="Zoom Level" Kind="InputPin" />
+            <Pin Id="E9fot0UIMNwUiz5j1KlnqX" Name="Trigger" Kind="InputPin" />
             <Pin Id="EHyfvRGWe8krg4ABqP53SG" Name="Output" Kind="OutputPin" />
           </Node>
+          <Pad Id="VVHhuo1qXAVz26oZRsiWFx" Comment="Trigger" Bounds="285,680,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
+            </p:ValueBoxSettings>
+          </Pad>
           <Pad Id="LJyYA4aL0f8cOoLDu6iBKL" Bounds="401,171,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Degrees Spacing 0 = automatic: a 1/2/5 value giving about six lines across, following the zoom. 10 is the school atlas, 1 is a mesh, negative is no grid.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
@@ -217,6 +226,7 @@
         <Link Id="UEzq0yilsALMWcvhDDYaPl" Ids="DOUnKke4X3eaM0aVGzciIQ,VuMDD39DWTP4UR200YfViR" />
         <Link Id="LF2W01Rkc9p8Cqfm1TyIfL" Ids="EhgwpMUmoFHex32Stf0uNN,A8LULFZEZcheH6rnBWws7e" />
         <Link Id="Jgf1EdjQpLDOhgfRxnXrRj" Ids="TfnwK7zIIeijshcwdXQKX4,JIa2AMKx0vFj1vv82TPSgW" />
+        <Link Id="TzT21bPyUWRbeslpGQCuwH" Ids="VVHhuo1qXAVz26oZRsiWFx,E9fot0UIMNwUiz5j1KlnqX" />
         <Link Id="N7iAq4Xm1Q55qrbBwzPQXV" Ids="MY2VCfnTNGI5AgqIu6IW7p,AXsPrzDeTtYMmS8p3Vxarh" />
         <Link Id="CuOtIbxXDjqueJuJrknQPd" Ids="EHyfvRGWe8krg4ABqP53SG,SgmcuHyMsX7xWDwMq1elhM" />
         <Link Id="Rn9Y4U7J2OpLEIOK7ngUS8" Ids="GEvnhM4gelhOhvFqFhshHP,FnkB6po8NBWHYqoj1p69CO" />

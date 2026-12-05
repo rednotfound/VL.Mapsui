@@ -117,6 +117,10 @@
     -->
     <file src="help\VL.Mapsui\Help.xml" target="help\" />
 
+    <!-- Pictures a help patch opens by a relative Path (pin.png, HowTo Mark places with a picture).
+         Test-VLPackage fails on any file under help\ that no line here packs. -->
+    <file src="help\VL.Mapsui\**\*.png" target="help\" />
+
     <!--
       README.md is also the nuget.org page (<readme> above). NOTES.md is deliberately NOT shipped:
       it is a 2000-line working log of this repository, full of machine paths, and a user reading
