@@ -33,7 +33,7 @@ services for 2.5 and 2.6" names the probed public service (terrestris WMS), whic
 also goes into the help patch, toggle wired and off. Then 2.8 onwards. **2.7 Shapefile
 is deferred** (the maintainer). Each item has gone: Mapsui fact test (render it) -> node with
 frame-loop tests -> help patch -> compile -> one look in vvvv -> NOTES entry -> commit. Still open,
-not forgotten: the Overview patch does not list `SymbolStyle (Image)` or `TMS`; a label's clearance above an
+not forgotten: a label's clearance above an
 image marker uses the 32 px default; VL.Overworld's patches are not migrated to the new pins. The
 maintainer reviews the whole of phase 2 at the end.
 
@@ -49,7 +49,7 @@ a `Trigger`, held until the map's first view (`ViewTrigger.cs`); `MapWindow` has
 retyped pins, static to process): the help was migrated by script, VL.Overworld's patches are not
 yet. 303 tests; 335 with phase 2's first items (`StyleByValue`'s `Colors`, `VectorStyle`'s `Line Dash`/`Cap`/`Join`, the new
 `SymbolStyle (Image)` and its patch `HowTo Mark places with a picture`, `LabelStyle`'s halo/background/offset - 34 nodes,
-23 help patches); 345 with `TMS` (35 nodes, 24 help patches; XYZ and TMS share `UrlTileLayer.cs`).
+23 help patches); 347 with `TMS` (35 nodes, 24 help patches; XYZ and TMS share `UrlTileLayer.cs`).
 
 **2026-11-18: `0.0.5-alpha` is on nuget.org; working version `0.0.6-alpha`** (nuspec + UserAgent).
 No node changed: this package offers OpenStreetMap tiles to VL.NetTopologySuite's GeometryEditor

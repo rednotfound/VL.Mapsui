@@ -5,6 +5,14 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — ViewportInfo and LayerInfo threw on an unconnected Map, every frame
+
+Seen while adding `TMS` and `SymbolStyle (Image)` to the Overview patch, which lists every node
+unwired: vvvv's log had a NullReferenceException from `ViewportInfo` per frame. An exception stops
+the frame at that node, so `LayerInfo` after it never ran; the test shows it throws the same. Both now
+answer zeros / empty for a null map. `UnwiredStaticNodesTests` calls every static node (8) with
+nothing connected; with the fix reverted it names both. After the fix: 0 ERROR or CRIT in the log.
+
 ## 2026-12-05 — TMS (PLAN-NODES 2.5): BruTile has no {-y}, but has a TMS axis; a cache key that was no URL
 
 - **BruTile 5.0.6 does not read `{-y}`.** Its `BasicRequest` replaces `{x}` `{y}` `{z}` `{s}` `{k}`
