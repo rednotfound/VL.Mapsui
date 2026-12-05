@@ -9,7 +9,7 @@
   <NugetDependency Id="DFZbuOs18UewjPmtzRlxNE" Location="Mapsui.Rendering.Skia" Version="4.1.9" />
   <Patch Id="LVkoJXByLMF5JQz9FpO910">
     <Canvas Id="AhuURXyh7Pvvv7k8RuOlFF" DefaultCategory="Mapsui" CanvasType="FullCategory">
-      <Node Name="MapWindow" Bounds="100,220" Id="GrVqnAqigq0jIsS9YywPnH" Summary="A window that shows a map. The mouse moves it." Remarks="Connect layers and it is a map: left drag pans, the wheel zooms.&#xD;&#xA;The Map output goes to the Navigate nodes and to Pick.&#xD;&#xA;To draw anything else in the same window, use Map and ToSkiaLayer with a Renderer instead." Tags="renderer,window,map">
+      <Node Name="MapWindow" Bounds="100,220" Id="GrVqnAqigq0jIsS9YywPnH" Summary="A window that shows a map. The mouse moves it." Remarks="Connect layers and it is a map: left drag pans, the wheel zooms.&#xD;&#xA;The Map output goes to the Navigate nodes and to Pick; the optional pins limit zoom and area as on Map.&#xD;&#xA;To draw anything else in the same window, use Map and ToSkiaLayer with a Renderer instead." Tags="renderer,window,map">
         <p:NodeReference>
           <Choice Kind="ContainerDefinition" Name="Process" />
           <FullNameCategoryReference ID="Primitive" />
@@ -25,7 +25,11 @@
               <Pin Id="IQiRfFrZkiFoTXDHWDn8j8" Name="Initial Center Longitude" Kind="InputPin" />
               <Pin Id="PRznP5HgZy7BEYOd0ORLIM" Name="Initial Center Latitude" Kind="InputPin" />
               <Pin Id="DwBDhCd1z1Pz2XyJooRUDu" Name="Initial Zoom Level" Kind="InputPin" />
+              <Pin Id="RHLBAqI18hc6um02PDd0pa" Name="Min Zoom Level" Kind="InputPin" />
+              <Pin Id="J6tSZ5mLZsWaT8x7TqIRJg" Name="Max Zoom Level" Kind="InputPin" />
+              <Pin Id="MrhiJzK1Ua52z8BlEwFjls" Name="Max Bounds" Kind="InputPin" />
               <Pin Id="NqmZ6Krn614jfV40wMEaHX" Name="Result" Kind="OutputPin" />
+              <Pin Id="R05ROiRhjQzx8GMAGEYZDG" Name="Status" Kind="OutputPin" />
             </Node>
             <Node Bounds="100,220,130,19" Id="RhfrqMVqncda9SanGJ9kPO">
               <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.dll">
@@ -97,6 +101,21 @@
                 <Choice Kind="TypeFlag" Name="Integer32" />
               </p:TypeAnnotation>
             </Pin>
+            <Pin Id="QFWrzJa0upsA9IHm0J8eBl" Name="Min Zoom Level" Kind="InputPin" Bounds="140,120" DefaultValue="0" Visibility="Optional">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Integer32" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="GfSmBguppZ1e3bwolojv34" Name="Max Zoom Level" Kind="InputPin" Bounds="220,120" DefaultValue="0" Visibility="Optional">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Integer32" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="M3fYgmMKPQasQJA6XVKREV" Name="Max Bounds" Kind="InputPin" Bounds="300,120" Visibility="Optional">
+              <p:TypeAnnotation LastCategoryFullName="NetTopologySuite.Geometries" LastDependency="NetTopologySuite.dll">
+                <Choice Kind="TypeFlag" Name="Geometry" />
+              </p:TypeAnnotation>
+            </Pin>
             <Pin Id="Ns1sPymuSoC1Rb62AvyjMU" Name="Interactive" Kind="InputPin" Bounds="380,120" DefaultValue="True">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Boolean" />
@@ -110,6 +129,11 @@
             <Pin Id="OONoYBehUPZuWALFetJ2Ig" Name="Map" Kind="OutputPin" Bounds="300,340">
               <p:TypeAnnotation LastCategoryFullName="Mapsui" LastDependency="Mapsui.dll">
                 <Choice Kind="TypeFlag" Name="Map" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="SAyZ93wQ7fdn0f2kdVkoP7" Name="Status" Kind="OutputPin" Bounds="420,340">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="String" />
               </p:TypeAnnotation>
             </Pin>
           </Patch>
@@ -129,6 +153,10 @@
           <Link Id="CjWmkVwbHBKKS2gfPzDTPp" Ids="C9v0pLzA177o5U6KWNsvJq,At27ZwnyL37E7S70VUGPPL" IsHidden="true" />
           <Link Id="VlwJpkzMTMWwZQWd0AuL7h" Ids="JHbuQGqNf0SHUt7QLYxGnC,B0nEDnXTHgAluSn75ZURmR" IsHidden="true" />
           <Link Id="AZ2j6NIU83RQoPGE1dPKAY" Ids="QvrNGjKYCohuUx0l0J7yAd,OnS2dGUSgAW6cSeKorSlBt" IsHidden="true" />
+          <Link Id="J5XP2Zhag5ZMxfpBvA3Bz3" Ids="QFWrzJa0upsA9IHm0J8eBl,RHLBAqI18hc6um02PDd0pa" IsHidden="true" />
+          <Link Id="BtLtUYkFI95U0SwYQ3kMuC" Ids="GfSmBguppZ1e3bwolojv34,J6tSZ5mLZsWaT8x7TqIRJg" IsHidden="true" />
+          <Link Id="HBqYl5GP6HqJ75CYV0VFgU" Ids="M3fYgmMKPQasQJA6XVKREV,MrhiJzK1Ua52z8BlEwFjls" IsHidden="true" />
+          <Link Id="KWA3oYD6GtQUSuQxMTRJt7" Ids="R05ROiRhjQzx8GMAGEYZDG,SAyZ93wQ7fdn0f2kdVkoP7" IsHidden="true" />
         </Patch>
       </Node>
     </Canvas>

@@ -25,9 +25,11 @@ them do not belong here.
   Bounds` rebuilt upstream every frame (`FromWKT` is static) is compared by its box for the same reason.
 - **Negative test**: dropping the re-clamp and using the centre-only limiter turns 4 of the 18 limit
   tests red. 404 tests.
-- **`MapWindow` is unchanged**: its patched definition was decompiled after `Map` gained an output and
-  three inputs - `Layers` and the Initial pins still wired, the limits at their defaults. It has no
-  limit pins; the help uses `Map` -> `ToSkiaLayer` -> `Renderer`.
+- **`MapWindow` got them too** (the maintainer: "mapwindow 也加"): the same three optional pins, after
+  Initial Zoom Level, and a `Status` output, linked by hand in `VL.Mapsui.vl`. vvvvc cannot see inside a
+  patched definition, so `VL.Mapsui.vl.dll` was decompiled: `MapWindow_P.Update` passes all three to the
+  inner `Map` and returns its status. The help moved to `MapWindow`, as every patch whose map is only the
+  stage; seen in vvvv again - from Osaka it opened at the box's south-west corner (Odawara, Yokohama).
 - **The help, `HowTo Keep the map inside an area`, seen in vvvv** (three scratch copies through
   Shoot-Patch, 0 errors in each log): started over Osaka at zoom 5 with tiles on, the map opened inside
   the box over Tokyo, zoomed in until the box filled the window; Min 17 over Max 16 printed the refusal.
