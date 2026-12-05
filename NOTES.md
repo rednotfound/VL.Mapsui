@@ -5,6 +5,42 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — WMS (PLAN-NODES 2.6): a GetMap per tile; terrestris refuses one without STYLES
+
+- BruTile 5.0.6's `WmscRequest` writes a tile's extent as BBOX over the schema the XYZ layer uses;
+  `WmsTileFacts` asserts zoom 1's north-west tile is the north-west quarter in EPSG:3857 metres.
+- **The first real request failed**: terrestris answered `missing parameters ['styles']`. WMS 1.1.1
+  makes STYLES mandatory (it may be empty), and `WmscRequest` leaves it out when no style is named.
+  The node passes one empty style then; with `&STYLES=` the same request for z12 x3638 y1612 came
+  back `image/png`, 101,622 bytes, Taito and Sumida with Tokyo station at the bottom edge - looked
+  at. `WmsLayerTests` holds it: without the empty style the STYLES test fails.
+- **Seen in vvvv** (scratch copy of `HowTo Use a WMS service`, Enabled on): Tokyo with the graticule's
+  139.8, 35.7 at Taito, terrestris's credit bottom right, Layers Built 1, 0 errors; 19 tiles in
+  `ows.terrestris.de-cea93c56`. The Overview lists WMS; its wide node pushed its note right, as
+  `SymbolStyle (Image)` and `LabelStyle` do.
+
+## 2026-12-05 — ViewportInfo and LayerInfo threw on an unconnected Map, every frame
+
+Seen while adding `TMS` and `SymbolStyle (Image)` to the Overview patch, which lists every node
+unwired: vvvv's log had a NullReferenceException from `ViewportInfo` per frame. An exception stops
+the frame at that node, so `LayerInfo` after it never ran; the test shows it throws the same. Both now
+answer zeros / empty for a null map. `UnwiredStaticNodesTests` calls every static node (8) with
+nothing connected; with the fix reverted it names both. After the fix: 0 ERROR or CRIT in the log.
+
+## 2026-12-05 — TMS (PLAN-NODES 2.5): BruTile has no {-y}, but has a TMS axis; a cache key that was no URL
+
+- **BruTile 5.0.6 does not read `{-y}`.** Its `BasicRequest` replaces `{x}` `{y}` `{z}` `{s}` `{k}`
+  `{quadkey}` and nothing else (read with ilspycmd). `GlobalSphericalMercator(YAxis.TMS)` makes the
+  schema count rows from the bottom, and then `{y}` receives that row: `TmsAxisFacts` asserts the
+  tile looked at during the probe, z10 x345, row 616 from the top = 407 from the bottom.
+- **Seen in vvvv** (a scratch copy of `HowTo Use a TMS service` with Enabled on, `Shoot-Patch`):
+  IGN Argentina's map with Buenos Aires, Tigre and Olivos at the graticule's -58.5, -34.5, the
+  institute's credit bottom right, Layers Built 1, no error in the log; 29 tiles written.
+- **The first cache key was `"tms " + url`**, which is no URL, so `TileCache.Slug` found no host
+  and the folder was `source-53cf9a9a` - correct and unreadable. Now `url + "#tms"`: the folder
+  is `wms.ign.gob.ar-2105a090`, seen in the second run. `TmsLayerTests` holds both halves (apart
+  from XYZ's folder, named after the host); removing the axis from the key fails it.
+
 ## 2026-12-05 — public TMS and WMS services for 2.5 and 2.6, probed; one false proof caught by looking
 
 Chosen with the maintainer for the help patches and the tests (details and URLs: docs/PLAN-NODES.md,

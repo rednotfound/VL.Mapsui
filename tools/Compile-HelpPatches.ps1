@@ -145,6 +145,8 @@ $OurNodes = @{
     # Mapsui.Layers
     'OpenStreetMap'   = 'new\s+[\w\.]*OpenStreetMapLayerNode\('
     'XYZ'             = 'new\s+[\w\.]*XyzTileLayerNode\('
+    'TMS'             = 'new\s+[\w\.]*TmsTileLayerNode\('
+    'WMS'             = 'new\s+[\w\.]*WmsLayerNode\('
     'FeatureLayer'    = 'new\s+[\w\.]*FeatureLayerNode\('
     'Geometry'        = 'new\s+[\w\.]*GeometryLayerNode\('
     'TileCache'       = 'new\s+[\w\.]*TileCacheNode\('
@@ -185,7 +187,7 @@ $OurProcessNodes = @{}
 foreach ($entry in $OurNodes.GetEnumerator()) {
     if ($entry.Value -match '^new\\s\+\[\\w\\\.\]\*(\w+)\\\($') { $OurProcessNodes[$entry.Key] = $Matches[1] }
 }
-if ($OurProcessNodes.Count -ne 25) { throw "expected 25 process nodes in the node table, found $($OurProcessNodes.Count) - the table's shape changed" }
+if ($OurProcessNodes.Count -ne 27) { throw "expected 27 process nodes in the node table, found $($OurProcessNodes.Count) - the table's shape changed" }
 
 # Every node the patch takes from THIS package, by name. Anchored on LastDependency so that a
 # "Split" from VL.NetTopologySuite or a "Drag" from elsewhere is not counted against us.

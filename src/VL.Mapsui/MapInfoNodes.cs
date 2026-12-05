@@ -43,6 +43,16 @@ public static class MapInfoNodes
         out float width,
         out float height)
     {
+        // An unconnected Map pin is null. Answer zeros rather than throw every frame: the Overview
+        // patch lists this node unwired, and it logged a NullReferenceException per frame
+        // (seen 2026-12-05).
+        if (map is null)
+        {
+            centerLongitude = centerLatitude = resolution = 0;
+            width = height = 0;
+            return;
+        }
+
         var v = map.Navigator.Viewport;
         var (lon, lat) = SphericalMercator.ToLonLat(v.CenterX, v.CenterY);
 
@@ -62,6 +72,14 @@ public static class MapInfoNodes
     /// <param name="names">The layer names, comma separated.</param>
     public static void LayerInfo(Map map, out int layerCount, out bool busy, out string names)
     {
+        if (map is null)
+        {
+            layerCount = 0;
+            busy = false;
+            names = string.Empty;
+            return;
+        }
+
         layerCount = map.Layers.Count;
         busy       = map.Layers.Any(l => l.Busy);
         names      = string.Join(", ", map.Layers.Select(l => l.Name));
