@@ -81,6 +81,9 @@ public class GeometryLayerNode : IDisposable
     /// <param name="fillColor">Fill for polygons and points.</param>
     /// <param name="lineColor">Colour of lines and outlines.</param>
     /// <param name="lineWidth">Line width in pixels.</param>
+    /// <param name="opacity">0 is invisible, 1 is opaque.</param>
+    /// <param name="name">The layer's name, as Pick and LayerInfo report it.</param>
+    /// <param name="enabled">Hides the layer while off, without rebuilding it.</param>
     /// <returns>The layer, for a Map's Layers, or nothing while there is no geometry.</returns>
     public ILayer? Update(
         out int layersBuilt,
@@ -88,7 +91,10 @@ public class GeometryLayerNode : IDisposable
         IEnumerable<Geometry>? geometries = null,
         Color4? fillColor = null,
         Color4? lineColor = null,
-        float lineWidth = 2f)
+        float lineWidth = 2f,
+        float opacity = 1f,
+        string name = "Geometry",
+        bool enabled = true)
     {
         // Empty geometries are skipped as nulls are. Since VL.NetTopologySuite 0.0.8 a node whose input
         // is missing gives an empty geometry rather than null, and Mapsui 4.1.9 turns an empty
@@ -116,7 +122,7 @@ public class GeometryLayerNode : IDisposable
         // this node builds its own style. A geometry in a CRS the map cannot take is a thing it can
         // now say, and an empty map with no reason is the failure this family keeps paying for.
         return _layer.Update(out layersBuilt, out status, _features,
-            _style.Update(fillColor, lineColor, lineWidth), name: "Geometry");
+            _style.Update(fillColor, lineColor, lineWidth), opacity, name, enabled);
     }
 
     /// <summary>

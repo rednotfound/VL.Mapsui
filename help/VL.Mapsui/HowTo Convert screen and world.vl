@@ -175,16 +175,6 @@
             <Pin Id="O2hwz5ov5TePYGDVmU3DVj" Name="Client Area" Kind="OutputPin" />
             <Pin Id="PNEyouXycC5NA2DvBJ5ZEH" Name="Sender" Kind="OutputPin" />
           </Node>
-          <Node Bounds="382,470,46,19" Id="TWbPjHkEKzWvsz0dmtsSDc">
-            <p:NodeReference LastCategoryFullName="2D.Vector2" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="Vector (Split)" />
-              <CategoryReference Kind="Vector2Type" Name="Vector2" NeedsToBeDirectParent="true" />
-            </p:NodeReference>
-            <Pin Id="TXL69GIh91ps8Aw8bpJFoL" Name="Input" Kind="StateInputPin" />
-            <Pin Id="CcWSfSYYnFPX9slSKYKKcv" Name="X" Kind="OutputPin" />
-            <Pin Id="Pavd9gSEiuOlepEIP4PdlP" Name="Y" Kind="OutputPin" />
-          </Node>
           <Node Bounds="330,530,110,19" Id="SupIpvItoHYWmEpMIqudAG">
             <p:NodeReference LastCategoryFullName="Mapsui.Project" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -192,8 +182,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
             <Pin Id="GZCMzjKxm9vLWSxPLGOvT3" Name="Map" Kind="InputPin" />
-            <Pin Id="NZV6WWvUHfVXHFdDrQUcJS" Name="X" Kind="InputPin" />
-            <Pin Id="AihRG72E3Zf8qlVnarwoaK" Name="Y" Kind="InputPin" />
+            <Pin Id="NZV6WWvUHfVXHFdDrQUcJS" Name="Position" Kind="InputPin" />
             <Pin Id="G5xA1rWhmqa7zdKBjjjdie" Name="Longitude" Kind="OutputPin" />
             <Pin Id="PzCppta5C5ZMzPIJgSfgsv" Name="Latitude" Kind="OutputPin" />
           </Node>
@@ -218,11 +207,9 @@
             <Pin Id="SetiqkVl18baxkCt3Z08vy" Name="Map" Kind="InputPin" />
             <Pin Id="FkkON4hr023nm7xAg44zWE" Name="Longitude" Kind="InputPin" />
             <Pin Id="MOW95MSDWTHy5FyFjWInM7" Name="Latitude" Kind="InputPin" />
-            <Pin Id="IZEi6CBzOq9nVJrtVFnY9f" Name="X" Kind="OutputPin" />
-            <Pin Id="FQVxzHMdRkfCOAu0Wn6Cf0" Name="Y" Kind="OutputPin" />
+            <Pin Id="IZEi6CBzOq9nVJrtVFnY9f" Name="Position" Kind="OutputPin" />
           </Node>
-          <Pad Id="Ftcj2dYsshNqDCQO4J44kb" Comment="X" Bounds="332,750,50,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="MlTFLmlfdjqkhECNAQC0Oq" Comment="Y" Bounds="437,750,50,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="Ftcj2dYsshNqDCQO4J44kb" Comment="Position" Bounds="332,750,105,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="B9MEJGmySRliukwdyxL4Pc" Bounds="810,420,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; MouseState reads the map window's mouse through Console, which is grouped with the map layer into the Renderer.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
@@ -264,17 +251,14 @@
         <Link Id="POoxrIG9RtqZ0lVgfLOe23" Ids="J7Qy1qxoSX5wdZSjYKYDUO,POqjy1sG1L3Gg1rSJh7zxs" />
         <Link Id="N675GWMfoacqF2BgPtvWkA" Ids="VPlAMElsElHOozF9440YXo,C2j9ZlaPBkOKCw9cmKsBAq" />
         <Link Id="CIZlxFZEzQAqsLPVi0aMIH" Ids="UMzzBJxwVB5FjI5RALkY0y,R0EZmECaQzB9Kn1QBprGBP" />
-        <Link Id="HR04pwz71YhTvGftJ9HZTA" Ids="FDzeG97LjUNjskC3LaVfBJ,TXL69GIh91ps8Aw8bpJFoL" />
         <Link Id="QKzzIA0rQSJRFXCDuS2yNK" Ids="Igpfr3kYOuo1xGJ1X3W8lJ,GZCMzjKxm9vLWSxPLGOvT3" />
-        <Link Id="B9L5SdX93C4n23KsT1NXGo" Ids="CcWSfSYYnFPX9slSKYKKcv,NZV6WWvUHfVXHFdDrQUcJS" />
-        <Link Id="MV5WQP9YVv1OyttydeHEjw" Ids="Pavd9gSEiuOlepEIP4PdlP,AihRG72E3Zf8qlVnarwoaK" />
+        <Link Id="B9L5SdX93C4n23KsT1NXGo" Ids="FDzeG97LjUNjskC3LaVfBJ,NZV6WWvUHfVXHFdDrQUcJS" />
         <Link Id="CPdg5M0ldYpVSDWHhgOGvb" Ids="G5xA1rWhmqa7zdKBjjjdie,DheGJLDTw5chJLdjldXcQO" />
         <Link Id="R71NZxGD9XxXQo6QDCWNm2" Ids="PzCppta5C5ZMzPIJgSfgsv,NLgD6uUCKIc3pw3yR2Oj9t" />
         <Link Id="QTD5IXfCYRAPKyMcCfCZQa" Ids="Igpfr3kYOuo1xGJ1X3W8lJ,SetiqkVl18baxkCt3Z08vy" />
         <Link Id="JJwanGx4AGZdOd78ssK7Re" Ids="RBRbE86ol7iQZGUx6NKNmm,FkkON4hr023nm7xAg44zWE" />
         <Link Id="GP2vt6rQwQpI5J6CbOps6F" Ids="G2EQZ8O1RmvE0rTcgC3k0V,MOW95MSDWTHy5FyFjWInM7" />
         <Link Id="THie3OUCKiBLeid370nBsU" Ids="IZEi6CBzOq9nVJrtVFnY9f,Ftcj2dYsshNqDCQO4J44kb" />
-        <Link Id="OdFjOGWTqh3wXFXw4yUeEu" Ids="FQVxzHMdRkfCOAu0Wn6Cf0,MlTFLmlfdjqkhECNAQC0Oq" />
       </Patch>
     </Node>
   </Patch>

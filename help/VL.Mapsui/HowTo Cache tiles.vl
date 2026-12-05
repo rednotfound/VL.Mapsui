@@ -76,7 +76,7 @@
             <Pin Id="Q7emKLHlbUKWVaAQ1x8wGS" Name="Cache" Kind="InputPin" />
             <Pin Id="MST1FXGa016nQBycfoP8kg" Name="Result" Kind="OutputPin" />
             <Pin Id="FJisHEaotcYjX4FG2K55Ee" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="IGoUU2l1YzqisLma3id0vi" Name="Cache Status" Kind="OutputPin" />
+            <Pin Id="IGoUU2l1YzqisLma3id0vi" Name="Status" Kind="OutputPin" />
           </Node>
           <Pad Id="DVhJsdFPkfctZZgVPnNJcP" Comment="Cache Status" Bounds="157,579,340,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="84,620,110,19" Id="HZGsgvGUtCwuZk24XyrJ3R">
@@ -177,7 +177,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="IBSciNasmGhH9NMr59RkLy" Bounds="879,560,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Cache Status is where THIS layer writes. An unusable or relative folder is reported here, not replaced by the default.">
+          <Pad Id="IBSciNasmGhH9NMr59RkLy" Bounds="879,560,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Status is where THIS layer writes. An unusable or relative folder is reported here, not replaced by the default.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

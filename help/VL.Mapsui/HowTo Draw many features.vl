@@ -361,16 +361,6 @@
             <Pin Id="ML4E70ylLxGPthi50Ktnhq" Name="Client Area" Kind="OutputPin" />
             <Pin Id="AwhBkQMiMDnN9L7M8vpOWK" Name="Sender" Kind="OutputPin" />
           </Node>
-          <Node Bounds="689,1663,46,19" Id="TL0SFaf72g8sO6VrYaRpNi">
-            <p:NodeReference LastCategoryFullName="2D.Vector2" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="Vector (Split)" />
-              <CategoryReference Kind="Vector2Type" Name="Vector2" NeedsToBeDirectParent="true" />
-            </p:NodeReference>
-            <Pin Id="FPvEbPKx0Q2bgiWWgJ3KuF" Name="Input" Kind="StateInputPin" />
-            <Pin Id="ICl6Jwe2HfP8e3frWTbgFE" Name="X" Kind="OutputPin" />
-            <Pin Id="FkHVEB8lFqL5MmqkqXCmNk" Name="Y" Kind="OutputPin" />
-          </Node>
           <Node Bounds="789,1690,91,19" Id="A8qFsyFNdhgTauPVcsAyQS">
             <p:NodeReference LastCategoryFullName="Animation.FrameBased" LastDependency="CoreLibBasics.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -387,8 +377,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="ORtzkXwQGw7OVYDzpI5bZ9" Name="Map" Kind="InputPin" />
-            <Pin Id="Cc6xgbnGsU368CM3MrUcbN" Name="X" Kind="InputPin" />
-            <Pin Id="DEhbqpKlwjTgV2nzO22wfj" Name="Y" Kind="InputPin" />
+            <Pin Id="Cc6xgbnGsU368CM3MrUcbN" Name="Position" Kind="InputPin" />
             <Pin Id="G88um6CokkWEKxBIVZBAaM" Name="Dragging" Kind="InputPin" />
             <Pin Id="GqniStYYxec691wpuoGqOX" Name="Result" Kind="OutputPin" />
           </Node>
@@ -399,8 +388,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="O44OyRhtxJ6Z4CIvpXlQh1" Name="Map" Kind="InputPin" />
-            <Pin Id="VuvytF8oSOM1ZXfvpw62Rm" Name="X" Kind="InputPin" />
-            <Pin Id="C7raymyT76ZJBj3ILHLxZW" Name="Y" Kind="InputPin" />
+            <Pin Id="VuvytF8oSOM1ZXfvpw62Rm" Name="Position" Kind="InputPin" />
             <Pin Id="NWUw1wkpZWuyw2DccxwAOd" Name="Wheel Delta" Kind="InputPin" />
             <Pin Id="T2SknmUw1M4vcmqQsQPFoK" Name="Notch Size" Kind="InputPin" />
             <Pin Id="OKMRQq7ARgCNQ0DguHEGvA" Name="Output" Kind="OutputPin" />
@@ -571,12 +559,9 @@
         <Link Id="N816ccdxMED1kPJyrIDNBP" Ids="SHAzWUqXFUmNiPpi2L0l9h,ORtzkXwQGw7OVYDzpI5bZ9" />
         <Link Id="JbPqeKlMdgwB5oJRJK9eKF" Ids="GqniStYYxec691wpuoGqOX,O44OyRhtxJ6Z4CIvpXlQh1" />
         <Link Id="RNnxLmBfW2OMg4RuO8W2CA" Ids="RO8aBSYCJdhlqHJCEIyLAA,CYRfJkATXB3MULFJurXl7J" />
-        <Link Id="D37wN4jL5Qu5fhmgsa8Ml0" Ids="PzHgZmzlnFRzQmgZ5zVIXX,FPvEbPKx0Q2bgiWWgJ3KuF" />
-        <Link Id="GmAddHy1EAw0UoNkcmrrMI" Ids="ICl6Jwe2HfP8e3frWTbgFE,Cc6xgbnGsU368CM3MrUcbN" />
-        <Link Id="O3v4IE3U0Co0RUqdoCZRJb" Ids="FkHVEB8lFqL5MmqkqXCmNk,DEhbqpKlwjTgV2nzO22wfj" />
+        <Link Id="GmAddHy1EAw0UoNkcmrrMI" Ids="PzHgZmzlnFRzQmgZ5zVIXX,Cc6xgbnGsU368CM3MrUcbN" />
         <Link Id="DFJUOgooKmvkgufX72TuGp" Ids="VaHlWDCnWB4hR4qvgBc3TJ,G88um6CokkWEKxBIVZBAaM" />
-        <Link Id="Eg0LdBJBMmmtGbRLahe06N" Ids="ICl6Jwe2HfP8e3frWTbgFE,VuvytF8oSOM1ZXfvpw62Rm" />
-        <Link Id="RVgVNWNmVQLnFgPVaTLD4h" Ids="FkHVEB8lFqL5MmqkqXCmNk,C7raymyT76ZJBj3ILHLxZW" />
+        <Link Id="Eg0LdBJBMmmtGbRLahe06N" Ids="PzHgZmzlnFRzQmgZ5zVIXX,VuvytF8oSOM1ZXfvpw62Rm" />
         <Link Id="MJPxOqaVZ7UTft18l5TfHN" Ids="J0gfkk0GswK2eKFcxk8pcp,BOEcqqbX9zI4aeoBawrpYz" />
         <Link Id="LXHbj8zMvZhJkwh5Fy5oh6" Ids="Pq6PXhDc30Y73OLApgMjM0,NWUw1wkpZWuyw2DccxwAOd" />
         <Link Id="HP6tjLsgFQVMTwxcjYZR08" Ids="D5yQwnSl1RsXaPGRjJvip5,TKlMWlp4NMGpF95VUsojMR" />

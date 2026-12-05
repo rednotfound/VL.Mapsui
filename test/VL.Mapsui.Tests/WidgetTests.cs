@@ -1,3 +1,4 @@
+using Stride.Core.Mathematics;
 using System.Linq;
 using Mapsui;
 using VL.Mapsui;
@@ -196,7 +197,7 @@ public class WidgetTests
         var handledOnFrames = 0;
         for (int frame = 0; frame < 100; frame++)
         {
-            click.Update(map, out var handled, x: 30, y: 30, pressed: true);
+            click.Update(map, out var handled, position: new Vector2(30, 30), pressed: true);
             if (handled) handledOnFrames++;
         }
 
@@ -214,7 +215,7 @@ public class WidgetTests
         var count = 0;
         foreach (var pressed in new[] { true, true, false, false, true, true })
         {
-            click.Update(map, out var handled, x: 30, y: 30, pressed: pressed);
+            click.Update(map, out var handled, position: new Vector2(30, 30), pressed: pressed);
             if (handled) count++;
         }
 
@@ -231,7 +232,7 @@ public class WidgetTests
         new ZoomButtonsWidgetNode().Update(map);
         map.Widgets.Single().Envelope = new MRect(10, 10, 60, 110);
 
-        new WidgetClickNode().Update(map, out var handled, x: 400, y: 400, pressed: true);
+        new WidgetClickNode().Update(map, out var handled, position: new Vector2(400, 400), pressed: true);
 
         Assert.False(handled);
     }

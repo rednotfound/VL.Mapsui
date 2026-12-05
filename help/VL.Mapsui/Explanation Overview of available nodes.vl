@@ -53,7 +53,7 @@
             <Pin Id="EajYfJXmHx4YwBD07KwrVC" Name="Cache" Kind="InputPin" />
             <Pin Id="UyO21nBJhf0weg2aHUny3G" Name="Result" Kind="OutputPin" />
             <Pin Id="QbJ1l9aOrRXUHmvs8MQRhE" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="MjhWb38y4BLiSN9xvOlmEx" Name="Cache Status" Kind="OutputPin" />
+            <Pin Id="MjhWb38y4BLiSN9xvOlmEx" Name="Status" Kind="OutputPin" />
           </Node>
           <Pad Id="E0JIzMRBZKca12z0HnEI9X" Bounds="190,227,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The OSM basemap. Fetches once it is drawn; Enabled switches it off.">
             <p:TypeAnnotation>
@@ -76,7 +76,7 @@
             <Pin Id="Ve40o8rIvVtZm6OzdWGeoE" Name="Cache" Kind="InputPin" />
             <Pin Id="N8DtP29Ez71ZUzv2eHi4mh" Name="Result" Kind="OutputPin" />
             <Pin Id="JHHRYYVK2V2Y4Zcmlr6A9B" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="Gid6uOAZDv70m7NBIfXl1P" Name="Cache Status" Kind="OutputPin" />
+            <Pin Id="Gid6uOAZDv70m7NBIfXl1P" Name="Status" Kind="OutputPin" />
           </Node>
           <Pad Id="M5HFgfXcQf1vPXQ7RjQE30" Bounds="190,271,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Any slippy-map URL template. Attribution is the credit printed bottom right.">
             <p:TypeAnnotation>
@@ -322,12 +322,13 @@
           <Node Bounds="540,230,110,19" Id="HMdI5CazZzVbNgHUB2kLEa">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="CenterOn" />
+              <Choice Kind="ProcessAppFlag" Name="CenterOn" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="JbqUUqiy4USqIpCJMYBYGN" Name="Map" Kind="InputPin" />
             <Pin Id="UaahfaRgoq7shNNHD5eqMI" Name="Longitude" Kind="InputPin" />
             <Pin Id="OilgsTeuWWEfLGHuZ8Thax" Name="Latitude" Kind="InputPin" />
+            <Pin Id="P9K9EnL5dB1XW2NHHg9JYO" Name="Trigger" Kind="InputPin" />
             <Pin Id="Fq2zINAdpSQC4dYlFW8jaf" Name="Output" Kind="OutputPin" />
           </Node>
           <Pad Id="NlUxglYXI8qBKKaQi7DPbb" Bounds="670,227,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Put a longitude/latitude at the centre.">
@@ -342,11 +343,12 @@
           <Node Bounds="540,274,110,19" Id="OBcXliP0cgtpuFRSVfA8tW">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="ZoomToLevel" />
+              <Choice Kind="ProcessAppFlag" Name="ZoomToLevel" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="Dh4m70ZA1oojGwGbQ8c7W8" Name="Map" Kind="InputPin" />
             <Pin Id="Bs1A1kFkWtL8VeDwNuxIAn" Name="Zoom Level" Kind="InputPin" />
+            <Pin Id="PXyDYzAhVAuF3j9I8Ul1fM" Name="Trigger" Kind="InputPin" />
             <Pin Id="FUkTnvEZSyQK1L72Z8p3ae" Name="Output" Kind="OutputPin" />
           </Node>
           <Pad Id="VDVfccOH5U8CU99UDvnk6L" Bounds="670,271,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; 0 is the world, 19 a building.">
@@ -365,8 +367,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="QzBF1sbh99kSTgygd3JhZf" Name="Map" Kind="InputPin" />
-            <Pin Id="SI69AxuJ8NwwFrje7IlBNc" Name="X" Kind="InputPin" />
-            <Pin Id="KiQ7E5suNWG87ho6fJy1q7" Name="Y" Kind="InputPin" />
+            <Pin Id="SI69AxuJ8NwwFrje7IlBNc" Name="Position" Kind="InputPin" />
             <Pin Id="SU2Xlvtsicyvtde1QB5Bz1" Name="Wheel Delta" Kind="InputPin" />
             <Pin Id="F9qYj4dnjfjzwq59us8hs6" Name="Notch Size" Kind="InputPin" />
             <Pin Id="GN2cJoePXtfpcZM8ZMKMSm" Name="Output" Kind="OutputPin" />
@@ -387,10 +388,8 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
             <Pin Id="LOJBDQeIKVSAlQaoVCJ9Zi" Name="Map" Kind="InputPin" />
-            <Pin Id="Nb3DnEZqxsinDWTfwRM0OC" Name="X" Kind="InputPin" />
-            <Pin Id="DfMHQWuF6JdSVIKE4ICpZg" Name="Y" Kind="InputPin" />
-            <Pin Id="JQEmpS30bQi5vH93bvDKtq" Name="Previous X" Kind="InputPin" />
-            <Pin Id="BpvF6PNXzCkN2RTNAfB67s" Name="Previous Y" Kind="InputPin" />
+            <Pin Id="Nb3DnEZqxsinDWTfwRM0OC" Name="Position" Kind="InputPin" />
+            <Pin Id="JQEmpS30bQi5vH93bvDKtq" Name="Previous Position" Kind="InputPin" />
             <Pin Id="RcVmETMEp3ex4zxstaAfmw" Name="Output" Kind="OutputPin" />
           </Node>
           <Pad Id="UiKEDD5WCiYVkUoO3tThER" Bounds="670,359,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; From one pixel to another, stateless. Drag remembers the previous one.">
@@ -409,8 +408,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="IMS2Vayg1Tvfv7XBT3qjbs" Name="Map" Kind="InputPin" />
-            <Pin Id="C6jsNwC9sY4Tl84oSPNSz0" Name="X" Kind="InputPin" />
-            <Pin Id="QTrH0gwqBKYQVAsD1Ty49O" Name="Y" Kind="InputPin" />
+            <Pin Id="C6jsNwC9sY4Tl84oSPNSz0" Name="Position" Kind="InputPin" />
             <Pin Id="F5jvEHAwRKXXnDLFMUQmH6" Name="Dragging" Kind="InputPin" />
             <Pin Id="RBsmUms2tx2nYya1GSPH8T" Name="Result" Kind="OutputPin" />
           </Node>
@@ -635,8 +633,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="AdHc8vsRDvhy5FQfFxQfjI" Name="Map" Kind="InputPin" />
-            <Pin Id="IgcbaQm8IfPjeXzPXXhO7S" Name="X" Kind="InputPin" />
-            <Pin Id="RRXJqCHrc9P9J7gH9F983R" Name="Y" Kind="InputPin" />
+            <Pin Id="IgcbaQm8IfPjeXzPXXhO7S" Name="Position" Kind="InputPin" />
             <Pin Id="P8GdIuMT12g0rhZUfKDPHZ" Name="Result" Kind="OutputPin" />
             <Pin Id="St7qQpDoB0vmxSFZK02rDM" Name="Hit" Kind="OutputPin" />
             <Pin Id="S6cgyHkUe1edTyAvZNzNTN" Name="Layer" Kind="OutputPin" />
@@ -666,8 +663,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="KaoJTA8WTuKWOk5D6V5NkV" Name="Map" Kind="InputPin" />
-            <Pin Id="Jloy2rlO4jqvJukWfM6YBu" Name="X" Kind="InputPin" />
-            <Pin Id="ULotJ8gb3QeReprvVEs59v" Name="Y" Kind="InputPin" />
+            <Pin Id="Jloy2rlO4jqvJukWfM6YBu" Name="Position" Kind="InputPin" />
             <Pin Id="IIlPju6Gwj4k6lMpsV74qr" Name="Longitude" Kind="OutputPin" />
             <Pin Id="Tgkjejk72RpHIsbGnA3VJx" Name="Latitude" Kind="OutputPin" />
           </Node>
@@ -689,8 +685,7 @@
             <Pin Id="VCXH3ycqmC6iYYpY5XxyZB" Name="Map" Kind="InputPin" />
             <Pin Id="DnzUFe8jHRqjjFh2Z3pJ8C" Name="Longitude" Kind="InputPin" />
             <Pin Id="OX0QlnlSWxv9defyUFRAjT" Name="Latitude" Kind="InputPin" />
-            <Pin Id="IRzJuOQ0JOnTAnR06laCOS" Name="X" Kind="OutputPin" />
-            <Pin Id="JLNXQWu8z5kszVvTxz3fTF" Name="Y" Kind="OutputPin" />
+            <Pin Id="IRzJuOQ0JOnTAnR06laCOS" Name="Position" Kind="OutputPin" />
           </Node>
           <Pad Id="NIaspER8701urX97mv3XTt" Bounds="1150,513,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Longitude/latitude to pixel.">
             <p:TypeAnnotation>
@@ -758,8 +753,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="Ft92Yh3kWZxrn8r2uteRsq" Name="Map" Kind="InputPin" />
-            <Pin Id="Arkmti7MdKxbuXvdHVmBBv" Name="X" Kind="InputPin" />
-            <Pin Id="V4eSLtPhcDXFdtuYsdJlY9" Name="Y" Kind="InputPin" />
+            <Pin Id="Arkmti7MdKxbuXvdHVmBBv" Name="Position" Kind="InputPin" />
             <Pin Id="LevSquLsJXBY9fSFEEEa1s" Name="Pressed" Kind="InputPin" />
             <Pin Id="VvO5iksMTtIkpLGkswmyy6" Name="Result" Kind="OutputPin" />
             <Pin Id="ElY963JbC295f04WqtTmdi" Name="Handled" Kind="OutputPin" />

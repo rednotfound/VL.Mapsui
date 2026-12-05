@@ -1,3 +1,4 @@
+using Stride.Core.Mathematics;
 using Mapsui;
 using VL.Core.Import;
 
@@ -30,8 +31,7 @@ namespace VL.Mapsui;
 public class DragNode
 {
     bool _wasDragging;
-    float _lastX;
-    float _lastY;
+    Vector2 _last;
 
     // Returns the map so this can sit in a chain with the other navigation nodes.
 
@@ -39,11 +39,10 @@ public class DragNode
     /// Pans the map by how far the position moved since the last frame.
     /// </summary>
     /// <param name="map">The map to move.</param>
-    /// <param name="x">The position, pixels from the left of the view.</param>
-    /// <param name="y">The position, pixels from the top of the view.</param>
+    /// <param name="position">The pointer, pixels from the top-left of the view, as Mouse gives it.</param>
     /// <param name="dragging">Pans only while this is on.</param>
     /// <returns>The same map.</returns>
-    public Map Update(Map map, float x = 0f, float y = 0f, bool dragging = false)
+    public Map Update(Map map, Vector2 position = default, bool dragging = false)
     {
         if (map is null) return map!;
 
@@ -63,14 +62,12 @@ public class DragNode
         if (!_wasDragging)
         {
             _wasDragging = true;
-            _lastX = x;
-            _lastY = y;
+            _last = position;
             return map;
         }
 
-        NavigateNodes.Pan(map, x, y, _lastX, _lastY);
-        _lastX = x;
-        _lastY = y;
+        NavigateNodes.Pan(map, position.X, position.Y, _last.X, _last.Y);
+        _last = position;
         return map;
     }
 }

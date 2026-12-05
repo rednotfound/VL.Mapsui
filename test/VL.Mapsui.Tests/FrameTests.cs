@@ -33,7 +33,7 @@ public class FrameTests
         // The safety property, and the reason this is a process node: every framing asks the layers
         // to refresh, so one per frame is a tile request per frame - the shape of the failure that
         // took a home network down.
-        var map = new global::Mapsui.Map();
+        var map = Nav.DrawnMap();
         var layer = LayerAround(139.7671, 35.6812);
         var node = new ZoomToLayerNode();
 
@@ -45,7 +45,7 @@ public class FrameTests
     [Fact]
     public void Releasing_and_pressing_again_frames_again()
     {
-        var map = new global::Mapsui.Map();
+        var map = Nav.DrawnMap();
         var layer = LayerAround(139.7671, 35.6812);
         var node = new ZoomToLayerNode();
 
@@ -60,7 +60,7 @@ public class FrameTests
         // A feature layer is empty until its data arrives, so a bang can land a frame early. Jumping
         // to some default extent then would send the view somewhere arbitrary and look like a bug
         // in whatever produced the data.
-        var map = new global::Mapsui.Map();
+        var map = Nav.DrawnMap();
         var node = new ZoomToLayerNode();
 
         node.Update(map, layer: null, trigger: true);
@@ -114,7 +114,7 @@ public class FrameTests
     {
         // Two layers far apart: the box has to cover both, which is what makes this different from
         // framing one of them.
-        var map = new global::Mapsui.Map();
+        var map = Nav.DrawnMap();
         map.Layers.Add(LayerAround(139.7671, 35.6812));   // Tokyo
         map.Layers.Add(LayerAround(135.7581, 34.9859));   // Kyoto
         var node = new ZoomToLayersNode();
@@ -129,7 +129,7 @@ public class FrameTests
     {
         var node = new ZoomToLayersNode();
 
-        node.Update(new global::Mapsui.Map(), trigger: true);
+        node.Update(Nav.DrawnMap(), trigger: true);
 
         Assert.Equal(0, node.Framings);
     }

@@ -175,16 +175,6 @@
             <Pin Id="Mj2OLCLto5QP2Vbdz6Rmeu" Name="Client Area" Kind="OutputPin" />
             <Pin Id="DdBodDeMpyhPVMap3sV6kR" Name="Sender" Kind="OutputPin" />
           </Node>
-          <Node Bounds="440,240,46,19" Id="UXl9Ahrb37wpKwGRejguXc">
-            <p:NodeReference LastCategoryFullName="2D.Vector2" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="Vector (Split)" />
-              <CategoryReference Kind="Vector2Type" Name="Vector2" NeedsToBeDirectParent="true" />
-            </p:NodeReference>
-            <Pin Id="RIbnnTdFp3gH2ANKcdT2N1" Name="Input" Kind="StateInputPin" />
-            <Pin Id="CDjTX5pT1CRB0KiNb45GC7" Name="X" Kind="OutputPin" />
-            <Pin Id="FFhMc0cCHGAC8UZ9FdRgME" Name="Y" Kind="OutputPin" />
-          </Node>
           <Node Bounds="60,350,110,19" Id="IJkrzVEdHtrCrB7SDg3Xb2">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -192,8 +182,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
             <Pin Id="OGxKr3siDg7H1zYfjXktDQ" Name="Map" Kind="InputPin" />
-            <Pin Id="RnhhihDLzZjGOqVMw4bDus" Name="X" Kind="InputPin" />
-            <Pin Id="CgpjAhbOuGNjZxSoUCc6c8" Name="Y" Kind="InputPin" />
+            <Pin Id="RnhhihDLzZjGOqVMw4bDus" Name="Position" Kind="InputPin" />
             <Pin Id="OtxwvJcQkXikBw6XGRxQqx" Name="Dragging" Kind="InputPin" />
             <Pin Id="MOer4yEra0Xeuds3TXYki1" Name="Result" Kind="OutputPin" />
           </Node>
@@ -213,8 +202,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
             <Pin Id="UuZ0v2FahkijGvEgzYhQGw" Name="Map" Kind="InputPin" />
-            <Pin Id="EjQ8BTRnMbz6FUUwIv4vjw" Name="X" Kind="InputPin" />
-            <Pin Id="I7M0aqliVcvLYNrkf00lmP" Name="Y" Kind="InputPin" />
+            <Pin Id="EjQ8BTRnMbz6FUUwIv4vjw" Name="Position" Kind="InputPin" />
             <Pin Id="TAkbuwWfKpJF5NmwxJuUpJ" Name="Wheel Delta" Kind="InputPin" />
             <Pin Id="DBJ5OedMq5RP3KnNLmutGX" Name="Notch Size" Kind="InputPin" />
             <Pin Id="AWvoD7chIe5dEJkHzoaNDc" Name="Output" Kind="OutputPin" />
@@ -322,15 +310,12 @@
         <Link Id="KClTRrfW86zx5fxWLpYtIK" Ids="OAZM6o4CUzvsAOjXWUCKkv,BXmcRvebB6U0DjFgVv9LO7" />
         <Link Id="NwK2lkiFQY8DvVzfM05pTi" Ids="P4nOt1FbbJv0fD8hkGN0mE,M9XyogokEaSq04DxYJqYZV" />
         <Link Id="N8xV4u1ZJ9jenx1Vg3hkjv" Ids="HfxTWpgZ9BjCrx9DBc7bFd,FLX9rLCFcmIMNkyORxcJBb" />
-        <Link Id="FEQ8WBnlPY3JWV4ZpFa9U1" Ids="D2QJq1wkPEeh5mVc9uH0eF,RIbnnTdFp3gH2ANKcdT2N1" />
         <Link Id="EqJ0RBh6suKC5HgLnKnl1G" Ids="LZqdiLv5m2niwTisIpumX3,OGxKr3siDg7H1zYfjXktDQ" />
-        <Link Id="N7xif92cxqSy6brZriisUT" Ids="CDjTX5pT1CRB0KiNb45GC7,RnhhihDLzZjGOqVMw4bDus" />
-        <Link Id="KaejSyircUpMUTptHQzlzn" Ids="FFhMc0cCHGAC8UZ9FdRgME,CgpjAhbOuGNjZxSoUCc6c8" />
+        <Link Id="N7xif92cxqSy6brZriisUT" Ids="D2QJq1wkPEeh5mVc9uH0eF,RnhhihDLzZjGOqVMw4bDus" />
         <Link Id="GeMrcpVHyfLCD8fQgoJg3w" Ids="KR4yDotqTaZyvC1XBjFov7,OtxwvJcQkXikBw6XGRxQqx" />
         <Link Id="RgY7Eq0uq5XXI8SpVfUTFR" Ids="RM4WRLBp7BpSkpbRUrFr03,DNrYCI5riIhKDt3jKpPRpt" />
         <Link Id="JuUgjhJCfslgjMczvX5RoA" Ids="MOer4yEra0Xeuds3TXYki1,UuZ0v2FahkijGvEgzYhQGw" />
-        <Link Id="Enz9y7Rs2HZNAN9AST3b3V" Ids="CDjTX5pT1CRB0KiNb45GC7,EjQ8BTRnMbz6FUUwIv4vjw" />
-        <Link Id="SmMMbMmRkVwmPl162Qtfso" Ids="FFhMc0cCHGAC8UZ9FdRgME,I7M0aqliVcvLYNrkf00lmP" />
+        <Link Id="Enz9y7Rs2HZNAN9AST3b3V" Ids="D2QJq1wkPEeh5mVc9uH0eF,EjQ8BTRnMbz6FUUwIv4vjw" />
         <Link Id="Q8mQmpwXBTK1h2WwEfMbtd" Ids="O7YAMEnWaxpVk1oXWteAWG,TAkbuwWfKpJF5NmwxJuUpJ" />
         <Link Id="S2F3Z5075lRp0KR58Sv98y" Ids="AWvoD7chIe5dEJkHzoaNDc,IP3ghp9mUeJuJzSrzR84sQ" />
         <Link Id="JADhSHSLJv6py7da171hmS" Ids="FRoYY11IDYygFkNlRohjhx,ULzNIfeT0nLIAd8g0nZVN5" />

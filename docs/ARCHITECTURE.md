@@ -239,7 +239,9 @@ and the tests do — except `MapNodes`, which became `DebugNodes` to match its c
 | LabelStyle | Mapsui.Styles | process | `LabelStyleNode` | `LabelStyleNode.cs` |
 | StyleByGeometry | Mapsui.Styles | process | `StyleByGeometryNode` | `StyleByGeometryNode.cs` |
 | StyleByValue | Mapsui.Styles | process | `StyleByValueNode` | `StyleByValueNode.cs` |
-| CenterOn, ZoomToLevel, ZoomByWheel, DragBetween | Mapsui.Navigate | static | `NavigateNodes` | `NavigateNodes.cs` |
+| CenterOn | Mapsui.Navigate | process | `CenterOnNode` | `CenterOnNode.cs` |
+| ZoomToLevel | Mapsui.Navigate | process | `ZoomToLevelNode` | `ZoomToLevelNode.cs` |
+| ZoomByWheel, DragBetween | Mapsui.Navigate | static | `NavigateNodes` | `NavigateNodes.cs` |
 | Drag | Mapsui.Navigate | process | `DragNode` | `DragNode.cs` |
 | ZoomIn | Mapsui.Navigate | process | `ZoomInNode` | `ZoomInNode.cs` |
 | ZoomOut | Mapsui.Navigate | process | `ZoomOutNode` | `ZoomOutNode.cs` |

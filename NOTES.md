@@ -5,6 +5,37 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — the nodes brought to the family's shape (docs/PLAN-NODES.md phase 1)
+
+The maintainer found `Graticule`, a layer, without an `Enabled` pin; the review that followed
+compared all 33 nodes with the `vvvv-node-design` skill and with VL.Globe. What was measured:
+
+- **`NodeShapeTests` reported 39 problems on the old code** and none after: `Enabled` not the last
+  input on 6 nodes, missing on 2 layers; `Opacity` on no layer; `Trigger` not last on 2; `Status`
+  first on `TileCache`; X/Y pairs on 7 pointer nodes; `CenterOn` / `ZoomToLevel` static.
+  **Its first version found none of the layer problems**: the test file aliased Mapsui's `ILayer` as
+  `MapsuiLayer`, and VL.Mapsui has an internal type of that name, which C# resolves before a
+  file-level alias - so the check compared against the wrong type and passed. `The_scan_sees_every_node`
+  (32 C# nodes) would not have caught that; reading the report for the expected findings did.
+- **`Layer.Opacity` is honoured by Mapsui 4.1.9's Skia renderer**: a black square over white, centre
+  pixel red 0 / 128 / 255 at opacity 1 / 0.5 / 0 (`OpacityRenderingFacts`).
+- **A Trigger on the first frame moved nothing, seen in vvvv**: `HowTo Set the view` with both Bangs
+  set to fire at once opened on the Initial view (zoom 5 over 139.7, 35.68; 0 pixels differ from the
+  baseline). `MapsuiLayer.Render` runs `Map.Home` - the Initial pins - the first time the map is drawn
+  with a size, and that overwrote the move; the static `CenterOn` had hidden it by applying every
+  frame. `ViewTrigger` holds an edge until `HomeIsCalledOnce`. After it: the window opened at
+  140.85, 36.25, zoom 9 (3717 pixels differ). `ZoomToLayer(s)` had the same flaw and use it too.
+  `A_trigger_on_the_first_frame_survives_the_maps_first_view` goes red without the `HomeIsCalledOnce`
+  condition.
+- Seen in vvvv with scratch copies (`vvvv-dev\tools\Shoot-Patch.ps1`, which needed `-Log` on this
+  repository's launcher): `MapWindow`'s Title reached the window ("Title Test 1205"); `Graticule`
+  with Enabled off drew none of its lines (2817 pixels lighter); `HowTo Convert screen and world`
+  read `Position` 442, 260.5 for the map's centre in an 884 x 521 view, MouseState's Position
+  wired straight into ScreenToWorld. Not driven in vvvv: a real mouse on Pick, Click, Drag.
+- Help migrated by a script (12 patches, every anchor matched once, 5 `Vector (Split)` removed),
+  then Test-VLPatch, Test-VLPackage and Compile-HelpPatches (22 of 22, every process node in
+  Create) passed; MapWindow's links checked in the decompiled `VL.Mapsui.0.0.6-alpha.vl.dll`.
+
 ## 2026-11-15 — the map answers the mouse by default; the nodes are the override. A default basemap was built and withdrawn
 
 The maintainer's observation, the same day as the SRID work: the package had been built as parts,

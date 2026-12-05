@@ -43,7 +43,11 @@ param(
     [switch]$List,
 
     # Any .vl, help patch or not - the scratchpad probes take this route.
-    [string]$Path
+    [string]$Path,
+
+    # vvvv writes its log to Documentsvvv\gamma (--log), as VL.Globe's launcher does; what
+    # vvvv-dev	ools\Shoot-Patch.ps1 reads after a look.
+    [switch]$Log
 )
 
 Set-StrictMode -Version Latest
@@ -148,7 +152,9 @@ Write-Host ""
 # one and not some other. On 2026-09-24 a `Stop-Process vvvv` here killed a sibling session's
 # vvvv that had been opened in the minute between this launch and its close - the two repositories
 # are worked on at the same time on one machine, and "the vvvv that is running" is not always ours.
-$proc = Start-Process -FilePath $Vvvv -ArgumentList @("`"$target`"", '--package-repositories', "`"$repositories`"") -PassThru
+$vvvvArgs = @("`"$target`"", '--package-repositories', "`"$repositories`"")
+if ($Log) { $vvvvArgs += '--log' }
+$proc = Start-Process -FilePath $Vvvv -ArgumentList $vvvvArgs -PassThru
 Set-Content $pidFile $proc.Id
 Write-Host "vvvv pid $($proc.Id) (written to $pidFile - stop that pid, never every vvvv)" -ForegroundColor DarkGray
 

@@ -213,8 +213,9 @@ literal. A compile proving a pin exists proves nothing about whether anyone can 
   p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode></p:ValueBoxSettings>`
   (`Bang` for one frame). `tools\HelpPatchGen.ps1`'s `Button` writes it.
 - **The mouse idiom** vvvv's own help uses: a `Console [Graphics.Skia]` grouped into the `Renderer`
-  with the map layer, its `Mouse` pin feeding `MouseState [IO.Mouse]`, `Position` through
-  `Vector (Split)`. `MapWindow -WithConsole` + `MouseXY` in the scaffold write it.
+  with the map layer, its `Mouse` pin feeding `MouseState [IO.Mouse]`, whose `Position` goes
+  straight into the pointer nodes' `Position` (one Vector2 since 2026-12-05; a `Vector (Split)`
+  sat between them before). `MapWindow -WithConsole` + `MouseXY` in the scaffold write it.
 
 Both naming rules were established by `vvvvc` rejecting the wrong one, not by reading anything.
 

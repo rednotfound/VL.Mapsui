@@ -26,6 +26,18 @@ already made untrue.) The retired `VL.GIS` lives only on GitHub now
 still declares BruTile 6 and conflicts with this package — the README's Install section says what
 a user has to delete by hand.
 
+**2026-12-05: the nodes reshaped, not yet published (branch `feature/node-shape`).** The review
+against the `vvvv-node-design` skill, its plan and its status are in
+[docs/PLAN-NODES.md](docs/PLAN-NODES.md); phase 1 (fix what exists) is done, phase 2 (new features)
+is next. In short: every layer node has `Opacity`, `Name` and `Enabled` last, plus a `Status`
+output (`Graticule` and `Geometry` had no `Enabled`); `OpenStreetMap` and `XYZ` are **off by
+default** again (rule 2) and their `Cache Status` output is `Status`; pointer nodes take one
+`Position` (Vector2) instead of `X`, `Y`; `CenterOn` and `ZoomToLevel` are process nodes acting on
+a `Trigger`, held until the map's first view (`ViewTrigger.cs`); `MapWindow` has `Title` and
+`Enabled`. `NodeShapeTests` holds all of it. **These break links in saved patches** (renamed or
+retyped pins, static to process): the help was migrated by script, VL.Overworld's patches are not
+yet. 303 tests.
+
 **2026-11-18: `0.0.5-alpha` is on nuget.org; working version `0.0.6-alpha`** (nuspec + UserAgent).
 No node changed: this package offers OpenStreetMap tiles to VL.NetTopologySuite's GeometryEditor
 window (`Initializer.cs`, `OsmBasemap.cs`), and requires VL.NetTopologySuite 0.0.10-alpha for it.
@@ -153,14 +165,14 @@ writing any node; the four questions at the top of it would have prevented both.
    exhausted the machine's 16,384 ephemeral ports and **took down the author's home network** —
    and the same bug is why nothing was ever drawn, since tiles arrived for maps already
    discarded.
-2. **`Enabled` is ON by default on `OpenStreetMap` and `XYZ` since 2026-11-15** - the maintainer's
-   decision, reversing "off by default on anything that fetches": a tile layer placed in a patch
-   means "show me these tiles". What the old rule protected is kept by other means and must stay:
-   one tile source per node (rule 4), only drawn tiles requested, a week's disk cache, a User-Agent
-   naming this package - OpenStreetMap runs on donated hardware and its policy forbids bulk
-   downloading. **This package's help patches still ship with the toggle wired and off**
-   (`Normalize-HelpPatches` forces it): browsing help must not fetch on every F1. There is no
-   default basemap (built and withdrawn the same day): OSM is a layer the patch adds.
+2. **`Enabled` is OFF by default on `OpenStreetMap` and `XYZ`** - again since 2026-12-05, the
+   maintainer's rule for the whole family (2026-11-28: anything that fetches is off, renderers are
+   on, as UdpClient, VideoPlayer or SerialPort are in vvvv's own packs). It was on from 2026-11-15
+   to 12-05. `Status` says "off - switch Enabled on to fetch". What protects OSM once it is on must
+   stay: one tile source per node (rule 4), only drawn tiles requested, a week's disk cache, a
+   User-Agent naming this package - OpenStreetMap runs on donated hardware and its policy forbids
+   bulk downloading. **Help patches ship with the toggle wired and off** (`Normalize-HelpPatches`
+   forces it). There is no default basemap: OSM is a layer the patch adds.
 3. **Never leave vvvv running unattended, and never start it in the background.** Launch, read
    the value, close. Leaks accumulate across sessions — this one grew over several. **Launch only
    through `tools\Open-HelpPatch.ps1`** — there are three package repository folders, and every
@@ -330,7 +342,8 @@ vl-mapsui/
 │   ├── SymbolStyleNode.cs, LabelStyleNode.cs    # [ProcessNode] SymbolStyle (+ SymbolShape enum), LabelStyle
 │   ├── StyleByGeometryNode.cs, GeometryTheme.cs # [ProcessNode] StyleByGeometry + the theme it builds
 │   ├── StyleByValueNode.cs, ValueTheme.cs       # [ProcessNode] StyleByValue - the choropleth
-│   ├── NavigateNodes.cs                # static CenterOn, ZoomToLevel, ZoomByWheel, DragBetween (ZoomAt, Refresh internal)
+│   ├── NavigateNodes.cs                # static ZoomByWheel, DragBetween (ZoomAt, Refresh internal)
+│   ├── CenterOnNode.cs, ZoomToLevelNode.cs, ViewTrigger.cs # [ProcessNode] on a Trigger, held until the map's first view
 │   ├── DragNode.cs, ZoomInNode.cs, ZoomOutNode.cs # [ProcessNode] - they remember the previous frame
 │   ├── ZoomToLayerNode.cs, ZoomToLayersNode.cs    # [ProcessNode] - frame data on a trigger
 │   ├── ZoomLadder.cs                   # slippy zoom level -> resolution, for maps with no tile layer
@@ -359,7 +372,7 @@ vl-mapsui/
 
 ## Tests
 
-`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 284 tests, about two seconds. No
+`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 303 tests, about two seconds. No
 network and no vvvv: the tile source is faked, and the geometry tests use a MemoryLayer.
 
 They exist because the expensive bug here was a **lifetime** bug, not an arithmetic one, so

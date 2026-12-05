@@ -201,13 +201,22 @@
           <Node Bounds="200,580,110,19" Id="IpklfylUalYRSM2ng6N807">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="ZoomToLevel" />
+              <Choice Kind="ProcessAppFlag" Name="ZoomToLevel" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="VEitlFboOccP5j67Pk2EW4" Name="Map" Kind="InputPin" />
             <Pin Id="ABUziGCrUtpGBmKuWCYzL9" Name="Zoom Level" Kind="InputPin" />
+            <Pin Id="RODTk0g1nm6xG8juAbCmSB" Name="Trigger" Kind="InputPin" />
             <Pin Id="AvG2EKWJsyZfASztUOAEdY" Name="Output" Kind="OutputPin" />
           </Node>
+          <Pad Id="Mx0SdwomLxAaYVbLNjjYBh" Comment="Trigger" Bounds="325,570,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
+            </p:ValueBoxSettings>
+          </Pad>
           <Pad Id="PNdlFEBoMx5zUwS6mTQv3u" Bounds="444,351,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; From 13 to 30: drawn at 13 and closer, skipped further out. Both named levels are inside the range.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
@@ -235,7 +244,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Ku92BiIo4dFiH5RRp2vxU9" Bounds="444,622,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; ZoomToLevel is wired every frame here, so the pad IS the zoom and the wheel cannot change it. Drag still pans.">
+          <Pad Id="Ku92BiIo4dFiH5RRp2vxU9" Bounds="444,622,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; ZoomToLevel zooms to the pad when Trigger is pressed; between presses the wheel and the drag are free.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -263,6 +272,7 @@
         <Link Id="LqWIKtfuQQxK0m3XfPySGE" Ids="CJQyTcYkCNaOdmoSEO1oaH,QMi2tAKuEEEONksPJVg6sw" />
         <Link Id="JiL2dbhn5UX9rtouySBdlP" Ids="HmD4l1jF218rEwZgIbrG4g,GRyDNmIcdbef780OZZZLBn" />
         <Link Id="Co2lDpJF0Sw0c0wumjBhio" Ids="R3Hlqj2jTrf6EOdVPqRKSv,VEitlFboOccP5j67Pk2EW4" />
+        <Link Id="IhHDszamSzw4Iqlmh1HGIt" Ids="Mx0SdwomLxAaYVbLNjjYBh,RODTk0g1nm6xG8juAbCmSB" />
         <Link Id="Lj01rHJ8imV6f6Yry0veW9" Ids="AuwNkQOAdAYVwG2DHU3GbN,ABUziGCrUtpGBmKuWCYzL9" />
         <Link Id="PZsYD5nBbWPOmphD9KhNuA" Ids="AvG2EKWJsyZfASztUOAEdY,N0VPuA3n5Gxx8vegXtKCS8" />
       </Patch>

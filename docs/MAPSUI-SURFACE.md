@@ -208,8 +208,9 @@ Three things make this worth writing down rather than leaving to instinct:
 `IDisposable`, and is never released; one per rebuild is a leaked connection pool per rebuild. Both
 layer nodes cache their sources for this reason — see NOTES.md, 2026-08-17.
 
-**`Layer.Opacity` is not wrapped yet.** It is the third dimension of stacking after order and
-visibility, and it is one settable double.
+**`Layer.Opacity` is wrapped since 2026-12-05**, as the `Opacity` pin of every layer node, beside
+`Name` and `Enabled` (docs/PLAN-NODES.md 1.1). Rendered first (`OpacityRenderingFacts`): a black
+square's centre over white reads red 0 at 1, 128 at 0.5 and 255 at 0.
 
 **Labels do not rise to the top, and no ordering will make them.** A label is part of a feature's
 style inside a layer, so a layer above covers the labels of a layer below — measured 2026-08-16,

@@ -1,3 +1,4 @@
+using Stride.Core.Mathematics;
 using System;
 using System.Linq;
 using VL.Core.Import;
@@ -50,15 +51,13 @@ public class WidgetClickNode
     /// </summary>
     /// <param name="map">The map whose widgets get the press.</param>
     /// <param name="handled">True when a widget took the press.</param>
-    /// <param name="x">Pointer position in pixels, from the left.</param>
-    /// <param name="y">Pointer position in pixels, from the top.</param>
+    /// <param name="position">The pointer, pixels from the top-left of the view, as Mouse gives it.</param>
     /// <param name="pressed">The button state, for example Left Pressed.</param>
     /// <returns>The same map, for the chain with the widget nodes.</returns>
     public Map? Update(
         Map? map,
         out bool handled,
-        float x = 0f,
-        float y = 0f,
+        Vector2 position = default,
         bool pressed = false)
     {
         handled = false;
@@ -68,7 +67,7 @@ public class WidgetClickNode
         MapInteraction.DrivenByPatch(map, MapInteraction.Gesture.Click);
 
         if (pressed && !_wasPressed)
-            handled = WidgetInput.Route(map, new global::Mapsui.MPoint(x, y));
+            handled = WidgetInput.Route(map, new global::Mapsui.MPoint(position.X, position.Y));
 
         _wasPressed = pressed;
         return map;

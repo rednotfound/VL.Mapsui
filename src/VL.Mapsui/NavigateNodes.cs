@@ -1,6 +1,6 @@
 using System;
+using Stride.Core.Mathematics;
 using Mapsui;
-using Mapsui.Projections;
 using VL.Core.Import;
 
 namespace VL.Mapsui;
@@ -21,7 +21,7 @@ namespace VL.Mapsui;
 // broken tile loading.
 
 /// <summary>
-/// Moves the map: center, zoom and drag.
+/// Moves the map from a pointer: drag and wheel.
 /// </summary>
 /// <remarks>
 /// Positions are pixels from the top-left of the view.
@@ -29,38 +29,6 @@ namespace VL.Mapsui;
 [Name("Navigate")]
 public static class NavigateNodes
 {
-    // x first: longitude, then latitude.
-
-    /// <summary>
-    /// Puts a longitude/latitude at the centre of the view.
-    /// </summary>
-    /// <param name="map">The map to move.</param>
-    /// <param name="longitude">Degrees east, WGS84.</param>
-    /// <param name="latitude">Degrees north, WGS84.</param>
-    /// <returns>The same map.</returns>
-    public static Map CenterOn(Map map, double longitude, double latitude)
-    {
-        var center = SphericalMercator.FromLonLat(longitude, latitude);
-        map.Navigator.CenterOn(center.x, center.y);
-        Refresh(map, continuous: false);
-        return map;
-    }
-
-    /// <summary>
-    /// Zooms to a map zoom level: 0 is the whole world, 19 is a building.
-    /// </summary>
-    /// <param name="map">The map to zoom.</param>
-    /// <param name="zoomLevel">The zoom level, 0 to 22.</param>
-    /// <returns>The same map.</returns>
-    public static Map ZoomToLevel(Map map, int zoomLevel = 12)
-    {
-        // Not map.Navigator.ZoomToLevel: on a map with no tile layer that is a silent no-op
-        // (2026-09-25, HowTo Draw a graticule). See ZoomLadder.
-        ZoomLadder.ZoomToLevel(map.Navigator, Math.Clamp(zoomLevel, 0, 22));
-        Refresh(map, continuous: false);
-        return map;
-    }
-
     // The stateless half of Drag, for a patch that already has both positions; the Drag process
     // node remembers the previous position itself.
     //
@@ -74,16 +42,14 @@ public static class NavigateNodes
     /// The Drag node is usually what you want: it remembers the previous position for you.
     /// </remarks>
     /// <param name="map">The map to move.</param>
-    /// <param name="x">The current position, pixels from the left.</param>
-    /// <param name="y">The current position, pixels from the top.</param>
-    /// <param name="previousX">The previous position, pixels from the left.</param>
-    /// <param name="previousY">The previous position, pixels from the top.</param>
+    /// <param name="position">The current position, pixels from the top-left of the view.</param>
+    /// <param name="previousPosition">The previous position, pixels from the top-left of the view.</param>
     /// <returns>The same map.</returns>
-    public static Map DragBetween(Map map, float x, float y, float previousX, float previousY)
+    public static Map DragBetween(Map map, Vector2 position, Vector2 previousPosition)
     {
         // Wired means the patch drags this map itself, so the built-in drag steps aside.
         MapInteraction.DrivenByPatch(map, MapInteraction.Gesture.Drag);
-        return Pan(map, x, y, previousX, previousY);
+        return Pan(map, position.X, position.Y, previousPosition.X, previousPosition.Y);
     }
 
     // The move itself, without the claim - what the built-in interaction calls.
@@ -150,17 +116,16 @@ public static class NavigateNodes
     /// Feed it the change in the wheel, not the wheel itself: put MouseState's Wheel State through FrameDifference first.
     /// </remarks>
     /// <param name="map">The map to zoom.</param>
-    /// <param name="x">The zoom centre, pixels from the left.</param>
-    /// <param name="y">The zoom centre, pixels from the top.</param>
+    /// <param name="position">The zoom centre, pixels from the top-left of the view.</param>
     /// <param name="wheelDelta">The change in the wheel this frame. Positive zooms in.</param>
     /// <param name="notchSize">Wheel units per notch. 1 for vvvv's mouse, 120 for raw Windows values.</param>
     /// <returns>The same map.</returns>
-    public static Map ZoomByWheel(Map map, float x, float y, float wheelDelta = 0f, float notchSize = 1f)
+    public static Map ZoomByWheel(Map map, Vector2 position, float wheelDelta = 0f, float notchSize = 1f)
     {
         // Stamped on every frame, wheel turning or not: the node being there is the claim.
         MapInteraction.DrivenByPatch(map, MapInteraction.Gesture.Wheel);
         var steps = WheelSteps(wheelDelta, notchSize);
-        return steps == 0 ? map : ZoomAt(map, x, y, steps);
+        return steps == 0 ? map : ZoomAt(map, position.X, position.Y, steps);
     }
 
     /// <summary>

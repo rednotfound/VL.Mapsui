@@ -157,8 +157,9 @@ $OurNodes = @{
     'StyleByGeometry' = 'new\s+[\w\.]*StyleByGeometryNode\('
     'StyleByValue'    = 'new\s+[\w\.]*StyleByValueNode\('
     # Mapsui.Navigate
-    'CenterOn'        = 'NavigateNodes\.CenterOn\('
-    'ZoomToLevel'     = 'NavigateNodes\.ZoomToLevel\('
+    # Process nodes with a Trigger since 2026-12-05 (docs/PLAN-NODES.md 1.6); static before.
+    'CenterOn'        = 'new\s+[\w\.]*CenterOnNode\('
+    'ZoomToLevel'     = 'new\s+[\w\.]*ZoomToLevelNode\('
     'ZoomByWheel'     = 'NavigateNodes\.ZoomByWheel\('
     'DragBetween'     = 'NavigateNodes\.DragBetween\('
     'ZoomToLayer'     = 'new\s+[\w\.]*ZoomToLayerNode\('
@@ -183,7 +184,7 @@ $OurProcessNodes = @{}
 foreach ($entry in $OurNodes.GetEnumerator()) {
     if ($entry.Value -match '^new\\s\+\[\\w\\\.\]\*(\w+)\\\($') { $OurProcessNodes[$entry.Key] = $Matches[1] }
 }
-if ($OurProcessNodes.Count -ne 22) { throw "expected 22 process nodes in the node table, found $($OurProcessNodes.Count) - the table's shape changed" }
+if ($OurProcessNodes.Count -ne 24) { throw "expected 24 process nodes in the node table, found $($OurProcessNodes.Count) - the table's shape changed" }
 
 # Every node the patch takes from THIS package, by name. Anchored on LastDependency so that a
 # "Split" from VL.NetTopologySuite or a "Drag" from elsewhere is not counted against us.
