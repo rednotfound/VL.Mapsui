@@ -21,7 +21,9 @@ below green, and a look in vvvv.
 | 2.2 - dash, caps, joins | **done 2026-12-05**: `VectorStyle` gained `Line Dash` (in line widths), `Line Cap`, `Line Join` (SkiaSharp enums, defaults Mapsui's: Butt, Round); help wired, seen in vvvv |
 | 2.3 - image marker | **done 2026-12-05**: new node `SymbolStyle (Image)` (Path, Scale, Rotation, Anchor; Status), help `HowTo Mark places with a picture`, seen in vvvv. PNG/JPG only: SVG is refused because vvvv 7.4's ExCSS 4.0.5 breaks Mapsui's SVG reader |
 | 2.4 - label halo, box, offset | **done 2026-12-05**: `LabelStyle` gained `Halo Color`, `Halo Width` (0 = none), `Background Color` (alpha 0 = none), `Offset` (pixels, y down, added to the marker clearance); defaults unchanged; help wired, seen in vvvv. Known gap: the clearance above a `SymbolStyle (Image)` marker uses the 32 px default, not the picture's height |
-| 2.5 - | next |
+| 2.5 - TMS | **next**. Test and help-patch service chosen with the maintainer 2026-12-05 (below) |
+| 2.6 - WMS | after 2.5, same |
+| 2.7 - Shapefile | **deferred** by the maintainer 2026-12-05: which package reads files is undecided |
 
 Found on the way and fixed with phase 1: a Trigger on the first frame was overwritten by the map's
 first view (`ViewTrigger.cs`, NOTES.md 2026-12-05).
@@ -124,6 +126,25 @@ writing the pin (three Mapsui properties have turned out to be inert: MAPSUI-SUR
 | 2.11 | more widgets | `MouseCoordinates`, `TextBox` | widgets | MouseCoordinates conflicts with routing the mouse through the patch |
 | 2.12 | moving points | `AnimatedPointLayer` | `AnimatedPointLayer` | vehicles, trails |
 | 2.13 | "my location" | a layer taking position, heading, accuracy | `MyLocationLayer` | drawing is easy; the position source is not ours (see below) |
+
+### The services for 2.5 and 2.6 (surveyed and probed 2026-12-05; each tile/image LOOKED AT)
+
+Chosen with the maintainer; each goes into its help patch, toggle wired and OFF (rule 2), so the
+help is also the test. Public Web Mercator TMS servers are rare now: the candidates came from JOSM's
+imagery index (`https://josm.openstreetmap.de/maps`, every keyless `{-y}` source).
+
+- **TMS: IGN Argentina, Argenmap.** `https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/capabaseargenmap@EPSG:3857@png/{z}/{x}/{-y}.png`.
+  Zoom 10, x 345, TMS y 407 drew Tigre / San Isidro / Olivos with the city along the bottom edge -
+  the area just north of Buenos Aires, so the flip is right. A TileMap document (origin bottom-left)
+  sits at the same URL without the tile path, so Mapsui's `TmsTileSourceBuilder` can be tested too.
+  Attribution "Instituto Geográfico Nacional de la República Argentina". No official terms page was
+  found: check ign.gob.ar before release. Second source: NLS historic maps (`geo.nls.uk`, `{-y}`).
+- **WMS: terrestris OSM-WMS.** `https://ows.terrestris.de/osm/service?`, layer `OSM-WMS`, EPSG:3857.
+  A 400 x 300 GetMap of Tokyo came back as a correct map. terrestris says free for anyone;
+  attribution "© OpenStreetMap contributors, © terrestris" (+ Natural Earth, GEBCO). Alternative:
+  NASA GIBS (`https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?`, imagery, free, credit NASA).
+- Dead on 2026-12-05: NYC map tiles (every tile is a "service has moved" picture - it matched
+  itself as TMS and XYZ, a false proof caught by looking), mundialis WMS (404), PDOK WMS (404).
 
 ### Not planned
 
