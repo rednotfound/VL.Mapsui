@@ -38,7 +38,7 @@ public class PickTests
     static (MapNode map, global::Mapsui.Map built) MapOver(ILayer layer, double resolution = 400)
     {
         var node = new MapNode();
-        var built = node.Update(new[] { layer });
+        var built = node.Update(out _, new[] { layer });
         built.Navigator.SetSize(400, 400);
         built.Navigator.CenterOn(0, 0);
         built.Navigator.ZoomTo(resolution);
@@ -131,7 +131,7 @@ public class PickTests
         var upper = upperNode.Update(out _, out _, new[] { Square("small", 0.1) }, name: "upper")!;
 
         var mapNode = new MapNode();
-        var map = mapNode.Update(new[] { lower, upper });
+        var map = mapNode.Update(out _, new[] { lower, upper });
         map.Navigator.SetSize(400, 400);
         map.Navigator.CenterOn(0, 0);
         map.Navigator.ZoomTo(400);
@@ -157,7 +157,7 @@ public class PickTests
         {
             // Fresh feature objects every frame, which is what a patch actually does.
             var layer = layerNode.Update(out _, out _, new[] { Square("probe") })!;
-            map = mapNode.Update(new[] { layer });
+            map = mapNode.Update(out _, new[] { layer });
             map.Navigator.SetSize(400, 400);
             map.Navigator.CenterOn(0, 0);
             map.Navigator.ZoomTo(400);
@@ -178,7 +178,7 @@ public class PickTests
         var layer = layerNode.Update(out _, out _, new[] { Square("probe") })!;
 
         var mapNode = new MapNode();
-        var map = mapNode.Update(new[] { layer });   // never sized: nothing has been drawn
+        var map = mapNode.Update(out _, new[] { layer });   // never sized: nothing has been drawn
 
         var pick = new PickNode();
         var found = pick.Update(map, out var hit, out var layerName, out _, out _, new Vector2(200, 200));

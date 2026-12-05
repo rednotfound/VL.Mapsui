@@ -284,7 +284,7 @@ public class SridTests
         var layer = layerNode.Update(out _, out _, new[] { Feature(square) })!;
 
         var mapNode = new MapNode();
-        var map = mapNode.Update(new[] { layer });
+        var map = mapNode.Update(out _, new[] { layer });
         map.Navigator.SetSize(400, 400);
         map.Navigator.CenterOn(0, 0);
         map.Navigator.ZoomTo(400);

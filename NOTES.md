@@ -5,6 +5,40 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — navigation limits (PLAN-NODES 2.10): Map's Min/Max Zoom Level and Max Bounds
+
+- **Shape, the maintainer's choice**: three optional pins on `Map` (`[Pin(Visibility = Optional)]`, shown
+  from the node's menu), as MapLibre's `minZoom` / `maxZoom` / `maxBounds` and VL.Globe's GlobeCamera
+  Min/Max Height, over a separate `Limit` node. `Max Bounds` keeps the whole view inside (Mapsui's
+  `ViewportLimiterKeepWithinExtent`, MapLibre's and Leaflet's `maxBounds`), not only its centre. A zoom
+  limit of 0 means "as far as the layers go"; Min above Max is refused in the new `Status` output.
+- **Named `Max Bounds`, not `Bounds`**: `MapWindow` already has `Bounds` (the window's rectangle, as
+  Skia's `Renderer`), and in vvvv that is what Bounds means.
+- **Rotation dropped** (the maintainer: "我们真的有旋转的需求么？毕竟是纯粹的2d地图"). Mapsui's
+  keep-within limiter does not support it either. 2.14 loses its rotate sample with it.
+- **Mapsui facts, `LimitFacts`**: every viewport the Navigator sets is clamped, a drag and a wheel
+  animation included; keep-within zooms in until the bounds fill the view. **Changing a limit does not
+  clamp the view already there** - the node sets the viewport again after a change.
+- **Found by the suite on the first run**: setting the viewport again ends a running wheel animation
+  (`SetViewport` clears it). The first version did it whenever the layers' level count changed, which
+  is every time a layer is added; now only when the zoom range or the box really differs. A `Max
+  Bounds` rebuilt upstream every frame (`FromWKT` is static) is compared by its box for the same reason.
+- **Negative test**: dropping the re-clamp and using the centre-only limiter turns 4 of the 18 limit
+  tests red. 404 tests.
+- **`MapWindow` got them too** (the maintainer: "mapwindow 也加"): the same three optional pins, after
+  Initial Zoom Level, and a `Status` output, linked by hand in `VL.Mapsui.vl`. vvvvc cannot see inside a
+  patched definition, so `VL.Mapsui.vl.dll` was decompiled: `MapWindow_P.Update` passes all three to the
+  inner `Map` and returns its status. The help moved to `MapWindow`, as every patch whose map is only the
+  stage; seen in vvvv again - from Osaka it opened at the box's south-west corner (Odawara, Yokohama).
+- **The help, `HowTo Keep the map inside an area`, seen in vvvv** (three scratch copies through
+  Shoot-Patch, 0 errors in each log): started over Osaka at zoom 5 with tiles on, the map opened inside
+  the box over Tokyo, zoomed in until the box filled the window; Min 17 over Max 16 printed the refusal.
+  The first version used a box of Tokyo's 23 wards: with tiles off (as shipped) the window was white
+  but for one red edge, because the box was the window's size and keep-within made it fill. Now the
+  Kanto plain, a `Graticule` for something offline to drag, and the box drawn with a transparent fill.
+- **Coverage**: of Mapsui's four limit samples `KeepWithinExtent` and `ZoomLock` (Min = Max, tested)
+  are done; `KeepCenterInMap` (centre only) and `PanLock` partly. 33 of 64 now; 55 of 64 with the plan.
+
 ## 2026-12-05 — the docs audited after phase 2's first items; Mapsui coverage measured
 
 - **Coverage**: 51 of Mapsui 4.1.9's 306 public types are used by `src\` (17%); without the 84 this

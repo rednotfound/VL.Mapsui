@@ -28,7 +28,7 @@ public class PickAllFacts
 
     static global::Mapsui.Map MapOf(params global::Mapsui.Layers.ILayer[] layers)
     {
-        var map = new MapNode().Update(layers);
+        var map = new MapNode().Update(out _, layers);
         map.Navigator.SetSize(400, 400);
         map.Navigator.CenterOn(0, 0);
         map.Navigator.ZoomTo(400);
@@ -82,7 +82,7 @@ public class PickAllTests
 
     static global::Mapsui.Map MapOf(params global::Mapsui.Layers.ILayer[] layers)
     {
-        var map = new MapNode().Update(layers);
+        var map = new MapNode().Update(out _, layers);
         map.Navigator.SetSize(400, 400);
         map.Navigator.CenterOn(0, 0);
         map.Navigator.ZoomTo(400);
