@@ -30,7 +30,7 @@ than what is wrapped (51 of its 306 public types, measured 2026-12-05; see
 | ✅ | 27 help patches, every node opens one on F1; each compiles headlessly and was opened in vvvv before release |
 | ✅ | 379 tests, no network, shaped like frame loops because the expensive bugs here were about lifetime |
 | ⚠️ | Mapsui 4.1.9, not 5.x: Mapsui 5 needs SkiaSharp 3 and vvvv ships 2.88 |
-| ❌ | Not wrapped yet: editing geometry on the map, WFS, MBTiles, rasterizing layers, navigation limits and rotation, most widgets. The map is WebMercator; reprojection is VL.PROJ's |
+| ❌ | Not wrapped yet: editing geometry on the map, WFS, rasterizing layers, navigation limits and rotation, most widgets. The map is WebMercator; reprojection is VL.PROJ's |
 
 ## Install and your first map
 

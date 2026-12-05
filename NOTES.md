@@ -29,6 +29,8 @@ them do not belong here.
   2.7, deferred until then) and GeoTIFF go to a reader package, undecided which. Read before deciding:
   Mapsui's `GeoTiffProvider` throws without a `.tfw` and ignores the file's own georeferencing; its
   `ShapeFile` queries per view and hands out no features. Feature coverage without them: 31 of 82.
+- **MBTiles is out too** (the maintainer: Mapbox is not open source and they do not want to support
+  it). Without its two samples: 31 of 80 (39%).
 
 ## 2026-12-05 — Pick's Features and Layers (PLAN-NODES 2.9); the help compiled on an 8.0 preview
 
