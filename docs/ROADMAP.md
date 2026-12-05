@@ -40,7 +40,7 @@ Judged from each sample's code, not run. Re-measure when an item lands.
 ## What 0.1.0 needs
 
 Phase 1 (every node's shape) and phase 2 items 2.1-2.6, 2.8 and 2.9 are done and on `main`; 2.10
-(limits; rotation dropped) on `feature/limits`.
+(limits; rotation dropped) too.
 
 | # | item | what the user gets | samples |
 |---|---|---|---|
