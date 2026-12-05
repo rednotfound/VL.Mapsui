@@ -289,7 +289,7 @@ public class SridTests
         map.Navigator.CenterOn(0, 0);
         map.Navigator.ZoomTo(400);
 
-        var found = new PickNode().Update(map, out var hit, out _, new Vector2(200, 200));
+        var found = new PickNode().Update(map, out var hit, out _, out _, out _, new Vector2(200, 200));
 
         Assert.True(hit);
         Assert.Equal(4326, found!.Geometry.SRID);

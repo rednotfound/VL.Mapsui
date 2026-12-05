@@ -5,6 +5,7 @@ using Mapsui;
 using Mapsui.Extensions;
 using Mapsui.Projections;
 using VL.Core.Import;
+using VL.Lib.Collections;
 
 using MapRenderer = global::Mapsui.Rendering.Skia.MapRenderer;
 using MapsuiFeature = global::Mapsui.IFeature;
@@ -40,8 +41,15 @@ namespace VL.Mapsui;
 // A process node because it owns a MapRenderer, which is what performs the hit test, and building
 // one per frame is the mistake this repository is named after.
 
+// Features and Layers (2026-12-05, PLAN-NODES 2.9) are everything under the point, topmost first -
+// Mapsui's MapInfoRecords, which it already builds for the topmost (PickAllFacts). A feature drawn by
+// two styles (a shape and its label) is one record per style there, so it is kept once here.
+//
+// The outputs stay the same objects while the same features are under the point: VL compares by
+// identity, and a new spread every frame would tell every node downstream that something changed.
+
 /// <summary>
-/// Finds the feature under a point on the map.
+/// Finds the features under a point on the map.
 /// </summary>
 /// <remarks>
 /// Reports continuously; to report on click, put a Sample and Hold after it, gated on a button.
@@ -53,6 +61,16 @@ public class PickNode
     // The renderer is the hit test. It needs no canvas and nothing to have been drawn - measured:
     // a fresh MapRenderer over a layer that has never been rendered returns hits.
     readonly MapRenderer _renderer = new();
+
+    MapsuiFeature[] _under = System.Array.Empty<MapsuiFeature>();
+    string[] _underLayers = System.Array.Empty<string>();
+    NtsFeature? _result;
+    string _resultLayer = string.Empty;
+    Spread<NtsFeature> _features = Spread<NtsFeature>.Empty;
+    Spread<string> _layers = Spread<string>.Empty;
+
+    /// <summary>How many times the outputs were rebuilt.</summary>
+    internal int ResultsBuilt { get; private set; }
 
     // Position is pixels from the top-left of the view, the same ones Drag and Click take and the
     // same ones ToSkiaLayer draws in - Mouse's Position, as it comes (one Vector2 since 2026-12-05).
@@ -74,14 +92,19 @@ public class PickNode
     /// <param name="map">The map to look in.</param>
     /// <param name="hit">True when a feature is under the point.</param>
     /// <param name="layer">The name of the layer the feature is on, or why nothing was found.</param>
+    /// <param name="features">Every feature under the point, topmost first.</param>
+    /// <param name="layers">The layer of each of Features.</param>
     /// <param name="position">Pixels from the top-left of the view, as Mouse gives them.</param>
-    /// <returns>The feature, in longitude/latitude.</returns>
-    public NtsFeature? Update(Map? map, out bool hit, out string layer, Vector2 position = default)
+    /// <returns>The topmost feature, in longitude/latitude.</returns>
+    public NtsFeature? Update(Map? map, out bool hit, out string layer,
+        out Spread<NtsFeature> features, out Spread<string> layers, Vector2 position = default)
     {
         hit = false;
         layer = string.Empty;
+        features = Spread<NtsFeature>.Empty;
+        layers = Spread<string>.Empty;
 
-        if (map is null) return null;
+        if (map is null) { Hold(System.Array.Empty<global::Mapsui.Rendering.MapInfoRecord>()); return null; }
 
         var viewport = map.Navigator.Viewport;
 
@@ -90,15 +113,54 @@ public class PickNode
         if (!viewport.HasSize())
         {
             layer = "the map has not been drawn yet";
+            Hold(System.Array.Empty<global::Mapsui.Rendering.MapInfoRecord>());
             return null;
         }
 
         var info = _renderer.GetMapInfo(position.X, position.Y, viewport, map.Layers, margin: 0);
-        if (info?.Feature is not { } found) return null;
+        Hold(info?.MapInfoRecords ?? new List<global::Mapsui.Rendering.MapInfoRecord>());
+
+        features = _features;
+        layers = _layers;
+        if (_result is null) return null;
 
         hit = true;
-        layer = info.Layer?.Name ?? string.Empty;
-        return ToNts(found);
+        layer = _resultLayer;
+        return _result;
+    }
+
+    // Converts the records only when the features under the point are not the ones of last frame.
+    void Hold(IReadOnlyList<global::Mapsui.Rendering.MapInfoRecord> records)
+    {
+        var under = new List<MapsuiFeature>();
+        var names = new List<string>();
+        foreach (var r in records)
+        {
+            if (r.Feature is null || under.Any(f => ReferenceEquals(f, r.Feature))) continue;
+            under.Add(r.Feature);
+            names.Add(r.Layer?.Name ?? string.Empty);
+        }
+
+        if (under.Count == _under.Length && under.Zip(_under).All(p => ReferenceEquals(p.First, p.Second))
+            && names.SequenceEqual(_underLayers))
+            return;
+
+        _under = under.ToArray();
+        _underLayers = names.ToArray();
+
+        // A record whose feature has no NTS geometry (a raster) is left out of both spreads, so they
+        // stay in step; Result is the first that converts. _under keeps every record, for the
+        // comparison above.
+        var nts = new List<NtsFeature>();
+        var kept = new List<string>();
+        for (int i = 0; i < _under.Length; i++)
+            if (ToNts(_under[i]) is { } f) { nts.Add(f); kept.Add(_underLayers[i]); }
+
+        _result = nts.FirstOrDefault();
+        _resultLayer = kept.FirstOrDefault() ?? string.Empty;
+        _features = nts.ToSpread();
+        _layers = kept.ToSpread();
+        ResultsBuilt++;
     }
 
     /// <summary>

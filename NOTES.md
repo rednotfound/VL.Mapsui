@@ -5,6 +5,28 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — Pick's Features and Layers (PLAN-NODES 2.9); the help compiled on an 8.0 preview
+
+- `PickAllFacts`: Mapsui's `GetMapInfo` already finds everything under the point - it renders each
+  visible feature alone into a 1-pixel clip, keeps those that changed the pixel and reverses the list
+  (decompiled `MapRenderer.GetMapInfo`). Measured order over two layers: `Upper:top, Lower:small,
+  Lower:big` - topmost first across layers and within one. **A feature drawn by two styles comes back
+  once per style** (a square with a `LabelStyle`: two records, one feature), so the node keeps each
+  feature once.
+- The outputs stay the same objects while the same features are under the point (VL compares by
+  identity); 100 frames over the same two squares built them once. Both guards negative-tested:
+  without the de-duplication the order test fails, without the hold both identity tests fail.
+- `HowTo Pick what you clicked` has two squares that never overlap, so it could not show the new
+  outputs; it is the maintainer's arranged patch and was left alone. The new `HowTo Pick everything
+  under the pointer` puts Kyoto Station inside a ward on two layers. Seen in vvvv with the position
+  fixed by a Vector2 box (scratch copies; the generator's `-FixedAt`): on the station Layer `Station`,
+  Layers `Station, Ward`, Count 2; on the ward beside it `Ward`, 1; 0 errors. The first ward capture
+  read 0 - the fixed point lay outside the ward, my coordinate, not the node.
+- **`tools\Find-Vvvv.ps1` here picked the 8.0 preview** for `Compile-HelpPatches`, while Shoot-Patch
+  and the GUI ran 7.4: every help compile this repository reported since the preview was installed
+  (2026-11-15) was 8.0's. VL.Globe's copy had been capped below 8.0 on 2026-11-20 (the maintainer:
+  stay on 7.x) and this one had not. Copied from VL.Globe; all 27 help patches compile on 7.4.
+
 ## 2026-12-05 — ImageLayer (PLAN-NODES 2.8): a picture over a place; Mapsui keeps every decoded copy
 
 - `RasterRenderingFacts`: a 4 x 4 PNG, red over blue, as a `RasterFeature(MRaster(bytes, MRect))` with
