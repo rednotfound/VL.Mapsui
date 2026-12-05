@@ -21,16 +21,17 @@ How a release gets to nuget.org, and what
 each check before and after that proves, is in [docs/RELEASE.md](RELEASE.md). It works — a map renders in vvvv
 7.4, pans, zooms, draws geometry from any NetTopologySuite source and tells you which feature is
 under the mouse — but the node surface can still change between versions, and Mapsui is far larger
-than what is wrapped (a few dozen of its 306 public types; see
+than what is wrapped (51 of its 306 public types, measured 2026-12-05; see
 [docs/MAPSUI-SURFACE.md](MAPSUI-SURFACE.md)).
 
 | | |
 |---|---|
-| ✅ | 34 nodes: a map in one node with its window (`MapWindow`), tile layers (OpenStreetMap, any XYZ service), a disk cache, geometry and feature layers, a lat/lon graticule, five styles, navigation, picking, pixel↔degree conversion, widgets |
-| ✅ | 23 help patches, every node opens one on F1; each compiles headlessly and was opened in vvvv before release |
-| ✅ | 335 tests, no network, shaped like frame loops because the expensive bugs here were about lifetime |
+| ✅ | 37 nodes: a map in one node with its window (`MapWindow`), tile layers (OpenStreetMap, XYZ, TMS, WMS), a disk cache, geometry and feature layers, a picture over a place (`ImageLayer`), a lat/lon graticule, six styles (picture markers among them), navigation, picking (the topmost feature or all under the point), pixel↔degree conversion, widgets; every layer has Opacity, Name and Enabled |
+| ✅ | 27 help patches, every node opens one on F1; each compiles headlessly and was opened in vvvv before release |
+| ✅ | 379 tests, no network, shaped like frame loops because the expensive bugs here were about lifetime |
 | ⚠️ | Mapsui 4.1.9, not 5.x: Mapsui 5 needs SkiaSharp 3 and vvvv ships 2.88 |
-| ❌ | Not wrapped yet: editing geometry on the map, WMS/WFS, image and rasterizing layers, TMS, layer opacity. The map is WebMercator; reprojection is not exposed |
+| 🧭 | What comes next and what 0.1.0 needs: [ROADMAP.md](ROADMAP.md) |
+| ❌ | Not wrapped yet: editing geometry on the map, WFS, rasterizing layers, navigation limits and rotation, most widgets. The map is WebMercator; reprojection is VL.PROJ's |
 
 ## Install and your first map
 
@@ -151,7 +152,7 @@ package and is retired.
 ## Building
 
 ```powershell
-dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj   # 245 tests, ~2 s, no network
+dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj   # 379 tests, ~2 s, no network
 .\build.ps1                                                # build + stage dist\
 .\pack.ps1                                                 # + a .nupkg in dist\feed
 .\tools\Test-VLPackage.ps1                                 # static package checks

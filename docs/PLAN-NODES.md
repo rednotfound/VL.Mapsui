@@ -5,6 +5,9 @@ Written 2026-12-05 after reviewing all 33 nodes against the `vvvv-node-design` s
 line with it on 2026-11-23..28. The trigger was the maintainer's own find: **`Graticule` is a layer
 and has no `Enabled` pin.**
 
+**The goal and the items that make 0.1.0 are in [ROADMAP.md](ROADMAP.md)** (2026-12-05); this file is
+how each item is built.
+
 Order of work: **phase 1 changes no feature, only the shape of nodes that exist; phase 2 adds
 features.** Each item lands with its help patches fixed (`Compile-HelpPatches`), the shape test
 below green, and a look in vvvv.
@@ -25,7 +28,9 @@ below green, and a look in vvvv.
 | 2.6 - WMS | **done 2026-12-05**: new node `WMS` (URL, Layers, Styles, Transparent + the layer switches), one GetMap per 256 px tile as Leaflet's `tileLayer.wms` (the maintainer's choice over Mapsui's one-image-per-view `WmsProvider`); WMS 1.1.1, EPSG:3857, PNG fixed; `STYLES=` always sent (terrestris refuses a GetMap without it); parameters it writes are taken out of a pasted URL. Help `HowTo Use a WMS service` (terrestris), seen in vvvv |
 | 2.8 - ImageLayer | **done 2026-12-05**: new node `ImageLayer` (Path, Bounds, Opacity, Name, Enabled; Status), a PNG/JPG stretched over the bounding box of a geometry - Leaflet's `imageOverlay`, OpenLayers' `ImageStatic`. Bounds read as `Geometry` reads SRIDs (0/4326 lon/lat, 3857 metres, others refused by name). Drawn as a Mapsui `RasterFeature` with a `RasterStyle`; Enabled ON (fetches nothing). Each new placement empties the style's bitmap cache, which otherwise keeps up to 32 decoded copies (measured: 100 kept after 100 moves). Help `HowTo Lay a picture over the map` (`plan.png`, drawn for it), seen in vvvv over Kyoto. Not offered: four corners (rotation), as MapLibre's image source |
 | 2.9 - everything under the pointer | **done 2026-12-05**: `Pick` gained `Features` (every feature under the point, topmost first, each once though Mapsui reports one record per style) and `Layers` (the layer of each), from Mapsui's `MapInfoRecords`; `Result`, `Hit`, `Layer` unchanged, so saved links hold. The outputs keep their identity while the same features are under the point. Help `HowTo Pick everything under the pointer` (new; `Pick what you clicked` has no overlap and is the maintainer's), seen in vvvv. **VL.Globe's `Pick` returns the topmost only**: the family now differs there until it gains the same two outputs ([VL.Globe#1](https://github.com/rednotfound/VL.Globe/issues/1)) |
-| 2.7 - Shapefile | **deferred** by the maintainer 2026-12-05: which package reads files is undecided |
+| 2.11 - more widgets | **not done** (the maintainer, 2026-12-05): vvvv draws UI over the map itself (ImGui, Skia in a `Group`, as `HowTo Put UI over the map`); Mapsui's button, text box, mouse coordinates, hyperlink and performance widgets add nothing a patch lacks |
+| 2.13 - my location | **not done** (the maintainer, 2026-12-05): the position source is not a map's business, and a point plus an accuracy circle is a `FeatureLayer` |
+| 2.7 - Shapefile | **out of this package** (the maintainer, 2026-12-05): reading data files is not VL.Mapsui's goal. A reader package would output NTS `Feature`s for `FeatureLayer`, as VL.NetTopologySuite.GeoJSON does; which package is not decided |
 
 Found on the way and fixed with phase 1: a Trigger on the first frame was overwritten by the map's
 first view (`ViewTrigger.cs`, NOTES.md 2026-12-05).
@@ -121,13 +126,17 @@ writing the pin (three Mapsui properties have turned out to be inert: MAPSUI-SUR
 | 2.4 | label halo, background, offset | `LabelStyle` pins | `LabelStyle` | today the halo is fixed inside the node and the background box is switched off |
 | 2.5 | TMS tiles | `TMS` layer | `TmsTileSourceBuilder` | Y axis flipped; same cache and User-Agent rules |
 | 2.6 | WMS | `WMS` layer | `WmsProvider` / WMS as tiles | the public-authority raster standard |
-| 2.7 | Shapefile | `Shapefile` (reads to NTS features) | `Mapsui.Nts.Providers.Shapefile` | data, not drawing: may belong to a reader package (decide where first) |
+| 2.7 | Shapefile | `Shapefile` (reads to NTS features) | `Mapsui.Nts.Providers.Shapefile` | data, not drawing: **not here** (2026-12-05), a reader package's |
 | 2.8 | an image on the map | `ImageLayer` | `ImageLayer` / `RasterizingLayer` | a picture with a world extent |
 | 2.9 | everything under the pointer | `Pick` gains a spread output | `MapInfo.MapInfoRecords` | `Pick` returns the topmost today |
 | 2.10 | navigation limits, rotation | `Map` pins or a `Limit` node | `Mapsui.Limiting`, `Navigator.RotateTo` | keep the map inside an area / zoom range |
 | 2.11 | more widgets | `MouseCoordinates`, `TextBox` | widgets | MouseCoordinates conflicts with routing the mouse through the patch |
 | 2.12 | moving points | `AnimatedPointLayer` | `AnimatedPointLayer` | vehicles, trails |
 | 2.13 | "my location" | a layer taking position, heading, accuracy | `MyLocationLayer` | drawing is easy; the position source is not ours (see below) |
+| 2.14 | view animation | a `Duration` pin (ms, 0 = jump) on `CenterOn`, `ZoomToLevel` and the 2.10 rotation | `Navigator` `duration` / `easing` arguments, `Mapsui.Animations` | added 2026-12-05 by the maintainer; six of Mapsui's samples (centre, fly to, zoom, zoom around a point, rotate). Measure first whether the animation runs without a `MapControl` driving `UpdateAnimations` |
+| 2.15 | rasterizing | a switch or a wrapping node over `FeatureLayer` | `RasterizingLayer`, `RasterizingTileLayer` | added 2026-12-05 by the maintainer; nine samples, one feature: many features drawn once into a picture. Measure the frame time with and without before choosing the shape |
+| 2.16 | tiles from a folder | `TileFolder` layer: `Folder` (Path), `Format`, `TMS` + the layer switches; ON by default, it fetches nothing | BruTile's file tile provider; our `UrlTileLayer` | added 2026-12-05 by the maintainer: maps offline, and a big picture cut into tiles (`gdal2tiles`, which numbers rows TMS-style by default). The open answer once MBTiles was refused. The help must say OSM's policy forbids bulk-downloading its tiles for this |
+| 2.17 | highlight and explain what was clicked | no node: `HowTo Pick what you clicked` gains a highlight layer (`Pick` -> `FromValue` -> a second `FeatureLayer` on top) and an info box drawn by Skia at `WorldToScreen` | `SelectionStyle` sample, `CalloutStyle` | added 2026-12-05: the maintainer wants no callout node; may re-arrange that patch afterwards |
 
 ### The services for 2.5 and 2.6 (surveyed and probed 2026-12-05; each tile/image LOOKED AT)
 
@@ -167,8 +176,41 @@ imagery index (`https://josm.openstreetmap.de/maps`, every keyless `{-y}` source
   vertices, rotate, scale features in a `WritableLayer`). Only worth building when a program needs
   its user to draw.
 - Projection nodes: VL.PROJ's. UI hosts and renderer internals: never.
+- **Decided not to do, 2026-12-05** (the maintainer, going through Mapsui's remaining samples one by one):
+  - **A callout node** (`CalloutStyle`): one box for a clicked feature is drawn better by vvvv
+    (2.17 teaches it); many standing boxes are `LabelStyle`'s background and offset.
+  - **WMTS**: no node and no help for now, few ask for it. Most Web Mercator WMTS services are
+    already an `XYZ` template (`{TileMatrix}/{TileRow}/{TileCol}` -> `{z}/{y}/{x}`).
+  - **Stacked labels** (`StackedLabelProvider`, Mapsui's only answer to crowded labels: near points
+    grouped per view, their labels listed in a box). Needs a provider-backed layer; `VisibleRange`
+    covers the usual case. Mapsui 4.1.9 has no general label collision.
+  - **WFS**: data, not drawing - the reader side, like Shapefile. Most servers answer GeoJSON
+    (`outputFormat=application/json`), so `HTTPGet` -> `FromGeoJSON` -> `FeatureLayer` works today;
+    a demonstration would be VL.Overworld's (two packages; NOTES: `HTTPGet` inside a Keep loop is
+    disposed every frame).
+  - Also: 2.11 widgets, 2.13 my location, MBTiles, ArcGIS, Bing, Shapefile and GeoTIFF reading.
 
-### About "my location"
+## Phase 3: a map in another CRS (agreed 2026-12-05, after phase 2)
+
+The map is Web Mercator today. Mapsui can draw a map in any projected CRS (its `WMS Projection`
+samples draw the Dutch national grid); people want it for national grids, where distance and area
+are true (Japan's plane rectangular CS, JGD2011, EPSG:6669-6687), and for the poles. The shape
+agreed with the maintainer: **the patch projects, the map draws.**
+
+- `Map` gains an `SRID` pin, 3857 by default (today's behaviour).
+- A geometry whose SRID is the map's is drawn as it is; any other is left off with `Status` naming
+  VL.PROJ's `Reproject` and the code to project to - today's rule for unknown codes, generalised.
+- Where the map itself needs degrees (`Graticule`, `ScreenToWorld`, the scale bar), it asks a
+  service from `AppHost.Global`, as VL.PROJ already registers `ICrsCatalog` (defined in
+  VL.NetTopologySuite) for the GeometryEditor: with VL.PROJ installed it works, without it `Status`
+  says so. **VL.Mapsui still does not depend on VL.PROJ.**
+- Tile layers cut in Web Mercator (`OpenStreetMap`, `XYZ`, `TMS`, `TileFolder`) refuse a non-3857
+  map in `Status`; `WMS` asks for the map's CRS with a tile grid computed for it; `ZoomToLevel`
+  becomes a scale.
+- First, measured: Mapsui 4.1.9's drawing, picking and scale bar on a non-3857 map (its own WMS
+  projection sample), and a WMS serving a Japanese plane rectangular zone as the real test.
+
+### About "my location" (2.13, not done - kept for the reasoning)
 
 `MyLocationLayer` itself only draws: a point, a heading arrow, an accuracy circle, animated between
 updates. The hard part is where the position comes from, and none of it is a map's business: a

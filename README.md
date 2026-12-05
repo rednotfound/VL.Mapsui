@@ -2,11 +2,12 @@
 
 Maps for vvvv gamma, built on [Mapsui](https://mapsui.com):
 
-* Tile layers: OpenStreetMap or any XYZ tile service, cached on disk
+* Tile layers: OpenStreetMap, any XYZ or TMS tile service, or a WMS service, cached on disk
+* A picture laid over a place: a scanned plan, an old map, a drone photo
 * Your own geometry and features on top of the map, with a lat/lon graticule
-* Styles by geometry type or by a value, labels, layers shown only at some zooms
+* Styles by geometry type or by a value, colour ramps, dashed lines, picture markers, labels with a halo, layers shown only at some zooms
 * Navigation: center, zoom, drag and wheel, framing your data
-* Picking what is under the mouse, converting between screen pixels and degrees
+* Picking what is under the mouse - the topmost feature or all of them - and converting between screen pixels and degrees
 * Widgets: scale bar, zoom buttons
 * A map in one node, `MapWindow`, that answers the mouse; or the map as a VL.Skia layer, to draw with your own
 
@@ -19,11 +20,12 @@ For use with vvvv, the visual live-programming environment for .NET: http://vvvv
 
 - Usage examples and more information are included in the pack and can be found via the [Help Browser](https://thegraybook.vvvv.org/reference/hde/findinghelp.html). Start with *Explanation Overview of available nodes*, then *HowTo Open a map window*; every node opens its own example with **F1**.
 - What changed in each version: [Releases](https://github.com/rednotfound/VL.Mapsui/releases)
+- What comes next, and what this package will not do: [the roadmap](https://github.com/rednotfound/VL.Mapsui/blob/main/docs/ROADMAP.md)
 
 ## Map tiles
 - Tiles are fetched from the internet as soon as a tile layer is drawn; **Enabled** switches a layer off. The help patches ship with it off: switch it on.
 - Drawn tiles are cached under `%LOCALAPPDATA%\VL.Mapsui\tiles` for 7 days; delete the folder to reset.
-- Each tile service sets its own terms. The credit prints on the map by itself; for an `XYZ` layer, fill in its `Attribution` pin.
+- Each tile service sets its own terms. The credit prints on the map by itself; for an `XYZ`, `TMS` or `WMS` layer, fill in its `Attribution` pin.
 
 ## Related packages
 - [VL.NetTopologySuite](https://github.com/rednotfound/VL.NetTopologySuite): make the geometry drawn on the map

@@ -12,6 +12,30 @@ NetTopologySuite — which is most of the interesting ones.
 | `Mapsui.Tiling` | 17 |
 | **total** | **306** |
 
+**Measured 2026-12-05: 51 of Mapsui's 306 public types are used by `src\` (17%); 48 of the
+222 left after the three kinds this package will never wrap (UI hosts, renderer internals, WFS XML
+plumbing - 84 types) (22%).** Read from the assemblies' metadata, a type counting when `src\` names
+it; five same-name matches were removed by hand and two used without being named
+(`ViewportExtensions`, `MapInfo`) added.
+
+**By feature, against Mapsui's own sample app (4.1.9, 98 samples in 13 categories), judged
+2026-12-05: 31 can be done with this package (three of them with a sibling: GeoJSON, VL.PROJ), 11
+partly (a patch can get there with vvvv's own nodes, or a nearby service works), 56 not.** By
+category: Geometries 5/5, Demo 4/5, MapView 6/8, Projection 2/3, Data Formats 5/18, Styles 4/11,
+Navigation 2/7, Widgets 2/8, Special 1/3; nothing yet of Editing (9), Performance - rasterizing (10),
+Animations (9), Info - callouts (2). Judged from each sample's code, not run.
+Without the 33 this package has said it will not do (Editing, "Not planned" in PLAN-NODES; a
+custom style and a custom widget, which are renderer internals; the WMS sample reprojecting through
+DotSpatial, which is VL.PROJ's work; the four whose point is reading a file - Shapefile with labels,
+Filtering on shapefile, Shapefile with projection, GeoTiff; the two MBTiles samples; the five
+widgets of PLAN-NODES 2.11 and the three my-location samples of 2.13, both dropped 2026-12-05;
+ArcGIS image and Bing; WMTS (2), stacked labels and WFS (2), dropped the same day): 31 of 65 (48%),
+39 of 65 (60%) with the partial ones (the two callouts count as partial: vvvv draws them).
+**With the plan built** - 2.10 limits (4), 2.12 moving points (2), 2.14 view animation (6), 2.15
+rasterizing (9), 2.16 tile folder (1), 2.17's help (selection, callouts: 3) and phase 3 (the two WMS
+projection samples) - **58 of 65 (89%)**; 56 without phase 3. What stays out: SVG (3, vvvv's
+ExCSS), an image atlas, animated symbols, a geometry-simplifying provider, a theme over a Shapefile.
+
 This document exists so "what is missing" is a list rather than a feeling. It is also how the
 boundary with VL.GIS gets decided: twice already, something we planned to build in VL.GIS turned
 out to be sitting in a Mapsui dependency we already ship.
@@ -225,7 +249,7 @@ Mapbox GL does with its symbol layers.
 
 `VectorStyle`, `LabelStyle`, `SymbolStyle`, `StyleByGeometry` and `StyleByValue` are their own
 nodes, which was the fix for the geometry layer's pin count and the Mapsui-idiomatic shape. Mapsui
-also has `CalloutStyle`, `RasterStyle`, plus `Pen`, `Brush`, `Font`, `Offset`, `Sprite`,
+also has `CalloutStyle`, `RasterStyle` (used inside `ImageLayer` since 2026-12-05, not a node), plus `Pen`, `Brush`, `Font`, `Offset`, `Sprite`,
 `SymbolType`, `PenStyle`, `PenStrokeCap`, `StrokeJoin`, `UnitType` - the last three's useful part is
 wrapped since 2026-12-05 as `VectorStyle`'s `Line Dash` (`PenStyle.UserDefined` + `DashArray`, in
 LINE WIDTHS: Mapsui multiplies by the width), `Line Cap` and `Line Join` (SkiaSharp's enums, as
@@ -381,9 +405,9 @@ per view from a provider) is not. Not: `ImageLayer`, `RasterizingLayer`, `Raster
 
 ### Data sources — 0
 
-- **`Mapsui.Nts.Providers.Shapefile.ShapeFile`** — reads Shapefiles, with a quadtree index. VL.GIS's
-  roadmap has "File I/O via `MaxRev.Gdal.Core` — Shapefile, GeoTIFF" listed as a *Later* item, and
-  half of it is already sitting in a package this repository ships.
+- **`Mapsui.Nts.Providers.Shapefile.ShapeFile`** — reads Shapefiles, with a quadtree index. **Will
+  not be wrapped** (below): it queries the file per view and hands out no features, so a patch never
+  holds the data.
 - **`Mapsui.Providers.Wms.WmsProvider`** — WMS servers, the standard way public authorities publish
   raster layers. Not used: the `WMS` node asks per tile instead (below).
 - **`Mapsui.Providers.Wfs`** — WFS, the vector equivalent (22 types of query-building machinery).
@@ -410,9 +434,10 @@ Four things had to be measured first, and each is asserted in `MapsuiHitTestFact
 a geometry hit, and a miss still carries a world position. Details and dates in `NOTES.md`,
 2026-08-15.
 
-Not wrapped: `MapInfoWidget` (Mapsui's own on-map readout — a patch that has `Pick` can draw its own,
-and better), and `MapInfo.MapInfoRecords`, the full stack of everything under the point. `Pick`
-returns the topmost; the rest is one pin away the day something needs it.
+`MapInfo.MapInfoRecords`, the full stack of everything under the point, is `Pick`'s `Features` and
+`Layers` since 2026-12-05 (PLAN-NODES 2.9): topmost first, each feature once, though Mapsui gives
+one record per style (`PickAllFacts`). Not wrapped: `MapInfoWidget` (Mapsui's own on-map readout -
+a patch that has `Pick` can draw its own, and better).
 
 - `Mapsui.Nts.Editing` — `EditManager`, `EditMode`, `Geomorpher`, `AddInfo`, `DragInfo`,
   `RotateInfo`: drawing and editing geometry on the map with the mouse. Nine types, and it is the
@@ -449,6 +474,25 @@ its `Duration` is why a wheel zoom eases rather than jumps, and its `GetResoluti
   a patch has no business there.
 - **The WFS XML plumbing.** 22 filter and XPath types exist to build one request. If WFS is wrapped
   it gets a node that takes a URL and a layer name, not a filter builder.
+- **Reading data files: Shapefile, GeoTIFF** (the maintainer, 2026-12-05). A map engine draws; reading
+  a format is a reader package's job, the same rule that keeps GeoJSON in VL.NetTopologySuite.GeoJSON.
+  What such a reader should look like, measured in Mapsui 4.1.9's source the same day:
+  - Shapefile: NetTopologySuite's own `NetTopologySuite.IO.Esri.Shapefile` reading to `Feature`s, which
+    `FeatureLayer` draws. Mapsui's `ShapeFile` provider would hand the patch nothing. The work is in the
+    `.dbf` encoding (`.cpg`; Japanese data is often Shift-JIS) and the `.prj` CRS, set as the SRID.
+  - GeoTIFF: Mapsui's `GeoTiffProvider` (in `Mapsui.Extensions`, which brings LibTiff, SQLite, DotSpatial
+    and Brotli) throws without a `.tfw` world file beside the image and ignores the GeoTIFF's own
+    georeferencing and CRS, so most real files fail. A reader would take both from the file, leave
+    the CRS to VL.PROJ, and hand a picture and its bounds to `ImageLayer`. VL.Globe's terrain would use it.
+- **MBTiles** (a whole tile set in one SQLite file, for maps offline; Mapbox's format). The maintainer,
+  2026-12-05: Mapbox is not open source and this family does not want to back it. Also spares the
+  SQLite native library.
+- **ArcGIS services and Bing** (the maintainer, 2026-12-05): commercial services under their owners'
+  keys and terms, the same reason as MBTiles. A service that speaks open WMS or XYZ is reached by
+  those nodes anyway.
+- **WFS** (the maintainer, 2026-12-05): data, the reader side. A server answering GeoJSON already
+  reaches `FeatureLayer` through `HTTPGet` and VL.NetTopologySuite.GeoJSON's `FromGeoJSON`.
+- **WMTS, stacked labels, a callout node** (the same day): not now; reasons in PLAN-NODES, "Not planned".
 
 ---
 

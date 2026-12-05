@@ -5,6 +5,46 @@ them do not belong here.
 
 ---
 
+## 2026-12-05 — the docs audited after phase 2's first items; Mapsui coverage measured
+
+- **Coverage**: 51 of Mapsui 4.1.9's 306 public types are used by `src\` (17%); without the 84 this
+  package will never wrap (UI hosts, renderer internals, WFS XML plumbing) 48 of 222 (22%). Measured by
+  reading the four assemblies' metadata (`System.Reflection.Metadata`, no load, so no resolver needed)
+  and matching each top-level public type's name as a whole word in `src\*.cs` without comments. The
+  first count was 53: five were same-name matches (`ImageLayer` - our node; `Layer`, `Mercator`,
+  `Size`, `Style` - words in identifiers), and two used types are never named (`ViewportExtensions`,
+  extension methods; `MapInfo`, through `var`). Per namespace: `Mapsui.Styles` 18 of 29,
+  `Mapsui.Layers` 5 of 22, `Mapsui.Widgets*` 8 of 27, the Mapsui.Nts assembly 1 of 58 (only
+  `GeometryFeature`; editing, Shapefile and WFS live there untouched), `Mapsui.Providers*` 0 of 42.
+- **Behind and brought up to date**: README (tile kinds, image overlay, Pick), GUIDE's status table
+  (34 nodes, 23 patches, 335 tests, and an ❌ line still listing WMS, TMS, image layers and layer
+  opacity as missing), READING-GUIDE.zh (written for 0.0.2: 32-node table with `CenterOn` and
+  `ZoomToLevel` as static, 284 tests, 19 patches), CLAUDE.md's layout lines (32 nodes, 21 HowTos),
+  MAPSUI-SURFACE's Interaction section (still "Pick returns the topmost"), the Overview's Pick note.
+  Left as they are, being dated records: RELEASE.md's "Where it stands (2026-09-26)", HELP-PATCH-PLAN.
+- **Coverage by feature**: Mapsui 4.1.9's sample app (source tarball of the tag, `Samples\`, each
+  sample's `Name` and `Category`) has 98 samples; 31 doable here, 11 partly, 56 not (MAPSUI-SURFACE).
+  The type count undersells it: a sample is many types, and most of the 306 serve a few features.
+- **Reading data files is out of this package** (the maintainer, the same day): Shapefile (PLAN-NODES
+  2.7, deferred until then) and GeoTIFF go to a reader package, undecided which. Read before deciding:
+  Mapsui's `GeoTiffProvider` throws without a `.tfw` and ignores the file's own georeferencing; its
+  `ShapeFile` queries per view and hands out no features. Feature coverage without them: 31 of 82.
+- **MBTiles is out too** (the maintainer: Mapbox is not open source and they do not want to support
+  it). Without its two samples: 31 of 80 (39%).
+- **2.11 widgets and 2.13 my location dropped** (the maintainer, after the remaining 49 samples were
+  listed by theme): UI over the map is vvvv's own (ImGui, Skia), and a position source is not a map's.
+  Without their eight samples: 31 of 72 (43%).
+- **ArcGIS and Bing not done; view animation and rasterizing to be done** (the maintainer): PLAN-NODES
+  2.14 and 2.15. Coverage now 31 of 70 (44%); 52 of 70 (74%) once 2.10, 2.12, 2.14 and 2.15 are built.
+- **The rest, one by one with the maintainer**: callout - no node, `Pick what you clicked` gains a
+  highlight layer and an info box (2.17); WMTS, stacked labels, WFS - not done; a tile folder - done
+  (2.16); a map in another CRS - phase 3, the patch projecting with VL.PROJ and the map reading the
+  degrees it needs from a global service, as `ICrsCatalog` already does. Read in Mapsui's source for
+  this: `StackedLabelProvider` clusters per view and lists labels in a box; there is no general label
+  collision. Coverage 31 of 65 (48%); 58 of 65 (89%) with the plan built.
+- **docs/ROADMAP.md written** from all of it: the goal, the measure, the items that make 0.1.0 (the
+  maintainer: when they are done, 0.1.0 is released), and what was decided not to do.
+
 ## 2026-12-05 — Pick's Features and Layers (PLAN-NODES 2.9); the help compiled on an 8.0 preview
 
 - `PickAllFacts`: Mapsui's `GetMapInfo` already finds everything under the point - it renders each

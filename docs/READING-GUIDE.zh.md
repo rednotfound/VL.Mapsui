@@ -2,6 +2,8 @@
 
 写给懂一点 JavaScript、不会 C# 的人：先讲整体，再讲一条数据怎么流到屏幕上，最后带你读真正的代码，每段
 C# 旁边都附了 JS 写法。写于 2026-10-17，对应工作版本 0.0.2-alpha。
+**2026-12-05 更新了数字、第 8 节的节点表和几处文件名**；正文的代码引用仍是当时的样子（比如 `UserAgent`
+里的版本号），节点的形状以 `docs/PLAN-NODES.md` 为准。
 
 默认地图中心 139.7°E, 35.68°N（东京）· 缩放级别 12 · 瓦片路径 `{zoom}/{x}/{y}.png`
 
@@ -146,9 +148,9 @@ setInterval(() => osm.update(/*...*/), 16);   // Update：每秒 60 次
 节点名从哪来：
 
 - **有状态节点**：直接写在标记里，`[ProcessNode(Name = "OpenStreetMap", Category = "Mapsui.Layers")]`。
-- **静态节点**：节点名就是方法名（`CenterOn`），分类 = `Mapsui` + 静态类上的 `[Name("Navigate")]`。标了 `[SkipCategory]` 的就跳过这一层。
+- **静态节点**：节点名就是方法名（`ZoomByWheel`），分类 = `Mapsui` + 静态类上的 `[Name("Navigate")]`。标了 `[SkipCategory]` 的就跳过这一层。
 
-所以**找一个节点的代码**：有状态节点找 `<类名>.cs`；静态节点找它分类对应的 `<分类>Nodes.cs`（`NavigateNodes.cs`、`ProjectNodes.cs`、`MapInfoNodes.cs`、`VisibleRangeNodes.cs`、`DebugNodes.cs`）。完整的 32 行对照表在 [ARCHITECTURE.md 的 “Where each node lives”](ARCHITECTURE.md#where-each-node-lives)，那里也写了这条规则的依据（StyleCop、vvvv 官方包、兄弟包 NTS）。
+所以**找一个节点的代码**：有状态节点找 `<类名>.cs`；静态节点找它分类对应的 `<分类>Nodes.cs`（`NavigateNodes.cs`、`ProjectNodes.cs`、`MapInfoNodes.cs`、`VisibleRangeNodes.cs`、`DebugNodes.cs`）。完整的对照表在 [ARCHITECTURE.md 的 “Where each node lives”](ARCHITECTURE.md#where-each-node-lives)，那里也写了这条规则的依据（StyleCop、vvvv 官方包、兄弟包 NTS）。
 
 > 2026-10-17 之前不是这样：文件名是按“当初第一次放了什么”起的，比如 `LayerNodes.cs` 里只有 OpenStreetMap，`MapNodes.cs` 里只有 DiagnosticsLayer。那天按上面的规则全部改了名，类名只改了一个（`MapNodes` → `DebugNodes`）。
 
@@ -261,16 +263,17 @@ void Release() {
 - **`ToSkiaLayerNode.cs`**：只有换了一张地图才新建 `MapsuiLayer`，因为新建会扔掉渲染器的缓存。
 - **`MapsuiLayer.cs` 的 `Render`**：真正画图的地方。窗口大小变了才告诉 Mapsui（每帧告诉它会导致每帧重新下载），第一次有大小时跑一次 `Home` 定位，然后调用 Mapsui 的 `MapRenderer.Render`。打开 Diagnostics 时还会在左上角叠一层诊断文字。
 
-## 8. 32 个节点一览
+## 8. 37 个节点一览
 
-P = ProcessNode（有状态，22 个），S = 静态方法（每帧执行的纯计算，10 个）。
+P = ProcessNode（有状态，28 个），S = 静态方法（每帧执行的纯计算，8 个），再加上在 `VL.Mapsui.vl`
+里用 patch 定义的 `MapWindow`。
 
 | 分类 | 节点 |
 |---|---|
-| Mapsui | Map (P) · ViewportInfo (S) · LayerInfo (S) · Pick (P) |
-| Mapsui.Layers | OpenStreetMap (P) · XYZ (P) · TileCache (P) · Geometry (P) · FeatureLayer (P) · Graticule (P) · VisibleRange (S) |
-| Mapsui.Styles | VectorStyle (P) · SymbolStyle (P) · LabelStyle (P) · StyleByGeometry (P) · StyleByValue (P) |
-| Mapsui.Navigate | CenterOn (S) · ZoomToLevel (S) · ZoomByWheel (S) · DragBetween (S) · Drag (P) · ZoomIn (P) · ZoomOut (P) · ZoomToLayer (P) · ZoomToLayers (P) |
+| Mapsui | MapWindow (patch) · Map (P) · ViewportInfo (S) · LayerInfo (S) · Pick (P) |
+| Mapsui.Layers | OpenStreetMap (P) · XYZ (P) · TMS (P) · WMS (P) · TileCache (P) · Geometry (P) · FeatureLayer (P) · ImageLayer (P) · Graticule (P) · VisibleRange (S) |
+| Mapsui.Styles | VectorStyle (P) · SymbolStyle (P) · SymbolStyle (Image) (P) · LabelStyle (P) · StyleByGeometry (P) · StyleByValue (P) |
+| Mapsui.Navigate | CenterOn (P) · ZoomToLevel (P) · ZoomByWheel (S) · DragBetween (S) · Drag (P) · ZoomIn (P) · ZoomOut (P) · ZoomToLayer (P) · ZoomToLayers (P) |
 | Mapsui.Project | ScreenToWorld (S) · WorldToScreen (S) |
 | Mapsui.Widgets | ScaleBar (P) · ZoomButtons (P) · Click (P) |
 | Mapsui.Skia | ToSkiaLayer (P) |
@@ -286,8 +289,8 @@ P = ProcessNode（有状态，22 个），S = 静态方法（每帧执行的纯�
 |---|---|
 | `src/VL.Mapsui/` | 节点的 C# 源码，一个类型一个文件，文件名 = 类名 |
 | `src/VL.Mapsui/VL.Mapsui.csproj` | C# 项目文件，相当于 package.json 的 dependencies + 编译设置 |
-| `help/VL.Mapsui/` | 19 个帮助 patch（1 个 Explanation + 18 个 HowTo）+ `Help.xml`（Help Browser 的目录和顺序） |
-| `test/VL.Mapsui.Tests/` | 284 个自动测试；`LifetimeTests.cs` 是“跑 100 帧只建 1 次”，`*Facts.cs` 测 Mapsui 本身的行为 |
+| `help/VL.Mapsui/` | 27 个帮助 patch（1 个 Explanation + 26 个 HowTo）+ `Help.xml`（Help Browser 的目录和顺序） |
+| `test/VL.Mapsui.Tests/` | 379 个自动测试；`LifetimeTests.cs` 是“跑 100 帧只建 1 次”，`*Facts.cs` 测 Mapsui 本身的行为 |
 | `docs/` | 设计文档，见第 13 节 |
 | `tools/` | PowerShell 脚本：启动 vvvv、各种检查器、Normalize；`legacy/` 是退役的生成器 |
 | `VL.Mapsui.vl` | 包的“入口文件”，声明依赖了 Mapsui、NTS 等。声明了，节点才能用这些类型 |
@@ -319,9 +322,9 @@ P = ProcessNode（有状态，22 个），S = 静态方法（每帧执行的纯�
 
 **为什么“绝不重新生成 patch”：**早期这些 `.vl` 是脚本生成的；后来你在 GUI 里手工排了版，再跑生成器就会把布局全部冲掉。所以现在 `.vl` 文件本身是唯一的“真相”，改动只能原地改，然后用一串检查器验证。
 
-**F1 是怎么找到帮助 patch 的？**每个节点在某个 patch 里被标成 “High HelpFocus”。`Test-VLPatch.ps1` 检查 32 个节点每个都有且只有一个高优先标记。
+**F1 是怎么找到帮助 patch 的？**每个节点在某个 patch 里被标成 “High HelpFocus”。`Test-VLPatch.ps1` 检查 37 个节点每个都有且只有一个高优先标记。
 
-## 11. 测试：284 个，大约 2 秒跑完
+## 11. 测试：379 个，大约 2 秒跑完
 
 xUnit 相当于 Jest：`[Fact]` 就是 `test(...)`，`Assert.Equal(1, x)` 就是 `expect(x).toBe(1)`。
 
@@ -345,11 +348,11 @@ public void A_hundred_frames_with_unchanged_inputs_build_one_layer()
 
 ```mermaid
 flowchart LR
-  A["build.ps1<br/>编译 + 放到 dist"] --> B["dotnet test<br/>284 个测试"]
+  A["build.ps1<br/>编译 + 放到 dist"] --> B["dotnet test<br/>379 个测试"]
   B --> C["pack.ps1<br/>打 .nupkg"]
   C --> D["Test-VLPackage<br/>包能贡献节点吗"]
   D --> E["Test-VLPatch<br/>每个 .vl 合法、F1 齐全"]
-  E --> F["Compile-HelpPatches<br/>19 个 patch 编得过<br/>且 22 个 P 节点只在 Create 里 new"]
+  E --> F["Compile-HelpPatches<br/>27 个 patch 编得过<br/>且 28 个 P 节点只在 Create 里 new"]
   F --> G["Test-Install -FromNuGetOrg<br/>像用户一样从 nuget.org 装"]
   G --> H(("维护者在浏览器上传"))
 ```
@@ -385,7 +388,9 @@ flowchart LR
 1. **先在 vvvv 里玩**：按 Help.xml 的顺序打开帮助 patch，从 Show a map 到 Pick what you clicked。每看到一个节点，就在 ARCHITECTURE.md 的对照表里找到它的文件。
 2. **读三个文件，跟着管道走**：`OpenStreetMapLayerNode.cs` → `MapNode.cs` → `ToSkiaLayerNode.cs` + `MapsuiLayer.cs`。每个文件里先找 `Update`，再找它的 `if`：什么情况下它会真的干活？
 3. **对照测试读**：打开 `LifetimeTests.cs`，测试名就是一份“这个节点承诺什么”的清单。
-4. **读一个静态节点**：`NavigateNodes.cs` 里的 `CenterOn` 只有 4 行，体会“吃一个 Map、改视角、吐出同一个 Map”。
+4. **读一个静态节点**：`NavigateNodes.cs` 里的 `DragBetween`，体会“吃一个 Map、改视角、吐出同一个 Map”。
+   （`CenterOn` 原来也是这样的静态节点，2026-12-05 改成了按 Trigger 执行的有状态节点，在 `CenterOnNode.cs`：
+   每帧都设中心的话，鼠标就拖不动地图了。）
 5. **读一个按内容比较的节点**：`FeatureLayerNode.cs` 的 `SameFeatures`，理解为什么不能用 `===`。
 6. **读 RULES.md 开头的四个问题**，然后试着回答下面的自测。
 7. **想看 C# 是怎么被 vvvv 调用的**：跑一次 `Compile-HelpPatches.ps1`，打开生成的 `*.vl.1.cs`，找 Create 和 Update 两个方法。这就是本文 JS 伪代码的真身。

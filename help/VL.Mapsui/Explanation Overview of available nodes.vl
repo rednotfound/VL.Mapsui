@@ -709,7 +709,7 @@
             <Pin Id="St7qQpDoB0vmxSFZK02rDM" Name="Hit" Kind="OutputPin" />
             <Pin Id="S6cgyHkUe1edTyAvZNzNTN" Name="Layer" Kind="OutputPin" />
           </Node>
-          <Pad Id="CRS4Nsca8CXm4kRxeDriqS" Bounds="1150,403,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The feature under a pixel. Continuous - you decide what a click is.">
+          <Pad Id="CRS4Nsca8CXm4kRxeDriqS" Bounds="1150,403,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The features under a pixel: the topmost, and all of them. Continuous - you decide what a click is.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

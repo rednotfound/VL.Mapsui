@@ -26,10 +26,18 @@ already made untrue.) The retired `VL.GIS` lives only on GitHub now
 still declares BruTile 6 and conflicts with this package — the README's Install section says what
 a user has to delete by hand.
 
+**THE GOAL: [docs/ROADMAP.md](docs/ROADMAP.md)** (2026-12-05, with the maintainer): what this package
+is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
+
 **WHERE TO RESUME (2026-12-05):** phase 2 item **2.10** (navigation limits, rotation) in
 [docs/PLAN-NODES.md](docs/PLAN-NODES.md). 2.5 TMS, 2.6 WMS, 2.8 ImageLayer and 2.9 (`Pick`'s
 `Features` and `Layers`) are merged into `main` and pushed, not published - the status table says what is done. **2.7 Shapefile
-is deferred** (the maintainer). Each item has gone: Mapsui fact test (render it) -> node with
+is out of this package** (the maintainer, 2026-12-05: reading data files - Shapefile, GeoTIFF - is
+a reader package's job, not a map engine's; MAPSUI-SURFACE "Will not be wrapped"). **The plan after
+2.10, settled with the maintainer the same day:** 2.12 moving points, 2.14 view animation, 2.15
+rasterizing, 2.16 `TileFolder`, 2.17 highlight + info box in `HowTo Pick what you clicked`, then
+phase 3, a map in another CRS with VL.PROJ; 2.11 and 2.13 dropped; feature coverage against
+Mapsui's samples 31 of 65 now, 58 with all of it (MAPSUI-SURFACE, top). Each item has gone: Mapsui fact test (render it) -> node with
 frame-loop tests -> help patch -> compile -> one look in vvvv -> NOTES entry -> commit. Still open,
 not forgotten: a label's clearance above an
 image marker uses the 32 px default; VL.Overworld's patches are not migrated to the new pins. The
@@ -105,7 +113,8 @@ that pid is the only one this repository may close. If a vvvv you did not start 
 it and wait; one of theirs was killed here on 2026-09-24.
 
 Node count is the honest measure of how far this is from finished: **Mapsui exposes 306 public
-types and we wrap a few dozen**. See [docs/MAPSUI-SURFACE.md](docs/MAPSUI-SURFACE.md) for what is
+types and `src\` uses 51 of them (17%; 22% of the 222 that could ever be wrapped), measured
+2026-12-05**. See [docs/MAPSUI-SURFACE.md](docs/MAPSUI-SURFACE.md) for what is
 wrapped, what is not, and what will not be.
 
 **The stray-tile bug is fixed, and its cause is worth carrying: an empty Path IOBox is not empty.**
@@ -331,7 +340,8 @@ vl-mapsui/
 ├── NOTES.md                      # measurement log, with dates
 ├── docs/RULES.md                 # ⭐ the rules carried over from VL.GIS - read before any node
 ├── docs/ARCHITECTURE.md          # the pipeline, the NTS boundary, why a node holds state
-├── docs/MAPSUI-SURFACE.md        # what Mapsui offers, what we wrap, what we will not
+├── docs/ROADMAP.md               # ⭐ the goal, and what 0.1.0 needs (2026-12-05)
+├── docs/MAPSUI-SURFACE.md        # what Mapsui offers, what we wrap, what we will not; coverage measured
 ├── docs/VL-PATCH-XML.md          # ⭐ hand-authoring a .vl - read before editing one
 ├── docs/HELP-PATCH-STYLE.md      # ⭐ the community's help style, measured, + how 60 packs organize help
 ├── docs/HELP-PATCH-PLAN.md       # the 2026-09-24 help campaign: decisions, gate, what the patches found
@@ -340,7 +350,7 @@ vl-mapsui/
 ├── docs/NODE-READING.zh.html     # its sequel: seven nodes read line by line; quotes source WITH LINE NUMBERS as of 6e5f8b2 (FeatureLayer/Geometry moved on 2026-11-15)
 ├── LICENSE, .gitattributes       # MIT; .vl and Help.xml bytes pinned (-text)
 ├── VL.Mapsui.vl / .nuspec        # the package. .vl is hand-edited but never regenerated; it DEFINES MapWindow (a patch)
-├── src/VL.Mapsui/                # 32 nodes, one top-level type per file, FILE NAME = TYPE NAME (2026-10-17)
+├── src/VL.Mapsui/                # 36 nodes (28 process, 8 static; MapWindow is patched), one top-level type per file, FILE NAME = TYPE NAME (2026-10-17)
 │   │                             # node -> class -> file table: docs/ARCHITECTURE.md "Where each node lives"
 │   ├── MapNode.cs, MapInfoNodes.cs     # [ProcessNode] Map; static ViewportInfo, LayerInfo
 │   ├── MapInteraction.cs               # the built-in mouse: left drag, wheel, widget press; steps aside for wired nodes
@@ -370,7 +380,7 @@ vl-mapsui/
 │   ├── ToSkiaLayerNode.cs, MapsuiLayer.cs # [ProcessNode] ToSkiaLayer; the VL.Skia.ILayer that draws, + overlay
 │   ├── DebugNodes.cs, DiagnosticsLayer.cs # static DiagnosticsLayer (category Mapsui.Debug)
 │   └── PixelSpace.cs, FeatureHelper.cs, AssemblyInfo.cs # pixel/VL space bridge; NTS<->Mapsui feature helper
-├── help/VL.Mapsui/               # Explanation + 21 HowTos + Help.xml (9 domain topics); one High flag per node
+├── help/VL.Mapsui/               # Explanation + 26 HowTos + Help.xml (9 domain topics); one High flag per node
 ├── test/VL.Mapsui.Tests/         # 284 xunit tests, no network, no vvvv
 ├── build.ps1, pack.ps1           # build + stage dist\, pack into dist\feed\
 ├── NuGet.config                  # sources pinned to nuget.org
