@@ -24,13 +24,17 @@ partly (a patch can get there with vvvv's own nodes, or a nearby service works),
 category: Geometries 5/5, Demo 4/5, MapView 6/8, Projection 2/3, Data Formats 5/18, Styles 4/11,
 Navigation 2/7, Widgets 2/8, Special 1/3; nothing yet of Editing (9), Performance - rasterizing (10),
 Animations (9), Info - callouts (2). Judged from each sample's code, not run.
-Without the 28 this package has said it will not do (Editing, "Not planned" in PLAN-NODES; a
+Without the 33 this package has said it will not do (Editing, "Not planned" in PLAN-NODES; a
 custom style and a custom widget, which are renderer internals; the WMS sample reprojecting through
 DotSpatial, which is VL.PROJ's work; the four whose point is reading a file - Shapefile with labels,
 Filtering on shapefile, Shapefile with projection, GeoTiff; the two MBTiles samples; the five
 widgets of PLAN-NODES 2.11 and the three my-location samples of 2.13, both dropped 2026-12-05;
-ArcGIS image and Bing): 31 of 70 (44%), 39 of 70 (56%) with the partial ones. With 2.10, 2.12,
-2.14 (view animation) and 2.15 (rasterizing) built as well: 52 of 70 (74%), 56 of 70 (80%).
+ArcGIS image and Bing; WMTS (2), stacked labels and WFS (2), dropped the same day): 31 of 65 (48%),
+39 of 65 (60%) with the partial ones (the two callouts count as partial: vvvv draws them).
+**With the plan built** - 2.10 limits (4), 2.12 moving points (2), 2.14 view animation (6), 2.15
+rasterizing (9), 2.16 tile folder (1), 2.17's help (selection, callouts: 3) and phase 3 (the two WMS
+projection samples) - **58 of 65 (89%)**; 56 without phase 3. What stays out: SVG (3, vvvv's
+ExCSS), an image atlas, animated symbols, a geometry-simplifying provider, a theme over a Shapefile.
 
 This document exists so "what is missing" is a list rather than a feeling. It is also how the
 boundary with VL.GIS gets decided: twice already, something we planned to build in VL.GIS turned
@@ -486,6 +490,9 @@ its `Duration` is why a wheel zoom eases rather than jumps, and its `GetResoluti
 - **ArcGIS services and Bing** (the maintainer, 2026-12-05): commercial services under their owners'
   keys and terms, the same reason as MBTiles. A service that speaks open WMS or XYZ is reached by
   those nodes anyway.
+- **WFS** (the maintainer, 2026-12-05): data, the reader side. A server answering GeoJSON already
+  reaches `FeatureLayer` through `HTTPGet` and VL.NetTopologySuite.GeoJSON's `FromGeoJSON`.
+- **WMTS, stacked labels, a callout node** (the same day): not now; reasons in PLAN-NODES, "Not planned".
 
 ---
 

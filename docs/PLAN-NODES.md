@@ -132,6 +132,8 @@ writing the pin (three Mapsui properties have turned out to be inert: MAPSUI-SUR
 | 2.13 | "my location" | a layer taking position, heading, accuracy | `MyLocationLayer` | drawing is easy; the position source is not ours (see below) |
 | 2.14 | view animation | a `Duration` pin (ms, 0 = jump) on `CenterOn`, `ZoomToLevel` and the 2.10 rotation | `Navigator` `duration` / `easing` arguments, `Mapsui.Animations` | added 2026-12-05 by the maintainer; six of Mapsui's samples (centre, fly to, zoom, zoom around a point, rotate). Measure first whether the animation runs without a `MapControl` driving `UpdateAnimations` |
 | 2.15 | rasterizing | a switch or a wrapping node over `FeatureLayer` | `RasterizingLayer`, `RasterizingTileLayer` | added 2026-12-05 by the maintainer; nine samples, one feature: many features drawn once into a picture. Measure the frame time with and without before choosing the shape |
+| 2.16 | tiles from a folder | `TileFolder` layer: `Folder` (Path), `Format`, `TMS` + the layer switches; ON by default, it fetches nothing | BruTile's file tile provider; our `UrlTileLayer` | added 2026-12-05 by the maintainer: maps offline, and a big picture cut into tiles (`gdal2tiles`, which numbers rows TMS-style by default). The open answer once MBTiles was refused. The help must say OSM's policy forbids bulk-downloading its tiles for this |
+| 2.17 | highlight and explain what was clicked | no node: `HowTo Pick what you clicked` gains a highlight layer (`Pick` -> `FromValue` -> a second `FeatureLayer` on top) and an info box drawn by Skia at `WorldToScreen` | `SelectionStyle` sample, `CalloutStyle` | added 2026-12-05: the maintainer wants no callout node; may re-arrange that patch afterwards |
 
 ### The services for 2.5 and 2.6 (surveyed and probed 2026-12-05; each tile/image LOOKED AT)
 
@@ -171,6 +173,39 @@ imagery index (`https://josm.openstreetmap.de/maps`, every keyless `{-y}` source
   vertices, rotate, scale features in a `WritableLayer`). Only worth building when a program needs
   its user to draw.
 - Projection nodes: VL.PROJ's. UI hosts and renderer internals: never.
+- **Decided not to do, 2026-12-05** (the maintainer, going through Mapsui's remaining samples one by one):
+  - **A callout node** (`CalloutStyle`): one box for a clicked feature is drawn better by vvvv
+    (2.17 teaches it); many standing boxes are `LabelStyle`'s background and offset.
+  - **WMTS**: no node and no help for now, few ask for it. Most Web Mercator WMTS services are
+    already an `XYZ` template (`{TileMatrix}/{TileRow}/{TileCol}` -> `{z}/{y}/{x}`).
+  - **Stacked labels** (`StackedLabelProvider`, Mapsui's only answer to crowded labels: near points
+    grouped per view, their labels listed in a box). Needs a provider-backed layer; `VisibleRange`
+    covers the usual case. Mapsui 4.1.9 has no general label collision.
+  - **WFS**: data, not drawing - the reader side, like Shapefile. Most servers answer GeoJSON
+    (`outputFormat=application/json`), so `HTTPGet` -> `FromGeoJSON` -> `FeatureLayer` works today;
+    a demonstration would be VL.Overworld's (two packages; NOTES: `HTTPGet` inside a Keep loop is
+    disposed every frame).
+  - Also: 2.11 widgets, 2.13 my location, MBTiles, ArcGIS, Bing, Shapefile and GeoTIFF reading.
+
+## Phase 3: a map in another CRS (agreed 2026-12-05, after phase 2)
+
+The map is Web Mercator today. Mapsui can draw a map in any projected CRS (its `WMS Projection`
+samples draw the Dutch national grid); people want it for national grids, where distance and area
+are true (Japan's plane rectangular CS, JGD2011, EPSG:6669-6687), and for the poles. The shape
+agreed with the maintainer: **the patch projects, the map draws.**
+
+- `Map` gains an `SRID` pin, 3857 by default (today's behaviour).
+- A geometry whose SRID is the map's is drawn as it is; any other is left off with `Status` naming
+  VL.PROJ's `Reproject` and the code to project to - today's rule for unknown codes, generalised.
+- Where the map itself needs degrees (`Graticule`, `ScreenToWorld`, the scale bar), it asks a
+  service from `AppHost.Global`, as VL.PROJ already registers `ICrsCatalog` (defined in
+  VL.NetTopologySuite) for the GeometryEditor: with VL.PROJ installed it works, without it `Status`
+  says so. **VL.Mapsui still does not depend on VL.PROJ.**
+- Tile layers cut in Web Mercator (`OpenStreetMap`, `XYZ`, `TMS`, `TileFolder`) refuse a non-3857
+  map in `Status`; `WMS` asks for the map's CRS with a tile grid computed for it; `ZoomToLevel`
+  becomes a scale.
+- First, measured: Mapsui 4.1.9's drawing, picking and scale bar on a non-3857 map (its own WMS
+  projection sample), and a WMS serving a Japanese plane rectangular zone as the real test.
 
 ### About "my location" (2.13, not done - kept for the reasoning)
 

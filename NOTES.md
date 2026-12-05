@@ -36,6 +36,12 @@ them do not belong here.
   Without their eight samples: 31 of 72 (43%).
 - **ArcGIS and Bing not done; view animation and rasterizing to be done** (the maintainer): PLAN-NODES
   2.14 and 2.15. Coverage now 31 of 70 (44%); 52 of 70 (74%) once 2.10, 2.12, 2.14 and 2.15 are built.
+- **The rest, one by one with the maintainer**: callout - no node, `Pick what you clicked` gains a
+  highlight layer and an info box (2.17); WMTS, stacked labels, WFS - not done; a tile folder - done
+  (2.16); a map in another CRS - phase 3, the patch projecting with VL.PROJ and the map reading the
+  degrees it needs from a global service, as `ICrsCatalog` already does. Read in Mapsui's source for
+  this: `StackedLabelProvider` clusters per view and lists labels in a box; there is no general label
+  collision. Coverage 31 of 65 (48%); 58 of 65 (89%) with the plan built.
 
 ## 2026-12-05 — Pick's Features and Layers (PLAN-NODES 2.9); the help compiled on an 8.0 preview
 

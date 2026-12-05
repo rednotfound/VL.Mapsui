@@ -30,7 +30,11 @@ a user has to delete by hand.
 [docs/PLAN-NODES.md](docs/PLAN-NODES.md). 2.5 TMS, 2.6 WMS, 2.8 ImageLayer and 2.9 (`Pick`'s
 `Features` and `Layers`) are merged into `main` and pushed, not published - the status table says what is done. **2.7 Shapefile
 is out of this package** (the maintainer, 2026-12-05: reading data files - Shapefile, GeoTIFF - is
-a reader package's job, not a map engine's; MAPSUI-SURFACE "Will not be wrapped"). Each item has gone: Mapsui fact test (render it) -> node with
+a reader package's job, not a map engine's; MAPSUI-SURFACE "Will not be wrapped"). **The plan after
+2.10, settled with the maintainer the same day:** 2.12 moving points, 2.14 view animation, 2.15
+rasterizing, 2.16 `TileFolder`, 2.17 highlight + info box in `HowTo Pick what you clicked`, then
+phase 3, a map in another CRS with VL.PROJ; 2.11 and 2.13 dropped; feature coverage against
+Mapsui's samples 31 of 65 now, 58 with all of it (MAPSUI-SURFACE, top). Each item has gone: Mapsui fact test (render it) -> node with
 frame-loop tests -> help patch -> compile -> one look in vvvv -> NOTES entry -> commit. Still open,
 not forgotten: a label's clearance above an
 image marker uses the 32 px default; VL.Overworld's patches are not migrated to the new pins. The
