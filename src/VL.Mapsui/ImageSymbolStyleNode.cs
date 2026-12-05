@@ -119,13 +119,14 @@ public class ImageSymbolStyleNode
     }
 
     // "" when there is nothing to draw, with the reason in problem.
-    static string KeyFor(VLPath? path, out string? file, out string? problem)
+    internal static string KeyFor(VLPath? path, out string? file, out string? problem)
     {
         file = null; problem = null;
         var p = path?.ToString();
         if (string.IsNullOrWhiteSpace(p)) { problem = "no image: connect a Path to a PNG or JPG file"; return ""; }
         if (Directory.Exists(p)) { problem = $"no image: {p} is a folder, not a file"; return ""; }
-        if (!File.Exists(p)) { problem = $"no image: {p} does not exist"; return ""; }
+        // the file name first: a Status IOBox is narrow, and a full path filled it with "C:\..."
+        if (!File.Exists(p)) { problem = $"no image: {Path.GetFileName(p)} does not exist in {Path.GetDirectoryName(p)}"; return ""; }
         if (string.Equals(Path.GetExtension(p), ".svg", StringComparison.OrdinalIgnoreCase))
         {
             problem = $"no image: {Path.GetFileName(p)} is an SVG, which vvvv 7.4 cannot draw through Mapsui yet (ExCSS 4.0.5 vs 4.2) - use a PNG";

@@ -96,8 +96,8 @@ public class NodeShapeTests
     [Fact]
     public void The_scan_sees_every_node()
     {
-        // 35 C# nodes since WMS, 2026-12-05 (MapWindow is patched). A scan that silently found fewer would pass anything.
-        Assert.Equal(35, Nodes().Count());
+        // 36 C# nodes since ImageLayer, 2026-12-05 (MapWindow is patched). A scan that silently found fewer would pass anything.
+        Assert.Equal(36, Nodes().Count());
     }
 
     [Theory]

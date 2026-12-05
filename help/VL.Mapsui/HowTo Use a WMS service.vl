@@ -44,7 +44,7 @@
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="FMfEpBHuIqTezmxxp8vsCJ" Comment="Attribution" Bounds="97,251,440,15" ShowValueBox="true" isIOBox="true" Value="(c) OpenStreetMap contributors, (c) terrestris">
+          <Pad Id="FMfEpBHuIqTezmxxp8vsCJ" Comment="Attribution" Bounds="97,251,440,15" ShowValueBox="true" isIOBox="true" Value="(c) OpenStreetMap contributors, (c) Natural Earth Data, (c) GEBCO Bathymetric Compilation Group 2019, (c) terrestris">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
