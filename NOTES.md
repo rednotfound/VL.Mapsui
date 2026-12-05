@@ -25,6 +25,10 @@ them do not belong here.
 - **Coverage by feature**: Mapsui 4.1.9's sample app (source tarball of the tag, `Samples\`, each
   sample's `Name` and `Category`) has 98 samples; 31 doable here, 11 partly, 56 not (MAPSUI-SURFACE).
   The type count undersells it: a sample is many types, and most of the 306 serve a few features.
+- **Reading data files is out of this package** (the maintainer, the same day): Shapefile (PLAN-NODES
+  2.7, deferred until then) and GeoTIFF go to a reader package, undecided which. Read before deciding:
+  Mapsui's `GeoTiffProvider` throws without a `.tfw` and ignores the file's own georeferencing; its
+  `ShapeFile` queries per view and hands out no features. Feature coverage without them: 31 of 82.
 
 ## 2026-12-05 — Pick's Features and Layers (PLAN-NODES 2.9); the help compiled on an 8.0 preview
 

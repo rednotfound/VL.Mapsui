@@ -24,10 +24,11 @@ partly (a patch can get there with vvvv's own nodes, or a nearby service works),
 category: Geometries 5/5, Demo 4/5, MapView 6/8, Projection 2/3, Data Formats 5/18, Styles 4/11,
 Navigation 2/7, Widgets 2/8, Special 1/3; nothing yet of Editing (9), Performance - rasterizing (10),
 Animations (9), Info - callouts (2). Judged from each sample's code, not run.
-Without the 12 this package has said it will not do (Editing, "Not planned" in PLAN-NODES; a
+Without the 16 this package has said it will not do (Editing, "Not planned" in PLAN-NODES; a
 custom style and a custom widget, which are renderer internals; the WMS sample reprojecting through
-DotSpatial, which is VL.PROJ's work): 31 of 86 (36%), 42 of 86 (49%) with the partial ones. With PLAN-NODES
-2.10-2.13 built as well: 42 of 86 (49%), 47 of 86 (55%) with the partial ones.
+DotSpatial, which is VL.PROJ's work; the four whose point is reading a file - Shapefile with labels,
+Filtering on shapefile, Shapefile with projection, GeoTiff): 31 of 82 (38%), 42 of 82 (51%) with the
+partial ones. With PLAN-NODES 2.10-2.13 built as well: 42 of 82 (51%), 47 of 82 (57%).
 
 This document exists so "what is missing" is a list rather than a feeling. It is also how the
 boundary with VL.GIS gets decided: twice already, something we planned to build in VL.GIS turned
@@ -398,9 +399,9 @@ per view from a provider) is not. Not: `ImageLayer`, `RasterizingLayer`, `Raster
 
 ### Data sources — 0
 
-- **`Mapsui.Nts.Providers.Shapefile.ShapeFile`** — reads Shapefiles, with a quadtree index. VL.GIS's
-  roadmap has "File I/O via `MaxRev.Gdal.Core` — Shapefile, GeoTIFF" listed as a *Later* item, and
-  half of it is already sitting in a package this repository ships.
+- **`Mapsui.Nts.Providers.Shapefile.ShapeFile`** — reads Shapefiles, with a quadtree index. **Will
+  not be wrapped** (below): it queries the file per view and hands out no features, so a patch never
+  holds the data.
 - **`Mapsui.Providers.Wms.WmsProvider`** — WMS servers, the standard way public authorities publish
   raster layers. Not used: the `WMS` node asks per tile instead (below).
 - **`Mapsui.Providers.Wfs`** — WFS, the vector equivalent (22 types of query-building machinery).
@@ -467,6 +468,18 @@ its `Duration` is why a wheel zoom eases rather than jumps, and its `GetResoluti
   a patch has no business there.
 - **The WFS XML plumbing.** 22 filter and XPath types exist to build one request. If WFS is wrapped
   it gets a node that takes a URL and a layer name, not a filter builder.
+- **Reading data files: Shapefile, GeoTIFF** (the maintainer, 2026-12-05). A map engine draws; reading
+  a format is a reader package's job, the same rule that keeps GeoJSON in VL.NetTopologySuite.GeoJSON.
+  What such a reader should look like, measured in Mapsui 4.1.9's source the same day:
+  - Shapefile: NetTopologySuite's own `NetTopologySuite.IO.Esri.Shapefile` reading to `Feature`s, which
+    `FeatureLayer` draws. Mapsui's `ShapeFile` provider would hand the patch nothing. The work is in the
+    `.dbf` encoding (`.cpg`; Japanese data is often Shift-JIS) and the `.prj` CRS, set as the SRID.
+  - GeoTIFF: Mapsui's `GeoTiffProvider` (in `Mapsui.Extensions`, which brings LibTiff, SQLite, DotSpatial
+    and Brotli) throws without a `.tfw` world file beside the image and ignores the GeoTIFF's own
+    georeferencing and CRS, so most real files fail. A reader would take both from the file, leave
+    the CRS to VL.PROJ, and hand a picture and its bounds to `ImageLayer`. VL.Globe's terrain would use it.
+  - Not affected: **MBTiles** (a whole tile set in one SQLite file, for maps offline) is a tile
+    source, not a data file, and would be a layer here like `XYZ`; it needs SQLite's native library.
 
 ---
 
