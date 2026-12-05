@@ -27,9 +27,8 @@ still declares BruTile 6 and conflicts with this package — the README's Instal
 a user has to delete by hand.
 
 **WHERE TO RESUME (2026-12-05):** phase 2 item **2.10** (navigation limits, rotation) in
-[docs/PLAN-NODES.md](docs/PLAN-NODES.md). 2.9 (`Pick`'s `Features` and `Layers`) is done on branch
-`feature/pick-all`, not merged. 2.5 TMS, 2.6 WMS and 2.8 ImageLayer are merged
-into `main` and pushed (be2e973), not published - the status table says what is done. **2.7 Shapefile
+[docs/PLAN-NODES.md](docs/PLAN-NODES.md). 2.5 TMS, 2.6 WMS, 2.8 ImageLayer and 2.9 (`Pick`'s
+`Features` and `Layers`) are merged into `main` and pushed, not published - the status table says what is done. **2.7 Shapefile
 is deferred** (the maintainer). Each item has gone: Mapsui fact test (render it) -> node with
 frame-loop tests -> help patch -> compile -> one look in vvvv -> NOTES entry -> commit. Still open,
 not forgotten: a label's clearance above an
