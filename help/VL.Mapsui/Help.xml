@@ -21,6 +21,7 @@
 	<Topic title="Your data on the map">
 		<VLDocument link="HowTo Draw a geometry.vl" tags="geometry,wkt,shape,polygon,layer,colour,color,simplest,offline,graticule,nts,netTopologySuite" />
 		<VLDocument link="HowTo Draw geometry in another CRS.vl" tags="srid,crs,epsg,4326,3857,webMercator,wgs84,setSRID,reproject,proj,projection,coordinateSystem,status,notDrawn,geometry" />
+		<VLDocument link="HowTo Draw the map in another CRS.vl" tags="srid,crs,projection,projected,epsg,nationalGrid,utm,planeRectangular,jgd2011,6677,metres,scaleBar" />
 		<VLDocument link="HowTo Draw your own shapes.vl" tags="feature,featureLayer,vectorStyle,attributes,dictionary,add,geometry,wkt,polygon,nts,netTopologySuite,status" />
 		<VLDocument link="HowTo Label your data.vl" tags="label,labelStyle,text,attribute,attributes,dictionary,feature,style,halo" />
 		<VLDocument link="HowTo Draw a heavy layer smoothly.vl" tags="rasterize,rasterizing,raster,tiles,performance,fast,speed,smooth,many,thousand,heavy,frame,fps,stutter,cache,points,randomPoints" />
