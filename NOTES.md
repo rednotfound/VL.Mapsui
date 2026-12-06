@@ -5,6 +5,37 @@ them do not belong here.
 
 ---
 
+## 2026-12-06 — tiles from a folder (PLAN-NODES 2.16): `TileFolder`
+
+- **Measured first, `TileFolderFacts` (5 tests)**, from the decompiled BruTile 5.0.6 `FileCache` and
+  `FileTileProvider`, under a Mapsui `TileLayer`:
+  - **`FileCache`'s constructor CREATES its folder when it is missing.** A node handed a typo would
+    make an empty folder on disk and say nothing - rule 8's family. `TileFolder` checks first and
+    refuses a missing folder by name (negative-tested: without the check the test throws);
+  - `FileTileProvider` throws `FileNotFoundException` for every tile not on disk; a provider answering
+    `null` instead leaves the layer idle, not asked again (5 requests, then 5);
+  - four files at zoom 1: rows run top-down with BruTile's OSM axis and bottom-up with TMS - the same
+    files drawn the other way up;
+  - with the schema ending at the folder's deepest level, a view three levels deeper draws those tiles
+    larger (3 requests, the right colour) instead of asking for tiles that are not there.
+- **`TileFolder [Mapsui.Layers]`**: Folder (Path), Format (png), TMS, Attribution, Opacity, Name,
+  Enabled (ON - it fetches nothing); Status names the levels found ("zooms 14 to 16 from plan tiles"),
+  or a file given as a folder, a folder with no level folders, tiles of another format than Format.
+  Levels are read when the folder, format, axis or credit change, not per frame. Nothing is written
+  into the folder (test). Attribution was not in the plan's pins: tiles rendered from someone's data
+  still owe a credit, and XYZ / TMS have it.
+- **The help's sample**: `tools\Cut-Tiles.ps1` (a small gdal2tiles stand-in) cut `plan.png` into 17
+  JPG tiles, zooms 14-16, rows from the bottom, in `help\VL.Mapsui\plan tiles` (about 100 KB). A test
+  reads them through `TileFolder` with TMS on and compares with `ImageLayer` drawing `plan.png`: mean
+  difference 4.6 a channel (JPG, resampling), 26.2 with TMS off. **JPG on purpose**: Test-VLPackage
+  fails any `{z}\{x}\{y}.png` under help\ - the shape of a cache writing into the repository. And
+  it caught the tiles unpacked: the nuspec packed `*.vl` and `*.png` only; `*.jpg` added, 17 in the
+  nupkg with their folders.
+- **Test-VLPatch's Path-into-Folder guard is TileCache's only now**: it matched any pin named Folder,
+  and `TileFolder`'s Folder reads. Checked on a copy of `HowTo Cache tiles` with a Path box on
+  TileCache's Folder: still FAIL.
+- 467 tests; 32 help patches compile. **Not yet seen in vvvv** (the vl-zeroset vvvv again).
+
 ## 2026-12-06 — rasterizing (PLAN-NODES 2.15): a `Rasterize` node over Mapsui's RasterizingTileLayer
 
 - **Measured first, `RasterizingFacts` (6 tests)**, read from the decompiled `RasterizingLayer`,

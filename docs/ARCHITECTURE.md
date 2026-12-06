@@ -234,6 +234,7 @@ and the tests do — except `MapNodes`, which became `DebugNodes` to match its c
 | ImageLayer | Mapsui.Layers | process | `ImageLayerNode` | `ImageLayerNode.cs` (a `RasterFeature` in a `MemoryLayer`) |
 | MovingPoints | Mapsui.Layers | process | `MovingPointsNode` | `MovingPointsNode.cs` (our own, not Mapsui's `AnimatedPointLayer`; vvvv's frame clock) |
 | Rasterize | Mapsui.Layers | process | `RasterizeNode` | `RasterizeNode.cs` (Mapsui's `RasterizingTileLayer` over any layer) |
+| TileFolder | Mapsui.Layers | process | `TileFolderNode` | `TileFolderNode.cs` (BruTile's `FileCache`, the folder checked first) |
 | TileCache | Mapsui.Layers | process | `TileCacheNode` | `TileCacheNode.cs` |
 | Geometry | Mapsui.Layers | process | `GeometryLayerNode` | `GeometryLayerNode.cs` |
 | FeatureLayer | Mapsui.Layers | process | `FeatureLayerNode` | `FeatureLayerNode.cs` |
