@@ -81,8 +81,13 @@ $vvvvc = & (Join-Path $PSScriptRoot 'Find-Vvvv.ps1') -Compiler
 if (-not (Test-Path $vvvvc)) { throw "vvvvc.exe not found at '$vvvvc'" }
 
 # Detect and refuse - never kill. A running vvvv holds the staged assemblies open, and killing it
-# corrupts its session state. Same guard as build.ps1.
-$running = @(Get-Process 'vvvv' -ErrorAction SilentlyContinue)
+# corrupts its session state. Same guard as build.ps1: only a vvvv on this repository counts.
+$running = @(Get-Process 'vvvv' -ErrorAction SilentlyContinue | Where-Object {
+    $cmd = (Get-CimInstance Win32_Process -Filter "ProcessId=$($_.Id)" -ErrorAction SilentlyContinue).CommandLine
+    $mods = @(try { $_.Modules.FileName } catch { })
+    ($cmd -and $cmd.IndexOf($RepoRoot, [StringComparison]::OrdinalIgnoreCase) -ge 0) -or
+    @($mods | Where-Object { $_ -and $_.StartsWith($RepoRoot, [StringComparison]::OrdinalIgnoreCase) }).Count -gt 0
+})
 if ($running) { throw "vvvv is running (PID $($running.Id -join ', ')). Close it by hand, then run this again." }
 
 if (-not $OutputDirectory) {
