@@ -5,6 +5,44 @@ them do not belong here.
 
 ---
 
+## 2026-12-06 — moving points (PLAN-NODES 2.12): MovingPoints, not Mapsui's AnimatedPointLayer
+
+- **Mapsui facts first, `AnimatedPointFacts` (6 tests, all hold on 4.1.9)**, read from the decompiled
+  `AnimatedPointLayer` / `AnimatedPointFeature` and then run:
+  - progress >= 1 returns before the position is written, so **a point not updated within one duration
+    stays at the start of its move for good** (Enabled off, a hidden window, one long frame);
+  - `DistanceThreshold` exceeded: the point **does not move at all**, where the name promises a jump;
+  - a new target mid-move starts from the OLD TARGET (`Start = End`), so the point jumps there first;
+  - a point missing from the next targets is **never removed**; a point with no `ID` field is matched to
+    nothing and **added again on every update** (10 updates, 10 features);
+  - the clock is `Environment.TickCount`, not the host's.
+- **The maintainer's choice: our own layer** (`MovingPointsNode`, a `MemoryLayer` of `GeometryFeature`s
+  holding NTS points of their own). Matched by a `Key` attribute ("ID"); a move starts from where the
+  point is, runs linear over `Duration` seconds of **vvvv's frame clock** (`NodeContext.FrameClock`;
+  tests turn their own) and is clamped, so a late frame lands on the target; a point gone from the input
+  is gone that frame; unkeyed or duplicate-key points draw and jump, and `Status` counts them.
+- **Linear, not Mapsui's CubicOut**: a feed reports at a steady interval; with Duration equal to it the
+  motion is continuous, one report behind. An ease-out stops at every report.
+- **A frame of movement builds nothing**: positions are written into the features the layer holds
+  (`GeometryChanged` for the cached envelope); the list is replaced only when points come or go - 100
+  frames with a report every 10 build 1 layer and 1 feature set. No `DataHasChanged` per frame: it would
+  make the Map refresh per frame, and `ToSkiaLayer` draws every frame anyway. `The_drawn_marker_moves_with_the_point`
+  renders it: Mapsui draws the new place, nothing cached.
+- **Negative test**: putting Mapsui's early return back (no write at progress 1) turns 5 of the 11
+  `MovingPointsTests` red. 421 tests.
+- **The help, `HowTo Move points smoothly`**: a bus on a loop round the Imperial Palace, `LFO` (60 s a
+  lap) sampled by `S+H` on a 1 s `LFO` - a tracker's report - into `Interpolate`, `Feature` with an
+  `ID`; the same spread into `FeatureLayer` (grey ring, jumps) and `MovingPoints` (red dot, slides).
+  OpenStreetMap underneath, Enabled off; a `Geometry` layer draws the route so the patch shows
+  something offline. **Seen in vvvv 7.4**: two captures 0.6 s apart, the red dot sliding into the grey
+  ring; a scratch copy with Enabled on drew it over the streets round the palace.
+- **A link dropped by our own generator, caught in the generated C#**: `S+H` has an input AND an output
+  named `Value`; `HelpPatchGen`'s `Node` keyed both by name, so the output overwrote the input and `LFO
+  -> S+H` was linked to S+H's OUTPUT. vvvvc compiled it; the C# read `Value_In: 0f` - the bus would have
+  sat at the start of the route. Fixed in the .vl, and `Node` now keys a same-named output `<Name>Out`.
+- **A flaky fact**: with vvvv open beside the test run, a 50 ms `Thread.Sleep` overran a 200 ms
+  animation once (420 of 421). The facts that need a move still running now use 10 s.
+
 ## 2026-12-05 — navigation limits (PLAN-NODES 2.10): Map's Min/Max Zoom Level and Max Bounds
 
 - **Shape, the maintainer's choice**: three optional pins on `Map` (`[Pin(Visibility = Optional)]`, shown
