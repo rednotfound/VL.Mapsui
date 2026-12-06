@@ -55,6 +55,16 @@ them do not belong here.
   through another program's window. **And my vvvv did not close**: WM_CLOSE closed the editor but
   the map window stayed, the process responding; WM_CLOSE to the hidden editor ("vvvv gamma") did
   nothing either. Left running for the user to close - never killed.
+- **2.16 seen in vvvv the same night**: the sample `plan tiles` drawn from disk, Status "zooms 14 to
+  16 from plan tiles", the graticule underneath. **And that vvvv did not exit either**: WM_CLOSE to
+  the map window, then to the editor, closed every window, but the process stayed - idle (0.1 s CPU
+  in 5 s), 80 threads, 640 MB, still there after 40 s; the user closed it. **A pattern, not yet a
+  cause**: the CRS patch closed normally twice; the two patches holding `Rasterize` (2.15) and
+  `TileFolder` (2.16) left the process behind. Read so far: Mapsui 4.1.9 and Mapsui.Tiling start no
+  thread of their own (only `Task.Run`, pool threads, which do not hold a process); both nodes'
+  `Release` only disposes the layer. Not checked: their call stacks (installing `dotnet-stack` was
+  refused by the session's permission check), and whether an OpenStreetMap patch closes. **Open: if
+  our nodes hold vvvv on exit, users meet it too.**
 
 ## 2026-12-06 — tiles from a folder (PLAN-NODES 2.16): `TileFolder`
 

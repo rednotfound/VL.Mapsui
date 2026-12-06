@@ -232,7 +232,12 @@ decided or left unseen without them; each line says where to look.
   (it is how gdal2tiles numbers rows; the note says what switching it off does). JPG, not PNG, so
   the package check can still tell it from a cache that wrote into help\. `Test-VLPatch`'s guard
   against a Path box on a Folder pin now looks at TileCache only. Laid out by script - please
-  arrange it. **Not yet seen in vvvv.**
+  arrange it. **Seen in vvvv 2026-12-06**: the plan drawn from the folder, Status "zooms 14 to 16
+  from plan tiles".
+- **Open, found while looking at 2.15 and 2.16**: after closing every window, vvvv's process stayed
+  behind for both patches (not for `HowTo Draw the map in another CRS`). Cause not found - NOTES.md,
+  2026-12-06. To find it: the stuck process's call stacks (`dotnet-stack report -p <pid>`), or
+  closing patches one by one to see which node holds it.
 - **2.15, help**: `HowTo Draw a heavy layer smoothly` - 50,000 random points, a `Rasterize` toggle
   (off: the patch opens on the slow way, so switching it on shows the difference); laid out by
   script - please arrange it. **Seen in vvvv 2026-12-06**: it draws; Status said "drawn into tiles"
