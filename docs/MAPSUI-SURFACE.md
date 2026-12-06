@@ -21,7 +21,9 @@ it; five same-name matches were removed by hand and two used without being named
 **By feature, against Mapsui's own sample app (4.1.9, 98 samples in 13 categories), judged
 2026-12-05: 33 can be done with this package (three of them with a sibling: GeoJSON, VL.PROJ), 13
 partly (a patch can get there with vvvv's own nodes, or a nearby service works), 52 not; 35 and 50
-since 2.12, 2026-12-06; 40 and 55 since 2.14 the same day; 49 and 64 since 2.15; 50 and 65 since 2.16.** By
+since 2.12, 2026-12-06; 40 and 55 since 2.14 the same day; 49 and 64 since 2.15; 50 and 65 since 2.16; 52 and 67 with phase 3's small version (the two WMS
+projection samples: a map in the WMS's CRS, `Map`'s `SRID`; judged from code, not run against a real
+WMS in a national grid).** By
 category: Geometries 5/5, Demo 4/5, MapView 6/8, Projection 2/3, Data Formats 5/18, Styles 4/11,
 Navigation 4/7 (since 2.10's limits), Widgets 2/8, Special 1/3; Animations 7/9 (2.12's two animated-point samples by our own `MovingPoints`, and 2.14's centre,
 centre and zoom, fly to, zoom and zoom around a point - `CenterOn` / `ZoomToLevel` with a Duration,
@@ -33,10 +35,10 @@ DotSpatial, which is VL.PROJ's work; the four whose point is reading a file - Sh
 Filtering on shapefile, Shapefile with projection, GeoTiff; the two MBTiles samples; the five
 widgets of PLAN-NODES 2.11 and the three my-location samples of 2.13, both dropped 2026-12-05;
 ArcGIS image and Bing; WMTS (2), stacked labels and WFS (2), dropped the same day; the viewport
-rotation animation, with rotation, after 2.10): 50 of 64 (78%), 60 of 64 (94%) with the partial ones (the two callouts count as partial: vvvv draws them).
+rotation animation, with rotation, after 2.10): 52 of 64 (81%), 62 of 64 (97%) with the partial ones (the two callouts count as partial: vvvv draws them).
 **With the plan built** - 2.12 moving points (2, done), 2.14 view animation (5, done), 2.15
 rasterizing (9, done), 2.16 tile folder (1, done), phase 3 (the two WMS
-projection samples) - **52 of 64 (81%)**; 50 without phase 3 (55 until 2.17, selection and callouts, was dropped on 2026-12-06). What stays out: centre-only limits
+projection samples, done in its small version) - **52 of 64 (81%)**; 50 without phase 3 (55 until 2.17, selection and callouts, was dropped on 2026-12-06). What stays out: centre-only limits
 and a pan lock (partly done: `KeepCenterInMap`, `PanLock`), SVG (3, vvvv's
 ExCSS), an image atlas, animated symbols, a geometry-simplifying provider, a theme over a Shapefile.
 

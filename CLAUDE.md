@@ -29,8 +29,15 @@ a user has to delete by hand.
 **THE GOAL: [docs/ROADMAP.md](docs/ROADMAP.md)** (2026-12-05, with the maintainer): what this package
 is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
 
-**WHERE TO RESUME (2026-12-06):** **phase 3** (a map in another CRS; starts by measuring Mapsui on a non-3857 map) in
-[docs/PLAN-NODES.md](docs/PLAN-NODES.md). **Phase 2 is on ONE branch, `feature/phase2`, not merged** (the maintainer, 2026-12-06:
+**WHERE TO RESUME (2026-12-06):** phase 3's small version is BUILT (below); what is left is the maintainer's
+review of everything on the branch (PLAN-NODES "For the maintainer's review"), then merging it - theirs to
+decide - in [docs/PLAN-NODES.md](docs/PLAN-NODES.md). **Phase 3, the small version (the maintainer chose it,
+2026-12-06: "跨仓库今后再处理")**: `Map`/`MapWindow` optional `SRID` (3857); a map in another projected CRS
+takes geometry in that SRID only (layer nodes keep an EMPTY layer instead of none, so they stay on the
+map to hear its SRID - `MapCrs.cs`), frames its layers, Web Mercator tile layers refuse by FetchInfo.CRS
+(`CrsTileLayer.cs`), WMS asks for the map's SRS, the scale bar drops Mercator's cos(latitude); degrees
+in another CRS need a transform service from VL.PROJ - not built, a cross-repository job for later.
+Help `HowTo Draw the map in another CRS`, seen in vvvv. **Phase 2 is on ONE branch, `feature/phase2`, not merged** (the maintainer, 2026-12-06:
 one branch to propose; 2.15 onwards go there too). **2.16 on it**: a node `TileFolder` (tiles from
 a folder, {z}/{x}/{y}; the folder checked first - BruTile creates a missing one; TMS for gdal2tiles),
 help `HowTo Show tiles from a folder` with a JPG sample cut by `tools\Cut-Tiles.ps1`, NOT yet seen in
@@ -58,7 +65,7 @@ a reader package's job, not a map engine's; MAPSUI-SURFACE "Will not be wrapped"
 rasterizing, 2.16 `TileFolder`, 2.17 highlight + info box in `HowTo Pick what you clicked` (DROPPED
 2026-12-06 with the maintainer: too roundabout with the nodes there are; a `StyleByKey` node if ever asked), then
 phase 3, a map in another CRS with VL.PROJ; 2.11 and 2.13 dropped; feature coverage against
-Mapsui's samples 50 of 64 now (with 2.12 to 2.16), 52 with phase 3 (MAPSUI-SURFACE, top). Each item has gone: Mapsui fact test (render it) -> node with
+Mapsui's samples 52 of 64 now (with 2.12 to 2.16 and phase 3's small version) (MAPSUI-SURFACE, top). Each item has gone: Mapsui fact test (render it) -> node with
 frame-loop tests -> help patch -> compile -> one look in vvvv -> NOTES entry -> commit. Still open,
 not forgotten: a label's clearance above an
 image marker uses the 32 px default; VL.Overworld's patches are not migrated to the new pins. The
@@ -78,7 +85,8 @@ yet. 303 tests; 335 with phase 2's first items (`StyleByValue`'s `Colors`, `Vect
 `SymbolStyle (Image)` and its patch `HowTo Mark places with a picture`, `LabelStyle`'s halo/background/offset - 34 nodes,
 23 help patches); 363 with `TMS` and `WMS` (36 nodes, 25 help patches; XYZ, TMS and WMS share `UrlTileLayer.cs`);
 373 with `ImageLayer` (37 nodes, 26 help patches); 379 with `Pick`'s `Features`/`Layers` (27 help
-patches); 404 with `Map`'s limits (28 help patches); 422 with `MovingPoints` (38 nodes, 29 help patches); 441 with view animation and `FlyTo` (39 nodes, 30 help patches); 455 with `Rasterize` (40 nodes, 31 help patches); 467 with `TileFolder` (41 nodes, 32 help patches). **`tools\Find-Vvvv.ps1` is capped below 8.0 since 2026-12-05**: before that the help
+patches); 404 with `Map`'s limits (28 help patches); 422 with `MovingPoints` (38 nodes, 29 help patches); 441 with view animation and `FlyTo` (39 nodes, 30 help patches); 455 with `Rasterize` (40 nodes, 31 help patches); 467 with `TileFolder` (41 nodes, 32 help patches);
+490 with `Map`'s `SRID` (33 help patches). **`tools\Find-Vvvv.ps1` is capped below 8.0 since 2026-12-05**: before that the help
 compiled on the 8.0 preview while vvvv itself ran 7.4.
 
 **2026-11-18: `0.0.5-alpha` is on nuget.org; working version `0.0.6-alpha`** (nuspec + UserAgent).
@@ -384,6 +392,7 @@ vl-mapsui/
 │   ├── MovingPointsNode.cs             # [ProcessNode] MovingPoints - points sliding to each new position (frame clock)
 │   ├── RasterizeNode.cs                # [ProcessNode] Rasterize - any layer drawn once into tiles (RasterizingTileLayer)
 │   ├── TileFolderNode.cs               # [ProcessNode] TileFolder - tiles from a folder on disk, {z}/{x}/{y}
+│   ├── MapCrs.cs, CrsTileLayer.cs      # the map's SRID told to its layers; a tile layer refusing another CRS
 │   ├── TileCacheNode.cs, TileDiskCache.cs, TileCache.cs # [ProcessNode] TileCache, the value it hands out, its helpers
 │   ├── GeometryLayerNode.cs            # [ProcessNode] Geometry - the shortcut: one geometry, one colour
 │   ├── FeatureLayerNode.cs             # [ProcessNode] FeatureLayer - THE NTS to Mapsui adapter, compares by value
@@ -405,7 +414,7 @@ vl-mapsui/
 │   ├── ToSkiaLayerNode.cs, MapsuiLayer.cs # [ProcessNode] ToSkiaLayer; the VL.Skia.ILayer that draws, + overlay
 │   ├── DebugNodes.cs, DiagnosticsLayer.cs # static DiagnosticsLayer (category Mapsui.Debug)
 │   └── PixelSpace.cs, FeatureHelper.cs, AssemblyInfo.cs # pixel/VL space bridge; NTS<->Mapsui feature helper
-├── help/VL.Mapsui/               # Explanation + 31 HowTos (+ plan tiles, a sample tile folder) + Help.xml (9 domain topics); one High flag per node
+├── help/VL.Mapsui/               # Explanation + 32 HowTos (+ plan tiles, a sample tile folder) + Help.xml (9 domain topics); one High flag per node
 ├── test/VL.Mapsui.Tests/         # 284 xunit tests, no network, no vvvv
 ├── build.ps1, pack.ps1           # build + stage dist\, pack into dist\feed\
 ├── NuGet.config                  # sources pinned to nuget.org
@@ -426,7 +435,7 @@ vl-mapsui/
 
 ## Tests
 
-`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 467 tests, about two seconds. No
+`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 490 tests, about two seconds. No
 network and no vvvv: the tile source is faked, and the geometry tests use a MemoryLayer.
 
 They exist because the expensive bug here was a **lifetime** bug, not an arithmetic one, so

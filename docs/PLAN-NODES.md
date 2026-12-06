@@ -235,7 +235,18 @@ decided or left unseen without them; each line says where to look.
   arrange it. **Not yet seen in vvvv.**
 - **2.15, help**: `HowTo Draw a heavy layer smoothly` - 50,000 random points, a `Rasterize` toggle
   (off: the patch opens on the slow way, so switching it on shows the difference); laid out by
-  script - please arrange it. **Not yet seen in vvvv** (the vl-zeroset vvvv was running).
+  script - please arrange it. **Seen in vvvv 2026-12-06**: it draws; Status said "drawn into tiles"
+  with the toggle off, now "off". At the opening zoom the 50,000 points merge into one red block -
+  a closer Initial Zoom Level, or fewer points, would show them as points. The toggle itself was not
+  switched in vvvv (your browser was in front).
+- **Phase 3 (the small version you chose: "跨仓库今后再处理")**: `Map`/`MapWindow` `SRID` is an
+  OPTIONAL pin, after Initial Zoom Level; refused for 0 and degrees. On such a map: layers take
+  only that SRID; tile layers draw nothing (Status says so); WMS asks for that SRS; the map frames
+  its layers (Initial Center unused); Graticule, CenterOn, FlyTo do nothing, the lon/lat outputs are
+  NaN. **CenterOn and FlyTo say nothing about it** - they have no Status pin; adding one would be a
+  new output on both. Layer nodes now return an empty layer instead of none for geometry the map
+  cannot take. Help `HowTo Draw the map in another CRS`, laid out by script - please arrange it.
+  Seen in vvvv.
 
 ## Phase 3: a map in another CRS (agreed 2026-12-05, after phase 2)
 
@@ -265,7 +276,8 @@ Tokyo. **And `ICrsCatalog` only describes a code; it transforms nothing**, so "a
 degrees" means a new interface in VL.NetTopologySuite, implemented by VL.PROJ, both released first.
 
 **The small version, agreed with the maintainer 2026-12-06 ("跨仓库今后再处理"):** no new service,
-no other repository.
+no other repository. **Built the same day** (branch `feature/phase2`; NOTES.md has what was measured
+and seen): as below, with `MapCrs.cs` and `CrsTileLayer.cs`; `CrsMapTests` 17.
 - `Map` gains `SRID` (3857 default). 0 and 4326 are refused (a map is drawn in a projected CRS); any
   other code is taken as metres. The map tells the layers it holds (`MapCrs`); a layer node reads it
   on its next frame.

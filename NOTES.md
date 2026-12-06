@@ -5,6 +5,57 @@ them do not belong here.
 
 ---
 
+## 2026-12-06 — a map in another CRS (PLAN-NODES phase 3, the small version): `Map`'s `SRID`
+
+- **Measured first, `CrsMapFacts` (6 tests)**, Mapsui 4.1.9 with `Map.CRS = "EPSG:6677"` (JGD2011,
+  Japan Plane Rectangular CS IX) and no code of ours:
+  - drawing and picking take a `Viewport`, which has no CRS: a 1 km square in zone IX metres is
+    drawn where its numbers say, and a pick hands back zone IX metres;
+  - `Map.CRS` reaches the layers in `FetchInfo` (the decompiled 4.1.9 reads it in FetchInfo,
+    ProjectingProvider, the WMS provider, ScaleBarWidget and MyLocationLayer, nowhere else);
+  - **a Web Mercator `TileLayer` ignores it**: Tokyo's zone IX numbers read as Mercator metres are
+    the Gulf of Guinea, and it fetched 7 tiles of it;
+  - **`ScaleBarWidget` does not draw** with Mapsui's own projection (it knows 4326 and 3857 only),
+    and given one it still multiplies the resolution by cos(latitude), Web Mercator's correction:
+    100 m drawn as 123.1 px at 1 m a pixel in Tokyo. In a plane rectangular zone a map metre is a
+    ground metre to 1 part in 10,000.
+  - And `ICrsCatalog` (VL.NetTopologySuite, registered by VL.PROJ) only **describes** a code; it
+    transforms nothing. Degrees on such a map need a new service in VL.NetTopologySuite implemented
+    by VL.PROJ, both released first - **reported to the maintainer, who chose the small version:
+    "跨仓库今后再处理"**.
+- **Built**: `Map` and `MapWindow` gain an optional `SRID` (3857). 0 and degrees refused (4326 and the
+  common geographic codes; any code a registered `ICrsCatalog` calls geographic). `MapCrs.cs`: the map
+  tells the layers it holds; a layer node reads it on its next frame. `Geometry`, `FeatureLayer`,
+  `MovingPoints`, `ImageLayer`, `Max Bounds` take geometry in the map's SRID as it is and name the
+  rest in Status ("Reproject to 6677 first"). `Pick` hands back the map's SRID. The map frames its
+  layers instead of the Initial Center, once every data layer's features are in its SRID
+  (`MapCrs.BuiltFor`), with `ZoomToLayer`'s 10% margin. `CrsTileLayer.cs`: OpenStreetMap, XYZ, TMS
+  and TileFolder refuse the fetch by the map's own `FetchInfo.CRS` (no frame of delay) and draw
+  nothing they hold; their Status says the map's code. `WMS` asks for `SRS=EPSG:<map's SRID>` (the
+  tile grid is only numbers; a GetMap takes any BBOX). `ScaleBar` gets a projection answering
+  latitude 0 off 3857 (cos 0 = 1). `Graticule` draws nothing and says why; `CenterOn` and `FlyTo`
+  ignore a trigger; `ScreenToWorld`, `WorldToScreen`, `ViewportInfo` give NaN.
+- **A layer node now keeps an empty layer** when it has input but nothing suits the map (it returned
+  none before): a node returning no layer leaves the map, never hears its SRID again and falls back
+  to 3857. Negative-tested: with the old rule 5 of `CrsMapTests` fail. `SridTests` changed to match.
+- **A claim of mine that was wrong, caught by its negative test**: I wrote that WMS must keep the
+  last SRID it heard or it would oscillate between two sources. Without it the test still passed:
+  the Map runs after the layer node in the same frame, so a rebuilt layer is always told before the
+  node reads it again. What keeping it saves is one wasted 3857 layer when Enabled goes off and on;
+  the test now checks that (3 builds with it, 4 without) and the comments say so.
+- 490 tests (`CrsMapTests` 17); help `HowTo Draw the map in another CRS` (33 patches compile;
+  `MapWindow_P.Update` read in the decompiled `VL.Mapsui.vl.dll`: SRID reaches the inner Map).
+  **Seen in vvvv**: the map frames the 1 km square; the bar's 200 m is 88 px against 434 px for the
+  square (2.3 m a pixel both ways); the degrees layer says "1 of them is in longitude/latitude and
+  NOT drawn"; Map's Status "EPSG:6677, zoom as the layers allow, the whole world". Not tried: a real
+  WMS serving a Japanese zone.
+- **2.15 seen in vvvv the same evening**: 50,000 points drawn, Status "'Geometry' drawn into tiles" -
+  while the Rasterize toggle was OFF. Fixed: Status says "off" then (test). Switching the toggle by
+  script was refused: the user's browser was in front of the editor, and the script does not click
+  through another program's window. **And my vvvv did not close**: WM_CLOSE closed the editor but
+  the map window stayed, the process responding; WM_CLOSE to the hidden editor ("vvvv gamma") did
+  nothing either. Left running for the user to close - never killed.
+
 ## 2026-12-06 — tiles from a folder (PLAN-NODES 2.16): `TileFolder`
 
 - **Measured first, `TileFolderFacts` (5 tests)**, from the decompiled BruTile 5.0.6 `FileCache` and
