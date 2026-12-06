@@ -96,8 +96,8 @@ public class NodeShapeTests
     [Fact]
     public void The_scan_sees_every_node()
     {
-        // 39 C# nodes since Rasterize, 2026-12-06 (MapWindow is patched). A scan that silently found fewer would pass anything.
-        Assert.Equal(39, Nodes().Count());
+        // 40 C# nodes since TileFolder, 2026-12-06 (MapWindow is patched). A scan that silently found fewer would pass anything.
+        Assert.Equal(40, Nodes().Count());
     }
 
     [Theory]
