@@ -33,8 +33,6 @@ namespace VL.Mapsui;
 [ProcessNode(Name = "FlyTo", Category = "Mapsui.Navigate")]
 public class FlyToNode
 {
-    const double Tolerance = 1e-9;
-
     readonly ViewTrigger _trigger = new();
     readonly Func<double> _now;
     Flight? _flight;
@@ -42,7 +40,6 @@ public class FlyToNode
     double _startTime;
     TweenerTransition _transition;
     TweenerMode _mode;
-    double _leftX, _leftY, _leftRes;
 
     /// <summary>Creates the node on vvvv's frame clock.</summary>
     public FlyToNode(NodeContext nodeContext)
@@ -93,11 +90,11 @@ public class FlyToNode
             _startTime = _now();
             _transition = transition;
             _mode = mode;
-            (_leftX, _leftY, _leftRes) = (v.CenterX, v.CenterY, v.Resolution);
+            ViewLedger.Record(map);
         }
 
         if (_flight is null) return map;
-        if (!ReferenceEquals(map, _map) || !Near(v.CenterX, _leftX) || !Near(v.CenterY, _leftY) || !Near(v.Resolution, _leftRes))
+        if (!ReferenceEquals(map, _map) || !ViewLedger.Untouched(map))
         {
             _flight = null;   // another hand moved the view
             return map;
@@ -112,15 +109,12 @@ public class FlyToNode
         var at = _flight.At(t);
         navigator.CenterOnAndZoomTo(new MPoint(at.X, at.Y), at.Resolution);
         NavigateNodes.Refresh(map, continuous: !last);
-        var after = navigator.Viewport;
-        (_leftX, _leftY, _leftRes) = (after.CenterX, after.CenterY, after.Resolution);
+        ViewLedger.Record(map);
 
         if (last) _flight = null;
         else flying = true;
         return map;
     }
-
-    static bool Near(double x, double y) => Math.Abs(x - y) <= Tolerance * Math.Max(1, Math.Max(Math.Abs(x), Math.Abs(y)));
 
     /// <summary>
     /// van Wijk and Nuij's path on the plane: the view's width and centre for a share of the way.

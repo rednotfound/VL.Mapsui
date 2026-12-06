@@ -75,13 +75,14 @@ public class ZoomToLevelNode
             }
             _move.Start(map, Math.Log2(navigator.Viewport.Resolution), 0,
                 Math.Log2(ZoomLadder.ResolutionOf(navigator, level)), 0, duration, transition, mode);
+            ViewLedger.Record(map);
         }
 
-        if (_move.Step(map, Math.Log2(navigator.Viewport.Resolution), 0) is { } at)
+        if (_move.Step(map, ViewLedger.Untouched(map)) is { } at)
         {
             navigator.ZoomTo(Math.Pow(2, at.A));
             NavigateNodes.Refresh(map, continuous: !at.Last);
-            _move.Left(Math.Log2(navigator.Viewport.Resolution), 0);
+            ViewLedger.Record(map);
         }
         return map;
     }

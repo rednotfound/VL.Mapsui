@@ -81,14 +81,14 @@ public class CenterOnNode
             }
             var v = navigator.Viewport;
             _move.Start(map, v.CenterX, v.CenterY, x, y, duration, transition, mode);
+            ViewLedger.Record(map);
         }
 
-        var now = navigator.Viewport;
-        if (_move.Step(map, now.CenterX, now.CenterY) is { } at)
+        if (_move.Step(map, ViewLedger.Untouched(map)) is { } at)
         {
             navigator.CenterOn(at.A, at.B);
             NavigateNodes.Refresh(map, continuous: !at.Last);
-            _move.Left(navigator.Viewport.CenterX, navigator.Viewport.CenterY);
+            ViewLedger.Record(map);
         }
         return map;
     }

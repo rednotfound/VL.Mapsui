@@ -12,20 +12,17 @@ namespace VL.Mapsui;
 // level 2 to 12 spends half the time on the first level and rushes the other nine. Here the zoom
 // moves in levels (log of the resolution), at a steady rate, as MapLibre's easeTo does.
 //
-// A move ends early when something else changed the view since the last frame - a drag, the wheel,
-// another node: each Step compares the view with what this move left there. The view after a write
-// is read back rather than assumed, because the Map's limits may have moved it.
+// A move ends early when something else changed the view since the last frame - a drag, the wheel:
+// the node asks ViewLedger whether the view is still as this package's moves left it.
 
 /// <summary>
 /// Two numbers of the view eased from where they are to a target over seconds of a clock.
 /// </summary>
 internal sealed class ViewMove
 {
-    const double Tolerance = 1e-9;
-
     readonly Func<double> _now;
     double _startTime, _seconds;
-    double _fromA, _fromB, _toA, _toB, _leftA, _leftB;
+    double _fromA, _fromB, _toA, _toB;
     TweenerTransition _transition;
     TweenerMode _mode;
     object? _owner;
@@ -41,7 +38,6 @@ internal sealed class ViewMove
     {
         _owner = owner;
         _fromA = a; _fromB = b; _toA = toA; _toB = toB;
-        _leftA = a; _leftB = b;
         _startTime = _now();
         _seconds = seconds;
         _transition = transition;
@@ -52,10 +48,10 @@ internal sealed class ViewMove
     /// <summary>
     /// Where the view should be this frame, or null when no move is running or another hand moved it.
     /// </summary>
-    public (double A, double B, bool Last)? Step(object owner, double a, double b)
+    public (double A, double B, bool Last)? Step(object owner, bool untouched)
     {
         if (!Running) return null;
-        if (!ReferenceEquals(owner, _owner) || !Near(a, _leftA) || !Near(b, _leftB))
+        if (!ReferenceEquals(owner, _owner) || !untouched)
         {
             Running = false;
             return null;
@@ -76,12 +72,4 @@ internal sealed class ViewMove
     /// <summary>Ends a move under way where it is.</summary>
     public void Stop() => Running = false;
 
-    /// <summary>What the view holds after this frame's write, read back from the map.</summary>
-    public void Left(double a, double b)
-    {
-        _leftA = a;
-        _leftB = b;
-    }
-
-    static bool Near(double x, double y) => Math.Abs(x - y) <= Tolerance * Math.Max(1, Math.Max(Math.Abs(x), Math.Abs(y)));
 }

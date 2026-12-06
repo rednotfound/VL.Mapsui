@@ -161,6 +161,43 @@ public class ViewMoveTests
     }
 
     [Fact]
+    public void A_drag_stops_the_zoom_of_a_chained_glide_too()
+    {
+        // Found in vvvv (2026-12-06): each node checked only its own part, so a drag (which keeps
+        // the resolution) stopped CenterOn and ZoomToLevel kept zooming.
+        var map = SizedMap();
+        var center = new CenterOnNode(() => _t);
+        var zoom = new ZoomToLevelNode(() => _t);
+        void Frame() => zoom.Update(center.Update(map, 10, 0, duration: 2, trigger: true), 14, duration: 2, trigger: true);
+        Frame();
+        _t = 1; Frame();
+        Assert.True(center.Moving && zoom.Moving);
+
+        map.Navigator.Drag(new MPoint(400, 300), new MPoint(450, 300));
+        var dragged = map.Navigator.Viewport;
+        _t = 1.5; Frame();
+
+        Assert.False(center.Moving);
+        Assert.False(zoom.Moving);
+        Assert.Equal(dragged.CenterX, map.Navigator.Viewport.CenterX);
+        Assert.Equal(dragged.Resolution, map.Navigator.Viewport.Resolution);
+    }
+
+    [Fact]
+    public void A_drag_stops_a_flight_after_a_glide()
+    {
+        // FlyTo downstream of CenterOn: its writes must not read as another hand to CenterOn either.
+        var map = SizedMap();
+        var center = new CenterOnNode(() => _t);
+        var fly = new FlyToNode(() => _t);
+        center.Update(map, 10, 0, duration: 1, trigger: true);
+        fly.Update(center.Update(map, 10, 0, duration: 1, trigger: false), out _, 20, 10, 8, duration: 2, trigger: true);
+        _t = 0.5;
+        fly.Update(center.Update(map, 10, 0, duration: 1, trigger: false), out var flying, 20, 10, 8, duration: 2, trigger: true);
+        Assert.True(flying);
+    }
+
+    [Fact]
     public void A_move_respects_the_maps_zoom_limit()
     {
         var mapNode = new MapNode();
