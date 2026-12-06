@@ -21,10 +21,11 @@ it; five same-name matches were removed by hand and two used without being named
 **By feature, against Mapsui's own sample app (4.1.9, 98 samples in 13 categories), judged
 2026-12-05: 33 can be done with this package (three of them with a sibling: GeoJSON, VL.PROJ), 13
 partly (a patch can get there with vvvv's own nodes, or a nearby service works), 52 not; 35 and 50
-since 2.12, 2026-12-06.** By
+since 2.12, 2026-12-06; 40 and 55 since 2.14 the same day.** By
 category: Geometries 5/5, Demo 4/5, MapView 6/8, Projection 2/3, Data Formats 5/18, Styles 4/11,
-Navigation 4/7 (since 2.10's limits), Widgets 2/8, Special 1/3; Animations 2/9 (2.12's two animated-point samples, 2026-12-06,
-by our own `MovingPoints`); nothing yet of Editing (9), Performance - rasterizing (10),
+Navigation 4/7 (since 2.10's limits), Widgets 2/8, Special 1/3; Animations 7/9 (2.12's two animated-point samples by our own `MovingPoints`, and 2.14's centre,
+centre and zoom, fly to, zoom and zoom around a point - `CenterOn` / `ZoomToLevel` with a Duration,
+`FlyTo`, and the wheel - 2026-12-06); nothing yet of Editing (9), Performance - rasterizing (10),
 Info - callouts (2). Judged from each sample's code, not run.
 Without the 33 this package has said it will not do (Editing, "Not planned" in PLAN-NODES; a
 custom style and a custom widget, which are renderer internals; the WMS sample reprojecting through
@@ -32,8 +33,8 @@ DotSpatial, which is VL.PROJ's work; the four whose point is reading a file - Sh
 Filtering on shapefile, Shapefile with projection, GeoTiff; the two MBTiles samples; the five
 widgets of PLAN-NODES 2.11 and the three my-location samples of 2.13, both dropped 2026-12-05;
 ArcGIS image and Bing; WMTS (2), stacked labels and WFS (2), dropped the same day; the viewport
-rotation animation, with rotation, after 2.10): 35 of 64 (55%), 45 of 64 (70%) with the partial ones (the two callouts count as partial: vvvv draws them).
-**With the plan built** - 2.12 moving points (2, done), 2.14 view animation (5), 2.15
+rotation animation, with rotation, after 2.10): 40 of 64 (63%), 50 of 64 (78%) with the partial ones (the two callouts count as partial: vvvv draws them).
+**With the plan built** - 2.12 moving points (2, done), 2.14 view animation (5, done), 2.15
 rasterizing (9), 2.16 tile folder (1), 2.17's help (selection, callouts: 3) and phase 3 (the two WMS
 projection samples) - **55 of 64 (86%)**; 53 without phase 3. What stays out: centre-only limits
 and a pan lock (partly done: `KeepCenterInMap`, `PanLock`), SVG (3, vvvv's

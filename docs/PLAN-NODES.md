@@ -31,6 +31,7 @@ below green, and a look in vvvv.
 | 2.10 - navigation limits | **done 2026-12-05**: `Map` gained three optional pins (shown from its menu), `Min Zoom Level`, `Max Zoom Level` (0 = as far as the layers go) and `Max Bounds` (a geometry's box, read as `ImageLayer` reads Bounds; the whole view stays inside, Mapsui's `ViewportLimiterKeepWithinExtent`, MapLibre's and Leaflet's `maxBounds`), and a `Status` output. Pins on `Map` over a `Limit` node by the maintainer's choice, as MapLibre's map options and VL.Globe's GlobeCamera. `Max Bounds`, not `Bounds`: `MapWindow`'s Bounds is its window. Min = Max locks the zoom (Mapsui's ZoomLock sample). `MapWindow` has the same three optional pins and `Status` (the maintainer, the same day: "mapwindow 也加"). Help `HowTo Keep the map inside an area` (`MapWindow`; the Kanto plain, a graticule to drag offline), seen in vvvv |
 | 2.10 - rotation | **not done** (the maintainer, 2026-12-05: "我们真的有旋转的需求么？毕竟是纯粹的2d地图"): no use on a 2D map yet, and Mapsui's keep-within limiter does not support it. 2.14 loses its rotate sample |
 | 2.12 - moving points | **built 2026-12-06**: new node `MovingPoints` (Features, Key, Style, Duration, Opacity, Name, Enabled; Status). Not Mapsui's `AnimatedPointLayer`: `AnimatedPointFacts` measured six defects in it (a point not drawn within one duration never arrives, a retarget mid-move jumps back, DistanceThreshold freezes instead of jumping, gone points stay, unkeyed points pile up, the system clock), so the maintainer chose our own: matched by a Key attribute, linear from where the point is over Duration seconds of vvvv's frame clock, clamped, gone points removed; the curve is optional pins `Transition` and `Mode` with vvvv's own tweener enums (Linear by default, the maintainer's request 2026-12-06). Help `HowTo Move points smoothly` (a bus reported once a second by `S+H`, `FeatureLayer` ring beside the `MovingPoints` dot) |
+| 2.14 - view animation | **built 2026-12-06** (branch `feature/view-animation`, on top of 2.12): `CenterOn` and `ZoomToLevel` take `Duration` (seconds of vvvv's frame clock, 0 jumps and is the default) and optional `Transition` / `Mode` (Sine InOut when unset); the zoom eases in levels; a drag or the wheel ends a move. New node `FlyTo` (Longitude, Latitude, Zoom Level, Duration - 0 by the distance - Trigger; Output, Flying), van Wijk's path as MapLibre and VL.Globe. Not Mapsui's Navigator animation (`ViewAnimationFacts`: system clock, resolution eased linearly). Zoom around a point is the wheel's. Help `HowTo Glide the view` |
 | 2.11 - more widgets | **not done** (the maintainer, 2026-12-05): vvvv draws UI over the map itself (ImGui, Skia in a `Group`, as `HowTo Put UI over the map`); Mapsui's button, text box, mouse coordinates, hyperlink and performance widgets add nothing a patch lacks |
 | 2.13 - my location | **not done** (the maintainer, 2026-12-05): the position source is not a map's business, and a point plus an accuracy circle is a `FeatureLayer` |
 | 2.7 - Shapefile | **out of this package** (the maintainer, 2026-12-05): reading data files is not VL.Mapsui's goal. A reader package would output NTS `Feature`s for `FeatureLayer`, as VL.NetTopologySuite.GeoJSON does; which package is not decided |
@@ -203,6 +204,15 @@ decided or left unseen without them; each line says where to look.
   help `HowTo Move points smoothly` was laid out by script, not arranged - please arrange it.
 - **2.12, not yet seen in vvvv**: the `Transition` / `Mode` pins (an Elastic/Out scratch copy is
   ready; a foreign vvvv 8.0 was running). Tests and the compiled C# cover them.
+- **2.14**: `Duration` 0 by default on `CenterOn` / `ZoomToLevel` (old patches unchanged); Sine InOut
+  as their default curve, where `MovingPoints` has Linear; our own animation on the frame clock, not
+  Mapsui's; **a new node `FlyTo`** (not in the plan's "shape", which named only the Duration pins -
+  added because the "fly to" sample cannot be built from the two, and VL.Globe has the same node);
+  `HowTo Glide the view` is a new patch beside your `HowTo Set the view`, which is untouched.
+- **2.14, not yet seen in vvvv** (the same foreign vvvv): the glide, a drag stopping it, the flight
+  Tokyo -> London. Tests, the compile and the generated C# cover them. The patch is laid out by script.
+- **Tools**: `build.ps1` and `Compile-HelpPatches.ps1` now refuse only a vvvv on THIS repository,
+  not any vvvv (NOTES 2026-12-06).
 
 ## Phase 3: a map in another CRS (agreed 2026-12-05, after phase 2)
 

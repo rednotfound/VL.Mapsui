@@ -5,6 +5,44 @@ them do not belong here.
 
 ---
 
+## 2026-12-06 — view animation (PLAN-NODES 2.14): Duration on CenterOn and ZoomToLevel, a FlyTo node
+
+- **Mapsui facts first, `ViewAnimationFacts` (4 tests, all hold on 4.1.9)**, read from the decompiled
+  `Navigator.SetViewport`, `ViewportAnimation` and `Animation`, then run:
+  - the Navigator's animation **does run with no MapControl**: `Navigator.UpdateAnimations`, which
+    `Map` already calls every frame, is all it needs;
+  - its clock is `DateTime.Now`, with no way to hand one in;
+  - it interpolates the **resolution** itself: an easing held at 0.5 between 1000 and 1 m/px gives
+    500.5 m/px - one level of the ten. A deep zoom spends half its time on the first level;
+  - a `Drag` ends it (`ClearAnimations`).
+- **So ours, `ViewMove.cs`**, as `MovingPoints`: vvvv's frame clock (`NodeContext.FrameClock`), vvvv's
+  `TweenerTransition` / `TweenerMode` as optional pins, **Sine InOut by default** (a view move starts
+  and stops; a moving point follows a steady feed, so Linear there), the zoom eased in levels (log2
+  of the resolution). `Duration` 0 is the default and jumps as before, so no saved patch changes.
+- **Another hand ends a move**: each frame compares the view with what the move left there last
+  frame (read back after the write, because the Map's limits may have moved it). The built-in drag
+  and wheel act between frames, so the next Update sees the difference and stops. Negative-tested:
+  without that comparison `A_drag_on_the_way_stops_the_move_where_it_is` and
+  `The_wheel_on_the_way_stops_a_zoom` fail. CenterOn and ZoomToLevel chained each compare only their
+  own part (centre; resolution), so they move together without reading each other as a hand (test).
+- **`FlyTo`, a new node**: the samples' "fly to" cannot be made from the two (a straight glide over a
+  long way crosses the map at the target's zoom). van Wijk and Nuij's path as MapLibre's flyTo and
+  VL.Globe's `FlyTo`, rho 1.42, on the Web Mercator plane; Duration 0 picks S / 1.2 seconds, at most
+  10. Not Mapsui's `Navigator.FlyTo` (`FlyToAnimation`, decompiled): it doubles the resolution once
+  at most whatever the distance and eases the centre separately from the zoom. Tokyo to London at
+  zoom 12 rises to below level 6 half way (test); 240 frames move at most half a view and a quarter
+  level per frame. Negative-tested: with the path's scale held at 1 the rise and continuity tests fail.
+- **Zoom around a point** (the fifth sample) is the built-in wheel and `ZoomByWheel`: Mapsui's wheel
+  animation about the pointer. Nothing new was needed.
+- **Found on the way**: `Test-VLPatch`'s F1 audit lists the nodes by hand and had missed
+  `MovingPoints` since 2.12 ("37 of 37" was 37 of 39). Both added. And `build.ps1` /
+  `Compile-HelpPatches` refused to run while ANY vvvv ran; a sibling session's 8.0 preview on
+  vl-zeroset (nothing of ours loaded, checked by its modules and command line) blocked the build.
+  Both now refuse only a vvvv with this repository on its command line or a file from here loaded.
+- **Not yet seen in vvvv**: that vvvv was running all afternoon and nothing is launched beside a
+  foreign one. 441 tests; 30 help patches compile, the generated C# wires Duration, Transition,
+  Mode and Trigger from the pads.
+
 ## 2026-12-06 — moving points (PLAN-NODES 2.12): MovingPoints, not Mapsui's AnimatedPointLayer
 
 - **Mapsui facts first, `AnimatedPointFacts` (6 tests, all hold on 4.1.9)**, read from the decompiled
