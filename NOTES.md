@@ -47,7 +47,13 @@ them do not belong here.
   view, and a drag keeps the resolution. Now every write records the whole view on the map
   (`ViewLedger.cs`) and every move compares with that record, so a chain's writes agree and a drag
   stops all of them. `A_drag_stops_the_zoom_of_a_chained_glide_too` was red before the fix; 443
-  tests. Not yet re-seen in vvvv: the sibling session's vvvv came back before the relaunch.
+  tests. **Re-seen in vvvv the same evening**: the same scratch glide dragged at 10.4 s - the four
+  shots at 12, 15, 18 and 21 s are identical (graticule spacing and place), so centre and zoom both
+  stopped; a scratch flight (Duration 30) dragged at 10.4 s, half way up (a 30-degree graticule),
+  stays there and never reaches London.
+- **2.12's curve pins seen too**: `HowTo Move points smoothly` with Transition Elastic, Mode Out,
+  Duration 2, a report every 3 s - the red dot, tracked in 40 shots 0.15 s apart, overshoots the new
+  report by about 21 px, swings back twice and rests after about 1.5 s, each report the same.
 - **How to look, learned the hard way**: clicking a Bang in the editor from a script was not
   reliable - `Process.MainWindowHandle` was the Skia window, not the editor (whose title reads
   empty), so the editor was never raised and later clicks went to whatever was in front; and

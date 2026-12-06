@@ -30,14 +30,14 @@ a user has to delete by hand.
 is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
 
 **WHERE TO RESUME (2026-12-06):** phase 2 item **2.15** (rasterizing) in
-[docs/PLAN-NODES.md](docs/PLAN-NODES.md). **2.14 is built on branch `feature/view-animation`, cut from
-`feature/moving-points`, neither merged**: `CenterOn` and `ZoomToLevel` take `Duration` (seconds, 0 =
+[docs/PLAN-NODES.md](docs/PLAN-NODES.md). **Phase 2 is on ONE branch, `feature/phase2`, not merged** (the maintainer, 2026-12-06:
+one branch to propose; 2.15 onwards go there too). 2.14 on it: `CenterOn` and `ZoomToLevel` take `Duration` (seconds, 0 =
 jump, the default) and optional `Transition`/`Mode` (Sine InOut), our own animation on the frame clock
 (`ViewMove.cs`; Mapsui's runs here but on the system clock and eases the resolution linearly -
 `ViewAnimationFacts`); a new node `FlyTo` (van Wijk's path, as VL.Globe's); help `HowTo Glide the view`;
-NOT yet seen in vvvv (a sibling session's vvvv 8.0 ran all afternoon). **The maintainer reviews phase 2
+seen in vvvv, a drag stopping a glide and a flight. **The maintainer reviews phase 2
 at the end ("我最后统一看"): the list of what to show them is PLAN-NODES "For the maintainer's review".**
-**2.12 is built on branch `feature/moving-points`, not merged**:
+**2.12, on the same branch**:
 a new node `MovingPoints`, our own and NOT Mapsui's `AnimatedPointLayer` (`AnimatedPointFacts` measured
 six defects; the maintainer chose ours) - matched by a `Key` attribute, over `Duration` SECONDS of vvvv's
 frame clock (seconds for 2.14 too, the maintainer 2026-12-06), linear by default with optional `Transition`
