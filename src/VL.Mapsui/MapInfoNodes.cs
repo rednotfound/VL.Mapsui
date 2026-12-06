@@ -30,7 +30,7 @@ public static class MapInfoNodes
     /// Returns where the map is looking and how big its viewport is.
     /// </summary>
     /// <param name="map">The map to read.</param>
-    /// <param name="centerLongitude">Longitude of the view centre, WGS84.</param>
+    /// <param name="centerLongitude">Longitude of the view centre, WGS84; NaN on a map with another SRID.</param>
     /// <param name="centerLatitude">Latitude of the view centre, WGS84.</param>
     /// <param name="resolution">Ground metres per pixel.</param>
     /// <param name="width">Viewport width in pixels.</param>
@@ -54,7 +54,10 @@ public static class MapInfoNodes
         }
 
         var v = map.Navigator.Viewport;
-        var (lon, lat) = SphericalMercator.ToLonLat(v.CenterX, v.CenterY);
+        // Degrees from another CRS need PROJ (phase 3's small version): NaN, not a wrong number.
+        var (lon, lat) = MapCrs.IsWebMercator(MapCrs.Of(map))
+            ? SphericalMercator.ToLonLat(v.CenterX, v.CenterY)
+            : (double.NaN, double.NaN);
 
         centerLongitude = lon;
         centerLatitude  = lat;

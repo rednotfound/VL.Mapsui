@@ -58,6 +58,7 @@ public class MovingPointsNode : IDisposable
     MemoryLayer? _layer;
     IStyle? _style;
     string _name = string.Empty;
+    int _mapSrid = MapCrs.WebMercator;
 
     /// <summary>Layers built by this node. It should settle at 1 and stay there.</summary>
     internal int LayersBuilt { get; private set; }
@@ -113,6 +114,15 @@ public class MovingPointsNode : IDisposable
         var now = _now();
         var incoming = features?.Where(f => f?.Geometry is not null && !f.Geometry.IsEmpty).ToArray() ?? Array.Empty<NtsFeature>();
 
+        // On a map with another SRID (MapCrs, one frame late) points in that SRID are drawn as they
+        // are. A new SRID starts every point afresh: the old positions are another CRS's numbers.
+        var mapSrid = MapCrs.Of(_layer);
+        if (mapSrid != _mapSrid)
+        {
+            _movers.Clear();
+            _mapSrid = mapSrid;
+        }
+
         int notPoints = 0, foreign = 0, unkeyed = 0, shared = 0;
         var seen = new HashSet<object>();
         var order = new List<Mover>(incoming.Length);
@@ -122,9 +132,9 @@ public class MovingPointsNode : IDisposable
         {
             var f = incoming[i];
             if (f.Geometry is not NtsPoint p) { notPoints++; continue; }
-            if (!GeometryLayerNode.CanDraw(p)) { foreign++; continue; }
+            if (!GeometryLayerNode.CanDraw(p, mapSrid)) { foreign++; continue; }
 
-            var (x, y) = GeometryLayerNode.IsWebMercator(p.SRID) ? (p.X, p.Y) : SphericalMercator.FromLonLat(p.X, p.Y);
+            var (x, y) = !MapCrs.IsWebMercator(mapSrid) || GeometryLayerNode.IsWebMercator(p.SRID) ? (p.X, p.Y) : SphericalMercator.FromLonLat(p.X, p.Y);
 
             // No key, or a key already taken this frame: the point still draws, matched by its
             // place in the input, and jumps rather than slides - sliding it would be a guess.
@@ -136,7 +146,7 @@ public class MovingPointsNode : IDisposable
 
             if (!_movers.TryGetValue(id, out var m))
             {
-                var point = new NtsPoint(x, y) { SRID = GeometryLayerNode.WebMercator };
+                var point = new NtsPoint(x, y) { SRID = mapSrid };
                 m = new Mover { Feature = new GeometryFeature(point), Point = point, StartX = x, StartY = y, EndX = x, EndY = y };
                 _movers.Add(id, m);
                 membershipChanged = true;
@@ -164,9 +174,10 @@ public class MovingPointsNode : IDisposable
             membershipChanged = true;
         }
 
-        status = Describe(order.Count, notPoints, foreign, unkeyed, shared, key);
+        status = Describe(order.Count, notPoints, foreign, unkeyed, shared, key, mapSrid);
 
-        if (order.Count == 0)
+        // Kept, empty, while points wait for the map's SRID: no layer would never hear it (MapCrs).
+        if (order.Count == 0 && foreign == 0)
         {
             Release();
             return null;
@@ -207,6 +218,7 @@ public class MovingPointsNode : IDisposable
 
         _layer.Enabled = enabled;
         _layer.Opacity = Math.Clamp(opacity, 0f, 1f);
+        MapCrs.MarkBuilt(_layer, mapSrid);
         return _layer;
     }
 
@@ -252,7 +264,7 @@ public class MovingPointsNode : IDisposable
     // A point with no key of its own is known by its place in the input.
     sealed record Unkeyed(int Index);
 
-    static string Describe(int drawn, int notPoints, int foreign, int unkeyed, int shared, string key)
+    static string Describe(int drawn, int notPoints, int foreign, int unkeyed, int shared, string key, int mapSrid)
     {
         if (drawn + notPoints + foreign == 0) return "nothing connected";
 
@@ -260,7 +272,9 @@ public class MovingPointsNode : IDisposable
         if (notPoints > 0)
             parts.Add($"{notPoints} not {(notPoints == 1 ? "a point" : "points")} and NOT drawn: MovingPoints draws points only");
         if (foreign > 0)
-            parts.Add($"{foreign} in a CRS other than 4326 or 3857 and NOT drawn: reproject to 4326 first");
+            parts.Add(MapCrs.IsWebMercator(mapSrid)
+                ? $"{foreign} in a CRS other than 4326 or 3857 and NOT drawn: reproject to 4326 first"
+                : $"{foreign} not in the map's {MapCrs.Code(mapSrid)} and NOT drawn: reproject to {mapSrid} first");
         if (unkeyed > 0)
             parts.Add($"{unkeyed} without a '{key}' attribute: they jump instead of moving");
         if (shared > 0)
@@ -274,6 +288,7 @@ public class MovingPointsNode : IDisposable
         _layer = null;
         _style = null;
         _name = string.Empty;
+        _mapSrid = MapCrs.WebMercator;
     }
 
     /// <summary>Releases the layer.</summary>

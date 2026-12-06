@@ -96,7 +96,7 @@ public class TileFolderNode : IDisposable
             if (_layer is not null) LayersBuilt++;
         }
 
-        status = _status;
+        status = MapCrs.OffMap("TileFolder", _layer) ?? _status;
         if (_layer is null) return null;
 
         _layer.Opacity = Math.Clamp(opacity, 0f, 1f);
@@ -155,7 +155,8 @@ public class TileFolderNode : IDisposable
         status = min == max
             ? $"zoom {min} from {Path.GetFileName(path)}"
             : $"zooms {min} to {max} from {Path.GetFileName(path)}";
-        return new TileLayer(source) { Name = "TileFolder" };
+        // A CrsTileLayer: on a map with another SRID it draws nothing (phase 3; MapCrs.OffMap says so).
+        return new CrsTileLayer(source, MapCrs.Code(MapCrs.WebMercator)) { Name = "TileFolder" };
     }
 
     // BruTile's FileTileProvider throws FileNotFoundException for every tile not on disk; a folder cut

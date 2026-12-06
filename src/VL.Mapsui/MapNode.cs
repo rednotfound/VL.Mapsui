@@ -39,14 +39,23 @@ namespace VL.Mapsui;
 // maintainer, 2026-12-05), and Mapsui's keep-within limiter does not support it.
 // "Max Bounds", not "Bounds": in vvvv Bounds is a window's rectangle (Skia's Renderer, MapWindow), and
 // MapLibre and Leaflet both call this maxBounds.
+//
+// SRID (phase 3's small version, agreed with the maintainer 2026-12-06): the CRS the map draws in,
+// 3857 by default. Mapsui draws and picks in whatever units the features are in (CrsMapFacts); what
+// changes is what the layers take, and that the map tells them (MapCrs). 0 and degrees are refused: a
+// map is drawn in a projected CRS. Any other code is taken as metres - the codes people use for this
+// are national grids and UTM zones. Degrees cannot be turned into another CRS without PROJ, which this
+// package does not depend on, so on such a map the Initial Center is not used: the map frames its
+// layers instead, once they have caught up with the SRID (MapCrs.BuiltFor).
 
 /// <summary>
 /// A map: a stack of layers, a viewport and a navigator.
 /// </summary>
 /// <remarks>
 /// Draw it with ToSkiaLayer; the mouse moves it, and so do the nodes in Mapsui.Navigate.
-/// The Initial pins are applied once, when the map first has a size, so they never undo navigation.
+/// The Initial pins are applied once, when the map first has a size.
 /// The limits (optional pins) hold for the mouse and every navigation node.
+/// SRID (optional): another projected CRS; the map then frames its layers.
 /// </remarks>
 [ProcessNode(Name = "Map", Category = "Mapsui")]
 public class MapNode : IDisposable
@@ -58,6 +67,12 @@ public class MapNode : IDisposable
     Geometry? _bounds;
     MRect? _panBounds;
     string? _boundsProblem;
+    int _srid = MapCrs.WebMercator;
+    string? _sridProblem;
+    int _sridAsked = MapCrs.WebMercator;
+    bool _framePending;
+    double _centerX, _centerY;
+    int _initialZoomLevel;
     (int min, int max, int layerLevels) _zoom = (0, 0, -1);
     static readonly MRect World = new(
         -20037508.342789244, -20037508.342789244,
@@ -75,6 +90,7 @@ public class MapNode : IDisposable
     /// <param name="initialZoomLevel">Zoom level when the map first appears.</param>
     /// <param name="minZoomLevel">The map never zooms out further than this level. 0: as far as the layers go.</param>
     /// <param name="maxZoomLevel">The map never zooms in further than this level. 0: as far as the layers go.</param>
+    /// <param name="srid">The CRS the map draws in, an EPSG code in metres. 3857 is Web Mercator, the tiles' CRS.</param>
     /// <param name="maxBounds">The view stays inside this geometry's bounding box, in longitude/latitude or Web Mercator. Unconnected: the whole world.</param>
     /// <param name="status">Why a limit is not applied, or what holds the view.</param>
     /// <returns>The map, ready for the navigation and drawing nodes.</returns>
@@ -84,6 +100,7 @@ public class MapNode : IDisposable
         double initialCenterLongitude = 139.7,
         double initialCenterLatitude = 35.68,
         int initialZoomLevel = 12,
+        [Pin(Name = "SRID", Visibility = VL.Model.PinVisibility.Optional)] int srid = MapCrs.WebMercator,
         [Pin(Visibility = VL.Model.PinVisibility.Optional)] int minZoomLevel = 0,
         [Pin(Visibility = VL.Model.PinVisibility.Optional)] int maxZoomLevel = 0,
         [Pin(Visibility = VL.Model.PinVisibility.Optional)] Geometry? maxBounds = null)
@@ -95,7 +112,9 @@ public class MapNode : IDisposable
             // Home runs once the viewport has a size, which the renderer sets. Calling the
             // navigator here would be a no-op, and skipping Home altogether leaves the map at a
             // default resolution that shows nothing at all - no error, just an empty window.
-            var center = SphericalMercator.FromLonLat(initialCenterLongitude, initialCenterLatitude);
+            (_centerX, _centerY) = SphericalMercator.FromLonLat(initialCenterLongitude, initialCenterLatitude);
+            _initialZoomLevel = initialZoomLevel;
+            ApplySrid(srid);
             _map.Home = navigator =>
             {
                 // Without this, CenterOn is silently clamped to the extent of the layers - the
@@ -108,7 +127,12 @@ public class MapNode : IDisposable
                 // With Max Bounds connected, its box instead (ApplyLimits), so the initial centre lands
                 // inside it as MapLibre's does.
                 navigator.OverridePanBounds = _panBounds ?? World;
-                navigator.CenterOn(center.x, center.y);
+                if (!MapCrs.IsWebMercator(_srid))
+                {
+                    _framePending = !TryFrame(navigator);
+                    return;
+                }
+                navigator.CenterOn(_centerX, _centerY);
 
                 // ZoomToLevel looks the level up in the navigator's resolutions list, and that
                 // list comes from a tile layer's schema. A map WITHOUT a tile layer has an empty
@@ -133,6 +157,7 @@ public class MapNode : IDisposable
             _map.Layers.Clear();
             foreach (var l in incoming) _map.Layers.Add(l);
             _current = incoming;
+            foreach (var l in incoming) MapCrs.Assign(l, _srid);
 
             // A new layer holds nothing until someone asks it to fetch, and Mapsui expects its
             // host to do the asking. Without this the map stays empty after Enabled is switched
@@ -142,7 +167,12 @@ public class MapNode : IDisposable
             _map.Refresh();
         }
 
+        ApplySrid(srid);
         status = ApplyLimits(minZoomLevel, maxZoomLevel, maxBounds);
+        if (_framePending && _map.HomeIsCalledOnce && _map.Navigator.Viewport.Width > 0)
+            _framePending = !TryFrame(_map.Navigator);
+        status = _sridProblem ?? (MapCrs.IsWebMercator(_srid) ? status
+            : $"{MapCrs.Code(_srid)}, {status}{(_framePending ? "; waiting for a layer in " + MapCrs.Code(_srid) + " to frame" : "")}");
 
         // The frame tick Mapsui's own hosts give it. **Both calls are needed and they do
         // different things.** Map.UpdateAnimations only walks the layers - read it in Mapsui
@@ -156,6 +186,74 @@ public class MapNode : IDisposable
         _map.Navigator.UpdateAnimations();
 
         return _map;
+    }
+
+    // A new SRID is told to the layers, and the view goes home again: the numbers it stands on mean
+    // another place now. A refused one changes nothing and says why.
+    void ApplySrid(int srid)
+    {
+        if (srid == _sridAsked) return;
+        _sridAsked = srid;
+        _sridProblem = RefuseSrid(srid);
+        if (_sridProblem is not null || srid == _srid) return;
+
+        _srid = srid;
+        _map.CRS = MapCrs.Code(srid);
+        foreach (var l in _current) MapCrs.Assign(l, srid);
+        _bounds = null;   // Max Bounds is read in the map's SRID: read it again
+        _map.Refresh();
+        if (_map.HomeIsCalledOnce)
+        {
+            if (MapCrs.IsWebMercator(srid))
+            {
+                _framePending = false;
+                _map.Navigator.CenterOn(_centerX, _centerY);
+                ZoomLadder.ZoomToLevel(_map.Navigator, _initialZoomLevel);
+            }
+            else _framePending = true;
+        }
+    }
+
+    internal static string? RefuseSrid(int srid)
+    {
+        if (srid <= 0)
+            return $"SRID {srid} not applied: give an EPSG code, 3857 for Web Mercator";
+        if (srid == GeometryLayerNode.Wgs84 || IsGeographic(srid))
+            return $"SRID {srid} not applied: it is longitude/latitude in degrees, and a map is drawn in a projected CRS (metres) - 3857, a UTM zone, a national grid";
+        return null;
+    }
+
+    // The registered catalogue (VL.PROJ's) knows every code; without it, the geographic codes people meet.
+    static bool IsGeographic(int srid)
+    {
+        try
+        {
+            if (VL.Core.AppHost.Global?.Services.GetService(typeof(VL.NetTopologySuite.ICrsCatalog)) is VL.NetTopologySuite.ICrsCatalog catalog
+                && catalog.TryDescribe(srid, out _, out var geographic, out _))
+                return geographic;
+        }
+        catch (Exception) { }
+        return srid is 4979 or 4258 or 4267 or 4269 or 4283 or 7844 or 4490 or 4612 or 6668 or 4289 or 4277 or 4230 or 4171 or 4674 or 4610 or 4214 or 4301;
+    }
+
+    // Frames the data layers once all of them hold the map's coordinates. False while one is behind
+    // or none has anything to show; the caller tries again next frame.
+    bool TryFrame(Navigator navigator)
+    {
+        MRect? box = null;
+        foreach (var l in _current)
+        {
+            var built = MapCrs.BuiltFor(l);
+            if (built is null || !l.Enabled) continue;   // tiles, a graticule: nothing to frame
+            if (built != _srid) return false;            // still in the old map's coordinates
+            if (l.Extent is { } e) box = box is null ? e.Copy() : box.Join(e);
+        }
+        if (box is null) return false;
+        if (box.Width < 1 && box.Height < 1) box = box.Grow(500);   // one point: a kilometre round it
+        // ZoomToLayer's default margin, through its own helper: a shape flush against the window
+        // reads as cut off (seen in vvvv, 2026-12-06).
+        navigator.ZoomToBox(ZoomToLayerNode.Grown(box, 0.1f), MBoxFit.Fit);
+        return true;
     }
 
     // Sets the navigator's limits when they changed, then clamps the view that is already there:
@@ -176,7 +274,7 @@ public class MapNode : IDisposable
             else if (bounds is not null)
             {
                 // ImageLayer reads a box from a geometry the same way: SRID 0/4326 or 3857, an area.
-                extent = ImageLayerNode.ExtentOf(bounds, out var problem);
+                extent = ImageLayerNode.ExtentOf(bounds, _srid, out var problem);
                 if (problem is not null) _boundsProblem = "Max Bounds not applied: " + problem.Replace("nothing drawn: Bounds", "it");
             }
             // A Max Bounds rebuilt upstream every frame is a new geometry every frame: compare the box.

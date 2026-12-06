@@ -83,8 +83,10 @@ public class ImageLayerNode : IDisposable
         string name = "ImageLayer",
         bool enabled = true)
     {
+        // On a map with another SRID (MapCrs, one frame late) Bounds is read in that SRID.
+        var mapSrid = MapCrs.Of(_layer);
         var problem = ReadFile(path);
-        var extent = problem is null ? ExtentOf(bounds, out problem) : null;
+        var extent = problem is null ? ExtentOf(bounds, mapSrid, out problem) : null;
 
         if (problem is not null)
         {
@@ -98,6 +100,7 @@ public class ImageLayerNode : IDisposable
             Place(new RasterFeature(new MRaster(_bytes!, extent!)));
             _status = $"{_picture}, over {Describe(bounds!, extent!)}";
         }
+        MapCrs.MarkBuilt(_layer, mapSrid);
 
         _layer.Opacity = Math.Clamp(opacity, 0f, 1f);
         _layer.Enabled = enabled;
@@ -155,7 +158,10 @@ public class ImageLayerNode : IDisposable
     }
 
     /// <summary>The bounding box of a geometry in Web Mercator metres, or why there is none.</summary>
-    internal static MRect? ExtentOf(Geometry? bounds, out string? problem)
+    internal static MRect? ExtentOf(Geometry? bounds, out string? problem) => ExtentOf(bounds, MapCrs.WebMercator, out problem);
+
+    /// <summary>The bounding box of a geometry in the map's coordinates, or why there is none.</summary>
+    internal static MRect? ExtentOf(Geometry? bounds, int mapSrid, out string? problem)
     {
         problem = null;
         if (bounds is null || bounds.IsEmpty)
@@ -163,9 +169,11 @@ public class ImageLayerNode : IDisposable
             problem = "nothing drawn: connect a geometry to Bounds - the picture covers its bounding box";
             return null;
         }
-        if (!GeometryLayerNode.CanDraw(bounds))
+        if (!GeometryLayerNode.CanDraw(bounds, mapSrid))
         {
-            problem = $"nothing drawn: Bounds has SRID {bounds.SRID} - give it in longitude/latitude (4326) or Web Mercator (3857)";
+            problem = MapCrs.IsWebMercator(mapSrid)
+                ? $"nothing drawn: Bounds has SRID {bounds.SRID} - give it in longitude/latitude (4326) or Web Mercator (3857)"
+                : $"nothing drawn: Bounds has SRID {bounds.SRID} - the map draws in {MapCrs.Code(mapSrid)}: Reproject it to {mapSrid}";
             return null;
         }
 
@@ -177,7 +185,7 @@ public class ImageLayerNode : IDisposable
             problem = "nothing drawn: Bounds has no area - a point or a straight line covers nothing";
             return null;
         }
-        if (GeometryLayerNode.IsWebMercator(bounds.SRID))
+        if (GeometryLayerNode.IsWebMercator(bounds.SRID) || !MapCrs.IsWebMercator(mapSrid))
             return new MRect(e.MinX, e.MinY, e.MaxX, e.MaxY);
 
         var (minX, minY) = SphericalMercator.FromLonLat(e.MinX, Math.Clamp(e.MinY, -85.06, 85.06));
@@ -191,8 +199,9 @@ public class ImageLayerNode : IDisposable
     static string Describe(Geometry bounds, MRect extent)
     {
         var e = bounds.EnvelopeInternal;
-        var unit = GeometryLayerNode.IsWebMercator(bounds.SRID) ? " m" : "°";
-        string F(double v) => v.ToString(GeometryLayerNode.IsWebMercator(bounds.SRID) ? "0" : "0.####", CultureInfo.InvariantCulture);
+        var metres = !GeometryLayerNode.IsLonLat(bounds.SRID);
+        var unit = metres ? " m" : "°";
+        string F(double v) => v.ToString(metres ? "0" : "0.####", CultureInfo.InvariantCulture);
         return $"x {F(e.MinX)}..{F(e.MaxX)}{unit}, y {F(e.MinY)}..{F(e.MaxY)}{unit}";
     }
 

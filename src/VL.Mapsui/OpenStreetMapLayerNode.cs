@@ -161,7 +161,7 @@ public class OpenStreetMapLayerNode : IDisposable
         if (_layer.Name != name) _layer.Name = name;
 
         layersBuilt = LayersBuilt;
-        status = CacheStatus;
+        status = MapCrs.OffMap("OpenStreetMap", _layer) ?? CacheStatus;
         return _layer;
     }
 
@@ -171,11 +171,15 @@ public class OpenStreetMapLayerNode : IDisposable
         // fresh layer. Every HttpTileSource constructs an HttpClient and BruTile's is not
         // IDisposable, so building a new source each time toggling Enabled rebuilt the layer
         // leaked one connection pool per toggle. Layers are cheap; sources are not.
-        var layer = _source is null
-            ? OpenStreetMap.CreateTileLayer(UserAgent)
-            : new TileLayer(_source);
-
-        _source ??= layer.TileSource;
+        //
+        // The layer is a CrsTileLayer (phase 3): on a map with another SRID it fetches and draws
+        // nothing. Mapsui's factory still defines the source; its own layer is let go at once.
+        if (_source is null)
+        {
+            using var made = OpenStreetMap.CreateTileLayer(UserAgent);
+            _source = made.TileSource;
+        }
+        var layer = new CrsTileLayer(_source, MapCrs.Code(MapCrs.WebMercator)) { Name = "OpenStreetMap" };
 
         // Switched off, or a folder that did not work. Both arrive as a cache that is not on, and
         // both are reported rather than quietly replaced by the default.

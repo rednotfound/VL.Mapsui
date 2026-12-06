@@ -29,6 +29,7 @@ namespace VL.Mapsui;
 /// </summary>
 /// <remarks>
 /// A drag or the wheel during the flight ends it where it is.
+/// On a map with another SRID it does nothing: degrees need PROJ to reach that CRS.
 /// </remarks>
 [ProcessNode(Name = "FlyTo", Category = "Mapsui.Navigate")]
 public class FlyToNode
@@ -81,7 +82,8 @@ public class FlyToNode
         var navigator = map.Navigator;
         var v = navigator.Viewport;
 
-        if (_trigger.Fire(map, trigger))
+        // On a map with another SRID (phase 3's small version) degrees have nowhere to go.
+        if (_trigger.Fire(map, trigger) && MapCrs.IsWebMercator(MapCrs.Of(map)))
         {
             var (x, y) = SphericalMercator.FromLonLat(longitude, latitude);
             var res = ZoomLadder.ResolutionOf(navigator, Math.Clamp(zoomLevel, 0, 22));

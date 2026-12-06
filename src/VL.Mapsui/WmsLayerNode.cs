@@ -20,6 +20,7 @@ namespace VL.Mapsui;
 //
 // Fixed inside, as Leaflet's defaults: WMS 1.1.1 (SRS=EPSG:3857), PNG, 256 px. A server that does
 // not offer EPSG:3857 answers with an error image or nothing: Status cannot know which, the map shows it.
+// On a map with another SRID (phase 3) the SRS is the map's: the server draws in that CRS.
 //
 // STYLES is always sent, empty when no style is named. WMS 1.1.1 makes the parameter mandatory and
 // terrestris's server refused a request without it ("missing parameters ['styles']", 2026-12-05);
@@ -30,7 +31,8 @@ namespace VL.Mapsui;
 /// </summary>
 /// <remarks>
 /// Nothing is fetched until Enabled is switched on.
-/// The service must offer EPSG:3857; Layers names what to draw, as its GetCapabilities lists them.
+/// The service must offer the map's CRS (EPSG:3857 unless Map's SRID says otherwise).
+/// Layers names what to draw, as its GetCapabilities lists them.
 /// </remarks>
 [ProcessNode(Name = "WMS", Category = "Mapsui.Layers")]
 public class WmsLayerNode : IDisposable
@@ -110,7 +112,7 @@ public class WmsLayerNode : IDisposable
                 styles: styleList.Length == 0 ? new[] { "" } : styleList,
                 customParameters: new Dictionary<string, string> { ["TRANSPARENT"] = transparentText },
                 version: "1.1.1"),
-            opacity, name, cache, enabled);
+            opacity, name, cache, enabled, followsMap: true);
 
         layersBuilt = LayersBuilt;
         status = CacheStatus;

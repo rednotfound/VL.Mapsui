@@ -40,7 +40,7 @@ public class OffByDefaultTests
     {
         using var node = new OpenStreetMapLayerNode();
 
-        var layer = Assert.IsType<TileLayer>(node.Update(out var built, out _, enabled: true));
+        var layer = Assert.IsAssignableFrom<TileLayer>(node.Update(out var built, out _, enabled: true));
 
         Assert.Equal(1, built);
         Assert.Contains("OpenStreetMap", layer.Attribution.Text);

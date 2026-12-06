@@ -181,6 +181,10 @@ public class PickNode
         foreach (var name in feature.Fields)
             attributes.Add(name, feature[name]);
 
-        return new NtsFeature(GeometryLayerNode.ToLonLat(geometry), attributes);
+        // Our layers label what they hold: 3857 on a Web Mercator map, the map's own SRID on another
+        // (FeatureLayer, Map's SRID). A feature from there goes back in that SRID; there is no way
+        // to degrees without PROJ. An unlabelled one is Web Mercator, as everything was before.
+        var srid = geometry.SRID > 0 ? geometry.SRID : MapCrs.WebMercator;
+        return new NtsFeature(GeometryLayerNode.FromMap(geometry, srid), attributes);
     }
 }

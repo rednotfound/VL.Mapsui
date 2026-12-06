@@ -9,7 +9,7 @@
   <NugetDependency Id="DFZbuOs18UewjPmtzRlxNE" Location="Mapsui.Rendering.Skia" Version="4.1.9" />
   <Patch Id="LVkoJXByLMF5JQz9FpO910">
     <Canvas Id="AhuURXyh7Pvvv7k8RuOlFF" DefaultCategory="Mapsui" CanvasType="FullCategory">
-      <Node Name="MapWindow" Bounds="100,220" Id="GrVqnAqigq0jIsS9YywPnH" Summary="A window that shows a map. The mouse moves it." Remarks="Connect layers and it is a map: left drag pans, the wheel zooms.&#xD;&#xA;The Map output goes to the Navigate nodes and to Pick; the optional pins limit zoom and area as on Map.&#xD;&#xA;To draw anything else in the same window, use Map and ToSkiaLayer with a Renderer instead." Tags="renderer,window,map">
+      <Node Name="MapWindow" Bounds="100,220" Id="GrVqnAqigq0jIsS9YywPnH" Summary="A window that shows a map. The mouse moves it." Remarks="Connect layers and it is a map: left drag pans, the wheel zooms.&#xD;&#xA;The Map output goes to the Navigate nodes and to Pick; the optional pins set the CRS (SRID) and limit zoom and area as on Map.&#xD;&#xA;To draw anything else in the same window, use Map and ToSkiaLayer with a Renderer instead." Tags="renderer,window,map">
         <p:NodeReference>
           <Choice Kind="ContainerDefinition" Name="Process" />
           <FullNameCategoryReference ID="Primitive" />
@@ -25,6 +25,7 @@
               <Pin Id="IQiRfFrZkiFoTXDHWDn8j8" Name="Initial Center Longitude" Kind="InputPin" />
               <Pin Id="PRznP5HgZy7BEYOd0ORLIM" Name="Initial Center Latitude" Kind="InputPin" />
               <Pin Id="DwBDhCd1z1Pz2XyJooRUDu" Name="Initial Zoom Level" Kind="InputPin" />
+              <Pin Id="LHNPRnMZJXOWTYFUxMFG9u" Name="SRID" Kind="InputPin" />
               <Pin Id="RHLBAqI18hc6um02PDd0pa" Name="Min Zoom Level" Kind="InputPin" />
               <Pin Id="J6tSZ5mLZsWaT8x7TqIRJg" Name="Max Zoom Level" Kind="InputPin" />
               <Pin Id="MrhiJzK1Ua52z8BlEwFjls" Name="Max Bounds" Kind="InputPin" />
@@ -101,6 +102,11 @@
                 <Choice Kind="TypeFlag" Name="Integer32" />
               </p:TypeAnnotation>
             </Pin>
+            <Pin Id="Dnrcm4n4vKHQ51mweBjafz" Name="SRID" Kind="InputPin" Bounds="60,120" DefaultValue="3857" Visibility="Optional">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Integer32" />
+              </p:TypeAnnotation>
+            </Pin>
             <Pin Id="QFWrzJa0upsA9IHm0J8eBl" Name="Min Zoom Level" Kind="InputPin" Bounds="140,120" DefaultValue="0" Visibility="Optional">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Integer32" />
@@ -156,6 +162,7 @@
           <Link Id="J5XP2Zhag5ZMxfpBvA3Bz3" Ids="QFWrzJa0upsA9IHm0J8eBl,RHLBAqI18hc6um02PDd0pa" IsHidden="true" />
           <Link Id="BtLtUYkFI95U0SwYQ3kMuC" Ids="GfSmBguppZ1e3bwolojv34,J6tSZ5mLZsWaT8x7TqIRJg" IsHidden="true" />
           <Link Id="HBqYl5GP6HqJ75CYV0VFgU" Ids="M3fYgmMKPQasQJA6XVKREV,MrhiJzK1Ua52z8BlEwFjls" IsHidden="true" />
+          <Link Id="MjvfTfYheWr7oAOg3k7lzO" Ids="Dnrcm4n4vKHQ51mweBjafz,LHNPRnMZJXOWTYFUxMFG9u" IsHidden="true" />
           <Link Id="KWA3oYD6GtQUSuQxMTRJt7" Ids="R05ROiRhjQzx8GMAGEYZDG,SAyZ93wQ7fdn0f2kdVkoP7" IsHidden="true" />
         </Patch>
       </Node>

@@ -257,6 +257,30 @@ agreed with the maintainer: **the patch projects, the map draws.**
 - First, measured: Mapsui 4.1.9's drawing, picking and scale bar on a non-3857 map (its own WMS
   projection sample), and a WMS serving a Japanese plane rectangular zone as the real test.
 
+**Measured 2026-12-06 (`CrsMapFacts`, 6 tests):** drawing and picking take a Viewport with no CRS and
+work in any units; `Map.CRS` reaches the layers in `FetchInfo`, and a Web Mercator `TileLayer` ignores
+it (fetches the Gulf of Guinea for Tokyo's zone IX numbers); `ScaleBarWidget` does not draw with
+Mapsui's own projection and, given one, still multiplies by cos(latitude) - 100 m drawn as 123 px in
+Tokyo. **And `ICrsCatalog` only describes a code; it transforms nothing**, so "ask AppHost.Global for
+degrees" means a new interface in VL.NetTopologySuite, implemented by VL.PROJ, both released first.
+
+**The small version, agreed with the maintainer 2026-12-06 ("跨仓库今后再处理"):** no new service,
+no other repository.
+- `Map` gains `SRID` (3857 default). 0 and 4326 are refused (a map is drawn in a projected CRS); any
+  other code is taken as metres. The map tells the layers it holds (`MapCrs`); a layer node reads it
+  on its next frame.
+- `Geometry`, `FeatureLayer`, `MovingPoints`, `ImageLayer` and `Max Bounds`: on a 3857 map as today;
+  on another map a geometry in the map's SRID is drawn as it is, anything else is left off and
+  `Status` says to `Reproject` it to that code.
+- Tile layers cut in Web Mercator (`OpenStreetMap`, `XYZ`, `TMS`, `TileFolder`) draw nothing on
+  another map and say so. `WMS` asks for the map's code (its tile grid is only numbers; GetMap takes
+  any BBOX). `Rasterize` works as it is (same reason).
+- The scale bar on another map: one map unit is one metre, no cos(latitude).
+- Nodes that take or give degrees (`Map`'s Initial Center, `CenterOn`, `FlyTo`, `Graticule`,
+  `ScreenToWorld`/`WorldToScreen`'s longitude/latitude, `ViewportInfo`) say in `Status` or by NaN
+  that they work on a 3857 map only; `Map` frames its layers instead of the Initial Center.
+- Later, with VL.PROJ: the transform service, and then degrees everywhere.
+
 ### About "my location" (2.13, not done - kept for the reasoning)
 
 `MyLocationLayer` itself only draws: a point, a heading arrow, an accuracy circle, animated between

@@ -28,6 +28,7 @@ namespace VL.Mapsui;
 /// </summary>
 /// <remarks>
 /// With a Duration the view glides there; a drag or the wheel on the way stops it where it is.
+/// On a map with another SRID it does nothing: degrees need PROJ to reach that CRS.
 /// </remarks>
 [ProcessNode(Name = "CenterOn", Category = "Mapsui.Navigate")]
 public class CenterOnNode
@@ -69,7 +70,8 @@ public class CenterOnNode
         if (map is null) return map!;
         var navigator = map.Navigator;
 
-        if (_trigger.Fire(map, trigger))
+        // On a map with another SRID (phase 3's small version) degrees have nowhere to go.
+        if (_trigger.Fire(map, trigger) && MapCrs.IsWebMercator(MapCrs.Of(map)))
         {
             var (x, y) = SphericalMercator.FromLonLat(longitude, latitude);
             if (duration <= 0)
