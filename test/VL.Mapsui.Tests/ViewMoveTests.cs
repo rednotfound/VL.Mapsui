@@ -179,3 +179,118 @@ public class ViewMoveTests
         Assert.False(node.Moving);
     }
 }
+
+/// <summary>
+/// FlyTo: up, across and down, over vvvv's frame clock.
+/// </summary>
+public class FlyToTests
+{
+    double _t;
+
+    static Map SizedMap()
+    {
+        var map = new Map();
+        map.Navigator.SetSize(800, 600);
+        map.Navigator.CenterOnAndZoomTo(new MPoint(SphericalMercator.FromLonLat(139.7, 35.68).x,
+            SphericalMercator.FromLonLat(139.7, 35.68).y), ZoomLadder.Resolution(12));
+        return Nav.Drawn(map);
+    }
+
+    static double Level(Map map) => Math.Log2(ZoomLadder.TopResolution / map.Navigator.Viewport.Resolution);
+
+    [Fact]
+    public void A_flight_lands_on_the_place_and_zoom()
+    {
+        var map = SizedMap();
+        var node = new FlyToNode(() => _t);
+        node.Update(map, out var flying, 135.5, 34.69, 11, duration: 3, trigger: true);
+        Assert.True(flying);
+
+        _t = 3.5;
+        node.Update(map, out flying, 135.5, 34.69, 11, duration: 3, trigger: true);
+        Assert.False(flying);
+        var (x, y) = SphericalMercator.FromLonLat(135.5, 34.69);
+        Assert.Equal(x, map.Navigator.Viewport.CenterX, 3);
+        Assert.Equal(y, map.Navigator.Viewport.CenterY, 3);
+        Assert.Equal(11, Level(map), 6);
+    }
+
+    [Fact]
+    public void Over_a_long_way_it_rises_above_both_ends()
+    {
+        // Tokyo to London at zoom 12 both ends: half way, the view is far out.
+        var map = SizedMap();
+        var node = new FlyToNode(() => _t);
+        node.Update(map, out _, -0.12, 51.5, 12, duration: 4, transition: TweenerTransition.Linear, trigger: true);
+        _t = 2;
+        node.Update(map, out _, -0.12, 51.5, 12, duration: 4, transition: TweenerTransition.Linear, trigger: true);
+        Assert.InRange(Level(map), 0, 6);
+    }
+
+    [Fact]
+    public void Duration_zero_chooses_by_the_distance_as_MapLibre()
+    {
+        var map = SizedMap();
+        var near = new FlyToNode(() => _t);
+        near.Update(map, out _, 139.8, 35.7, 12, trigger: true);
+        var far = new FlyToNode(() => _t);
+        far.Update(SizedMap(), out _, -0.12, 51.5, 12, trigger: true);
+
+        Assert.Equal(Math.Min(10, near.Current!.S / 1.2), near.Current.Duration, 9);
+        Assert.InRange(near.Current.Duration, 0.1, far.Current!.Duration - 1);
+        Assert.InRange(far.Current.Duration, 2, 10);
+    }
+
+    [Fact]
+    public void A_drag_on_the_way_ends_the_flight_where_it_is()
+    {
+        var map = SizedMap();
+        var node = new FlyToNode(() => _t);
+        node.Update(map, out _, 135.5, 34.69, 11, duration: 2, trigger: true);
+        _t = 1;
+        node.Update(map, out _, 135.5, 34.69, 11, duration: 2, trigger: true);
+        map.Navigator.Drag(new MPoint(400, 300), new MPoint(450, 300));
+        var dragged = map.Navigator.Viewport;
+
+        _t = 1.5;
+        node.Update(map, out var flying, 135.5, 34.69, 11, duration: 2, trigger: true);
+        Assert.False(flying);
+        Assert.Equal(dragged.CenterX, map.Navigator.Viewport.CenterX);
+        Assert.Equal(dragged.Resolution, map.Navigator.Viewport.Resolution);
+    }
+
+    [Fact]
+    public void In_place_it_only_zooms()
+    {
+        var map = SizedMap();
+        var x = map.Navigator.Viewport.CenterX;
+        var node = new FlyToNode(() => _t);
+        node.Update(map, out _, 139.7, 35.68, 16, duration: 1, trigger: true);
+        _t = 0.5;
+        node.Update(map, out _, 139.7, 35.68, 16, duration: 1, trigger: true);
+        Assert.Equal(x, map.Navigator.Viewport.CenterX, 3);
+        Assert.InRange(Level(map), 12.5, 15.5);
+        _t = 1;
+        node.Update(map, out _, 139.7, 35.68, 16, duration: 1, trigger: true);
+        Assert.Equal(16, Level(map), 6);
+    }
+
+    [Fact]
+    public void The_flight_is_continuous()
+    {
+        // No frame jumps more than a small share of the view: rising and falling are smooth.
+        var map = SizedMap();
+        var node = new FlyToNode(() => _t);
+        double px = map.Navigator.Viewport.CenterX, pl = Level(map);
+        for (var frame = 0; frame <= 240; frame++)
+        {
+            _t = frame / 60.0;
+            node.Update(map, out _, -0.12, 51.5, 12, duration: 4, trigger: true);
+            var v = map.Navigator.Viewport;
+            Assert.InRange(Math.Abs(v.CenterX - px) / (v.Resolution * v.Width), 0, 0.5);
+            Assert.InRange(Math.Abs(Level(map) - pl), 0, 0.25);
+            px = v.CenterX; pl = Level(map);
+        }
+        Assert.Equal(12, Level(map), 6);
+    }
+}
