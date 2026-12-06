@@ -218,7 +218,13 @@ function Node($d, [string]$Name, [string]$Category, [string]$Bounds,
         }
         else { $lines.Add("            <Pin Id=`"$pinId`" Name=`"$p`" Kind=`"InputPin`" />") }
     }
-    foreach ($p in $Out)      { $pinId = New-Id; $pins[($p -replace '\s', '')] = $pinId; $lines.Add("            <Pin Id=`"$pinId`" Name=`"$p`" Kind=`"OutputPin`" />") }
+    # An output named like an input (S+H: Value in, Value out) is keyed <Name>Out: overwriting the
+    # input's key linked LFO -> S+H's OUTPUT on 2026-12-06, and the patch sampled a constant 0.
+    foreach ($p in $Out) {
+        $pinId = New-Id; $key = ($p -replace '\s', '')
+        if ($pins.Contains($key)) { $key += 'Out' }
+        $pins[$key] = $pinId; $lines.Add("            <Pin Id=`"$pinId`" Name=`"$p`" Kind=`"OutputPin`" />")
+    }
     foreach ($p in $StateOut) { $pinId = New-Id; $pins[($p -replace '\s', '')] = $pinId; $lines.Add("            <Pin Id=`"$pinId`" Name=`"$p`" Kind=`"StateOutputPin`" />") }
     $lines.Add('          </Node>')
     # not `$t = if (...) { list } else { list }`: an if-expression enumerates the List into a
