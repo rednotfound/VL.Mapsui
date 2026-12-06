@@ -230,7 +230,32 @@
               <Choice Kind="TypeFlag" Name="Float32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,665,290,19" Id="AvsLeUqzNdLcDQXddEJbxk">
+          <Pad Id="F7aSsZLnYKYV9iD1XWvp1Z" Comment="Transition" Bounds="400,440,44,165" ShowValueBox="true" isIOBox="true" Value="Linear">
+            <p:TypeAnnotation LastCategoryFullName="Math.Tweener" LastDependency="CoreLibBasics.vl">
+              <Choice Kind="TypeFlag" Name="TweenerTransition" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:selectionmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.SelectionModeEnum">VerticalList</p:selectionmode>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="T1vBHFoGs3e39GcTFxYEzo" Comment="Mode" Bounds="330,540,34,58" ShowValueBox="true" isIOBox="true" Value="InOut">
+            <p:TypeAnnotation LastCategoryFullName="Math.Tweener" LastDependency="CoreLibBasics.vl">
+              <Choice Kind="TypeFlag" Name="TweenerMode" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:selectionmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.SelectionModeEnum">VerticalList</p:selectionmode>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="ElORDquspCP1e5nUqpz9ep" Bounds="560,440,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Transition and Mode shape each move, as on a Tweener. Optional pins: right-click MovingPoints, Configure.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,665,400,19" Id="AvsLeUqzNdLcDQXddEJbxk">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MovingPoints" />
@@ -240,6 +265,8 @@
             <Pin Id="IsYCieoXDDtzGkEVVgfo4m" Name="Key" Kind="InputPin" />
             <Pin Id="IbQnk33GXw23GZdffPpLNl" Name="Style" Kind="InputPin" />
             <Pin Id="BoyK966zATW1GP1vHTbl2B" Name="Duration" Kind="InputPin" />
+            <Pin Id="MHjn4F8hUnoPzKP7VvVQNM" Name="Transition" Kind="InputPin" />
+            <Pin Id="SDpNntu2cK6NfBO6izXQZx" Name="Mode" Kind="InputPin" />
             <Pin Id="JDIDY6QtAPFpJcL2Cuba11" Name="Result" Kind="OutputPin" />
             <Pin Id="NjGJI0BFy0Z9DyrXaDZhLh" Name="Status" Kind="OutputPin" />
           </Node>
@@ -423,6 +450,8 @@
         <Link Id="B9ANMDkjELmVkQ4Nk1M3gM" Ids="Mm6QiJHKeLF1Y1Hw0fzZiA,BdomxPB2nR1KVvhDKRsMEh" />
         <Link Id="IQOXK86QpUeLRhFsRqfaOn" Ids="JDIDY6QtAPFpJcL2Cuba11,IrFGqFMY044NWI8seEprwf" />
         <Link Id="IlOVfm3tJupRInd4rYOSoS" Ids="DdU07FPNhqbo1OVGlJ6Z25,K83Cytg9KKD9wNmCjptGOe" />
+        <Link Id="O6UCu3p80VxkEP9MljettY" Ids="F7aSsZLnYKYV9iD1XWvp1Z,MHjn4F8hUnoPzKP7VvVQNM" />
+        <Link Id="Lap0AzKZUlbh7xgIcolbg5" Ids="T1vBHFoGs3e39GcTFxYEzo,SDpNntu2cK6NfBO6izXQZx" />
       </Patch>
     </Node>
   </Patch>

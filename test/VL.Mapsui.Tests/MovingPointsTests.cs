@@ -109,6 +109,26 @@ public class MovingPointsTests
     }
 
     [Fact]
+    public void Transition_and_Mode_shape_the_move_as_a_Tweener_does()
+    {
+        // Linear by default; CubicOut at half time is vvvv's CubicEaseOut(0.5) = 0.875.
+        var node = Node();
+        node.Update(out _, new[] { P(1, 0, 0) });
+        node.Update(out _, new[] { P(1, 1000, 0) }, duration: 1f,
+            transition: VL.Lib.Mathematics.TweenerTransition.Cubic, mode: VL.Lib.Mathematics.TweenerMode.Out);
+
+        _t = 0.5;
+        var layer = (MemoryLayer)node.Update(out _, new[] { P(1, 1000, 0) }, duration: 1f,
+            transition: VL.Lib.Mathematics.TweenerTransition.Cubic, mode: VL.Lib.Mathematics.TweenerMode.Out)!;
+        Assert.Equal(875, Points(layer)[0].X, 3);
+
+        _t = 1;
+        layer = (MemoryLayer)node.Update(out _, new[] { P(1, 1000, 0) }, duration: 1f,
+            transition: VL.Lib.Mathematics.TweenerTransition.Cubic, mode: VL.Lib.Mathematics.TweenerMode.Out)!;
+        Assert.Equal(1000, Points(layer)[0].X);
+    }
+
+    [Fact]
     public void Duration_zero_jumps()
     {
         var node = Node();

@@ -4,6 +4,7 @@ using System.Linq;
 using VL.Core;
 using VL.Core.Import;
 using VL.Lib.Animation;
+using VL.Lib.Mathematics;
 
 using ILayer = global::Mapsui.Layers.ILayer;
 using MemoryLayer = global::Mapsui.Layers.MemoryLayer;
@@ -30,9 +31,11 @@ namespace VL.Mapsui;
 //   patch moves its points with everything else in it. Tests hand in their own clock.
 // - A move starts from where the point IS, so a new position mid-move bends the path, not a jump.
 // - Progress is clamped: a late frame lands the point on its target, never short of it.
-// - Linear, not Mapsui's CubicOut: positions from a feed arrive at a steady interval, and with
-//   Duration equal to that interval a linear slide is continuous motion; an ease-out would stop
-//   at every update.
+// - Linear by default, not Mapsui's CubicOut: positions from a feed arrive at a steady interval,
+//   and with Duration equal to that interval a linear slide is continuous motion; an ease-out
+//   stops at every update. Other curves are optional pins (the maintainer, 2026-12-06: "插值是不是
+//   可以选"), typed with vvvv's own TweenerTransition and TweenerMode and computed by vvvv's
+//   TweenerFloat32.Tween, so the choice reads as it does on a Tweener.
 // - A point missing from the input is gone from the layer the same frame.
 // - Positions are written into the features the layer already holds; the layer and its feature
 //   list are rebuilt only when points come or go, so a frame of movement builds nothing.
@@ -89,6 +92,8 @@ public class MovingPointsNode : IDisposable
     /// <param name="key">The attribute that says which point is which from one update to the next.</param>
     /// <param name="style">How to draw them. Unconnected gives a default style.</param>
     /// <param name="duration">Seconds a point takes to reach a new position. 0 jumps.</param>
+    /// <param name="transition">The curve of a move, as on a Tweener. Linear keeps a steady speed.</param>
+    /// <param name="mode">Where the curve eases: at the start (In), the end (Out) or both.</param>
     /// <param name="opacity">0 is invisible, 1 is opaque.</param>
     /// <param name="name">The layer's name, as Pick and LayerInfo report it.</param>
     /// <param name="enabled">Hides the layer while off, without rebuilding it.</param>
@@ -99,6 +104,8 @@ public class MovingPointsNode : IDisposable
         string key = "ID",
         IStyle? style = null,
         float duration = 1f,
+        [Pin(Visibility = VL.Model.PinVisibility.Optional)] TweenerTransition transition = TweenerTransition.Linear,
+        [Pin(Visibility = VL.Model.PinVisibility.Optional)] TweenerMode mode = TweenerMode.InOut,
         float opacity = 1f,
         string name = "Moving Points",
         bool enabled = true)
@@ -180,7 +187,7 @@ public class MovingPointsNode : IDisposable
         }
 
         foreach (var m in order)
-            Advance(m, now);
+            Advance(m, now, transition, mode);
 
         if (membershipChanged || !SameOrder(order))
         {
@@ -203,7 +210,7 @@ public class MovingPointsNode : IDisposable
         return _layer;
     }
 
-    static void Advance(Mover m, double now)
+    static void Advance(Mover m, double now, TweenerTransition transition, TweenerMode mode)
     {
         if (!m.Moving) return;
 
@@ -214,6 +221,7 @@ public class MovingPointsNode : IDisposable
             m.Moving = false;
         }
         else if (t < 0) t = 0;
+        else if (transition != TweenerTransition.Linear) t = TweenerFloat32.Tween((float)t, transition, mode);
 
         m.Point.X = m.StartX + (m.EndX - m.StartX) * t;
         m.Point.Y = m.StartY + (m.EndY - m.StartY) * t;
