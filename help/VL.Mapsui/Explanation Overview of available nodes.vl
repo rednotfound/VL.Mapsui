@@ -447,7 +447,23 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="540,318,110,19" Id="DQZXZ8mhPAh8xqti7MPxsQ">
+          <Node Bounds="540,318,110,19" Id="NRTnbiO1E77KCGAQw7oqqx">
+            <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="FlyTo" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+          </Node>
+          <Pad Id="D1XXvsRSM7qqrXQZMySkoW" Bounds="670,315,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Up, across and down to a place far away.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="540,362,110,19" Id="DQZXZ8mhPAh8xqti7MPxsQ">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ZoomByWheel" />
@@ -459,7 +475,7 @@
             <Pin Id="F9qYj4dnjfjzwq59us8hs6" Name="Notch Size" Kind="InputPin" />
             <Pin Id="GN2cJoePXtfpcZM8ZMKMSm" Name="Output" Kind="OutputPin" />
           </Node>
-          <Pad Id="KnoGGgeJiGcNz11q0sN9lR" Bounds="670,315,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Wheel units around a pixel. Feed it FrameDifference of Wheel State.">
+          <Pad Id="KnoGGgeJiGcNz11q0sN9lR" Bounds="670,359,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Wheel units around a pixel. Feed it FrameDifference of Wheel State.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -468,7 +484,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="540,362,110,19" Id="IykgBxRiGfzrzURGcpYmPI">
+          <Node Bounds="540,406,110,19" Id="IykgBxRiGfzrzURGcpYmPI">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="DragBetween" />
@@ -479,7 +495,7 @@
             <Pin Id="JQEmpS30bQi5vH93bvDKtq" Name="Previous Position" Kind="InputPin" />
             <Pin Id="RcVmETMEp3ex4zxstaAfmw" Name="Output" Kind="OutputPin" />
           </Node>
-          <Pad Id="UiKEDD5WCiYVkUoO3tThER" Bounds="670,359,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; From one pixel to another, stateless. Drag remembers the previous one.">
+          <Pad Id="UiKEDD5WCiYVkUoO3tThER" Bounds="670,403,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; From one pixel to another, stateless. Drag remembers the previous one.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -488,7 +504,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="540,406,110,19" Id="Sj2H42IHUvOoxGsLno93ha">
+          <Node Bounds="540,450,110,19" Id="Sj2H42IHUvOoxGsLno93ha">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Drag" />
@@ -499,7 +515,7 @@
             <Pin Id="F5jvEHAwRKXXnDLFMUQmH6" Name="Dragging" Kind="InputPin" />
             <Pin Id="RBsmUms2tx2nYya1GSPH8T" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="JIb7aZCcqcPdGbSjcEonzB" Bounds="670,403,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Pan while Dragging is true. Remembers the previous frame.">
+          <Pad Id="JIb7aZCcqcPdGbSjcEonzB" Bounds="670,447,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Pan while Dragging is true. Remembers the previous frame.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -508,7 +524,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="540,450,110,19" Id="LNjcu31FNlDpxeD4S68sjP">
+          <Node Bounds="540,494,110,19" Id="LNjcu31FNlDpxeD4S68sjP">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ZoomIn" />
@@ -518,7 +534,7 @@
             <Pin Id="VWcgbXygTWGkYGgujKQoY6" Name="Trigger" Kind="InputPin" />
             <Pin Id="NmV2wA0jSgfpEgzv34OekH" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="FumVLtw8J9vRgyjpEWdVZ9" Bounds="670,447,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; One level in, on a trigger.">
+          <Pad Id="FumVLtw8J9vRgyjpEWdVZ9" Bounds="670,491,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; One level in, on a trigger.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -527,7 +543,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="540,494,110,19" Id="N1ss5MaXn8OX9cfTHbpNln">
+          <Node Bounds="540,538,110,19" Id="N1ss5MaXn8OX9cfTHbpNln">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ZoomOut" />
@@ -537,7 +553,7 @@
             <Pin Id="MY1CSqFzI8tXLI2k6HneUQ" Name="Trigger" Kind="InputPin" />
             <Pin Id="RAjHKwyphNYicemd2Zsysp" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="JeTcDxPtRMXC39qDuAGcpd" Bounds="670,491,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; One level out, on a trigger.">
+          <Pad Id="JeTcDxPtRMXC39qDuAGcpd" Bounds="670,535,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; One level out, on a trigger.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -546,7 +562,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="540,538,110,19" Id="Cgk87q9GpGnqWRM4d1uJ65">
+          <Node Bounds="540,582,110,19" Id="Cgk87q9GpGnqWRM4d1uJ65">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ZoomToLayer" />
@@ -558,7 +574,7 @@
             <Pin Id="SxZwO1xBffi9tFawgDsqys" Name="Margin" Kind="InputPin" />
             <Pin Id="MD6M7DuL7FqS78VaHY11Nt" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Jtby9YkHYNhgJk6RnMnFW2" Bounds="670,535,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Frame one layer's extent, on a trigger.">
+          <Pad Id="Jtby9YkHYNhgJk6RnMnFW2" Bounds="670,579,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Frame one layer's extent, on a trigger.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -567,7 +583,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="540,626,110,19" Id="UWbFhc25gxksJwcJpZQayy">
+          <Node Bounds="540,670,110,19" Id="UWbFhc25gxksJwcJpZQayy">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ZoomToLayers" />
@@ -578,7 +594,7 @@
             <Pin Id="Rpn1KDJSLA1yLI69Bf3XCq" Name="Margin" Kind="InputPin" />
             <Pin Id="SMkJQeJ6WcTmn6jk8HiBmx" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Kr4OYz3vKwQNXrZEo48dZV" Bounds="670,579,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Frame everything that has an extent.">
+          <Pad Id="Kr4OYz3vKwQNXrZEo48dZV" Bounds="670,623,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Frame everything that has an extent.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -587,7 +603,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="DegFs6FmYXwbzBRwyGlQph" Bounds="540,696,430,26" ShowValueBox="true" isIOBox="true" Value="Mapsui.Skia - onto the screen">
+          <Pad Id="DegFs6FmYXwbzBRwyGlQph" Bounds="540,740,430,26" ShowValueBox="true" isIOBox="true" Value="Mapsui.Skia - onto the screen">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -596,7 +612,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="540,736,110,19" Id="F2ovZNueUqZ7JBxTr9X7N8">
+          <Node Bounds="540,780,110,19" Id="F2ovZNueUqZ7JBxTr9X7N8">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ToSkiaLayer" />
@@ -606,7 +622,7 @@
             <Pin Id="KlNnDdna5WkTMqmWniycgl" Name="Diagnostics" Kind="InputPin" />
             <Pin Id="JRu1o1xSBW3pzspYG8JfoP" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="SykJSUSXQCQQ7YJuGiyKkz" Bounds="670,689,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The map as a VL.Skia layer. Diagnostics prints the overlay on it.">
+          <Pad Id="SykJSUSXQCQQ7YJuGiyKkz" Bounds="670,733,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The map as a VL.Skia layer. Diagnostics prints the overlay on it.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -615,7 +631,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="IHHC4TptttBvH4GyKefzOT" Bounds="540,806,430,26" ShowValueBox="true" isIOBox="true" Value="Mapsui.Debug">
+          <Pad Id="IHHC4TptttBvH4GyKefzOT" Bounds="540,850,430,26" ShowValueBox="true" isIOBox="true" Value="Mapsui.Debug">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -624,7 +640,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="540,846,110,19" Id="JLRgAdLZwHpgz6voUqy9tP">
+          <Node Bounds="540,890,110,19" Id="JLRgAdLZwHpgz6voUqy9tP">
             <p:NodeReference LastCategoryFullName="Mapsui.Debug" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="DiagnosticsLayer" />
@@ -632,7 +648,7 @@
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
             <Pin Id="E7EHGRf7Q37sMRwdFSauT6" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="KScBaH9m31JanNkJeMVEXQ" Bounds="670,799,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The overlay alone, as a layer: viewport, layers, cache, last press.">
+          <Pad Id="KScBaH9m31JanNkJeMVEXQ" Bounds="670,843,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The overlay alone, as a layer: viewport, layers, cache, last press.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -671,7 +687,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="1020,318,110,19" Id="FThmfxs4QQ7Q2LoiXjpEix">
+          <Node Bounds="1020,362,110,19" Id="FThmfxs4QQ7Q2LoiXjpEix">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ViewportInfo" />
@@ -684,7 +700,7 @@
             <Pin Id="PGT2jV7Wc3qHV83PkWoiXo" Name="Width" Kind="OutputPin" />
             <Pin Id="SuUYHPmMph9SDTt2qrBSIJ" Name="Height" Kind="OutputPin" />
           </Node>
-          <Pad Id="GpoLHtb5Mkf2PXyo8whfa9" Bounds="1150,315,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Centre, resolution, size - read back.">
+          <Pad Id="GpoLHtb5Mkf2PXyo8whfa9" Bounds="1150,359,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Centre, resolution, size - read back.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -693,7 +709,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="1020,362,110,19" Id="N1VSRtraUvGwOnBKj26Bei">
+          <Node Bounds="1020,406,110,19" Id="N1VSRtraUvGwOnBKj26Bei">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="LayerInfo" />
@@ -704,7 +720,7 @@
             <Pin Id="NaDLq1vZ7ZEowaoUtG3G6h" Name="Busy" Kind="OutputPin" />
             <Pin Id="A0OiyvjeQa8o49TulIkAn8" Name="Names" Kind="OutputPin" />
           </Node>
-          <Pad Id="MHUYbycSCcEBhOFz4HXK8A" Bounds="1150,359,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Layer count, whether any is still fetching, and their names.">
+          <Pad Id="MHUYbycSCcEBhOFz4HXK8A" Bounds="1150,403,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Layer count, whether any is still fetching, and their names.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -713,7 +729,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="1020,406,110,19" Id="GPzRW2VohwnkqRWH3FUW3G">
+          <Node Bounds="1020,450,110,19" Id="GPzRW2VohwnkqRWH3FUW3G">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Pick" />
@@ -725,7 +741,7 @@
             <Pin Id="St7qQpDoB0vmxSFZK02rDM" Name="Hit" Kind="OutputPin" />
             <Pin Id="S6cgyHkUe1edTyAvZNzNTN" Name="Layer" Kind="OutputPin" />
           </Node>
-          <Pad Id="CRS4Nsca8CXm4kRxeDriqS" Bounds="1150,403,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The features under a pixel: the topmost, and all of them. Continuous - you decide what a click is.">
+          <Pad Id="CRS4Nsca8CXm4kRxeDriqS" Bounds="1150,447,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The features under a pixel: the topmost, and all of them. Continuous - you decide what a click is.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -734,7 +750,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="S5Td2TGhNA5lRNanYTHzeZ" Bounds="1020,432,430,26" ShowValueBox="true" isIOBox="true" Value="Mapsui.Project - pixels and degrees">
+          <Pad Id="S5Td2TGhNA5lRNanYTHzeZ" Bounds="1020,476,430,26" ShowValueBox="true" isIOBox="true" Value="Mapsui.Project - pixels and degrees">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -743,7 +759,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="1020,472,110,19" Id="IKj20CE0ztH4njcfSroM9y">
+          <Node Bounds="1020,516,110,19" Id="IKj20CE0ztH4njcfSroM9y">
             <p:NodeReference LastCategoryFullName="Mapsui.Project" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ScreenToWorld" />
@@ -754,7 +770,7 @@
             <Pin Id="IIlPju6Gwj4k6lMpsV74qr" Name="Longitude" Kind="OutputPin" />
             <Pin Id="Tgkjejk72RpHIsbGnA3VJx" Name="Latitude" Kind="OutputPin" />
           </Node>
-          <Pad Id="ORRp1i1mXUZeeVGRhG90M0" Bounds="1150,469,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Pixel to longitude/latitude, drawn there or not.">
+          <Pad Id="ORRp1i1mXUZeeVGRhG90M0" Bounds="1150,513,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Pixel to longitude/latitude, drawn there or not.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -763,7 +779,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="1020,516,110,19" Id="SosRpA77DSaDuWP1McmKqt">
+          <Node Bounds="1020,560,110,19" Id="SosRpA77DSaDuWP1McmKqt">
             <p:NodeReference LastCategoryFullName="Mapsui.Project" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="WorldToScreen" />
@@ -774,7 +790,7 @@
             <Pin Id="OX0QlnlSWxv9defyUFRAjT" Name="Latitude" Kind="InputPin" />
             <Pin Id="IRzJuOQ0JOnTAnR06laCOS" Name="Position" Kind="OutputPin" />
           </Node>
-          <Pad Id="NIaspER8701urX97mv3XTt" Bounds="1150,513,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Longitude/latitude to pixel.">
+          <Pad Id="NIaspER8701urX97mv3XTt" Bounds="1150,557,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Longitude/latitude to pixel.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -783,7 +799,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="MCZGMZMA9vvfHGCOhy06jt" Bounds="1020,586,430,26" ShowValueBox="true" isIOBox="true" Value="Mapsui.Widgets - Mapsui's own furniture">
+          <Pad Id="MCZGMZMA9vvfHGCOhy06jt" Bounds="1020,630,430,26" ShowValueBox="true" isIOBox="true" Value="Mapsui.Widgets - Mapsui's own furniture">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -792,7 +808,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="1020,626,110,19" Id="GJUbtmlfyW2ICeCMeEGeRm">
+          <Node Bounds="1020,670,110,19" Id="GJUbtmlfyW2ICeCMeEGeRm">
             <p:NodeReference LastCategoryFullName="Mapsui.Widgets" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ScaleBar" />
@@ -804,7 +820,7 @@
             <Pin Id="VKN8Wm3RImymE1gGgOj3KQ" Name="Corner" Kind="InputPin" />
             <Pin Id="VunDBNmASutuWZ8nsqBUh7" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="TiErLEey2SYqILg3oMiXOk" Bounds="1150,623,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Metric, imperial or nautical, in a corner.">
+          <Pad Id="TiErLEey2SYqILg3oMiXOk" Bounds="1150,667,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Metric, imperial or nautical, in a corner.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -813,7 +829,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="1020,670,110,19" Id="J6GRfBiBTJLaM5hZAdQlAB">
+          <Node Bounds="1020,714,110,19" Id="J6GRfBiBTJLaM5hZAdQlAB">
             <p:NodeReference LastCategoryFullName="Mapsui.Widgets" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ZoomButtons" />
@@ -824,7 +840,7 @@
             <Pin Id="M2QnoMOo4vn2RQWPsgz58q" Name="Corner" Kind="InputPin" />
             <Pin Id="Ec5c0kjUaViU4x7tWcVt0C" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Szan8S1P2ZVR1umahn4A3Q" Bounds="1150,667,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; + and - buttons. The map presses them itself.">
+          <Pad Id="Szan8S1P2ZVR1umahn4A3Q" Bounds="1150,711,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; + and - buttons. The map presses them itself.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -833,7 +849,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="1020,714,110,19" Id="MdFYrINegcV5pGYerUjSjv">
+          <Node Bounds="1020,758,110,19" Id="MdFYrINegcV5pGYerUjSjv">
             <p:NodeReference LastCategoryFullName="Mapsui.Widgets" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Click" />
@@ -845,7 +861,7 @@
             <Pin Id="VvO5iksMTtIkpLGkswmyy6" Name="Result" Kind="OutputPin" />
             <Pin Id="ElY963JbC295f04WqtTmdi" Name="Handled" Kind="OutputPin" />
           </Node>
-          <Pad Id="VVBaMNe5ro3Jjy2SwxinnU" Bounds="1150,711,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Hands a press over, for a patch that owns the mouse.">
+          <Pad Id="VVBaMNe5ro3Jjy2SwxinnU" Bounds="1150,755,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Hands a press over, for a patch that owns the mouse.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -872,7 +888,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="QYioX5t7nl6EtU3LNIM8Uk" Bounds="660,1062,300,26" ShowValueBox="true" isIOBox="true" Value="Not here, on purpose">
+          <Pad Id="QYioX5t7nl6EtU3LNIM8Uk" Bounds="660,1106,300,26" ShowValueBox="true" isIOBox="true" Value="Not here, on purpose">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -881,7 +897,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="StYtSDxoah9SyZbXmWVoe0" Bounds="660,1098,660,96" ShowValueBox="true" isIOBox="true" Value="Geometry: VL.NetTopologySuite makes it (Point, Polygon, FromWKT) and defines Feature; this package only draws and picks them.&#xD;&#xA;Files and services: VL.NetTopologySuite.GeoJSON reads the format data arrives in.&#xD;&#xA;Manners: tiles come from donated servers. A tile layer fetches once it is drawn, only drawn tiles are kept, and requests name this package.&#xD;&#xA;If Layers Built ever climbs frame after frame, close vvvv.">
+          <Pad Id="StYtSDxoah9SyZbXmWVoe0" Bounds="660,1142,660,96" ShowValueBox="true" isIOBox="true" Value="Geometry: VL.NetTopologySuite makes it (Point, Polygon, FromWKT) and defines Feature; this package only draws and picks them.&#xD;&#xA;Files and services: VL.NetTopologySuite.GeoJSON reads the format data arrives in.&#xD;&#xA;Manners: tiles come from donated servers. A tile layer fetches once it is drawn, only drawn tiles are kept, and requests name this package.&#xD;&#xA;If Layers Built ever climbs frame after frame, close vvvv.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
