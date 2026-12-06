@@ -209,8 +209,12 @@ decided or left unseen without them; each line says where to look.
   Mapsui's; **a new node `FlyTo`** (not in the plan's "shape", which named only the Duration pins -
   added because the "fly to" sample cannot be built from the two, and VL.Globe has the same node);
   `HowTo Glide the view` is a new patch beside your `HowTo Set the view`, which is untouched.
-- **2.14, not yet seen in vvvv** (the same foreign vvvv): the glide, a drag stopping it, the flight
-  Tokyo -> London. Tests, the compile and the generated C# cover them. The patch is laid out by script.
+- **2.14, seen in vvvv 2026-12-06**: the glide (Go) and the flight (Fly) as shipped; a drag on a
+  30 s scratch glide found the zoom not stopping, fixed (`ViewLedger.cs`) - **the fix is not yet
+  re-seen in vvvv**, nor a drag during a flight. The patch is laid out by script.
+- **2.14, a choice**: if one move starts while another node's move is still running (FlyTo
+  triggered mid-glide), both keep writing and the node downstream wins each frame. MapLibre cancels
+  the older one; not done here, as a chained Go must start two moves at once.
 - **Tools**: `build.ps1` and `Compile-HelpPatches.ps1` now refuse only a vvvv on THIS repository,
   not any vvvv (NOTES 2026-12-06).
 

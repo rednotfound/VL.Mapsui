@@ -39,9 +39,22 @@ them do not belong here.
   `Compile-HelpPatches` refused to run while ANY vvvv ran; a sibling session's 8.0 preview on
   vl-zeroset (nothing of ours loaded, checked by its modules and command line) blocked the build.
   Both now refuse only a vvvv with this repository on its command line or a file from here loaded.
-- **Not yet seen in vvvv**: that vvvv was running all afternoon and nothing is launched beside a
-  foreign one. 441 tests; 30 help patches compile, the generated C# wires Duration, Transition,
-  Mode and Trigger from the pads.
+- **Seen in vvvv later the same day** (the maintainer closed the other vvvv): `HowTo Glide the view`
+  as shipped - Go glides Tokyo -> Osaka, centre and zoom together, landing on 135.5 / 34.69 at zoom
+  10; Fly goes Osaka -> London up to a 10-degree graticule and down, about 8 s chosen by distance.
+- **And found a bug there**: a scratch copy with Go held on and Duration 30 s, dragged at 10 s -
+  the centre stopped, the ZOOM went on (zoom 6 -> 9). Each move compared only its own part of the
+  view, and a drag keeps the resolution. Now every write records the whole view on the map
+  (`ViewLedger.cs`) and every move compares with that record, so a chain's writes agree and a drag
+  stops all of them. `A_drag_stops_the_zoom_of_a_chained_glide_too` was red before the fix; 443
+  tests. Not yet re-seen in vvvv: the sibling session's vvvv came back before the relaunch.
+- **How to look, learned the hard way**: clicking a Bang in the editor from a script was not
+  reliable - `Process.MainWindowHandle` was the Skia window, not the editor (whose title reads
+  empty), so the editor was never raised and later clicks went to whatever was in front; and
+  PrintWindow captures of the editor were stale, so they could not say where the canvas was.
+  What worked: scratch copies with the trigger as a Toggle saved ON (ViewTrigger fires it once
+  after the first view) and a long Duration, photographed from the Skia window by title, the drag
+  sent only after WindowFromPoint confirms the Skia window is under the cursor.
 
 ## 2026-12-06 — moving points (PLAN-NODES 2.12): MovingPoints, not Mapsui's AnimatedPointLayer
 
