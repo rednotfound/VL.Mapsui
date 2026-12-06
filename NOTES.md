@@ -5,6 +5,42 @@ them do not belong here.
 
 ---
 
+## 2026-12-06 — rasterizing (PLAN-NODES 2.15): a `Rasterize` node over Mapsui's RasterizingTileLayer
+
+- **Measured first, `RasterizingFacts` (6 tests)**, read from the decompiled `RasterizingLayer`,
+  `RasterizingTileLayer` and `RasterizingTileProvider`, then run offscreen at 1280 x 720:
+  - **20,000 polygons: about 160 ms a frame drawn directly; 0.5 ms from `RasterizingTileLayer`'s
+    tiles** (24 tiles, drawn on fetch workers in about 2 s); 0.4 ms from `RasterizingLayer`'s one
+    picture of the view (drawn after its delay). At an exact slippy level both give the SAME pixels
+    as direct drawing (counted every 4th pixel); between levels a tile is resampled and blurs, as
+    any basemap does (20 m/px gave 20% more coloured pixels, all edges);
+  - new data on the source (its `DataChanged`) draws the tiles again, and **the old tiles stay on
+    screen until the new ones arrive** - no blank frame (counted right after the change);
+  - **a new style alone is NOT seen** - Mapsui redraws on `DataChanged` only;
+  - **a pick goes through to the source feature and layer**: Mapsui's `GetMapInfo` follows
+    `ISourceLayer`, so `Pick` keeps working on a rasterized layer;
+  - **with no rasterizer handed in, the tiles stay empty, silently**: the provider calls
+    `DefaultRendererFactory.Create`, which throws until a `MapRenderer` has been constructed somewhere
+    in the process (its static constructor registers itself); the throw is on a fetch worker and is
+    swallowed - `Busy` false, no tiles. Found because the tests passed as a class and failed one by
+    one (the first test of the class had made a `MapRenderer`).
+- **The shape: a node, `Rasterize [Mapsui.Layers]`** (Layer, Opacity, Name, Enabled; Status), between
+  any layer and the Map, rather than a switch on `FeatureLayer`: it works on `Geometry`, `FeatureLayer`,
+  `Graticule` alike, is added or removed without touching the layer's pins, and is Mapsui's own shape.
+  The TILE layer, not the view picture: crisp at each level, pans into tiles already drawn, keeps the
+  old picture while redrawing. It hands in its own `MapRenderer`, and raises the source's
+  `DataChanged` when the source's style (by reference - every style node here returns a new object
+  only on a change), opacity or Enabled changes. Negative-tested: without that the new-style test
+  fails (`#ffff0000`, still red). A hundred unchanged frames: one wrapper, no redraw.
+- **Help `HowTo Draw a heavy layer smoothly`**: 50,000 `RandomPoints` over Tokyo, one toggle
+  between drawn directly and `Rasterize` (off, so it opens on the slow way). **The first version
+  made the points every frame** - `RandomPoints` and `FromWKT` are static nodes, so the generated
+  C# called them in Update; `Geometry` compares by value, so nothing redrew, but 50,000 points were
+  made and compared twice a frame. Now in a Cache region (generated C#: `CacheManager<(string, int),
+  MultiPoint>`). `HelpPatchGen` gained `CacheRegion` / `AddTop`, ported from vl-bim's.
+- 455 tests; 31 help patches compile. **Not yet seen in vvvv**: the sibling session's vl-zeroset
+  vvvv 8.0 was back (17:28).
+
 ## 2026-12-06 — view animation (PLAN-NODES 2.14): Duration on CenterOn and ZoomToLevel, a FlyTo node
 
 - **Mapsui facts first, `ViewAnimationFacts` (4 tests, all hold on 4.1.9)**, read from the decompiled

@@ -29,9 +29,12 @@ a user has to delete by hand.
 **THE GOAL: [docs/ROADMAP.md](docs/ROADMAP.md)** (2026-12-05, with the maintainer): what this package
 is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
 
-**WHERE TO RESUME (2026-12-06):** phase 2 item **2.15** (rasterizing) in
+**WHERE TO RESUME (2026-12-06):** phase 2 item **2.16** (`TileFolder`) in
 [docs/PLAN-NODES.md](docs/PLAN-NODES.md). **Phase 2 is on ONE branch, `feature/phase2`, not merged** (the maintainer, 2026-12-06:
-one branch to propose; 2.15 onwards go there too). 2.14 on it: `CenterOn` and `ZoomToLevel` take `Duration` (seconds, 0 =
+one branch to propose; 2.15 onwards go there too). **2.15 on it**: a node `Rasterize` (any layer
+drawn once into tiles by Mapsui's `RasterizingTileLayer`, a rasterizer handed in; 160 ms -> 0.5 ms a
+frame for 20,000 polygons, `RasterizingFacts`), help `HowTo Draw a heavy layer smoothly`, NOT yet seen
+in vvvv (the sibling's vl-zeroset vvvv). 2.14 on it: `CenterOn` and `ZoomToLevel` take `Duration` (seconds, 0 =
 jump, the default) and optional `Transition`/`Mode` (Sine InOut), our own animation on the frame clock
 (`ViewMove.cs`; Mapsui's runs here but on the system clock and eases the resolution linearly -
 `ViewAnimationFacts`); a new node `FlyTo` (van Wijk's path, as VL.Globe's); help `HowTo Glide the view`;
@@ -51,7 +54,7 @@ a reader package's job, not a map engine's; MAPSUI-SURFACE "Will not be wrapped"
 2.10, settled with the maintainer the same day:** 2.12 moving points, 2.14 view animation, 2.15
 rasterizing, 2.16 `TileFolder`, 2.17 highlight + info box in `HowTo Pick what you clicked`, then
 phase 3, a map in another CRS with VL.PROJ; 2.11 and 2.13 dropped; feature coverage against
-Mapsui's samples 40 of 64 now (with 2.12 and 2.14), 55 with all of it (MAPSUI-SURFACE, top). Each item has gone: Mapsui fact test (render it) -> node with
+Mapsui's samples 49 of 64 now (with 2.12, 2.14 and 2.15), 55 with all of it (MAPSUI-SURFACE, top). Each item has gone: Mapsui fact test (render it) -> node with
 frame-loop tests -> help patch -> compile -> one look in vvvv -> NOTES entry -> commit. Still open,
 not forgotten: a label's clearance above an
 image marker uses the 32 px default; VL.Overworld's patches are not migrated to the new pins. The
@@ -71,7 +74,7 @@ yet. 303 tests; 335 with phase 2's first items (`StyleByValue`'s `Colors`, `Vect
 `SymbolStyle (Image)` and its patch `HowTo Mark places with a picture`, `LabelStyle`'s halo/background/offset - 34 nodes,
 23 help patches); 363 with `TMS` and `WMS` (36 nodes, 25 help patches; XYZ, TMS and WMS share `UrlTileLayer.cs`);
 373 with `ImageLayer` (37 nodes, 26 help patches); 379 with `Pick`'s `Features`/`Layers` (27 help
-patches); 404 with `Map`'s limits (28 help patches); 422 with `MovingPoints` (38 nodes, 29 help patches); 441 with view animation and `FlyTo` (39 nodes, 30 help patches). **`tools\Find-Vvvv.ps1` is capped below 8.0 since 2026-12-05**: before that the help
+patches); 404 with `Map`'s limits (28 help patches); 422 with `MovingPoints` (38 nodes, 29 help patches); 441 with view animation and `FlyTo` (39 nodes, 30 help patches); 455 with `Rasterize` (40 nodes, 31 help patches). **`tools\Find-Vvvv.ps1` is capped below 8.0 since 2026-12-05**: before that the help
 compiled on the 8.0 preview while vvvv itself ran 7.4.
 
 **2026-11-18: `0.0.5-alpha` is on nuget.org; working version `0.0.6-alpha`** (nuspec + UserAgent).
@@ -364,7 +367,7 @@ vl-mapsui/
 ├── docs/NODE-READING.zh.html     # its sequel: seven nodes read line by line; quotes source WITH LINE NUMBERS as of 6e5f8b2 (FeatureLayer/Geometry moved on 2026-11-15)
 ├── LICENSE, .gitattributes       # MIT; .vl and Help.xml bytes pinned (-text)
 ├── VL.Mapsui.vl / .nuspec        # the package. .vl is hand-edited but never regenerated; it DEFINES MapWindow (a patch)
-├── src/VL.Mapsui/                # 38 nodes (30 process, 8 static; MapWindow is patched), one top-level type per file, FILE NAME = TYPE NAME (2026-10-17)
+├── src/VL.Mapsui/                # 39 nodes (31 process, 8 static; MapWindow is patched), one top-level type per file, FILE NAME = TYPE NAME (2026-10-17)
 │   │                             # node -> class -> file table: docs/ARCHITECTURE.md "Where each node lives"
 │   ├── MapNode.cs, MapInfoNodes.cs     # [ProcessNode] Map (+ its optional limits); static ViewportInfo, LayerInfo
 │   ├── MapInteraction.cs               # the built-in mouse: left drag, wheel, widget press; steps aside for wired nodes
@@ -375,6 +378,7 @@ vl-mapsui/
 │   ├── WmsLayerNode.cs                 # [ProcessNode] WMS - a GetMap per tile (Leaflet's tileLayer.wms)
 │   ├── ImageLayerNode.cs               # [ProcessNode] ImageLayer - a picture over a geometry's bounding box
 │   ├── MovingPointsNode.cs             # [ProcessNode] MovingPoints - points sliding to each new position (frame clock)
+│   ├── RasterizeNode.cs                # [ProcessNode] Rasterize - any layer drawn once into tiles (RasterizingTileLayer)
 │   ├── TileCacheNode.cs, TileDiskCache.cs, TileCache.cs # [ProcessNode] TileCache, the value it hands out, its helpers
 │   ├── GeometryLayerNode.cs            # [ProcessNode] Geometry - the shortcut: one geometry, one colour
 │   ├── FeatureLayerNode.cs             # [ProcessNode] FeatureLayer - THE NTS to Mapsui adapter, compares by value
@@ -396,7 +400,7 @@ vl-mapsui/
 │   ├── ToSkiaLayerNode.cs, MapsuiLayer.cs # [ProcessNode] ToSkiaLayer; the VL.Skia.ILayer that draws, + overlay
 │   ├── DebugNodes.cs, DiagnosticsLayer.cs # static DiagnosticsLayer (category Mapsui.Debug)
 │   └── PixelSpace.cs, FeatureHelper.cs, AssemblyInfo.cs # pixel/VL space bridge; NTS<->Mapsui feature helper
-├── help/VL.Mapsui/               # Explanation + 29 HowTos + Help.xml (9 domain topics); one High flag per node
+├── help/VL.Mapsui/               # Explanation + 30 HowTos + Help.xml (9 domain topics); one High flag per node
 ├── test/VL.Mapsui.Tests/         # 284 xunit tests, no network, no vvvv
 ├── build.ps1, pack.ps1           # build + stage dist\, pack into dist\feed\
 ├── NuGet.config                  # sources pinned to nuget.org
@@ -416,7 +420,7 @@ vl-mapsui/
 
 ## Tests
 
-`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 441 tests, about two seconds. No
+`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 455 tests, about two seconds. No
 network and no vvvv: the tile source is faked, and the geometry tests use a MemoryLayer.
 
 They exist because the expensive bug here was a **lifetime** bug, not an arithmetic one, so

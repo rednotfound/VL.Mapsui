@@ -233,6 +233,7 @@ and the tests do — except `MapNodes`, which became `DebugNodes` to match its c
 | WMS | Mapsui.Layers | process | `WmsLayerNode` | `WmsLayerNode.cs` (the same `UrlTileLayer`, a GetMap per tile) |
 | ImageLayer | Mapsui.Layers | process | `ImageLayerNode` | `ImageLayerNode.cs` (a `RasterFeature` in a `MemoryLayer`) |
 | MovingPoints | Mapsui.Layers | process | `MovingPointsNode` | `MovingPointsNode.cs` (our own, not Mapsui's `AnimatedPointLayer`; vvvv's frame clock) |
+| Rasterize | Mapsui.Layers | process | `RasterizeNode` | `RasterizeNode.cs` (Mapsui's `RasterizingTileLayer` over any layer) |
 | TileCache | Mapsui.Layers | process | `TileCacheNode` | `TileCacheNode.cs` |
 | Geometry | Mapsui.Layers | process | `GeometryLayerNode` | `GeometryLayerNode.cs` |
 | FeatureLayer | Mapsui.Layers | process | `FeatureLayerNode` | `FeatureLayerNode.cs` |

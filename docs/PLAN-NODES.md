@@ -32,6 +32,7 @@ below green, and a look in vvvv.
 | 2.10 - rotation | **not done** (the maintainer, 2026-12-05: "我们真的有旋转的需求么？毕竟是纯粹的2d地图"): no use on a 2D map yet, and Mapsui's keep-within limiter does not support it. 2.14 loses its rotate sample |
 | 2.12 - moving points | **built 2026-12-06**: new node `MovingPoints` (Features, Key, Style, Duration, Opacity, Name, Enabled; Status). Not Mapsui's `AnimatedPointLayer`: `AnimatedPointFacts` measured six defects in it (a point not drawn within one duration never arrives, a retarget mid-move jumps back, DistanceThreshold freezes instead of jumping, gone points stay, unkeyed points pile up, the system clock), so the maintainer chose our own: matched by a Key attribute, linear from where the point is over Duration seconds of vvvv's frame clock, clamped, gone points removed; the curve is optional pins `Transition` and `Mode` with vvvv's own tweener enums (Linear by default, the maintainer's request 2026-12-06). Help `HowTo Move points smoothly` (a bus reported once a second by `S+H`, `FeatureLayer` ring beside the `MovingPoints` dot) |
 | 2.14 - view animation | **built 2026-12-06** (branch `feature/phase2`, with 2.12): `CenterOn` and `ZoomToLevel` take `Duration` (seconds of vvvv's frame clock, 0 jumps and is the default) and optional `Transition` / `Mode` (Sine InOut when unset); the zoom eases in levels; a drag or the wheel ends a move. New node `FlyTo` (Longitude, Latitude, Zoom Level, Duration - 0 by the distance - Trigger; Output, Flying), van Wijk's path as MapLibre and VL.Globe. Not Mapsui's Navigator animation (`ViewAnimationFacts`: system clock, resolution eased linearly). Zoom around a point is the wheel's. Help `HowTo Glide the view` |
+| 2.15 - rasterizing | **built 2026-12-06** (branch `feature/phase2`): new node `Rasterize` (Layer, Opacity, Name, Enabled; Status) - any layer drawn once into tiles by Mapsui's `RasterizingTileLayer`, with a rasterizer handed in (left out, the tiles stay empty and nothing says so). 20,000 polygons: about 160 ms a frame drawn, 0.5 ms as tiles, the same pixels (`RasterizingFacts`). A node, not a switch on `FeatureLayer` (measured, then chosen; see the review list). Pick goes through to the features. Help `HowTo Draw a heavy layer smoothly` |
 | 2.11 - more widgets | **not done** (the maintainer, 2026-12-05): vvvv draws UI over the map itself (ImGui, Skia in a `Group`, as `HowTo Put UI over the map`); Mapsui's button, text box, mouse coordinates, hyperlink and performance widgets add nothing a patch lacks |
 | 2.13 - my location | **not done** (the maintainer, 2026-12-05): the position source is not a map's business, and a point plus an accuracy circle is a `FeatureLayer` |
 | 2.7 - Shapefile | **out of this package** (the maintainer, 2026-12-05): reading data files is not VL.Mapsui's goal. A reader package would output NTS `Feature`s for `FeatureLayer`, as VL.NetTopologySuite.GeoJSON does; which package is not decided |
@@ -219,6 +220,14 @@ decided or left unseen without them; each line says where to look.
   the older one; not done here, as a chained Go must start two moves at once.
 - **Tools**: `build.ps1` and `Compile-HelpPatches.ps1` now refuse only a vvvv on THIS repository,
   not any vvvv (NOTES 2026-12-06).
+- **2.15, the shape**: the plan left "a switch or a wrapping node over `FeatureLayer`" open. Chosen:
+  a node `Rasterize` between a layer and the Map (works on any layer, Mapsui's own shape, no pin
+  added to `FeatureLayer` / `Geometry`). Mapsui's TILE rasterizer, not the one-picture one (that one
+  shows a stale picture while panning). Its `Name` defaults to "Rasterize"; `Pick` reports the
+  source layer's name, `LayerInfo` this one's.
+- **2.15, help**: `HowTo Draw a heavy layer smoothly` - 50,000 random points, a `Rasterize` toggle
+  (off: the patch opens on the slow way, so switching it on shows the difference); laid out by
+  script - please arrange it. **Not yet seen in vvvv** (the vl-zeroset vvvv was running).
 
 ## Phase 3: a map in another CRS (agreed 2026-12-05, after phase 2)
 
