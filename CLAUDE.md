@@ -29,15 +29,16 @@ a user has to delete by hand.
 **THE GOAL: [docs/ROADMAP.md](docs/ROADMAP.md)** (2026-12-05, with the maintainer): what this package
 is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
 
-**WHERE TO RESUME (2026-12-06):** phase 3's small version is BUILT (below); what is left is the maintainer's
-review of everything on the branch (PLAN-NODES "For the maintainer's review"), then merging it - theirs to
-decide - in [docs/PLAN-NODES.md](docs/PLAN-NODES.md). **Phase 3, the small version (the maintainer chose it,
+**WHERE TO RESUME (2026-12-06):** phase 2 (2.12-2.16) and phase 3's small version are MERGED into `main`
+(0883dd5, the maintainer: "分支上的东西可以提交合并"), not pushed, not published. Open: vvvv's process
+stays behind after closing the 2.15 and 2.16 patches (NOTES.md 2026-12-06, cause not found), and the
+rest of the review list in [docs/PLAN-NODES.md](docs/PLAN-NODES.md). **Phase 3, the small version (the maintainer chose it,
 2026-12-06: "跨仓库今后再处理")**: `Map`/`MapWindow` optional `SRID` (3857); a map in another projected CRS
 takes geometry in that SRID only (layer nodes keep an EMPTY layer instead of none, so they stay on the
 map to hear its SRID - `MapCrs.cs`), frames its layers, Web Mercator tile layers refuse by FetchInfo.CRS
 (`CrsTileLayer.cs`), WMS asks for the map's SRS, the scale bar drops Mercator's cos(latitude); degrees
 in another CRS need a transform service from VL.PROJ - not built, a cross-repository job for later.
-Help `HowTo Draw the map in another CRS`, seen in vvvv. **Phase 2 is on ONE branch, `feature/phase2`, not merged** (the maintainer, 2026-12-06:
+Help `HowTo Draw the map in another CRS`, seen in vvvv. **Phase 2 was on ONE branch, `feature/phase2`, merged 2026-12-06** (the maintainer, 2026-12-06:
 one branch to propose; 2.15 onwards go there too). **2.16 on it**: a node `TileFolder` (tiles from
 a folder, {z}/{x}/{y}; the folder checked first - BruTile creates a missing one; TMS for gdal2tiles),
 help `HowTo Show tiles from a folder` with a JPG sample cut by `tools\Cut-Tiles.ps1`, NOT yet seen in
