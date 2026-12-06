@@ -100,6 +100,72 @@ public class TileFolderTests : IDisposable
         Assert.Equal(1, node.LayersBuilt);
     }
 
+    static string HelpFolder()
+    {
+        var dir = AppContext.BaseDirectory;
+        while (dir is not null && !File.Exists(Path.Combine(dir, "VL.Mapsui.nuspec"))) dir = Path.GetDirectoryName(dir);
+        return Path.Combine(dir!, "help", "VL.Mapsui");
+    }
+
+    static SKBitmap Draw(global::Mapsui.Layers.ILayer layer)
+    {
+        // zoom 16 around the plan's centre, 512 px
+        const int size = 512;
+        var res = TileFolderFacts.ResolutionAt(16);
+        var c = global::Mapsui.Projections.SphericalMercator.FromLonLat(135.758, 34.986);
+        var extent = new global::Mapsui.MRect(c.x - size / 2.0 * res, c.y - size / 2.0 * res, c.x + size / 2.0 * res, c.y + size / 2.0 * res);
+        if (layer is global::Mapsui.Fetcher.IAsyncDataFetcher fetcher)
+        {
+            fetcher.RefreshData(new global::Mapsui.Layers.FetchInfo(new global::Mapsui.MSection(extent, res)));
+            System.Threading.Thread.Sleep(100);
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            while (sw.ElapsedMilliseconds < 10000 && (layer.Busy || !System.Linq.Enumerable.Any(layer.GetFeatures(extent, res)))) System.Threading.Thread.Sleep(20);
+        }
+        using var surface = SKSurface.Create(new SKImageInfo(size, size));
+        surface.Canvas.Clear(SKColors.White);
+        new global::Mapsui.Rendering.Skia.MapRenderer().Render(surface.Canvas, new global::Mapsui.Viewport(c.x, c.y, res, 0, size, size),
+            new System.Collections.Generic.List<global::Mapsui.Layers.ILayer> { layer },
+            new System.Collections.Generic.List<global::Mapsui.Widgets.IWidget>(), global::Mapsui.Styles.Color.White);
+        using var image = surface.Snapshot();
+        return SKBitmap.FromImage(image);
+    }
+
+    static double MeanDifference(SKBitmap a, SKBitmap b)
+    {
+        double sum = 0; int n = 0;
+        for (int y = 0; y < a.Height; y += 4)
+            for (int x = 0; x < a.Width; x += 4)
+            {
+                SKColor p = a.GetPixel(x, y), q = b.GetPixel(x, y);
+                sum += (Math.Abs(p.Red - q.Red) + Math.Abs(p.Green - q.Green) + Math.Abs(p.Blue - q.Blue)) / 3.0;
+                n++;
+            }
+        return sum / n;
+    }
+
+    /// <summary>
+    /// The help's sample, help\VL.Mapsui\plan tiles, is plan.png cut by tools\Cut-Tiles.ps1 with rows
+    /// from the bottom: read with TMS on it matches ImageLayer drawing plan.png itself.
+    /// </summary>
+    [Fact]
+    public void The_help_sample_read_as_TMS_matches_the_picture_it_was_cut_from()
+    {
+        var help = HelpFolder();
+        var bounds = new global::NetTopologySuite.IO.WKTReader().Read(
+            "POLYGON ((135.752 34.982, 135.764 34.982, 135.764 34.99, 135.752 34.99, 135.752 34.982))");
+        using var picture = Draw(new ImageLayerNode().Update(out _, new VLPath(Path.Combine(help, "plan.png")), bounds));
+
+        var node = new TileFolderNode();
+        using var tms = Draw(node.Update(out var status, new VLPath(Path.Combine(help, "plan tiles")), format: "jpg", tms: true)!);
+        using var xyz = Draw(new TileFolderNode().Update(out _, new VLPath(Path.Combine(help, "plan tiles")), format: "jpg")!);
+
+        double right = MeanDifference(picture, tms), wrong = MeanDifference(picture, xyz);
+        _out.WriteLine($"{status}; mean difference with TMS {right:0.0}, without {wrong:0.0}");
+        Assert.Equal("zooms 14 to 16 from plan tiles", status);
+        Assert.True(right < 6, $"the tiles do not match the picture: {right:0.0}");
+        Assert.True(wrong > right * 3, $"TMS made no difference: {wrong:0.0} vs {right:0.0}");
+    }
+
     [Fact]
     public void Nothing_is_written_into_the_folder()
     {

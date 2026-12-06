@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document xmlns:p="property" xmlns:r="reflection" Id="RBxuijjoGZgFoG9nPKtzEK" LanguageVersion="2025.7.4" Version="0.128">
+  <NugetDependency Id="IoERApyxCPV1WIHnPTRXId" Location="VL.CoreLib" Version="2025.7.4" />
+  <NugetDependency Id="QYGBf7UAPzgcHiyHPbCy73" Location="VL.Skia" Version="2025.7.4" />
+  <Patch Id="TVXKTkbnBePFzI3zzeDidZ">
+    <Canvas Id="PyCZ9tdRQqeKA1R6174fFS" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
+    <!--
+
+    ************************ Application ************************
+
+-->
+    <Node Name="Application" Bounds="100,100" Id="PeKqnJUwWrDov23cOrP4cz">
+      <p:NodeReference>
+        <Choice Kind="ContainerDefinition" Name="Process" />
+        <CategoryReference Kind="Category" Name="Primitive" />
+      </p:NodeReference>
+      <Patch Id="CHZnV9Q2FpjJTfhpYUrf6V">
+        <Canvas Id="EZsxo9LT73dNMU9zIr1O30" CanvasType="Group">
+          <Pad Id="Qj8sDPLDjgHYMymZZH3eEr" Bounds="60,40,390,41" ShowValueBox="true" isIOBox="true" Value="Show tiles from a folder">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">20</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="IuiWmVjs8KwtkIgmW4nmwX" Bounds="60,80,480,64" ShowValueBox="true" isIOBox="true" Value="Tiles on disk instead of from a server: a map offline, or a big picture cut into tiles. TileFolder reads {z}/{x}/{y} files from a folder and fetches nothing.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="DoBN8XYNwy10KRaQnOrhHI" Comment="Folder" Bounds="60,170,90,15" ShowValueBox="true" isIOBox="true" Value="plan tiles">
+            <p:TypeAnnotation LastCategoryFullName="IO" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Path" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="PWj63o9zpTfRi17KHSO7Kb" Comment="Format" Bounds="170,195,40,15" ShowValueBox="true" isIOBox="true" Value="jpg">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="SDl53i9XdmjQqF6lU7xkpu" Comment="TMS" Bounds="270,190,35,35" ShowValueBox="true" isIOBox="true" Value="True">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,250,250,19" Id="NkM8Cbh1UtN1afFriNvUGs">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="TileFolder" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
+            <Pin Id="BBVGCFVqPtosm5ACTqqRXr" Name="Folder" Kind="InputPin" />
+            <Pin Id="TeZEqoqAxPVKYtnzKlPAmu" Name="Format" Kind="InputPin" />
+            <Pin Id="BPs77bY3uQs1O99n0xbwHF" Name="TMS" Kind="InputPin" />
+            <Pin Id="MEtxh2tJEQrWF4ty2Eq2ez" Name="Attribution" Kind="InputPin" />
+            <Pin Id="BpQn8iYncStF9rKIKobZ8c" Name="Opacity" Kind="InputPin" />
+            <Pin Id="BYPlgfMFpBLcaAPjDGbZc3" Name="Name" Kind="InputPin" />
+            <Pin Id="JSzS2fiDtongN6u0zeEqmv" Name="Enabled" Kind="InputPin" />
+            <Pin Id="FuuMvnm9SfbJwLG27HNTfw" Name="Result" Kind="OutputPin" />
+            <Pin Id="K8LYLaalydzBun9uqJCnHj" Name="Status" Kind="OutputPin" />
+          </Node>
+          <Pad Id="KOoJICHyGojtXHThtnds87" Comment="Status" Bounds="200,280,200,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="MRiwN2mn6882LIx6OiDMN7" Bounds="560,165,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; plan tiles sits next to this patch: plan.png from HowTo Lay a picture over the map, cut into zooms 14 to 16.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="DKqeMsNjMUOnmFbx3HVMR3" Bounds="560,235,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; gdal2tiles counts rows from the bottom, so TMS is on. Switch it off and the plan is gone: its rows are read from the top.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="JcdudSrdqhkV7jL3LQXOuR" Bounds="560,305,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Status names the zoom levels found. Past the deepest one the tiles are drawn larger.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,330,110,19" Id="KGbxUifo0vKUJxaihOB7gP">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Graticule" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="Lr5nirq9mHnEw38CckB6Bm" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="60,370,60,19" Id="UT7SEc88sp70yBlAl9MpuU">
+            <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Cons" />
+              <CategoryReference Kind="RecordType" Name="Spread" NeedsToBeDirectParent="true" />
+            </p:NodeReference>
+            <Pin Id="D4AhQKPbiH9SItFd2jRKdV" Name="Input" Kind="InputPin" />
+            <Pin Id="TdBUIC1X3DNZqZzwDZkfWQ" Name="Input 2" Kind="InputPin" />
+            <Pin Id="RPNEhSJkp2gxbgF1cskr7x" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="60,420,300,19" Id="O0X1PTIf4EDQDg5g4c8oMK">
+            <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="MapWindow" />
+              <PinReference Kind="InputPin" Name="Initial Center Latitude" />
+              <PinReference Kind="InputPin" Name="Initial Center Longitude" />
+              <PinReference Kind="InputPin" Name="Bounds" />
+              <PinReference Kind="InputPin" Name="Bound to Document" />
+              <PinReference Kind="InputPin" Name="Initial Zoom Level" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="PXlsIUXQqxKrHGwdt1SyUy" Name="Bounds" Kind="InputPin" DefaultValue="926, 114, 900, 560">
+              <p:TypeAnnotation LastCategoryFullName="System.Drawing" LastDependency="System.Drawing.dll">
+                <Choice Kind="TypeFlag" Name="Rectangle" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="KPfMT0UQfxBxjLq9Ux5Yii" Name="Bound to Document" Kind="InputPin" DefaultValue="True">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Boolean" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="Fb05bbQFI8sVzzFu7aRNn9" Name="Layers" Kind="InputPin" />
+            <Pin Id="BdKWFOvvHyeP7LZ8ELuPC6" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="135.758">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="Cw1uUS2jpd9ZbD0yCT7A7j" Name="Initial Center Latitude" Kind="InputPin" DefaultValue="34.986">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="OUulJiZsULXTEIprAdFeK8" Name="Initial Zoom Level" Kind="InputPin" DefaultValue="15">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Integer32" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="U8zncFZNSp0DUit3dckCdd" Name="Map" Kind="OutputPin" />
+            <Pin Id="UOUlYYycOl9guYivSuTjzv" Name="Status" Kind="OutputPin" />
+          </Node>
+          <Pad Id="HCvOZ2ZYmbKwF1SqynGtrd" Bounds="560,357,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; A graticule underneath, so the window shows something offline wherever you drag.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="Tp1J1XcwBkpdy4nPOZFHVQ" Bounds="560,409,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Do not fill a folder by downloading OpenStreetMap tiles in bulk: its tile policy forbids it. Cut your own pictures, or render tiles from data you may use.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+        </Canvas>
+        <Patch Id="Dzj6kTx2sH2KeNz5XZECvQ" Name="Create" />
+        <Patch Id="SeVTRNkMT0ndgDrVBIYXnH" Name="Update" />
+        <ProcessDefinition Id="VZcsjNjR0DWkpP8Jb5eazQ">
+          <Fragment Id="FgflcidHOCzXfsCkw8yEOh" Patch="Dzj6kTx2sH2KeNz5XZECvQ" Enabled="true" />
+          <Fragment Id="TAhgK3LfkGqrVgGucV7R4B" Patch="SeVTRNkMT0ndgDrVBIYXnH" Enabled="true" />
+        </ProcessDefinition>
+        <Link Id="AHVvpd0RqlnFReqjwRjJsg" Ids="DoBN8XYNwy10KRaQnOrhHI,BBVGCFVqPtosm5ACTqqRXr" />
+        <Link Id="MfHYDxVH91eSJSbmPu05cl" Ids="PWj63o9zpTfRi17KHSO7Kb,TeZEqoqAxPVKYtnzKlPAmu" />
+        <Link Id="NKaoxd45UnWKaGQj5BwbiX" Ids="SDl53i9XdmjQqF6lU7xkpu,BPs77bY3uQs1O99n0xbwHF" />
+        <Link Id="PV8rpnD83oRAoj1bmJB1sq" Ids="K8LYLaalydzBun9uqJCnHj,KOoJICHyGojtXHThtnds87" />
+        <Link Id="Rvozgmn4OUmYFPbV8fusJ1" Ids="Lr5nirq9mHnEw38CckB6Bm,D4AhQKPbiH9SItFd2jRKdV" />
+        <Link Id="QlRHJ1rxHVSaJQdaV7CHV7" Ids="FuuMvnm9SfbJwLG27HNTfw,TdBUIC1X3DNZqZzwDZkfWQ" />
+        <Link Id="Hyux21cbGSyeP6Yo26Vbwt" Ids="RPNEhSJkp2gxbgF1cskr7x,Fb05bbQFI8sVzzFu7aRNn9" />
+      </Patch>
+    </Node>
+  </Patch>
+  <NugetDependency Id="K2qAf4R8HsOoQJoG5Y8nt5" Location="VL.Mapsui" Version="0.0.0" />
+</Document>

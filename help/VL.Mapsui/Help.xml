@@ -26,6 +26,7 @@
 		<VLDocument link="HowTo Draw a heavy layer smoothly.vl" tags="rasterize,rasterizing,raster,tiles,performance,fast,speed,smooth,many,thousand,heavy,frame,fps,stutter,cache,points,randomPoints" />
 		<VLDocument link="HowTo Draw many features.vl" tags="record,class,type,many,thousand,scale,spread,instance,feature,create,performance,symbol,marker,point,symbolStyle,label,forEach,pad" />
 		<VLDocument link="HowTo Lay a picture over the map.vl" tags="imageLayer,image,picture,overlay,raster,png,jpg,plan,scan,photo,drone,oldMap,georeference,bounds,extent,opacity" />
+		<VLDocument link="HowTo Show tiles from a folder.vl" tags="tileFolder,tiles,folder,offline,disk,local,file,gdal2tiles,tms,xyz,cut,picture,raster,jpg,png" />
 		<VLDocument link="HowTo Move points smoothly.vl" tags="movingPoints,moving,animated,animation,vehicle,bus,tracker,gps,live,feed,realtime,smooth,interpolate,tween,slide,key,id,duration,points" />
 	</Topic>
 	<Topic title="Styling">
