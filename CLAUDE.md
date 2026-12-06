@@ -29,7 +29,7 @@ a user has to delete by hand.
 **THE GOAL: [docs/ROADMAP.md](docs/ROADMAP.md)** (2026-12-05, with the maintainer): what this package
 is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
 
-**WHERE TO RESUME (2026-12-06):** phase 2 item **2.17** (highlight + info box in `HowTo Pick what you clicked`) in
+**WHERE TO RESUME (2026-12-06):** **phase 3** (a map in another CRS; starts by measuring Mapsui on a non-3857 map) in
 [docs/PLAN-NODES.md](docs/PLAN-NODES.md). **Phase 2 is on ONE branch, `feature/phase2`, not merged** (the maintainer, 2026-12-06:
 one branch to propose; 2.15 onwards go there too). **2.16 on it**: a node `TileFolder` (tiles from
 a folder, {z}/{x}/{y}; the folder checked first - BruTile creates a missing one; TMS for gdal2tiles),
@@ -55,9 +55,10 @@ dropped by the maintainer ("毕竟是纯粹的2d地图"). 2.5 TMS, 2.6 WMS, 2.8 
 is out of this package** (the maintainer, 2026-12-05: reading data files - Shapefile, GeoTIFF - is
 a reader package's job, not a map engine's; MAPSUI-SURFACE "Will not be wrapped"). **The plan after
 2.10, settled with the maintainer the same day:** 2.12 moving points, 2.14 view animation, 2.15
-rasterizing, 2.16 `TileFolder`, 2.17 highlight + info box in `HowTo Pick what you clicked`, then
+rasterizing, 2.16 `TileFolder`, 2.17 highlight + info box in `HowTo Pick what you clicked` (DROPPED
+2026-12-06 with the maintainer: too roundabout with the nodes there are; a `StyleByKey` node if ever asked), then
 phase 3, a map in another CRS with VL.PROJ; 2.11 and 2.13 dropped; feature coverage against
-Mapsui's samples 50 of 64 now (with 2.12 to 2.16), 55 with all of it (MAPSUI-SURFACE, top). Each item has gone: Mapsui fact test (render it) -> node with
+Mapsui's samples 50 of 64 now (with 2.12 to 2.16), 52 with phase 3 (MAPSUI-SURFACE, top). Each item has gone: Mapsui fact test (render it) -> node with
 frame-loop tests -> help patch -> compile -> one look in vvvv -> NOTES entry -> commit. Still open,
 not forgotten: a label's clearance above an
 image marker uses the 32 px default; VL.Overworld's patches are not migrated to the new pins. The

@@ -142,7 +142,7 @@ writing the pin (three Mapsui properties have turned out to be inert: MAPSUI-SUR
 | 2.14 | view animation | a `Duration` pin (seconds, as `MovingPoints`, the maintainer 2026-12-06; 0 = jump) on `CenterOn` and `ZoomToLevel` | `Navigator` `duration` / `easing` arguments, `Mapsui.Animations` | added 2026-12-05 by the maintainer; five of Mapsui's samples (centre, centre and zoom, fly to, zoom, zoom around a point; the sixth, rotate, went with 2.10's rotation). Measure first whether the animation runs without a `MapControl` driving `UpdateAnimations` |
 | 2.15 | rasterizing | a switch or a wrapping node over `FeatureLayer` | `RasterizingLayer`, `RasterizingTileLayer` | added 2026-12-05 by the maintainer; nine samples, one feature: many features drawn once into a picture. Measure the frame time with and without before choosing the shape |
 | 2.16 | tiles from a folder | `TileFolder` layer: `Folder` (Path), `Format`, `TMS` + the layer switches; ON by default, it fetches nothing | BruTile's file tile provider; our `UrlTileLayer` | added 2026-12-05 by the maintainer: maps offline, and a big picture cut into tiles (`gdal2tiles`, which numbers rows TMS-style by default). The open answer once MBTiles was refused. The help must say OSM's policy forbids bulk-downloading its tiles for this |
-| 2.17 | highlight and explain what was clicked | no node: `HowTo Pick what you clicked` gains a highlight layer (`Pick` -> `FromValue` -> a second `FeatureLayer` on top) and an info box drawn by Skia at `WorldToScreen` | `SelectionStyle` sample, `CalloutStyle` | added 2026-12-05: the maintainer wants no callout node; may re-arrange that patch afterwards |
+| 2.17 | ~~highlight and explain what was clicked~~ **dropped 2026-12-06 with the maintainer: built from the nodes there are, the patch needed a FrameDelay (Pick reads the map the highlight goes back into), a highlight layer kept under the data so Pick would not hit it, and either a dozen Skia nodes in pixel space or a LabelStyle on that layer - too roundabout to teach. Pick already hands back the feature and its attributes. If hover highlighting is asked for, the way in is a style node, `StyleByKey` (an attribute equal to a value -> one style, else another), as Mapsui's SelectionStyle sample does - a new node, not a help patch** - the plan was: | no node: `HowTo Pick what you clicked` gains a highlight layer (`Pick` -> `FromValue` -> a second `FeatureLayer` on top) and an info box drawn by Skia at `WorldToScreen` | `SelectionStyle` sample, `CalloutStyle` | added 2026-12-05: the maintainer wants no callout node; may re-arrange that patch afterwards |
 
 ### The services for 2.5 and 2.6 (surveyed and probed 2026-12-05; each tile/image LOOKED AT)
 
@@ -184,7 +184,7 @@ imagery index (`https://josm.openstreetmap.de/maps`, every keyless `{-y}` source
 - Projection nodes: VL.PROJ's. UI hosts and renderer internals: never.
 - **Decided not to do, 2026-12-05** (the maintainer, going through Mapsui's remaining samples one by one):
   - **A callout node** (`CalloutStyle`): one box for a clicked feature is drawn better by vvvv
-    (2.17 teaches it); many standing boxes are `LabelStyle`'s background and offset.
+    (2.17 was to teach it; dropped 2026-12-06); many standing boxes are `LabelStyle`'s background and offset.
   - **WMTS**: no node and no help for now, few ask for it. Most Web Mercator WMTS services are
     already an `XYZ` template (`{TileMatrix}/{TileRow}/{TileCol}` -> `{z}/{y}/{x}`).
   - **Stacked labels** (`StackedLabelProvider`, Mapsui's only answer to crowded labels: near points

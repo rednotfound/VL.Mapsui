@@ -35,8 +35,8 @@ widgets of PLAN-NODES 2.11 and the three my-location samples of 2.13, both dropp
 ArcGIS image and Bing; WMTS (2), stacked labels and WFS (2), dropped the same day; the viewport
 rotation animation, with rotation, after 2.10): 50 of 64 (78%), 60 of 64 (94%) with the partial ones (the two callouts count as partial: vvvv draws them).
 **With the plan built** - 2.12 moving points (2, done), 2.14 view animation (5, done), 2.15
-rasterizing (9, done), 2.16 tile folder (1, done), 2.17's help (selection, callouts: 3) and phase 3 (the two WMS
-projection samples) - **55 of 64 (86%)**; 53 without phase 3. What stays out: centre-only limits
+rasterizing (9, done), 2.16 tile folder (1, done), phase 3 (the two WMS
+projection samples) - **52 of 64 (81%)**; 50 without phase 3 (55 until 2.17, selection and callouts, was dropped on 2026-12-06). What stays out: centre-only limits
 and a pan lock (partly done: `KeepCenterInMap`, `PanLock`), SVG (3, vvvv's
 ExCSS), an image atlas, animated symbols, a geometry-simplifying provider, a theme over a Shapefile.
 
