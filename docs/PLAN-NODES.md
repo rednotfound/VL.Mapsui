@@ -193,6 +193,17 @@ imagery index (`https://josm.openstreetmap.de/maps`, every keyless `{-y}` source
     disposed every frame).
   - Also: 2.11 widgets, 2.13 my location, MBTiles, ArcGIS, Bing, Shapefile and GeoTIFF reading.
 
+## For the maintainer's review at the end of phase 2
+
+The maintainer, 2026-12-06: "我先不看了，你继续进行下去，然后记着，我最后统一看". Everything below was
+decided or left unseen without them; each line says where to look.
+
+- **2.12 `MovingPoints`**: linear by default (not Mapsui's CubicOut); `InOut` as the default `Mode`
+  (matters only once a curve is chosen); unkeyed or duplicate-key points jump instead of moving; the
+  help `HowTo Move points smoothly` was laid out by script, not arranged - please arrange it.
+- **2.12, not yet seen in vvvv**: the `Transition` / `Mode` pins (an Elastic/Out scratch copy is
+  ready; a foreign vvvv 8.0 was running). Tests and the compiled C# cover them.
+
 ## Phase 3: a map in another CRS (agreed 2026-12-05, after phase 2)
 
 The map is Web Mercator today. Mapsui can draw a map in any projected CRS (its `WMS Projection`
