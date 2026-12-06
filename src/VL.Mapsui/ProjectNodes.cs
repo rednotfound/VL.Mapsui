@@ -39,7 +39,7 @@ public static class ProjectNodes
     /// Returns the longitude and latitude under a view pixel.
     /// </summary>
     /// <remarks>
-    /// Both are 0 until the map has been drawn once.
+    /// Both are 0 until the map has been drawn once, and NaN on a map with another SRID.
     /// </remarks>
     /// <param name="map">The map whose view is used.</param>
     /// <param name="longitude">Degrees east, WGS84.</param>
@@ -55,6 +55,9 @@ public static class ProjectNodes
         var viewport = map.Navigator.Viewport;
         if (!viewport.HasSize()) return;
 
+        // Degrees from another CRS need PROJ (phase 3's small version): NaN, not a wrong number.
+        if (!MapCrs.IsWebMercator(MapCrs.Of(map))) { longitude = latitude = double.NaN; return; }
+
         var world = viewport.ScreenToWorld(position.X, position.Y);
         (longitude, latitude) = SphericalMercator.ToLonLat(world.X, world.Y);
     }
@@ -66,6 +69,7 @@ public static class ProjectNodes
     /// </summary>
     /// <remarks>
     /// Use it to draw something of your own on top of the map.
+    /// NaN on a map with another SRID.
     /// </remarks>
     /// <param name="map">The map whose view is used.</param>
     /// <param name="position">Pixels from the top-left of the view.</param>
@@ -79,6 +83,8 @@ public static class ProjectNodes
 
         var viewport = map.Navigator.Viewport;
         if (!viewport.HasSize()) return;
+
+        if (!MapCrs.IsWebMercator(MapCrs.Of(map))) { position = new Vector2(float.NaN, float.NaN); return; }
 
         var (mercatorX, mercatorY) = SphericalMercator.FromLonLat(longitude, latitude);
         var screen = viewport.WorldToScreen(mercatorX, mercatorY);

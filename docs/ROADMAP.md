@@ -48,7 +48,6 @@ Phase 1 (every node's shape) and phase 2 items 2.1-2.6, 2.8 and 2.9 are done and
 | 2.14 | view animation | `CenterOn` and `ZoomToLevel` glide over a `Duration` instead of jumping | 5 |
 | 2.15 | rasterizing | many features drawn once into a picture, for speed | 9 |
 | 2.16 | `TileFolder` | tiles from a folder: maps offline, a big picture cut into tiles | 1 |
-| 2.17 | highlight and explain what was clicked | no node: `HowTo Pick what you clicked` gains a highlight layer and an info box drawn by Skia | 3 |
 | phase 3 | a map in another CRS | national grids (Japan's plane rectangular zones), the poles; the patch projects with VL.PROJ, the map draws | 2 |
 
 Order: as listed. 2.12 is next. Each item goes: Mapsui fact test -> node with frame-loop tests ->
@@ -73,7 +72,8 @@ Also before 0.1.0:
 | Editing geometry on the map | VL.NetTopologySuite's `GeometryEditor` edits at authoring time; run-time editing waits for a program that needs its user to draw |
 | More widgets (2.11): button, text box, mouse coordinates, hyperlink, performance | vvvv draws UI over the map itself (`HowTo Put UI over the map`) |
 | My location (2.13) | where a position comes from is not a map's business; a point and a circle are a `FeatureLayer` |
-| A callout node | 2.17 teaches the clicked-feature box; standing boxes are `LabelStyle`'s background and offset |
+| A callout node | standing boxes are `LabelStyle`'s background and offset; one box for the clicked feature is vvvv's to draw |
+| Highlight + info box in `HowTo Pick what you clicked` (2.17, dropped 2026-12-06) | too roundabout with the nodes there are (a FrameDelay, a layer kept under the data, a dozen Skia nodes); `Pick` already hands back the feature. If asked for: a style node `StyleByKey`, as Mapsui's SelectionStyle sample |
 | Stacked labels | Mapsui's only answer to crowded labels needs a provider-backed layer; `VisibleRange` covers the usual case |
 | WMTS | few ask; most Web Mercator WMTS services are already an `XYZ` template |
 | Shapefile, GeoTIFF, WFS | reading data: a reader package's (WFS answering GeoJSON already works through `HTTPGet` -> `FromGeoJSON`) |

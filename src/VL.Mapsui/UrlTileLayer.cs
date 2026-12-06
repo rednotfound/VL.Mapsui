@@ -18,6 +18,12 @@ namespace VL.Mapsui;
 // (WmsTileFacts) - so they share this rather than each carrying a copy of the lifetime rules below.
 // Two copies would drift, and the cost of drift here is rule 1's incident.
 //
+// On a map with another SRID (Map's SRID, phase 3): XYZ and TMS are cut in Web Mercator and draw
+// nothing there (CrsTileLayer refuses the fetch by the map's own FetchInfo.CRS); WMS follows the map
+// and asks the server for its SRID - the tile grid is only numbers, a GetMap takes any BBOX. The map's
+// SRID reaches this node through MapCrs; the last one heard is kept (MapCrs.TryOf), so switching
+// Enabled off and on again on such a map builds one layer for its SRID, not a 3857 one first.
+//
 // Internal on purpose: no node is made of it (ImportAsIs imports public types only).
 internal sealed class UrlTileLayer : IDisposable
 {
@@ -29,6 +35,7 @@ internal sealed class UrlTileLayer : IDisposable
     TileDiskCache? _attached;
     string _key = string.Empty;
     string _status = Off;
+    int _mapSrid = MapCrs.WebMercator;
 
     // One tile source per identity this layer has been given, kept for reuse.
     //
@@ -51,18 +58,33 @@ internal sealed class UrlTileLayer : IDisposable
     internal int LayersBuilt { get; private set; }
 
     /// <summary>Where this layer's tiles go, or why they are not kept.</summary>
-    internal string CacheStatus => _layer is not null && _attached is { IsOn: true }
+    internal string CacheStatus => _layer is not null && _offMap is { } off
+        ? off
+        : _layer is not null && _attached is { IsOn: true }
         ? TileCache.Describe(_attached.Folder)
         : _status;
+
+    string? _offMap;
 
     /// <param name="problem">Why the inputs cannot address tiles, or null when they can.</param>
     /// <param name="key">What the source IS: an equal key reuses the layer, a new one rebuilds it.</param>
     /// <param name="cacheKey">Names the source's folder in the disk cache; a URL, so the folder starts with its host.</param>
     /// <param name="request">Turns a tile into its URL. Called only when no source exists for the key yet.</param>
+    /// <param name="followsMap">WMS: the tiles are asked for in the map's SRID. Otherwise they are Web Mercator's.</param>
     internal TileLayer? Update(string? problem, string key, string cacheKey, string attribution,
         YAxis axis, string format, Func<ITileSchema, IRequest> request,
-        float opacity, string? name, TileDiskCache? cache, bool enabled)
+        float opacity, string? name, TileDiskCache? cache, bool enabled, bool followsMap = false)
     {
+        if (MapCrs.TryOf(_layer, out var heard)) _mapSrid = heard;
+        var tileSrid = followsMap ? _mapSrid : MapCrs.WebMercator;
+        if (!MapCrs.IsWebMercator(tileSrid))
+        {
+            // Another source and another folder per SRID; on 3857 both stay as they always were.
+            key += "\n" + tileSrid;
+            cacheKey += "|" + MapCrs.Code(tileSrid);
+        }
+        _offMap = tileSrid != _mapSrid ? MapCrs.OffMap(_kind, _layer) : null;
+
         if (!enabled)
         {
             Release();
@@ -84,7 +106,7 @@ internal sealed class UrlTileLayer : IDisposable
             || !string.Equals(key, _key, StringComparison.Ordinal))
         {
             Release();
-            _layer = Build(key, cacheKey, attribution, axis, format, request, wanted, out _status);
+            _layer = Build(key, cacheKey, attribution, axis, format, request, wanted, tileSrid, out _status);
             _attached = wanted;
             _key = key;
             LayersBuilt++;
@@ -151,11 +173,12 @@ internal sealed class UrlTileLayer : IDisposable
     }
 
     TileLayer Build(string key, string cacheKey, string attribution, YAxis axis, string format,
-        Func<ITileSchema, IRequest> request, TileDiskCache cache, out string status)
+        Func<ITileSchema, IRequest> request, TileDiskCache cache, int tileSrid, out string status)
     {
         if (!_sources.TryGetValue(key, out var source))
         {
-            var schema = new GlobalSphericalMercator(format, axis, minZoomLevel: 0, maxZoomLevel: 19);
+            // The grid's numbers are Web Mercator's either way; Srs is what a WMS request names.
+            var schema = new GlobalSphericalMercator(format, axis, minZoomLevel: 0, maxZoomLevel: 19) { Srs = MapCrs.Code(tileSrid) };
             source = new HttpTileSource(
                 schema,
                 request(schema),
@@ -165,7 +188,7 @@ internal sealed class UrlTileLayer : IDisposable
             _sources[key] = source;
         }
 
-        var layer = new TileLayer(source) { Name = _kind };
+        var layer = new CrsTileLayer(source, MapCrs.Code(tileSrid)) { Name = _kind };
 
         // PersistentCache is assigned on EVERY build, both branches, because a reused source
         // arrives carrying whatever cache it was given last time. Returning early here without

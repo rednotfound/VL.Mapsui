@@ -30,6 +30,10 @@ below green, and a look in vvvv.
 | 2.9 - everything under the pointer | **done 2026-12-05**: `Pick` gained `Features` (every feature under the point, topmost first, each once though Mapsui reports one record per style) and `Layers` (the layer of each), from Mapsui's `MapInfoRecords`; `Result`, `Hit`, `Layer` unchanged, so saved links hold. The outputs keep their identity while the same features are under the point. Help `HowTo Pick everything under the pointer` (new; `Pick what you clicked` has no overlap and is the maintainer's), seen in vvvv. **VL.Globe's `Pick` returns the topmost only**: the family now differs there until it gains the same two outputs ([VL.Globe#1](https://github.com/rednotfound/VL.Globe/issues/1)) |
 | 2.10 - navigation limits | **done 2026-12-05**: `Map` gained three optional pins (shown from its menu), `Min Zoom Level`, `Max Zoom Level` (0 = as far as the layers go) and `Max Bounds` (a geometry's box, read as `ImageLayer` reads Bounds; the whole view stays inside, Mapsui's `ViewportLimiterKeepWithinExtent`, MapLibre's and Leaflet's `maxBounds`), and a `Status` output. Pins on `Map` over a `Limit` node by the maintainer's choice, as MapLibre's map options and VL.Globe's GlobeCamera. `Max Bounds`, not `Bounds`: `MapWindow`'s Bounds is its window. Min = Max locks the zoom (Mapsui's ZoomLock sample). `MapWindow` has the same three optional pins and `Status` (the maintainer, the same day: "mapwindow 也加"). Help `HowTo Keep the map inside an area` (`MapWindow`; the Kanto plain, a graticule to drag offline), seen in vvvv |
 | 2.10 - rotation | **not done** (the maintainer, 2026-12-05: "我们真的有旋转的需求么？毕竟是纯粹的2d地图"): no use on a 2D map yet, and Mapsui's keep-within limiter does not support it. 2.14 loses its rotate sample |
+| 2.12 - moving points | **built 2026-12-06**: new node `MovingPoints` (Features, Key, Style, Duration, Opacity, Name, Enabled; Status). Not Mapsui's `AnimatedPointLayer`: `AnimatedPointFacts` measured six defects in it (a point not drawn within one duration never arrives, a retarget mid-move jumps back, DistanceThreshold freezes instead of jumping, gone points stay, unkeyed points pile up, the system clock), so the maintainer chose our own: matched by a Key attribute, linear from where the point is over Duration seconds of vvvv's frame clock, clamped, gone points removed; the curve is optional pins `Transition` and `Mode` with vvvv's own tweener enums (Linear by default, the maintainer's request 2026-12-06). Help `HowTo Move points smoothly` (a bus reported once a second by `S+H`, `FeatureLayer` ring beside the `MovingPoints` dot) |
+| 2.14 - view animation | **built 2026-12-06** (branch `feature/phase2`, with 2.12): `CenterOn` and `ZoomToLevel` take `Duration` (seconds of vvvv's frame clock, 0 jumps and is the default) and optional `Transition` / `Mode` (Sine InOut when unset); the zoom eases in levels; a drag or the wheel ends a move. New node `FlyTo` (Longitude, Latitude, Zoom Level, Duration - 0 by the distance - Trigger; Output, Flying), van Wijk's path as MapLibre and VL.Globe. Not Mapsui's Navigator animation (`ViewAnimationFacts`: system clock, resolution eased linearly). Zoom around a point is the wheel's. Help `HowTo Glide the view` |
+| 2.15 - rasterizing | **built 2026-12-06** (branch `feature/phase2`): new node `Rasterize` (Layer, Opacity, Name, Enabled; Status) - any layer drawn once into tiles by Mapsui's `RasterizingTileLayer`, with a rasterizer handed in (left out, the tiles stay empty and nothing says so). 20,000 polygons: about 160 ms a frame drawn, 0.5 ms as tiles, the same pixels (`RasterizingFacts`). A node, not a switch on `FeatureLayer` (measured, then chosen; see the review list). Pick goes through to the features. Help `HowTo Draw a heavy layer smoothly` |
+| 2.16 - tiles from a folder | **built 2026-12-06** (branch `feature/phase2`): new node `TileFolder` (Folder, Format, TMS, Attribution, Opacity, Name, Enabled ON; Status) over BruTile's `FileCache` - checked first, because BruTile's constructor creates a missing folder (`TileFolderFacts`); a missing tile is null, not an exception; the schema ends at the folder's deepest level, so deeper views draw those tiles larger. Help `HowTo Show tiles from a folder` with a sample: `plan.png` cut into 17 JPG tiles by `tools\Cut-Tiles.ps1`, gdal2tiles-style rows |
 | 2.11 - more widgets | **not done** (the maintainer, 2026-12-05): vvvv draws UI over the map itself (ImGui, Skia in a `Group`, as `HowTo Put UI over the map`); Mapsui's button, text box, mouse coordinates, hyperlink and performance widgets add nothing a patch lacks |
 | 2.13 - my location | **not done** (the maintainer, 2026-12-05): the position source is not a map's business, and a point plus an accuracy circle is a `FeatureLayer` |
 | 2.7 - Shapefile | **out of this package** (the maintainer, 2026-12-05): reading data files is not VL.Mapsui's goal. A reader package would output NTS `Feature`s for `FeatureLayer`, as VL.NetTopologySuite.GeoJSON does; which package is not decided |
@@ -133,12 +137,12 @@ writing the pin (three Mapsui properties have turned out to be inert: MAPSUI-SUR
 | 2.9 | everything under the pointer | `Pick` gains a spread output | `MapInfo.MapInfoRecords` | `Pick` returns the topmost today |
 | 2.10 | navigation limits | optional pins on `Map` (done) | `Mapsui.Limiting` | keep the map inside an area / zoom range; rotation not done |
 | 2.11 | more widgets | `MouseCoordinates`, `TextBox` | widgets | MouseCoordinates conflicts with routing the mouse through the patch |
-| 2.12 | moving points | `AnimatedPointLayer` | `AnimatedPointLayer` | vehicles, trails |
+| 2.12 | moving points | `MovingPoints` (done) | `AnimatedPointLayer` (measured, not used) | vehicles, trails |
 | 2.13 | "my location" | a layer taking position, heading, accuracy | `MyLocationLayer` | drawing is easy; the position source is not ours (see below) |
-| 2.14 | view animation | a `Duration` pin (ms, 0 = jump) on `CenterOn` and `ZoomToLevel` | `Navigator` `duration` / `easing` arguments, `Mapsui.Animations` | added 2026-12-05 by the maintainer; five of Mapsui's samples (centre, centre and zoom, fly to, zoom, zoom around a point; the sixth, rotate, went with 2.10's rotation). Measure first whether the animation runs without a `MapControl` driving `UpdateAnimations` |
+| 2.14 | view animation | a `Duration` pin (seconds, as `MovingPoints`, the maintainer 2026-12-06; 0 = jump) on `CenterOn` and `ZoomToLevel` | `Navigator` `duration` / `easing` arguments, `Mapsui.Animations` | added 2026-12-05 by the maintainer; five of Mapsui's samples (centre, centre and zoom, fly to, zoom, zoom around a point; the sixth, rotate, went with 2.10's rotation). Measure first whether the animation runs without a `MapControl` driving `UpdateAnimations` |
 | 2.15 | rasterizing | a switch or a wrapping node over `FeatureLayer` | `RasterizingLayer`, `RasterizingTileLayer` | added 2026-12-05 by the maintainer; nine samples, one feature: many features drawn once into a picture. Measure the frame time with and without before choosing the shape |
 | 2.16 | tiles from a folder | `TileFolder` layer: `Folder` (Path), `Format`, `TMS` + the layer switches; ON by default, it fetches nothing | BruTile's file tile provider; our `UrlTileLayer` | added 2026-12-05 by the maintainer: maps offline, and a big picture cut into tiles (`gdal2tiles`, which numbers rows TMS-style by default). The open answer once MBTiles was refused. The help must say OSM's policy forbids bulk-downloading its tiles for this |
-| 2.17 | highlight and explain what was clicked | no node: `HowTo Pick what you clicked` gains a highlight layer (`Pick` -> `FromValue` -> a second `FeatureLayer` on top) and an info box drawn by Skia at `WorldToScreen` | `SelectionStyle` sample, `CalloutStyle` | added 2026-12-05: the maintainer wants no callout node; may re-arrange that patch afterwards |
+| 2.17 | ~~highlight and explain what was clicked~~ **dropped 2026-12-06 with the maintainer: built from the nodes there are, the patch needed a FrameDelay (Pick reads the map the highlight goes back into), a highlight layer kept under the data so Pick would not hit it, and either a dozen Skia nodes in pixel space or a LabelStyle on that layer - too roundabout to teach. Pick already hands back the feature and its attributes. If hover highlighting is asked for, the way in is a style node, `StyleByKey` (an attribute equal to a value -> one style, else another), as Mapsui's SelectionStyle sample does - a new node, not a help patch** - the plan was: | no node: `HowTo Pick what you clicked` gains a highlight layer (`Pick` -> `FromValue` -> a second `FeatureLayer` on top) and an info box drawn by Skia at `WorldToScreen` | `SelectionStyle` sample, `CalloutStyle` | added 2026-12-05: the maintainer wants no callout node; may re-arrange that patch afterwards |
 
 ### The services for 2.5 and 2.6 (surveyed and probed 2026-12-05; each tile/image LOOKED AT)
 
@@ -180,7 +184,7 @@ imagery index (`https://josm.openstreetmap.de/maps`, every keyless `{-y}` source
 - Projection nodes: VL.PROJ's. UI hosts and renderer internals: never.
 - **Decided not to do, 2026-12-05** (the maintainer, going through Mapsui's remaining samples one by one):
   - **A callout node** (`CalloutStyle`): one box for a clicked feature is drawn better by vvvv
-    (2.17 teaches it); many standing boxes are `LabelStyle`'s background and offset.
+    (2.17 was to teach it; dropped 2026-12-06); many standing boxes are `LabelStyle`'s background and offset.
   - **WMTS**: no node and no help for now, few ask for it. Most Web Mercator WMTS services are
     already an `XYZ` template (`{TileMatrix}/{TileRow}/{TileCol}` -> `{z}/{y}/{x}`).
   - **Stacked labels** (`StackedLabelProvider`, Mapsui's only answer to crowded labels: near points
@@ -191,6 +195,63 @@ imagery index (`https://josm.openstreetmap.de/maps`, every keyless `{-y}` source
     a demonstration would be VL.Overworld's (two packages; NOTES: `HTTPGet` inside a Keep loop is
     disposed every frame).
   - Also: 2.11 widgets, 2.13 my location, MBTiles, ArcGIS, Bing, Shapefile and GeoTIFF reading.
+
+## For the maintainer's review at the end of phase 2
+
+The maintainer, 2026-12-06: "我先不看了，你继续进行下去，然后记着，我最后统一看". Everything below was
+decided or left unseen without them; each line says where to look.
+
+- **2.12 `MovingPoints`**: linear by default (not Mapsui's CubicOut); `InOut` as the default `Mode`
+  (matters only once a curve is chosen); unkeyed or duplicate-key points jump instead of moving; the
+  help `HowTo Move points smoothly` was laid out by script, not arranged - please arrange it.
+- **2.12, seen in vvvv 2026-12-06**: the `Transition` / `Mode` pins - Elastic Out overshoots and
+  settles on each report (NOTES).
+- **2.14**: `Duration` 0 by default on `CenterOn` / `ZoomToLevel` (old patches unchanged); Sine InOut
+  as their default curve, where `MovingPoints` has Linear; our own animation on the frame clock, not
+  Mapsui's; **a new node `FlyTo`** (not in the plan's "shape", which named only the Duration pins -
+  added because the "fly to" sample cannot be built from the two, and VL.Globe has the same node);
+  `HowTo Glide the view` is a new patch beside your `HowTo Set the view`, which is untouched.
+- **2.14, seen in vvvv 2026-12-06**: the glide (Go) and the flight (Fly) as shipped; a drag on a
+  30 s scratch glide found the zoom not stopping, fixed (`ViewLedger.cs`) and re-seen: a drag now
+  stops a glide and a flight entirely. The patch is laid out by script - please arrange it.
+- **Branch**: 2.12, 2.14 and the items after them are on one branch, `feature/phase2` (the
+  maintainer, 2026-12-06: one branch is simpler to propose); `feature/moving-points` was folded in.
+- **2.14, a choice**: if one move starts while another node's move is still running (FlyTo
+  triggered mid-glide), both keep writing and the node downstream wins each frame. MapLibre cancels
+  the older one; not done here, as a chained Go must start two moves at once.
+- **Tools**: `build.ps1` and `Compile-HelpPatches.ps1` now refuse only a vvvv on THIS repository,
+  not any vvvv (NOTES 2026-12-06).
+- **2.15, the shape**: the plan left "a switch or a wrapping node over `FeatureLayer`" open. Chosen:
+  a node `Rasterize` between a layer and the Map (works on any layer, Mapsui's own shape, no pin
+  added to `FeatureLayer` / `Geometry`). Mapsui's TILE rasterizer, not the one-picture one (that one
+  shows a stale picture while panning). Its `Name` defaults to "Rasterize"; `Pick` reports the
+  source layer's name, `LayerInfo` this one's.
+- **2.16**: `TileFolder` got an `Attribution` pin the plan did not list (tiles made from someone's
+  data still owe a credit; XYZ and TMS have it) - 7 inputs. The help ships a sample folder, `plan
+  tiles` (17 JPG files beside the patch, made by `tools\Cut-Tiles.ps1`), with TMS ON in the patch
+  (it is how gdal2tiles numbers rows; the note says what switching it off does). JPG, not PNG, so
+  the package check can still tell it from a cache that wrote into help\. `Test-VLPatch`'s guard
+  against a Path box on a Folder pin now looks at TileCache only. Laid out by script - please
+  arrange it. **Seen in vvvv 2026-12-06**: the plan drawn from the folder, Status "zooms 14 to 16
+  from plan tiles".
+- **Open, found while looking at 2.15 and 2.16**: after closing every window, vvvv's process stayed
+  behind for both patches (not for `HowTo Draw the map in another CRS`). Cause not found - NOTES.md,
+  2026-12-06. To find it: the stuck process's call stacks (`dotnet-stack report -p <pid>`), or
+  closing patches one by one to see which node holds it.
+- **2.15, help**: `HowTo Draw a heavy layer smoothly` - 50,000 random points, a `Rasterize` toggle
+  (off: the patch opens on the slow way, so switching it on shows the difference); laid out by
+  script - please arrange it. **Seen in vvvv 2026-12-06**: it draws; Status said "drawn into tiles"
+  with the toggle off, now "off". At the opening zoom the 50,000 points merge into one red block -
+  a closer Initial Zoom Level, or fewer points, would show them as points. The toggle itself was not
+  switched in vvvv (your browser was in front).
+- **Phase 3 (the small version you chose: "跨仓库今后再处理")**: `Map`/`MapWindow` `SRID` is an
+  OPTIONAL pin, after Initial Zoom Level; refused for 0 and degrees. On such a map: layers take
+  only that SRID; tile layers draw nothing (Status says so); WMS asks for that SRS; the map frames
+  its layers (Initial Center unused); Graticule, CenterOn, FlyTo do nothing, the lon/lat outputs are
+  NaN. **CenterOn and FlyTo say nothing about it** - they have no Status pin; adding one would be a
+  new output on both. Layer nodes now return an empty layer instead of none for geometry the map
+  cannot take. Help `HowTo Draw the map in another CRS`, laid out by script - please arrange it.
+  Seen in vvvv.
 
 ## Phase 3: a map in another CRS (agreed 2026-12-05, after phase 2)
 
@@ -211,6 +272,31 @@ agreed with the maintainer: **the patch projects, the map draws.**
   becomes a scale.
 - First, measured: Mapsui 4.1.9's drawing, picking and scale bar on a non-3857 map (its own WMS
   projection sample), and a WMS serving a Japanese plane rectangular zone as the real test.
+
+**Measured 2026-12-06 (`CrsMapFacts`, 6 tests):** drawing and picking take a Viewport with no CRS and
+work in any units; `Map.CRS` reaches the layers in `FetchInfo`, and a Web Mercator `TileLayer` ignores
+it (fetches the Gulf of Guinea for Tokyo's zone IX numbers); `ScaleBarWidget` does not draw with
+Mapsui's own projection and, given one, still multiplies by cos(latitude) - 100 m drawn as 123 px in
+Tokyo. **And `ICrsCatalog` only describes a code; it transforms nothing**, so "ask AppHost.Global for
+degrees" means a new interface in VL.NetTopologySuite, implemented by VL.PROJ, both released first.
+
+**The small version, agreed with the maintainer 2026-12-06 ("跨仓库今后再处理"):** no new service,
+no other repository. **Built the same day** (branch `feature/phase2`; NOTES.md has what was measured
+and seen): as below, with `MapCrs.cs` and `CrsTileLayer.cs`; `CrsMapTests` 17.
+- `Map` gains `SRID` (3857 default). 0 and 4326 are refused (a map is drawn in a projected CRS); any
+  other code is taken as metres. The map tells the layers it holds (`MapCrs`); a layer node reads it
+  on its next frame.
+- `Geometry`, `FeatureLayer`, `MovingPoints`, `ImageLayer` and `Max Bounds`: on a 3857 map as today;
+  on another map a geometry in the map's SRID is drawn as it is, anything else is left off and
+  `Status` says to `Reproject` it to that code.
+- Tile layers cut in Web Mercator (`OpenStreetMap`, `XYZ`, `TMS`, `TileFolder`) draw nothing on
+  another map and say so. `WMS` asks for the map's code (its tile grid is only numbers; GetMap takes
+  any BBOX). `Rasterize` works as it is (same reason).
+- The scale bar on another map: one map unit is one metre, no cos(latitude).
+- Nodes that take or give degrees (`Map`'s Initial Center, `CenterOn`, `FlyTo`, `Graticule`,
+  `ScreenToWorld`/`WorldToScreen`'s longitude/latitude, `ViewportInfo`) say in `Status` or by NaN
+  that they work on a 3857 map only; `Map` frames its layers instead of the Initial Center.
+- Later, with VL.PROJ: the transform service, and then degrees everywhere.
 
 ### About "my location" (2.13, not done - kept for the reasoning)
 

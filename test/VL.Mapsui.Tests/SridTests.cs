@@ -92,15 +92,17 @@ public class SridTests
     // ── What is not drawn, and says so ───────────────────────────────────────
 
     [Fact]
-    public void A_geometry_in_another_crs_gives_no_layer_and_a_reason()
+    public void A_geometry_in_another_crs_gives_an_empty_layer_and_a_reason()
     {
-        // TU Delft on the Dutch grid, the coordinates VL.PROJ's acceptance used.
+        // TU Delft on the Dutch grid, the coordinates VL.PROJ's acceptance used. An empty layer, not
+        // none, since phase 3: the layer must stay on the map to hear the map's SRID (MapCrs) - a map
+        // in EPSG:28992 would draw this point.
         using var node = new FeatureLayerNode();
 
         var layer = node.Update(out var built, out var status, new[] { Feature(PointIn(28992, 85065, 446394)) });
 
-        Assert.Null(layer);
-        Assert.Equal(0, built);
+        Assert.Empty(Drawn(layer));
+        Assert.Equal(1, built);
         Assert.Contains("EPSG:28992", status);
         Assert.Contains("NOT drawn", status);
         Assert.Contains("Reproject", status);
@@ -141,7 +143,7 @@ public class SridTests
     // ── The frame loop ───────────────────────────────────────────────────────
 
     [Fact]
-    public void A_hundred_frames_of_a_foreign_crs_build_nothing()
+    public void A_hundred_frames_of_a_foreign_crs_build_one_empty_layer()
     {
         using var node = new FeatureLayerNode();
         var built = -1;
@@ -150,7 +152,7 @@ public class SridTests
         for (int frame = 0; frame < 100; frame++)
             node.Update(out built, out _, new[] { Feature(PointIn(28992, 85065, 446394)) });
 
-        Assert.Equal(0, built);
+        Assert.Equal(1, built);
         Assert.Equal(0, node.FeatureSetsBuilt);
     }
 
@@ -204,7 +206,7 @@ public class SridTests
         Assert.Equal(10, at.X, 6);
 
         point.SRID = 28992;
-        Assert.Null(node.Update(out _, out var status, features));
+        Assert.Empty(Drawn(node.Update(out _, out var status, features)));
         Assert.Contains("EPSG:28992", status);
     }
 
@@ -235,7 +237,7 @@ public class SridTests
 
         var layer = node.Update(out _, out var status, new Geometry[] { PointIn(28992, 85065, 446394) });
 
-        Assert.Null(layer);
+        Assert.Empty(Drawn(layer));
         Assert.Contains("EPSG:28992", status);
 
         var drawn = node.Update(out _, out status, new Geometry[] { PointIn(3857, 15558802.4, 4256843.2) });
@@ -256,13 +258,14 @@ public class SridTests
         Assert.True(asDegrees.X > 1_000_000);
         Assert.Equal(10, asMetres.X, 6);
 
-        Assert.Null(node.Update(out _, out var status, new Geometry[] { PointIn(28992, 10, 20) }));
+        Assert.Empty(Drawn(node.Update(out _, out var status, new Geometry[] { PointIn(28992, 10, 20) })));
         Assert.Contains("EPSG:28992", status);
 
-        // And a hundred frames of the same thing build once.
+        // And a hundred frames of the same thing build once. Four sets: 4326, 3857, the empty one the
+        // kept layer holds for 28992 (since phase 3 it is emptied, not thrown away), 3857 again.
         for (int frame = 0; frame < 100; frame++)
             node.Update(out _, out _, new Geometry[] { PointIn(3857, 10, 20) });
-        Assert.Equal(3, node.FeatureSetsBuilt);
+        Assert.Equal(4, node.FeatureSetsBuilt);
     }
 
     // ── Handed back ──────────────────────────────────────────────────────────

@@ -21,10 +21,14 @@
 	<Topic title="Your data on the map">
 		<VLDocument link="HowTo Draw a geometry.vl" tags="geometry,wkt,shape,polygon,layer,colour,color,simplest,offline,graticule,nts,netTopologySuite" />
 		<VLDocument link="HowTo Draw geometry in another CRS.vl" tags="srid,crs,epsg,4326,3857,webMercator,wgs84,setSRID,reproject,proj,projection,coordinateSystem,status,notDrawn,geometry" />
+		<VLDocument link="HowTo Draw the map in another CRS.vl" tags="srid,crs,projection,projected,epsg,nationalGrid,utm,planeRectangular,jgd2011,6677,metres,scaleBar" />
 		<VLDocument link="HowTo Draw your own shapes.vl" tags="feature,featureLayer,vectorStyle,attributes,dictionary,add,geometry,wkt,polygon,nts,netTopologySuite,status" />
 		<VLDocument link="HowTo Label your data.vl" tags="label,labelStyle,text,attribute,attributes,dictionary,feature,style,halo" />
+		<VLDocument link="HowTo Draw a heavy layer smoothly.vl" tags="rasterize,rasterizing,raster,tiles,performance,fast,speed,smooth,many,thousand,heavy,frame,fps,stutter,cache,points,randomPoints" />
 		<VLDocument link="HowTo Draw many features.vl" tags="record,class,type,many,thousand,scale,spread,instance,feature,create,performance,symbol,marker,point,symbolStyle,label,forEach,pad" />
 		<VLDocument link="HowTo Lay a picture over the map.vl" tags="imageLayer,image,picture,overlay,raster,png,jpg,plan,scan,photo,drone,oldMap,georeference,bounds,extent,opacity" />
+		<VLDocument link="HowTo Show tiles from a folder.vl" tags="tileFolder,tiles,folder,offline,disk,local,file,gdal2tiles,tms,xyz,cut,picture,raster,jpg,png" />
+		<VLDocument link="HowTo Move points smoothly.vl" tags="movingPoints,moving,animated,animation,vehicle,bus,tracker,gps,live,feed,realtime,smooth,interpolate,tween,slide,key,id,duration,points" />
 	</Topic>
 	<Topic title="Styling">
 		<VLDocument link="HowTo Style mixed geometry.vl" tags="style,geometry,point,line,polygon,mixed,styleByGeometry,theme,symbolStyle,vectorStyle,dispatch,marker,status" />
@@ -38,6 +42,7 @@
 	</Topic>
 	<Topic title="Where the map looks">
 		<VLDocument link="HowTo Set the view.vl" tags="centerOn,zoomToLevel,navigate,view,viewport,center,zoom,level,longitude,latitude" />
+		<VLDocument link="HowTo Glide the view.vl" tags="centerOn,zoomToLevel,duration,animation,animate,glide,flyTo,ease,easing,tween,tweener,transition,smooth,navigate,view" />
 		<VLDocument link="HowTo Drive the map with the mouse.vl" tags="mouse,drag,pan,wheel,zoom,zoomByWheel,zoomIn,zoomOut,frameDifference,mouseState,console,interaction" />
 		<VLDocument link="HowTo Keep the map inside an area.vl" tags="limit,limits,minZoom,maxZoom,maxBounds,bounds,clamp,restrict,area,region,pan,zoom,range,keepInside,navigate,optional" />
 	</Topic>

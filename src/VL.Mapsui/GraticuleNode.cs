@@ -122,6 +122,8 @@ public class GraticuleNode : IDisposable
 
         linesBuilt = _layer.LinesInView;
         status = !enabled ? "off"
+            : !MapCrs.IsWebMercator(MapCrs.Of(_layer))
+                ? $"nothing drawn: the lines are longitude and latitude, and the map draws in {MapCrs.Code(MapCrs.Of(_layer))} - a graticule needs a Web Mercator map (3857)"
             : linesBuilt == 0 ? "not drawn yet"
             : string.Create(CultureInfo.InvariantCulture, $"{linesBuilt} lines, {_layer.EffectiveSpacing:0.###} degrees apart");
         return _layer;

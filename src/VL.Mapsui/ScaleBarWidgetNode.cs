@@ -33,6 +33,12 @@ public enum ScaleBarUnits
 // draws the moment it is on the map.
 //
 // A process node because Map.Widgets can only be appended to; see WidgetSlot<T>.
+//
+// On a map with another SRID (phase 3): Mapsui's widget needs a projection from the map's CRS to
+// degrees, only to multiply the resolution by cos(latitude) - Web Mercator's stretch, wrong in a
+// national grid or a UTM zone, where a map metre is a ground metre to 1 part in 10,000
+// (CrsMapFacts: 100 m drawn as 123 px in Tokyo). So the widget is handed MapScale: Mapsui's own
+// projection on a 3857 map, latitude 0 on any other - cos(0) = 1, the resolution as it is.
 
 /// <summary>
 /// Shows a scale bar on the map.
@@ -61,8 +67,7 @@ public class ScaleBarWidgetNode
     {
         if (map is null) return null;
 
-        var widget = _slot.Ensure(map, m =>
-            new ScaleBarWidget(m, global::Mapsui.Projections.ProjectionDefaults.Projection));
+        var widget = _slot.Ensure(map, m => new ScaleBarWidget(m, MapScale.Instance));
 
         widget.Enabled = enabled;
         widget.UnitConverter = units switch
@@ -75,4 +80,24 @@ public class ScaleBarWidgetNode
 
         return map;
     }
+}
+
+// The projection ScaleBarWidget asks for one number only: the latitude of the view's centre.
+sealed class MapScale : global::Mapsui.Projections.IProjection
+{
+    internal static readonly MapScale Instance = new();
+    static global::Mapsui.Projections.IProjection Mapsui => global::Mapsui.Projections.ProjectionDefaults.Projection;
+
+    static bool IsMercator(string crs) => string.Equals(crs, MapCrs.Code(MapCrs.WebMercator), System.StringComparison.OrdinalIgnoreCase);
+
+    public (double X, double Y) Project(string fromCRS, string toCRS, double x, double y)
+        => IsMercator(fromCRS) ? Mapsui.Project(fromCRS, toCRS, x, y) : (0, 0);
+
+    public bool IsProjectionSupported(string? fromCRS, string? toCRS)
+        => fromCRS is not null && toCRS is not null && (!IsMercator(fromCRS) || Mapsui.IsProjectionSupported(fromCRS, toCRS));
+
+    public void Project(string fromCRS, string toCRS, global::Mapsui.MPoint point) => Mapsui.Project(fromCRS, toCRS, point);
+    public void Project(string fromCRS, string toCRS, global::Mapsui.MRect rect) => Mapsui.Project(fromCRS, toCRS, rect);
+    public void Project(string fromCRS, string toCRS, global::Mapsui.IFeature feature) => Mapsui.Project(fromCRS, toCRS, feature);
+    public void Project(string fromCRS, string toCRS, System.Collections.Generic.IEnumerable<global::Mapsui.IFeature> features) => Mapsui.Project(fromCRS, toCRS, features);
 }

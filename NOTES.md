@@ -5,6 +5,236 @@ them do not belong here.
 
 ---
 
+## 2026-12-06 — a map in another CRS (PLAN-NODES phase 3, the small version): `Map`'s `SRID`
+
+- **Measured first, `CrsMapFacts` (6 tests)**, Mapsui 4.1.9 with `Map.CRS = "EPSG:6677"` (JGD2011,
+  Japan Plane Rectangular CS IX) and no code of ours:
+  - drawing and picking take a `Viewport`, which has no CRS: a 1 km square in zone IX metres is
+    drawn where its numbers say, and a pick hands back zone IX metres;
+  - `Map.CRS` reaches the layers in `FetchInfo` (the decompiled 4.1.9 reads it in FetchInfo,
+    ProjectingProvider, the WMS provider, ScaleBarWidget and MyLocationLayer, nowhere else);
+  - **a Web Mercator `TileLayer` ignores it**: Tokyo's zone IX numbers read as Mercator metres are
+    the Gulf of Guinea, and it fetched 7 tiles of it;
+  - **`ScaleBarWidget` does not draw** with Mapsui's own projection (it knows 4326 and 3857 only),
+    and given one it still multiplies the resolution by cos(latitude), Web Mercator's correction:
+    100 m drawn as 123.1 px at 1 m a pixel in Tokyo. In a plane rectangular zone a map metre is a
+    ground metre to 1 part in 10,000.
+  - And `ICrsCatalog` (VL.NetTopologySuite, registered by VL.PROJ) only **describes** a code; it
+    transforms nothing. Degrees on such a map need a new service in VL.NetTopologySuite implemented
+    by VL.PROJ, both released first - **reported to the maintainer, who chose the small version:
+    "跨仓库今后再处理"**.
+- **Built**: `Map` and `MapWindow` gain an optional `SRID` (3857). 0 and degrees refused (4326 and the
+  common geographic codes; any code a registered `ICrsCatalog` calls geographic). `MapCrs.cs`: the map
+  tells the layers it holds; a layer node reads it on its next frame. `Geometry`, `FeatureLayer`,
+  `MovingPoints`, `ImageLayer`, `Max Bounds` take geometry in the map's SRID as it is and name the
+  rest in Status ("Reproject to 6677 first"). `Pick` hands back the map's SRID. The map frames its
+  layers instead of the Initial Center, once every data layer's features are in its SRID
+  (`MapCrs.BuiltFor`), with `ZoomToLayer`'s 10% margin. `CrsTileLayer.cs`: OpenStreetMap, XYZ, TMS
+  and TileFolder refuse the fetch by the map's own `FetchInfo.CRS` (no frame of delay) and draw
+  nothing they hold; their Status says the map's code. `WMS` asks for `SRS=EPSG:<map's SRID>` (the
+  tile grid is only numbers; a GetMap takes any BBOX). `ScaleBar` gets a projection answering
+  latitude 0 off 3857 (cos 0 = 1). `Graticule` draws nothing and says why; `CenterOn` and `FlyTo`
+  ignore a trigger; `ScreenToWorld`, `WorldToScreen`, `ViewportInfo` give NaN.
+- **A layer node now keeps an empty layer** when it has input but nothing suits the map (it returned
+  none before): a node returning no layer leaves the map, never hears its SRID again and falls back
+  to 3857. Negative-tested: with the old rule 5 of `CrsMapTests` fail. `SridTests` changed to match.
+- **A claim of mine that was wrong, caught by its negative test**: I wrote that WMS must keep the
+  last SRID it heard or it would oscillate between two sources. Without it the test still passed:
+  the Map runs after the layer node in the same frame, so a rebuilt layer is always told before the
+  node reads it again. What keeping it saves is one wasted 3857 layer when Enabled goes off and on;
+  the test now checks that (3 builds with it, 4 without) and the comments say so.
+- 490 tests (`CrsMapTests` 17); help `HowTo Draw the map in another CRS` (33 patches compile;
+  `MapWindow_P.Update` read in the decompiled `VL.Mapsui.vl.dll`: SRID reaches the inner Map).
+  **Seen in vvvv**: the map frames the 1 km square; the bar's 200 m is 88 px against 434 px for the
+  square (2.3 m a pixel both ways); the degrees layer says "1 of them is in longitude/latitude and
+  NOT drawn"; Map's Status "EPSG:6677, zoom as the layers allow, the whole world". Not tried: a real
+  WMS serving a Japanese zone.
+- **2.15 seen in vvvv the same evening**: 50,000 points drawn, Status "'Geometry' drawn into tiles" -
+  while the Rasterize toggle was OFF. Fixed: Status says "off" then (test). Switching the toggle by
+  script was refused: the user's browser was in front of the editor, and the script does not click
+  through another program's window. **And my vvvv did not close**: WM_CLOSE closed the editor but
+  the map window stayed, the process responding; WM_CLOSE to the hidden editor ("vvvv gamma") did
+  nothing either. Left running for the user to close - never killed.
+- **2.16 seen in vvvv the same night**: the sample `plan tiles` drawn from disk, Status "zooms 14 to
+  16 from plan tiles", the graticule underneath. **And that vvvv did not exit either**: WM_CLOSE to
+  the map window, then to the editor, closed every window, but the process stayed - idle (0.1 s CPU
+  in 5 s), 80 threads, 640 MB, still there after 40 s; the user closed it. **A pattern, not yet a
+  cause**: the CRS patch closed normally twice; the two patches holding `Rasterize` (2.15) and
+  `TileFolder` (2.16) left the process behind. Read so far: Mapsui 4.1.9 and Mapsui.Tiling start no
+  thread of their own (only `Task.Run`, pool threads, which do not hold a process); both nodes'
+  `Release` only disposes the layer. Not checked: their call stacks (installing `dotnet-stack` was
+  refused by the session's permission check), and whether an OpenStreetMap patch closes. **Open: if
+  our nodes hold vvvv on exit, users meet it too.**
+
+## 2026-12-06 — tiles from a folder (PLAN-NODES 2.16): `TileFolder`
+
+- **Measured first, `TileFolderFacts` (5 tests)**, from the decompiled BruTile 5.0.6 `FileCache` and
+  `FileTileProvider`, under a Mapsui `TileLayer`:
+  - **`FileCache`'s constructor CREATES its folder when it is missing.** A node handed a typo would
+    make an empty folder on disk and say nothing - rule 8's family. `TileFolder` checks first and
+    refuses a missing folder by name (negative-tested: without the check the test throws);
+  - `FileTileProvider` throws `FileNotFoundException` for every tile not on disk; a provider answering
+    `null` instead leaves the layer idle, not asked again (5 requests, then 5);
+  - four files at zoom 1: rows run top-down with BruTile's OSM axis and bottom-up with TMS - the same
+    files drawn the other way up;
+  - with the schema ending at the folder's deepest level, a view three levels deeper draws those tiles
+    larger (3 requests, the right colour) instead of asking for tiles that are not there.
+- **`TileFolder [Mapsui.Layers]`**: Folder (Path), Format (png), TMS, Attribution, Opacity, Name,
+  Enabled (ON - it fetches nothing); Status names the levels found ("zooms 14 to 16 from plan tiles"),
+  or a file given as a folder, a folder with no level folders, tiles of another format than Format.
+  Levels are read when the folder, format, axis or credit change, not per frame. Nothing is written
+  into the folder (test). Attribution was not in the plan's pins: tiles rendered from someone's data
+  still owe a credit, and XYZ / TMS have it.
+- **The help's sample**: `tools\Cut-Tiles.ps1` (a small gdal2tiles stand-in) cut `plan.png` into 17
+  JPG tiles, zooms 14-16, rows from the bottom, in `help\VL.Mapsui\plan tiles` (about 100 KB). A test
+  reads them through `TileFolder` with TMS on and compares with `ImageLayer` drawing `plan.png`: mean
+  difference 4.6 a channel (JPG, resampling), 26.2 with TMS off. **JPG on purpose**: Test-VLPackage
+  fails any `{z}\{x}\{y}.png` under help\ - the shape of a cache writing into the repository. And
+  it caught the tiles unpacked: the nuspec packed `*.vl` and `*.png` only; `*.jpg` added, 17 in the
+  nupkg with their folders.
+- **Test-VLPatch's Path-into-Folder guard is TileCache's only now**: it matched any pin named Folder,
+  and `TileFolder`'s Folder reads. Checked on a copy of `HowTo Cache tiles` with a Path box on
+  TileCache's Folder: still FAIL.
+- 467 tests; 32 help patches compile. **Not yet seen in vvvv** (the vl-zeroset vvvv again).
+
+## 2026-12-06 — rasterizing (PLAN-NODES 2.15): a `Rasterize` node over Mapsui's RasterizingTileLayer
+
+- **Measured first, `RasterizingFacts` (6 tests)**, read from the decompiled `RasterizingLayer`,
+  `RasterizingTileLayer` and `RasterizingTileProvider`, then run offscreen at 1280 x 720:
+  - **20,000 polygons: about 160 ms a frame drawn directly; 0.5 ms from `RasterizingTileLayer`'s
+    tiles** (24 tiles, drawn on fetch workers in about 2 s); 0.4 ms from `RasterizingLayer`'s one
+    picture of the view (drawn after its delay). At an exact slippy level both give the SAME pixels
+    as direct drawing (counted every 4th pixel); between levels a tile is resampled and blurs, as
+    any basemap does (20 m/px gave 20% more coloured pixels, all edges);
+  - new data on the source (its `DataChanged`) draws the tiles again, and **the old tiles stay on
+    screen until the new ones arrive** - no blank frame (counted right after the change);
+  - **a new style alone is NOT seen** - Mapsui redraws on `DataChanged` only;
+  - **a pick goes through to the source feature and layer**: Mapsui's `GetMapInfo` follows
+    `ISourceLayer`, so `Pick` keeps working on a rasterized layer;
+  - **with no rasterizer handed in, the tiles stay empty, silently**: the provider calls
+    `DefaultRendererFactory.Create`, which throws until a `MapRenderer` has been constructed somewhere
+    in the process (its static constructor registers itself); the throw is on a fetch worker and is
+    swallowed - `Busy` false, no tiles. Found because the tests passed as a class and failed one by
+    one (the first test of the class had made a `MapRenderer`).
+- **The shape: a node, `Rasterize [Mapsui.Layers]`** (Layer, Opacity, Name, Enabled; Status), between
+  any layer and the Map, rather than a switch on `FeatureLayer`: it works on `Geometry`, `FeatureLayer`,
+  `Graticule` alike, is added or removed without touching the layer's pins, and is Mapsui's own shape.
+  The TILE layer, not the view picture: crisp at each level, pans into tiles already drawn, keeps the
+  old picture while redrawing. It hands in its own `MapRenderer`, and raises the source's
+  `DataChanged` when the source's style (by reference - every style node here returns a new object
+  only on a change), opacity or Enabled changes. Negative-tested: without that the new-style test
+  fails (`#ffff0000`, still red). A hundred unchanged frames: one wrapper, no redraw.
+- **Help `HowTo Draw a heavy layer smoothly`**: 50,000 `RandomPoints` over Tokyo, one toggle
+  between drawn directly and `Rasterize` (off, so it opens on the slow way). **The first version
+  made the points every frame** - `RandomPoints` and `FromWKT` are static nodes, so the generated
+  C# called them in Update; `Geometry` compares by value, so nothing redrew, but 50,000 points were
+  made and compared twice a frame. Now in a Cache region (generated C#: `CacheManager<(string, int),
+  MultiPoint>`). `HelpPatchGen` gained `CacheRegion` / `AddTop`, ported from vl-bim's.
+- 455 tests; 31 help patches compile. **Not yet seen in vvvv**: the sibling session's vl-zeroset
+  vvvv 8.0 was back (17:28).
+
+## 2026-12-06 — view animation (PLAN-NODES 2.14): Duration on CenterOn and ZoomToLevel, a FlyTo node
+
+- **Mapsui facts first, `ViewAnimationFacts` (4 tests, all hold on 4.1.9)**, read from the decompiled
+  `Navigator.SetViewport`, `ViewportAnimation` and `Animation`, then run:
+  - the Navigator's animation **does run with no MapControl**: `Navigator.UpdateAnimations`, which
+    `Map` already calls every frame, is all it needs;
+  - its clock is `DateTime.Now`, with no way to hand one in;
+  - it interpolates the **resolution** itself: an easing held at 0.5 between 1000 and 1 m/px gives
+    500.5 m/px - one level of the ten. A deep zoom spends half its time on the first level;
+  - a `Drag` ends it (`ClearAnimations`).
+- **So ours, `ViewMove.cs`**, as `MovingPoints`: vvvv's frame clock (`NodeContext.FrameClock`), vvvv's
+  `TweenerTransition` / `TweenerMode` as optional pins, **Sine InOut by default** (a view move starts
+  and stops; a moving point follows a steady feed, so Linear there), the zoom eased in levels (log2
+  of the resolution). `Duration` 0 is the default and jumps as before, so no saved patch changes.
+- **Another hand ends a move**: each frame compares the view with what the move left there last
+  frame (read back after the write, because the Map's limits may have moved it). The built-in drag
+  and wheel act between frames, so the next Update sees the difference and stops. Negative-tested:
+  without that comparison `A_drag_on_the_way_stops_the_move_where_it_is` and
+  `The_wheel_on_the_way_stops_a_zoom` fail. CenterOn and ZoomToLevel chained each compare only their
+  own part (centre; resolution), so they move together without reading each other as a hand (test).
+- **`FlyTo`, a new node**: the samples' "fly to" cannot be made from the two (a straight glide over a
+  long way crosses the map at the target's zoom). van Wijk and Nuij's path as MapLibre's flyTo and
+  VL.Globe's `FlyTo`, rho 1.42, on the Web Mercator plane; Duration 0 picks S / 1.2 seconds, at most
+  10. Not Mapsui's `Navigator.FlyTo` (`FlyToAnimation`, decompiled): it doubles the resolution once
+  at most whatever the distance and eases the centre separately from the zoom. Tokyo to London at
+  zoom 12 rises to below level 6 half way (test); 240 frames move at most half a view and a quarter
+  level per frame. Negative-tested: with the path's scale held at 1 the rise and continuity tests fail.
+- **Zoom around a point** (the fifth sample) is the built-in wheel and `ZoomByWheel`: Mapsui's wheel
+  animation about the pointer. Nothing new was needed.
+- **Found on the way**: `Test-VLPatch`'s F1 audit lists the nodes by hand and had missed
+  `MovingPoints` since 2.12 ("37 of 37" was 37 of 39). Both added. And `build.ps1` /
+  `Compile-HelpPatches` refused to run while ANY vvvv ran; a sibling session's 8.0 preview on
+  vl-zeroset (nothing of ours loaded, checked by its modules and command line) blocked the build.
+  Both now refuse only a vvvv with this repository on its command line or a file from here loaded.
+- **Seen in vvvv later the same day** (the maintainer closed the other vvvv): `HowTo Glide the view`
+  as shipped - Go glides Tokyo -> Osaka, centre and zoom together, landing on 135.5 / 34.69 at zoom
+  10; Fly goes Osaka -> London up to a 10-degree graticule and down, about 8 s chosen by distance.
+- **And found a bug there**: a scratch copy with Go held on and Duration 30 s, dragged at 10 s -
+  the centre stopped, the ZOOM went on (zoom 6 -> 9). Each move compared only its own part of the
+  view, and a drag keeps the resolution. Now every write records the whole view on the map
+  (`ViewLedger.cs`) and every move compares with that record, so a chain's writes agree and a drag
+  stops all of them. `A_drag_stops_the_zoom_of_a_chained_glide_too` was red before the fix; 443
+  tests. **Re-seen in vvvv the same evening**: the same scratch glide dragged at 10.4 s - the four
+  shots at 12, 15, 18 and 21 s are identical (graticule spacing and place), so centre and zoom both
+  stopped; a scratch flight (Duration 30) dragged at 10.4 s, half way up (a 30-degree graticule),
+  stays there and never reaches London.
+- **2.12's curve pins seen too**: `HowTo Move points smoothly` with Transition Elastic, Mode Out,
+  Duration 2, a report every 3 s - the red dot, tracked in 40 shots 0.15 s apart, overshoots the new
+  report by about 21 px, swings back twice and rests after about 1.5 s, each report the same.
+- **How to look, learned the hard way**: clicking a Bang in the editor from a script was not
+  reliable - `Process.MainWindowHandle` was the Skia window, not the editor (whose title reads
+  empty), so the editor was never raised and later clicks went to whatever was in front; and
+  PrintWindow captures of the editor were stale, so they could not say where the canvas was.
+  What worked: scratch copies with the trigger as a Toggle saved ON (ViewTrigger fires it once
+  after the first view) and a long Duration, photographed from the Skia window by title, the drag
+  sent only after WindowFromPoint confirms the Skia window is under the cursor.
+
+## 2026-12-06 — moving points (PLAN-NODES 2.12): MovingPoints, not Mapsui's AnimatedPointLayer
+
+- **Mapsui facts first, `AnimatedPointFacts` (6 tests, all hold on 4.1.9)**, read from the decompiled
+  `AnimatedPointLayer` / `AnimatedPointFeature` and then run:
+  - progress >= 1 returns before the position is written, so **a point not updated within one duration
+    stays at the start of its move for good** (Enabled off, a hidden window, one long frame);
+  - `DistanceThreshold` exceeded: the point **does not move at all**, where the name promises a jump;
+  - a new target mid-move starts from the OLD TARGET (`Start = End`), so the point jumps there first;
+  - a point missing from the next targets is **never removed**; a point with no `ID` field is matched to
+    nothing and **added again on every update** (10 updates, 10 features);
+  - the clock is `Environment.TickCount`, not the host's.
+- **The maintainer's choice: our own layer** (`MovingPointsNode`, a `MemoryLayer` of `GeometryFeature`s
+  holding NTS points of their own). Matched by a `Key` attribute ("ID"); a move starts from where the
+  point is, runs linear over `Duration` seconds of **vvvv's frame clock** (`NodeContext.FrameClock`;
+  tests turn their own) and is clamped, so a late frame lands on the target; a point gone from the input
+  is gone that frame; unkeyed or duplicate-key points draw and jump, and `Status` counts them.
+- **Linear by default, not Mapsui's CubicOut**: a feed reports at a steady interval; with Duration equal
+  to it the motion is continuous, one report behind. An ease-out stops at every report. **The curve is a
+  choice** (the maintainer, the same day: "插值是不是可以选，做一个option"): optional pins `Transition`
+  and `Mode`, typed with vvvv's own `TweenerTransition` / `TweenerMode` (VL.CoreLib,
+  `VL.Lib.Mathematics`) and computed by its `TweenerFloat32.Tween` - the pair vvvv's help wires into an
+  `Oscillator`, so the same vertical-list IOBoxes link to either. src references VL.CoreLib with
+  `ExcludeAssets="runtime"` like VL.Core (it ships inside vvvv; the .vl already declared it); the package
+  does not carry VL.CoreLib.dll (checked in dist). CubicOut at half time lands on 875 of 1000, as
+  vvvv's CubicEaseOut(0.5). Seconds confirmed as the unit for `Duration` here and in 2.14.
+- **A frame of movement builds nothing**: positions are written into the features the layer holds
+  (`GeometryChanged` for the cached envelope); the list is replaced only when points come or go - 100
+  frames with a report every 10 build 1 layer and 1 feature set. No `DataHasChanged` per frame: it would
+  make the Map refresh per frame, and `ToSkiaLayer` draws every frame anyway. `The_drawn_marker_moves_with_the_point`
+  renders it: Mapsui draws the new place, nothing cached.
+- **Negative test**: putting Mapsui's early return back (no write at progress 1) turns 5 of the 11
+  `MovingPointsTests` red. 421 tests.
+- **The help, `HowTo Move points smoothly`**: a bus on a loop round the Imperial Palace, `LFO` (60 s a
+  lap) sampled by `S+H` on a 1 s `LFO` - a tracker's report - into `Interpolate`, `Feature` with an
+  `ID`; the same spread into `FeatureLayer` (grey ring, jumps) and `MovingPoints` (red dot, slides).
+  OpenStreetMap underneath, Enabled off; a `Geometry` layer draws the route so the patch shows
+  something offline. **Seen in vvvv 7.4**: two captures 0.6 s apart, the red dot sliding into the grey
+  ring; a scratch copy with Enabled on drew it over the streets round the palace.
+- **A link dropped by our own generator, caught in the generated C#**: `S+H` has an input AND an output
+  named `Value`; `HelpPatchGen`'s `Node` keyed both by name, so the output overwrote the input and `LFO
+  -> S+H` was linked to S+H's OUTPUT. vvvvc compiled it; the C# read `Value_In: 0f` - the bus would have
+  sat at the start of the route. Fixed in the .vl, and `Node` now keys a same-named output `<Name>Out`.
+- **A flaky fact**: with vvvv open beside the test run, a 50 ms `Thread.Sleep` overran a 200 ms
+  animation once (420 of 421). The facts that need a move still running now use 10 s.
+
 ## 2026-12-05 — navigation limits (PLAN-NODES 2.10): Map's Min/Max Zoom Level and Max Bounds
 
 - **Shape, the maintainer's choice**: three optional pins on `Map` (`[Pin(Visibility = Optional)]`, shown

@@ -42,6 +42,7 @@ namespace VL.Mapsui;
 /// <remarks>
 /// Geometry is in longitude and latitude (WGS84), x first.
 /// A geometry whose SRID is 3857 is drawn as it is; any other SRID but 0 and 4326 is not drawn.
+/// On a map with another SRID, only geometry in that SRID is drawn.
 /// </remarks>
 [ProcessNode(Name = "Geometry", Category = "Mapsui.Layers")]
 public class GeometryLayerNode : IDisposable
@@ -159,6 +160,37 @@ public class GeometryLayerNode : IDisposable
 
     /// <summary>Whether the map can take this geometry: longitude and latitude, or its own EPSG:3857.</summary>
     internal static bool CanDraw(Geometry geometry) => IsLonLat(geometry.SRID) || IsWebMercator(geometry.SRID);
+
+    // A map in another CRS (Map's SRID, phase 3's small version) takes geometry in its own SRID and
+    // nothing else: degrees would need PROJ to get there, and this package does not depend on it.
+
+    /// <summary>Whether a map drawing in <paramref name="mapSrid"/> can take this geometry.</summary>
+    internal static bool CanDraw(Geometry geometry, int mapSrid)
+        => MapCrs.IsWebMercator(mapSrid) ? CanDraw(geometry) : geometry.SRID == mapSrid;
+
+    /// <summary>The geometry in the map's coordinates, on a copy: projected for 3857, as it is otherwise.</summary>
+    internal static Geometry ToMap(Geometry geometry, int mapSrid)
+    {
+        if (MapCrs.IsWebMercator(mapSrid)) return ToMercator(geometry);
+        var copy = geometry.Copy();
+        copy.SRID = mapSrid;
+        return copy;
+    }
+
+    /// <summary>What to do with geometry the map cannot take, for a Status.</summary>
+    internal static string Advice(int mapSrid)
+        => MapCrs.IsWebMercator(mapSrid)
+            ? "The map takes longitude and latitude (SRID 4326 or 0) or EPSG:3857. Reproject to 4326 first."
+            : $"The map draws in {MapCrs.Code(mapSrid)} (its SRID) and takes that only. Reproject to {mapSrid} first.";
+
+    /// <summary>The geometry handed back out of the map: longitude and latitude from 3857, the map's own SRID otherwise.</summary>
+    internal static Geometry FromMap(Geometry geometry, int mapSrid)
+    {
+        if (MapCrs.IsWebMercator(mapSrid)) return ToLonLat(geometry);
+        var copy = geometry.Copy();
+        copy.SRID = mapSrid;
+        return copy;
+    }
 
     sealed class LonLatToMercator : ICoordinateSequenceFilter
     {

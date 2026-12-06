@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using VL.Core.Import;
@@ -34,6 +34,10 @@ namespace VL.Mapsui;
 //
 // The geometry's SRID decides what happens to it (2026-11-15, see GeometryLayerNode): 0 and 4326
 // are projected, 3857 is copied, anything else is left off the layer and named in Status.
+// On a map with another SRID (phase 3, 2026-12-06) only geometry in that SRID is drawn, as it is.
+// The map's SRID arrives through MapCrs, one frame late; so the layer is kept, empty, while there
+// are features and none suits the map - returning no layer would take it off the map, where it would
+// never hear the map's SRID again (MapCrs says why).
 //
 // A process node, because a layer is a resource: rebuilding one every frame re-styles and
 // re-renders everything on it.
@@ -44,6 +48,7 @@ namespace VL.Mapsui;
 /// <remarks>
 /// Geometry is in longitude and latitude (WGS84), x first.
 /// A geometry whose SRID is 3857 is drawn as it is; any other SRID but 0 and 4326 is not drawn.
+/// On a map with another SRID, only geometry in that SRID is drawn.
 /// Status says when some of the features will not be drawn, and why.
 /// </remarks>
 [ProcessNode(Name = "FeatureLayer", Category = "Mapsui.Layers")]
@@ -52,6 +57,7 @@ public class FeatureLayerNode : IDisposable
     MemoryLayer? _layer;
     NtsFeature[] _features = Array.Empty<NtsFeature>();
     int[] _srids = Array.Empty<int>();
+    int _mapSrid = MapCrs.WebMercator;
     IStyle? _style;
     string _name = string.Empty;
 
@@ -102,16 +108,17 @@ public class FeatureLayerNode : IDisposable
         // layer's extent to the mercator origin in Mapsui 4.1.9, measured 2026-11-14).
         var incoming = features?.Where(f => f?.Geometry is not null && !f.Geometry.IsEmpty).ToArray() ?? Array.Empty<NtsFeature>();
         var wanted = style ?? Styles.Default;
+        var mapSrid = MapCrs.Of(_layer);
 
-        status = Describe(incoming, wanted);
+        status = Describe(incoming, wanted, mapSrid);
 
         // Only what the map can take goes on the layer. The rest is in Status, by name; drawing
         // Dutch grid metres as degrees puts nothing on screen and says nothing about why.
         var drawable = incoming;
-        if (Array.Exists(incoming, f => !GeometryLayerNode.CanDraw(f.Geometry)))
-            drawable = Array.FindAll(incoming, f => GeometryLayerNode.CanDraw(f.Geometry));
+        if (Array.Exists(incoming, f => !GeometryLayerNode.CanDraw(f.Geometry, mapSrid)))
+            drawable = Array.FindAll(incoming, f => GeometryLayerNode.CanDraw(f.Geometry, mapSrid));
 
-        if (drawable.Length == 0)
+        if (incoming.Length == 0)
         {
             Release();
             layersBuilt = LayersBuilt;
@@ -139,14 +146,16 @@ public class FeatureLayerNode : IDisposable
             _name = name;
         }
 
-        if (!SameFeatures(drawable, _features) || !SameSrids(drawable, _srids))
+        if (!SameFeatures(drawable, _features) || !SameSrids(drawable, _srids) || mapSrid != _mapSrid)
         {
-            _layer.Features = drawable.Select(ToMapsui).ToArray();
+            _layer.Features = drawable.Select(f => ToMapsui(f, mapSrid)).ToArray();
             _features = drawable;
             _srids = Array.ConvertAll(drawable, f => f.Geometry.SRID);
+            _mapSrid = mapSrid;
             _layer.DataHasChanged();
             FeatureSetsBuilt++;
         }
+        MapCrs.MarkBuilt(_layer, _mapSrid);
 
         if (!ReferenceEquals(wanted, _style))
         {
@@ -245,7 +254,7 @@ public class FeatureLayerNode : IDisposable
     /// polygon renderer finds the second one. So the check is not "is there a SymbolStyle" but
     /// "is there a SymbolStyle and nothing else that can draw a shape".
     /// </remarks>
-    static string Describe(NtsFeature[] features, IStyle style)
+    static string Describe(NtsFeature[] features, IStyle style, int mapSrid)
     {
         if (features.Length == 0) return "nothing connected";
 
@@ -254,15 +263,15 @@ public class FeatureLayerNode : IDisposable
 
         // First, because it is the most complete way to draw nothing: a geometry in a CRS the map
         // cannot take is left off the layer whatever the style says.
-        var foreign = features.Count(f => !GeometryLayerNode.CanDraw(f.Geometry));
+        var foreign = features.Count(f => !GeometryLayerNode.CanDraw(f.Geometry, mapSrid));
         if (foreign > 0)
         {
-            var codes = features.Where(f => !GeometryLayerNode.CanDraw(f.Geometry))
-                .Select(f => f.Geometry.SRID).Distinct().OrderBy(s => s).Select(s => $"EPSG:{s}");
+            var codes = features.Where(f => !GeometryLayerNode.CanDraw(f.Geometry, mapSrid))
+                .Select(f => f.Geometry.SRID).Distinct().OrderBy(s => s)
+                .Select(s => GeometryLayerNode.IsLonLat(s) ? "longitude/latitude" : $"EPSG:{s}").Distinct();
             return $"{features.Length} {plural}, but {foreign} of them "
                  + $"{(foreign == 1 ? "is" : "are")} in {string.Join(", ", codes)} and NOT drawn. "
-                 + "The map takes longitude and latitude (SRID 4326 or 0) or EPSG:3857. "
-                 + "Reproject to 4326 first.";
+                 + GeometryLayerNode.Advice(mapSrid);
         }
 
         // A bare SymbolStyle over anything but points: the shapes are simply absent.
@@ -369,9 +378,11 @@ public class FeatureLayerNode : IDisposable
         }
     }
 
-    internal static MapsuiFeature ToMapsui(NtsFeature feature)
+    internal static MapsuiFeature ToMapsui(NtsFeature feature) => ToMapsui(feature, MapCrs.WebMercator);
+
+    internal static MapsuiFeature ToMapsui(NtsFeature feature, int mapSrid)
     {
-        var converted = new GeometryFeature(GeometryLayerNode.ToMercator(feature.Geometry));
+        var converted = new GeometryFeature(GeometryLayerNode.ToMap(feature.Geometry, mapSrid));
 
         if (feature.Attributes is not null)
             foreach (var name in feature.Attributes.GetNames())
@@ -386,6 +397,7 @@ public class FeatureLayerNode : IDisposable
         _layer = null;
         _features = Array.Empty<NtsFeature>();
         _srids = Array.Empty<int>();
+        _mapSrid = MapCrs.WebMercator;
         _style = null;
         _name = string.Empty;
     }

@@ -45,4 +45,8 @@ internal static class ZoomLadder
         else
             navigator.ZoomTo(Resolution(zoomLevel));
     }
+
+    /// <summary>The resolution ZoomToLevel goes to, for a move that eases there.</summary>
+    internal static double ResolutionOf(Navigator navigator, int zoomLevel)
+        => zoomLevel >= 0 && navigator.Resolutions.Count > zoomLevel ? navigator.Resolutions[zoomLevel] : Resolution(zoomLevel);
 }

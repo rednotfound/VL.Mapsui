@@ -81,8 +81,13 @@ $vvvvc = & (Join-Path $PSScriptRoot 'Find-Vvvv.ps1') -Compiler
 if (-not (Test-Path $vvvvc)) { throw "vvvvc.exe not found at '$vvvvc'" }
 
 # Detect and refuse - never kill. A running vvvv holds the staged assemblies open, and killing it
-# corrupts its session state. Same guard as build.ps1.
-$running = @(Get-Process 'vvvv' -ErrorAction SilentlyContinue)
+# corrupts its session state. Same guard as build.ps1: only a vvvv on this repository counts.
+$running = @(Get-Process 'vvvv' -ErrorAction SilentlyContinue | Where-Object {
+    $cmd = (Get-CimInstance Win32_Process -Filter "ProcessId=$($_.Id)" -ErrorAction SilentlyContinue).CommandLine
+    $mods = @(try { $_.Modules.FileName } catch { })
+    ($cmd -and $cmd.IndexOf($RepoRoot, [StringComparison]::OrdinalIgnoreCase) -ge 0) -or
+    @($mods | Where-Object { $_ -and $_.StartsWith($RepoRoot, [StringComparison]::OrdinalIgnoreCase) }).Count -gt 0
+})
 if ($running) { throw "vvvv is running (PID $($running.Id -join ', ')). Close it by hand, then run this again." }
 
 if (-not $OutputDirectory) {
@@ -148,6 +153,10 @@ $OurNodes = @{
     'TMS'             = 'new\s+[\w\.]*TmsTileLayerNode\('
     'WMS'             = 'new\s+[\w\.]*WmsLayerNode\('
     'ImageLayer'      = 'new\s+[\w\.]*ImageLayerNode\('
+    'MovingPoints'    = 'new\s+[\w\.]*MovingPointsNode\('
+    'FlyTo'           = 'new\s+[\w\.]*FlyToNode\('
+    'Rasterize'       = 'new\s+[\w\.]*RasterizeNode\('
+    'TileFolder'      = 'new\s+[\w\.]*TileFolderNode\('
     'FeatureLayer'    = 'new\s+[\w\.]*FeatureLayerNode\('
     'Geometry'        = 'new\s+[\w\.]*GeometryLayerNode\('
     'TileCache'       = 'new\s+[\w\.]*TileCacheNode\('
@@ -188,7 +197,7 @@ $OurProcessNodes = @{}
 foreach ($entry in $OurNodes.GetEnumerator()) {
     if ($entry.Value -match '^new\\s\+\[\\w\\\.\]\*(\w+)\\\($') { $OurProcessNodes[$entry.Key] = $Matches[1] }
 }
-if ($OurProcessNodes.Count -ne 28) { throw "expected 28 process nodes in the node table, found $($OurProcessNodes.Count) - the table's shape changed" }
+if ($OurProcessNodes.Count -ne 32) { throw "expected 32 process nodes in the node table, found $($OurProcessNodes.Count) - the table's shape changed" }
 
 # Every node the patch takes from THIS package, by name. Anchored on LastDependency so that a
 # "Split" from VL.NetTopologySuite or a "Drag" from elsewhere is not counted against us.

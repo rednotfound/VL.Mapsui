@@ -1,0 +1,290 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document xmlns:p="property" xmlns:r="reflection" Id="Cti47GPgSEiwqcBnGPW4V5" LanguageVersion="2025.7.4" Version="0.128">
+  <NugetDependency Id="QMVs0R2A43UGcJe377rq4O" Location="VL.CoreLib" Version="2025.7.4" />
+  <NugetDependency Id="HvjFwzEjP6wBUM2r69iaKN" Location="VL.Skia" Version="2025.7.4" />
+  <NugetDependency Id="Ts8JA06fFNWqRk4cpUetko" Location="VL.NetTopologySuite" Version="0.0.0" />
+  <Patch Id="DGUHXLx0jjg7cpP7dhwFZX">
+    <Canvas Id="AzFXnhfAfn2mv88Lfw8ajB" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
+    <!--
+
+    ************************ Application ************************
+
+-->
+    <Node Name="Application" Bounds="100,100" Id="Rix6XjeetRWRwbL25128ut">
+      <p:NodeReference>
+        <Choice Kind="ContainerDefinition" Name="Process" />
+        <CategoryReference Kind="Category" Name="Primitive" />
+      </p:NodeReference>
+      <Patch Id="PNtDdJpbJTRtN7LVjN50rb">
+        <Canvas Id="L50DVVebMdUty7RvkExp2v" CanvasType="Group">
+          <Pad Id="BHXxxsdzauEkHvnoDEyrcO" Bounds="60,40,435,41" ShowValueBox="true" isIOBox="true" Value="Draw a heavy layer smoothly">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">20</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="JTtBgs9CexKFaWgBp7Mcct" Bounds="60,80,480,64" ShowValueBox="true" isIOBox="true" Value="Fifty thousand points are drawn again on every frame, and a drag stutters. Rasterize draws a layer once into tiles; after that a frame only lays the tiles down.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="P0f3jHZ2OpHfCq0du4kgCd" Comment="Area" Bounds="60,170,420,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((139.55 35.55, 139.95 35.55, 139.95 35.82, 139.55 35.82, 139.55 35.55))">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="CsUtZudle2KFU8wlMdhYXk" Comment="Count" Bounds="250,195,50,15" ShowValueBox="true" isIOBox="true" Value="50000">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Integer32" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Node Bounds="50,220,300,100" Id="KdkqTciPTd2YJcGep2qf2e">
+            <p:NodeReference LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
+              <Choice Kind="ProcessStatefulRegion" Name="Cache" />
+              <FullNameCategoryReference ID="Primitive" />
+            </p:NodeReference>
+            <Pin Id="GRP87Sa3c9s68YEcjQXJjr" Name="Force" Kind="InputPin" />
+            <Pin Id="Ss8L7Xicv3v5k0DBA7uBep" Name="Dispose Cached Outputs" Kind="InputPin" />
+            <Pin Id="KphnmPQpZZLqtBHJa4p2rn" Name="Has Changed" Kind="OutputPin" />
+            <ControlPoint Id="J1fpLAwEFw4HDZH5as77d5" Bounds="62,220" Alignment="Top" />
+            <ControlPoint Id="KHbC0NsbBLr4HPuA5DRvXP" Bounds="252,220" Alignment="Top" />
+            <ControlPoint Id="RohGA32bI0UDIvPyTXKFzy" Bounds="62,320" Alignment="Bottom" />
+            <Patch Id="KJrRIsFZEUeJcQqwimoHLB" ManuallySortedPins="true">
+              <Patch Id="RV08FQeTnWLJd5TbsMKw3P" Name="Create" ManuallySortedPins="true" />
+              <Patch Id="EpwVnLaBM3HnU941ZzoQ5B" Name="Then" ManuallySortedPins="true" />
+          <Node Bounds="60,240,65,19" Id="Md038QuMASm5LQEYvnBpnu">
+            <p:NodeReference LastCategoryFullName="NTS.IO" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="FromWKT" />
+            </p:NodeReference>
+            <Pin Id="UzDzoW4XRSZUGG4Px81iYq" Name="WKT" Kind="InputPin" />
+            <Pin Id="E354kFHzvv3plkiq8B7nSu" Name="Factory" Kind="InputPin" />
+            <Pin Id="VjG4JsZLAYDUEcsQGdqHmC" Name="Result" Kind="OutputPin" />
+            <Pin Id="TR5x3Q0yu8FlB1C7uekJpK" Name="Success" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="60,285,200,19" Id="BDNtCngrPo43Jsb7FCxThr">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="RandomPoints" />
+            </p:NodeReference>
+            <Pin Id="ODGhDt5mJPlJyMiSK3aCZL" Name="Area" Kind="InputPin" />
+            <Pin Id="BMOwIw8pwRnnKQ1eFFHEEi" Name="Count" Kind="InputPin" />
+            <Pin Id="TlbkDlrE3bCAGojkCwbBhx" Name="Seed" Kind="InputPin" />
+            <Pin Id="CR4QYqfeQRIK9WWlnIxJ5y" Name="Result" Kind="OutputPin" />
+          </Node>
+            </Patch>
+          </Node>
+          <Node Bounds="60,330,39,19" Id="DoiYWTnmZNTHx0XuJO8KT2">
+            <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Cons" />
+              <CategoryReference Kind="RecordType" Name="Spread" NeedsToBeDirectParent="true" />
+            </p:NodeReference>
+            <Pin Id="AHlSLwGwYnhLCo7BcekI3C" Name="Input" Kind="InputPin" />
+            <Pin Id="UVenMzhG4YIt9RttKPlLYW" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="HomZlUlzBk5kVrdnfVmcdm" Bounds="560,220,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Fifty thousand points in Tokyo. The Cache makes them once, not every frame: a new set every frame would be drawn again every frame.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,380,300,19" Id="RebAIn16YAzNn1nKSJrvPt">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Geometry" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="JypK52dmOjRZ4V98s1mzOK" Name="Geometries" Kind="InputPin" />
+            <Pin Id="Kr0IfA9aKaQApBZFRdisL1" Name="Fill Color" Kind="InputPin" />
+            <Pin Id="ESfqisaBZlTTZKUy5RG8f4" Name="Line Color" Kind="InputPin" />
+            <Pin Id="GR2XbP81hU0xvahPGzffm0" Name="Line Width" Kind="InputPin" />
+            <Pin Id="T2upUhLfWIoqCunkn3bTlU" Name="Opacity" Kind="InputPin" />
+            <Pin Id="MmDmANDjEjOM4RyhnkyfkG" Name="Name" Kind="InputPin" />
+            <Pin Id="A46o6QtrZWec74kh2Gf7Xq" Name="Enabled" Kind="InputPin" />
+            <Pin Id="CLXYiSWYbOEwXNzlz7YoZT" Name="Result" Kind="OutputPin" />
+            <Pin Id="Mgyd4Mr64Fzbi9Mycbyanh" Name="Layers Built" Kind="OutputPin" />
+            <Pin Id="GnciAAHt5bNd2lWNLxrAcU" Name="Status" Kind="OutputPin" />
+          </Node>
+          <Pad Id="AaTBQer4O8K2FmKc6RNdMN" Comment="Rasterize" Bounds="400,430,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="330,355,40,19" Id="QDvESOoMG6LVs8WeQumsSz">
+            <p:NodeReference LastCategoryFullName="Primitive.Boolean" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="NOT" />
+            </p:NodeReference>
+            <Pin Id="BOqq2G8N8V2DNN2AviKUgM" Name="Input" Kind="StateInputPin" />
+            <Pin Id="Hs06U7x36sfaT8MMREpFYS" Name="Output" Kind="StateOutputPin" />
+          </Node>
+          <Pad Id="Ql9qvJ4jcoivbKmK2ufSKi" Bounds="560,370,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Drawn directly: every point, every frame. On while Rasterize is off.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,450,300,19" Id="TsHoFK5w371GSVeJl5Dghw">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Geometry" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="C86CPqL6v4x7Jbah92j4TV" Name="Geometries" Kind="InputPin" />
+            <Pin Id="D8tITm5Mtp2JtfkkGnMtQl" Name="Fill Color" Kind="InputPin" />
+            <Pin Id="CtCVqqYXky5ktXDuuEave4" Name="Line Color" Kind="InputPin" />
+            <Pin Id="D6R67gtsGr6fhY7FPcpS0F" Name="Line Width" Kind="InputPin" />
+            <Pin Id="BAKqF5Rs6AMgNeyn8OWOz5" Name="Opacity" Kind="InputPin" />
+            <Pin Id="HnOsu2Xl3zuQyxqCiJHanJ" Name="Name" Kind="InputPin" />
+            <Pin Id="Uy7GtXTLRAfZCTgZRBGxW0" Name="Enabled" Kind="InputPin" />
+            <Pin Id="QqRN28pzSHc9PTz4keYybU" Name="Result" Kind="OutputPin" />
+            <Pin Id="Nw1uJg7eQYxNlXeIw5cPGW" Name="Layers Built" Kind="OutputPin" />
+            <Pin Id="GWQ50muxxDKolnvLrE6dZZ" Name="Status" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="60,500,300,19" Id="V9UoVBjmk6Ll6AWD3TPY58">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Rasterize" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
+            <Pin Id="OPw52AAtOhSsub1uMiZhwG" Name="Layer" Kind="InputPin" />
+            <Pin Id="H1kTfd17zmOzIqKYbDuHcF" Name="Opacity" Kind="InputPin" />
+            <Pin Id="Gc7DQjG1NzeJRHfMZKgnDT" Name="Name" Kind="InputPin" />
+            <Pin Id="MunhhMxADdxj8ICaMcvrut" Name="Enabled" Kind="InputPin" />
+            <Pin Id="NUsQMWwUcAl1KdexCvKUVH" Name="Result" Kind="OutputPin" />
+            <Pin Id="HNIJAQCbolRdrlJNXPQSBx" Name="Status" Kind="OutputPin" />
+          </Node>
+          <Pad Id="F7emciZM4uTD9mmSVbNOFi" Comment="Status" Bounds="200,530,250,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="GWi4pHyo4cYZSQJx87Elf3" Bounds="560,422,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Switch Rasterize on, then drag the map: the same points, now as tiles.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="BQxfCadzrAcuvsOuOtHknX" Bounds="560,500,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Rasterize draws the layer into tiles once, in the background, and again only when its data or style changes.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="NPlj4NpMJn1whSM8qcNDon" Bounds="560,570,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; For data that stays still. A layer that changes every frame gains nothing.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,600,60,19" Id="ABYgNm7Itu78VCA5lJMwQW">
+            <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Cons" />
+              <CategoryReference Kind="RecordType" Name="Spread" NeedsToBeDirectParent="true" />
+            </p:NodeReference>
+            <Pin Id="B2aUS0nxB6MHPqqraz9sbF" Name="Input" Kind="InputPin" />
+            <Pin Id="ISLFRvWX0Vr64YFGPS7r9w" Name="Input 2" Kind="InputPin" />
+            <Pin Id="E5YM2poW3dF8RWJyWvudDw" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="60,650,300,19" Id="PP6PUhjDIXn7vv3v0Ub8bM">
+            <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="MapWindow" />
+              <PinReference Kind="InputPin" Name="Initial Center Latitude" />
+              <PinReference Kind="InputPin" Name="Initial Center Longitude" />
+              <PinReference Kind="InputPin" Name="Initial Zoom Level" />
+              <PinReference Kind="InputPin" Name="Bounds" />
+              <PinReference Kind="InputPin" Name="Bound to Document" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="CvKs0gOnYRgfDXeY8vQN6i" Name="Bounds" Kind="InputPin" DefaultValue="926, 114, 900, 560">
+              <p:TypeAnnotation LastCategoryFullName="System.Drawing" LastDependency="System.Drawing.dll">
+                <Choice Kind="TypeFlag" Name="Rectangle" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="DTx9KBs5kTb9Z2G1LDyG9h" Name="Bound to Document" Kind="InputPin" DefaultValue="True">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Boolean" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="HU8MHm3rMnUjx2KgaRehoe" Name="Layers" Kind="InputPin" />
+            <Pin Id="SSTDS3GaLBVdsuuHZLMjlu" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="139.75">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="LhokoRFfAcyNVares5PkXa" Name="Initial Center Latitude" Kind="InputPin" DefaultValue="35.68">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="I07ibvED7mIGlqDvCSyWDA" Name="Initial Zoom Level" Kind="InputPin" DefaultValue="11">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Integer32" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="BXowSPueGCURPNITnMqsvl" Name="Map" Kind="OutputPin" />
+            <Pin Id="BAu1o0ki9G3ZzyOXYqVwOq" Name="Status" Kind="OutputPin" />
+          </Node>
+          <Pad Id="DhQUVf4tOYe7j8X549gRv0" Bounds="560,650,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Pick on a rasterized layer still finds the features underneath.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+        </Canvas>
+        <Patch Id="TuwTBf5wOGHzawCrZD0GW3" Name="Create" />
+        <Patch Id="RiYvwQeDUUmyUCCvQFGJ7v" Name="Update" />
+        <ProcessDefinition Id="MAMLtfIQTvyeqhNSvwVmAy">
+          <Fragment Id="BqdmGsOZKUAjZVUBj7fGJJ" Patch="TuwTBf5wOGHzawCrZD0GW3" Enabled="true" />
+          <Fragment Id="NhUusXSLTFI5aIdNSV6iSp" Patch="RiYvwQeDUUmyUCCvQFGJ7v" Enabled="true" />
+        </ProcessDefinition>
+        <Link Id="JIYhYb2nxOdel3AlkLoSNw" Ids="P0f3jHZ2OpHfCq0du4kgCd,J1fpLAwEFw4HDZH5as77d5" />
+        <Link Id="G0N3OnnydmiFnzLJBIijdF" Ids="J1fpLAwEFw4HDZH5as77d5,UzDzoW4XRSZUGG4Px81iYq" />
+        <Link Id="BbrdwiwMOZIbEWEA83KYd9" Ids="CsUtZudle2KFU8wlMdhYXk,KHbC0NsbBLr4HPuA5DRvXP" />
+        <Link Id="Q4XPSA7ZbyGShlertsgGP4" Ids="KHbC0NsbBLr4HPuA5DRvXP,BMOwIw8pwRnnKQ1eFFHEEi" />
+        <Link Id="ECZc5h5HtCCm0kivTBCj4P" Ids="VjG4JsZLAYDUEcsQGdqHmC,ODGhDt5mJPlJyMiSK3aCZL" />
+        <Link Id="IYaXWs8rfUiTYlkC7fnjlz" Ids="CR4QYqfeQRIK9WWlnIxJ5y,RohGA32bI0UDIvPyTXKFzy" />
+        <Link Id="P5EHS9LvRcD9VGA2zlUngd" Ids="RohGA32bI0UDIvPyTXKFzy,AHlSLwGwYnhLCo7BcekI3C" />
+        <Link Id="QXXowsR2mKxSJ1Kq6hhYeR" Ids="UVenMzhG4YIt9RttKPlLYW,JypK52dmOjRZ4V98s1mzOK" />
+        <Link Id="EyiahOGz7tbw5PnOBshTg4" Ids="AaTBQer4O8K2FmKc6RNdMN,BOqq2G8N8V2DNN2AviKUgM" />
+        <Link Id="Eu5AMgXapmEvzVLkrdQQw2" Ids="Hs06U7x36sfaT8MMREpFYS,A46o6QtrZWec74kh2Gf7Xq" />
+        <Link Id="Mf7fpRVnJsZZabJQSsvu4K" Ids="UVenMzhG4YIt9RttKPlLYW,C86CPqL6v4x7Jbah92j4TV" />
+        <Link Id="JbkLfG4Y31ilMFKLZRA2W5" Ids="QqRN28pzSHc9PTz4keYybU,OPw52AAtOhSsub1uMiZhwG" />
+        <Link Id="LYV84EgJoT2lUuHMq4Nrw3" Ids="AaTBQer4O8K2FmKc6RNdMN,MunhhMxADdxj8ICaMcvrut" />
+        <Link Id="GpENGljKn2lFgfDD9brTdE" Ids="HNIJAQCbolRdrlJNXPQSBx,F7emciZM4uTD9mmSVbNOFi" />
+        <Link Id="AF6CPCIvfmSUiSH14hMzmw" Ids="CLXYiSWYbOEwXNzlz7YoZT,B2aUS0nxB6MHPqqraz9sbF" />
+        <Link Id="BjHkSV8yRu4PHz4WRME5uc" Ids="NUsQMWwUcAl1KdexCvKUVH,ISLFRvWX0Vr64YFGPS7r9w" />
+        <Link Id="KDAfxylyS8QQ2wZ1P1D823" Ids="E5YM2poW3dF8RWJyWvudDw,HU8MHm3rMnUjx2KgaRehoe" />
+      </Patch>
+    </Node>
+  </Patch>
+  <NugetDependency Id="JYUnVTjCWrKsQQZuBZTLAk" Location="VL.Mapsui" Version="0.0.0" />
+</Document>

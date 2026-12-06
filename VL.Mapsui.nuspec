@@ -120,6 +120,8 @@
     <!-- Pictures a help patch opens by a relative Path (pin.png, HowTo Mark places with a picture).
          Test-VLPackage fails on any file under help\ that no line here packs. -->
     <file src="help\VL.Mapsui\**\*.png" target="help\" />
+    <!-- the sample tile folder of HowTo Show tiles from a folder (JPG, so Test-VLPackage tells it from a stray cache) -->
+    <file src="help\VL.Mapsui\**\*.jpg" target="help\" />
 
     <!--
       README.md is also the nuget.org page (<readme> above). NOTES.md is deliberately NOT shipped:

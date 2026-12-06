@@ -232,6 +232,9 @@ and the tests do — except `MapNodes`, which became `DebugNodes` to match its c
 | TMS | Mapsui.Layers | process | `TmsTileLayerNode` | `TmsTileLayerNode.cs` (the same `UrlTileLayer`, rows from the bottom) |
 | WMS | Mapsui.Layers | process | `WmsLayerNode` | `WmsLayerNode.cs` (the same `UrlTileLayer`, a GetMap per tile) |
 | ImageLayer | Mapsui.Layers | process | `ImageLayerNode` | `ImageLayerNode.cs` (a `RasterFeature` in a `MemoryLayer`) |
+| MovingPoints | Mapsui.Layers | process | `MovingPointsNode` | `MovingPointsNode.cs` (our own, not Mapsui's `AnimatedPointLayer`; vvvv's frame clock) |
+| Rasterize | Mapsui.Layers | process | `RasterizeNode` | `RasterizeNode.cs` (Mapsui's `RasterizingTileLayer` over any layer) |
+| TileFolder | Mapsui.Layers | process | `TileFolderNode` | `TileFolderNode.cs` (BruTile's `FileCache`, the folder checked first) |
 | TileCache | Mapsui.Layers | process | `TileCacheNode` | `TileCacheNode.cs` |
 | Geometry | Mapsui.Layers | process | `GeometryLayerNode` | `GeometryLayerNode.cs` |
 | FeatureLayer | Mapsui.Layers | process | `FeatureLayerNode` | `FeatureLayerNode.cs` |
@@ -243,8 +246,9 @@ and the tests do — except `MapNodes`, which became `DebugNodes` to match its c
 | LabelStyle | Mapsui.Styles | process | `LabelStyleNode` | `LabelStyleNode.cs` |
 | StyleByGeometry | Mapsui.Styles | process | `StyleByGeometryNode` | `StyleByGeometryNode.cs` |
 | StyleByValue | Mapsui.Styles | process | `StyleByValueNode` | `StyleByValueNode.cs` |
-| CenterOn | Mapsui.Navigate | process | `CenterOnNode` | `CenterOnNode.cs` |
-| ZoomToLevel | Mapsui.Navigate | process | `ZoomToLevelNode` | `ZoomToLevelNode.cs` |
+| CenterOn | Mapsui.Navigate | process | `CenterOnNode` | `CenterOnNode.cs` (its glide: `ViewMove.cs`) |
+| ZoomToLevel | Mapsui.Navigate | process | `ZoomToLevelNode` | `ZoomToLevelNode.cs` (its glide: `ViewMove.cs`) |
+| FlyTo | Mapsui.Navigate | process | `FlyToNode` | `FlyToNode.cs` (van Wijk's path, as VL.Globe's FlyTo) |
 | ZoomByWheel, DragBetween | Mapsui.Navigate | static | `NavigateNodes` | `NavigateNodes.cs` |
 | Drag | Mapsui.Navigate | process | `DragNode` | `DragNode.cs` |
 | ZoomIn | Mapsui.Navigate | process | `ZoomInNode` | `ZoomInNode.cs` |

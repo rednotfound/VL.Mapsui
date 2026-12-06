@@ -65,7 +65,9 @@ sealed class GraticuleLayer : BaseLayer
 
     public override IEnumerable<MapsuiFeature> GetFeatures(MRect box, double resolution)
     {
-        if (box is null) return Array.Empty<MapsuiFeature>();
+        // Lines of longitude and latitude need degrees in the map's CRS, which only PROJ gives:
+        // on a map with another SRID (MapCrs, told before the map draws) there is no grid.
+        if (box is null || !MapCrs.IsWebMercator(MapCrs.Of(this))) return Array.Empty<MapsuiFeature>();
         if (_cachedBox is not null && SameBox(_cachedBox, box)
             && _cachedRequested == _requested && _cachedLabels == _labels)
             return _cache;

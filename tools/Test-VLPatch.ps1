@@ -98,11 +98,20 @@ foreach ($file in $targets) {
     # document's own folder, OSM was switched on, and the cache wrote there. The box was null by the
     # time the patch was saved, so the file looked safe; the danger is the box itself, which anyone
     # can click and clear. Leave Folder unconnected in a shipped patch.
+    # TileCache's Folder only, since 2026-12-06: TileFolder's Folder READS a folder of tiles (its help
+    # gives it one next to the patch, "plan tiles"), never writes there (TileFolderTests), and an
+    # empty box only makes it say "no zoom level folders".
     $pathPads = [System.Collections.Generic.HashSet[string]]::new()
     foreach ($m in [regex]::Matches($raw, '(?s)<Pad Id="([^"]+)"[^>]*>\s*<p:TypeAnnotation[^>]*>\s*<Choice Kind="\w+" Name="Path" />')) { [void]$pathPads.Add($m.Groups[1].Value) }
     foreach ($l in $links) {
-        if ($pathPads.Contains($l.Source) -and $raw -match "<Pin Id=`"$([regex]::Escape($l.Sink))`" Name=`"Folder`"") {
-            $problems.Add("a Path IOBox feeds a Folder pin - an empty one means THIS document's folder, and the tile cache writes there (rule 8). Leave Folder unconnected.")
+        if (-not $pathPads.Contains($l.Source)) { continue }
+        $pin = [regex]::Match($raw, "<Pin Id=`"$([regex]::Escape($l.Sink))`" Name=`"Folder`"")
+        if (-not $pin.Success) { continue }
+        # the node owning the pin: the last <Node before it
+        $owner = $raw.Substring(0, $pin.Index)
+        $owner = $owner.Substring($owner.LastIndexOf('<Node '))
+        if ($owner -match 'Name="TileCache"') {
+            $problems.Add("a Path IOBox feeds TileCache's Folder pin - an empty one means THIS document's folder, and the tile cache writes there (rule 8). Leave Folder unconnected.")
         }
     }
 
@@ -401,11 +410,11 @@ if (-not $Path) {
     $ourNodes = @(
         'Mapsui|Map', 'Mapsui|MapWindow', 'Mapsui|ViewportInfo', 'Mapsui|LayerInfo', 'Mapsui|Pick',
         'Mapsui.Project|ScreenToWorld', 'Mapsui.Project|WorldToScreen', 'Mapsui.Debug|DiagnosticsLayer',
-        'Mapsui.Layers|OpenStreetMap', 'Mapsui.Layers|XYZ', 'Mapsui.Layers|TMS', 'Mapsui.Layers|WMS', 'Mapsui.Layers|FeatureLayer', 'Mapsui.Layers|ImageLayer', 'Mapsui.Layers|Geometry',
+        'Mapsui.Layers|OpenStreetMap', 'Mapsui.Layers|XYZ', 'Mapsui.Layers|TMS', 'Mapsui.Layers|WMS', 'Mapsui.Layers|FeatureLayer', 'Mapsui.Layers|ImageLayer', 'Mapsui.Layers|MovingPoints', 'Mapsui.Layers|Rasterize', 'Mapsui.Layers|TileFolder', 'Mapsui.Layers|Geometry',
         'Mapsui.Layers|TileCache', 'Mapsui.Layers|Graticule', 'Mapsui.Layers|VisibleRange',
         'Mapsui.Styles|VectorStyle', 'Mapsui.Styles|SymbolStyle', 'Mapsui.Styles|SymbolStyle (Image)', 'Mapsui.Styles|LabelStyle',
         'Mapsui.Styles|StyleByGeometry', 'Mapsui.Styles|StyleByValue',
-        'Mapsui.Navigate|CenterOn', 'Mapsui.Navigate|ZoomToLevel', 'Mapsui.Navigate|ZoomByWheel',
+        'Mapsui.Navigate|CenterOn', 'Mapsui.Navigate|ZoomToLevel', 'Mapsui.Navigate|FlyTo', 'Mapsui.Navigate|ZoomByWheel',
         'Mapsui.Navigate|DragBetween', 'Mapsui.Navigate|ZoomToLayer', 'Mapsui.Navigate|ZoomToLayers',
         'Mapsui.Navigate|Drag', 'Mapsui.Navigate|ZoomIn', 'Mapsui.Navigate|ZoomOut',
         'Mapsui.Widgets|ScaleBar', 'Mapsui.Widgets|ZoomButtons', 'Mapsui.Widgets|Click',

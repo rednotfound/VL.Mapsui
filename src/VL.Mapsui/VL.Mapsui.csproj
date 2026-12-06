@@ -40,6 +40,10 @@
     -->
     <PackageReference Include="VL.Core" Version="2025.7.4" ExcludeAssets="runtime" />
     <PackageReference Include="VL.Core.Skia" Version="2025.7.4" ExcludeAssets="runtime" />
+    <!-- MovingPoints' Transition and Mode are vvvv's own tweener enums (VL.Lib.Mathematics), so a
+         patch links the same IOBox it gives a Tweener. Ships inside vvvv like VL.Core, and
+         VL.Mapsui.vl already declares VL.CoreLib. -->
+    <PackageReference Include="VL.CoreLib" Version="2025.7.4" ExcludeAssets="runtime" />
   </ItemGroup>
   <ItemGroup>
     <!--

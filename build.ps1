@@ -59,7 +59,18 @@ if ($Packages.Count -eq 0) { throw "No package found: expected a .vl with a matc
 # A running vvvv holds the staged assemblies open, so restaging fails with a confusing "used by
 # another process". Say so plainly. It also would not pick up the change: vvvv keeps whatever it
 # loaded at startup.
-$running = @(Get-Process 'vvvv' -ErrorAction SilentlyContinue)
+#
+# Only a vvvv that can hold OUR files counts (2026-12-06): one launched with this repository on its
+# command line (dist\ as a package repository, a help patch opened from here), or one that has
+# loaded a file from dist\ or deps\. Another repository's vvvv (a sibling session's 8.0 preview on
+# vl-zeroset) holds nothing here, and refusing for it blocked this build.
+$running = @(Get-Process 'vvvv' -ErrorAction SilentlyContinue | Where-Object {
+    $cmd = (Get-CimInstance Win32_Process -Filter "ProcessId=$($_.Id)" -ErrorAction SilentlyContinue).CommandLine
+    $mods = @(try { $_.Modules.FileName } catch { })
+    ($cmd -and $cmd.IndexOf($RepoRoot, [StringComparison]::OrdinalIgnoreCase) -ge 0) -or
+    @($mods | Where-Object { $_ -and ($_.StartsWith($Dist, [StringComparison]::OrdinalIgnoreCase) -or
+                                      $_.StartsWith($Deps, [StringComparison]::OrdinalIgnoreCase)) }).Count -gt 0
+})
 if ($running) {
     throw @"
 vvvv is running (PID $($running.Id -join ', ')) and is holding the staged assemblies open.
