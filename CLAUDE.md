@@ -32,8 +32,9 @@ is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0
 **WHERE TO RESUME (2026-12-06):** phase 2 item **2.14** (view animation) in
 [docs/PLAN-NODES.md](docs/PLAN-NODES.md). **2.12 is built on branch `feature/moving-points`, not merged**:
 a new node `MovingPoints`, our own and NOT Mapsui's `AnimatedPointLayer` (`AnimatedPointFacts` measured
-six defects; the maintainer chose ours) - matched by a `Key` attribute, linear over `Duration` SECONDS of
-vvvv's frame clock (2.14's plan row says ms: settle the unit with the maintainer, seconds is vvvv's), help
+six defects; the maintainer chose ours) - matched by a `Key` attribute, over `Duration` SECONDS of vvvv's
+frame clock (seconds for 2.14 too, the maintainer 2026-12-06), linear by default with optional `Transition`
+and `Mode` pins of vvvv's own tweener enums (src now references VL.CoreLib, runtime excluded), help
 `HowTo Move points smoothly`, seen in vvvv. **2.10 is done, merged into `main` and pushed**:
 `Map`'s and `MapWindow`'s optional `Min Zoom Level`, `Max Zoom Level`, `Max Bounds` and a `Status` output; rotation
 dropped by the maintainer ("毕竟是纯粹的2d地图"). 2.5 TMS, 2.6 WMS, 2.8 ImageLayer and 2.9 (`Pick`'s
@@ -63,7 +64,7 @@ yet. 303 tests; 335 with phase 2's first items (`StyleByValue`'s `Colors`, `Vect
 `SymbolStyle (Image)` and its patch `HowTo Mark places with a picture`, `LabelStyle`'s halo/background/offset - 34 nodes,
 23 help patches); 363 with `TMS` and `WMS` (36 nodes, 25 help patches; XYZ, TMS and WMS share `UrlTileLayer.cs`);
 373 with `ImageLayer` (37 nodes, 26 help patches); 379 with `Pick`'s `Features`/`Layers` (27 help
-patches); 404 with `Map`'s limits (28 help patches); 421 with `MovingPoints` (38 nodes, 29 help patches). **`tools\Find-Vvvv.ps1` is capped below 8.0 since 2026-12-05**: before that the help
+patches); 404 with `Map`'s limits (28 help patches); 422 with `MovingPoints` (38 nodes, 29 help patches). **`tools\Find-Vvvv.ps1` is capped below 8.0 since 2026-12-05**: before that the help
 compiled on the 8.0 preview while vvvv itself ran 7.4.
 
 **2026-11-18: `0.0.5-alpha` is on nuget.org; working version `0.0.6-alpha`** (nuspec + UserAgent).
@@ -407,7 +408,7 @@ vl-mapsui/
 
 ## Tests
 
-`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 421 tests, about two seconds. No
+`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 422 tests, about two seconds. No
 network and no vvvv: the tile source is faked, and the geometry tests use a MemoryLayer.
 
 They exist because the expensive bug here was a **lifetime** bug, not an arithmetic one, so

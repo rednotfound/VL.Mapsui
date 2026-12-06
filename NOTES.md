@@ -21,8 +21,15 @@ them do not belong here.
   point is, runs linear over `Duration` seconds of **vvvv's frame clock** (`NodeContext.FrameClock`;
   tests turn their own) and is clamped, so a late frame lands on the target; a point gone from the input
   is gone that frame; unkeyed or duplicate-key points draw and jump, and `Status` counts them.
-- **Linear, not Mapsui's CubicOut**: a feed reports at a steady interval; with Duration equal to it the
-  motion is continuous, one report behind. An ease-out stops at every report.
+- **Linear by default, not Mapsui's CubicOut**: a feed reports at a steady interval; with Duration equal
+  to it the motion is continuous, one report behind. An ease-out stops at every report. **The curve is a
+  choice** (the maintainer, the same day: "插值是不是可以选，做一个option"): optional pins `Transition`
+  and `Mode`, typed with vvvv's own `TweenerTransition` / `TweenerMode` (VL.CoreLib,
+  `VL.Lib.Mathematics`) and computed by its `TweenerFloat32.Tween` - the pair vvvv's help wires into an
+  `Oscillator`, so the same vertical-list IOBoxes link to either. src references VL.CoreLib with
+  `ExcludeAssets="runtime"` like VL.Core (it ships inside vvvv; the .vl already declared it); the package
+  does not carry VL.CoreLib.dll (checked in dist). CubicOut at half time lands on 875 of 1000, as
+  vvvv's CubicEaseOut(0.5). Seconds confirmed as the unit for `Duration` here and in 2.14.
 - **A frame of movement builds nothing**: positions are written into the features the layer holds
   (`GeometryChanged` for the cached envelope); the list is replaced only when points come or go - 100
   frames with a report every 10 build 1 layer and 1 feature set. No `DataHasChanged` per frame: it would
