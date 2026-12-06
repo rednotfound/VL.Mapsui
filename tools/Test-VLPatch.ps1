@@ -401,7 +401,7 @@ if (-not $Path) {
     $ourNodes = @(
         'Mapsui|Map', 'Mapsui|MapWindow', 'Mapsui|ViewportInfo', 'Mapsui|LayerInfo', 'Mapsui|Pick',
         'Mapsui.Project|ScreenToWorld', 'Mapsui.Project|WorldToScreen', 'Mapsui.Debug|DiagnosticsLayer',
-        'Mapsui.Layers|OpenStreetMap', 'Mapsui.Layers|XYZ', 'Mapsui.Layers|TMS', 'Mapsui.Layers|WMS', 'Mapsui.Layers|FeatureLayer', 'Mapsui.Layers|ImageLayer', 'Mapsui.Layers|MovingPoints', 'Mapsui.Layers|Geometry',
+        'Mapsui.Layers|OpenStreetMap', 'Mapsui.Layers|XYZ', 'Mapsui.Layers|TMS', 'Mapsui.Layers|WMS', 'Mapsui.Layers|FeatureLayer', 'Mapsui.Layers|ImageLayer', 'Mapsui.Layers|MovingPoints', 'Mapsui.Layers|Rasterize', 'Mapsui.Layers|Geometry',
         'Mapsui.Layers|TileCache', 'Mapsui.Layers|Graticule', 'Mapsui.Layers|VisibleRange',
         'Mapsui.Styles|VectorStyle', 'Mapsui.Styles|SymbolStyle', 'Mapsui.Styles|SymbolStyle (Image)', 'Mapsui.Styles|LabelStyle',
         'Mapsui.Styles|StyleByGeometry', 'Mapsui.Styles|StyleByValue',

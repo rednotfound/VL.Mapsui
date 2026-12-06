@@ -241,18 +241,61 @@ function Node($d, [string]$Name, [string]$Category, [string]$Bounds,
 # Link works unchanged. A constant the whole loop needs is linked straight from outside to the inner
 # pin, with no control point. Nest by passing -Region to Region itself. Bounds are canvas
 # coordinates, inner nodes use absolute canvas coordinates inside them.
-function Region($d, [string]$Bounds, [string]$TopAt, [string]$BottomAt, $Region = $null) {
+function Region($d, [string]$Bounds, [string]$TopAt, [string]$BottomAt, $Region = $null,
+                [ValidateSet('ForEach', 'Cache')][string]$Kind = 'ForEach') {
     $r = [pscustomobject]@{
-        Id = New-Id; Top = New-Id; Bottom = New-Id; Bounds = $Bounds; TopAt = $TopAt; BottomAt = $BottomAt
+        Id = New-Id; Top = New-Id; Bottom = New-Id; Bounds = $Bounds; TopAt = $TopAt; BottomAt = $BottomAt; Kind = $Kind
         Elements = [System.Collections.Generic.List[object]]::new()
+        ExtraTops = [System.Collections.Generic.List[object]]::new()
     }
     if ($Region) { $Region.Elements.Add($r) } else { $d.Elements.Add($r) }
     $r
 }
 
+# A Cache region runs its body only when what comes in through its Top control points changes, and
+# hands the SAME objects out of its Bottom control point every other frame - what a static node
+# (FromWKT, RandomPoints) needs in front of anything that compares by reference or rebuilds on a
+# change: a static node makes new objects every frame. Shape copied from shipped help
+# (VL.Audio.UI.vl): ProcessStatefulRegion Cache, pins Force / Dispose Cached Outputs / Has Changed,
+# inner patches Create and Then. Wiring as ForEach: outer -> .Top -> inner pin; inner -> .Bottom ->
+# outer. Ported from vl-bim's generator, 2026-12-06, with more than one input.
+function CacheRegion($d, [string]$Bounds, [string]$TopAt, [string]$BottomAt, $Region = $null) {
+    Region $d $Bounds $TopAt $BottomAt -Region $Region -Kind 'Cache'
+}
+
+# One more input into a region (a second Top control point). Returns its id; link the value into it
+# and it into the inner pin, like .Top.
+function AddTop($r, [string]$At) {
+    $id = New-Id
+    $r.ExtraTops.Add([pscustomobject]@{ Id = $id; At = $At })
+    $id
+}
+
 function Render-Element($e) {
     if ($e -is [string]) { return $e }
     $inner = @($e.Elements | ForEach-Object { Render-Element $_ }) -join "`r`n"
+    $tops = @($e.ExtraTops | ForEach-Object { "            <ControlPoint Id=`"$($_.Id)`" Bounds=`"$($_.At)`" Alignment=`"Top`" />" })
+    if ($e.Kind -eq 'Cache') {
+        return (@(
+            "          <Node Bounds=`"$($e.Bounds)`" Id=`"$($e.Id)`">",
+            '            <p:NodeReference LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">',
+            '              <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />',
+            '              <Choice Kind="ProcessStatefulRegion" Name="Cache" />',
+            '              <FullNameCategoryReference ID="Primitive" />',
+            '            </p:NodeReference>',
+            "            <Pin Id=`"$(New-Id)`" Name=`"Force`" Kind=`"InputPin`" />",
+            "            <Pin Id=`"$(New-Id)`" Name=`"Dispose Cached Outputs`" Kind=`"InputPin`" />",
+            "            <Pin Id=`"$(New-Id)`" Name=`"Has Changed`" Kind=`"OutputPin`" />",
+            "            <ControlPoint Id=`"$($e.Top)`" Bounds=`"$($e.TopAt)`" Alignment=`"Top`" />") + $tops + @(
+            "            <ControlPoint Id=`"$($e.Bottom)`" Bounds=`"$($e.BottomAt)`" Alignment=`"Bottom`" />",
+            "            <Patch Id=`"$(New-Id)`" ManuallySortedPins=`"true`">",
+            "              <Patch Id=`"$(New-Id)`" Name=`"Create`" ManuallySortedPins=`"true`" />",
+            "              <Patch Id=`"$(New-Id)`" Name=`"Then`" ManuallySortedPins=`"true`" />",
+            $inner,
+            '            </Patch>',
+            '          </Node>'
+        )) -join "`r`n"
+    }
     @(
         "          <Node Bounds=`"$($e.Bounds)`" Id=`"$($e.Id)`">",
         '            <p:NodeReference LastCategoryFullName="Primitive" LastDependency="CoreLibBasics.vl">',
@@ -267,7 +310,7 @@ function Render-Element($e) {
         "              <Patch Id=`"$(New-Id)`" Name=`"Dispose`" ManuallySortedPins=`"true`" />",
         $inner,
         '            </Patch>',
-        "            <ControlPoint Id=`"$($e.Top)`" Bounds=`"$($e.TopAt)`" Alignment=`"Top`" />",
+        "            <ControlPoint Id=`"$($e.Top)`" Bounds=`"$($e.TopAt)`" Alignment=`"Top`" />") + $tops + @(
         "            <ControlPoint Id=`"$($e.Bottom)`" Bounds=`"$($e.BottomAt)`" Alignment=`"Bottom`" />",
         '          </Node>'
     ) -join "`r`n"
