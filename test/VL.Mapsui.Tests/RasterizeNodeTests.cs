@@ -147,8 +147,9 @@ public class RasterizeNodeTests
         Assert.False(tiles.Enabled);
         Assert.Equal("'Features' is switched off", status);
 
-        tiles = node.Update(out _, features.Update(out _, out _, Square(), red, opacity: 0.5f), enabled: false)!;
+        tiles = node.Update(out status, features.Update(out _, out _, Square(), red, opacity: 0.5f), enabled: false)!;
         Assert.False(tiles.Enabled);
+        Assert.Equal("off", status);   // not "drawn into tiles" while hidden (seen in vvvv, 2026-12-06)
         tiles = node.Update(out _, features.Update(out _, out _, Square(), red, opacity: 0.5f), opacity: 0.25f)!;
         Assert.True(tiles.Enabled);
         Assert.Equal(0.25, tiles.Opacity, 3);

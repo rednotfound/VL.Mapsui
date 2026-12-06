@@ -114,6 +114,7 @@ public class RasterizeNode : IDisposable
         status = layer is TileLayer
             ? $"'{layer.Name}' is tiles already: drawing it again into tiles gains nothing"
             : !layer.Enabled ? $"'{layer.Name}' is switched off"
+            : !enabled ? "off"   // said "drawn into tiles" while hidden (seen in vvvv, 2026-12-06)
             : tiles.Busy ? $"drawing '{layer.Name}' into tiles"
             : $"'{layer.Name}' drawn into tiles";
         return tiles;
