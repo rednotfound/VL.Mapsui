@@ -13,10 +13,10 @@ namespace VL.Mapsui.Tests;
 static class Nav
 {
     public static Map CenterOn(Map map, double longitude, double latitude)
-        => new CenterOnNode().Update(Drawn(map), longitude, latitude, trigger: true);
+        => new CenterOnNode(() => 0).Update(Drawn(map), longitude, latitude, trigger: true);
 
     public static Map ZoomToLevel(Map map, int zoomLevel)
-        => new ZoomToLevelNode().Update(Drawn(map), zoomLevel, trigger: true);
+        => new ZoomToLevelNode(() => 0).Update(Drawn(map), zoomLevel, trigger: true);
 
     /// <summary>
     /// What MapsuiLayer.Render does the first time a map with a size is drawn: Home, once.

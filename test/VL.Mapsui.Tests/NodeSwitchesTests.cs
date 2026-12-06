@@ -27,7 +27,7 @@ public class NodeSwitchesTests
     public void CenterOn_moves_once_per_rising_edge_and_leaves_the_view_alone_while_held()
     {
         var map = SizedMap();
-        var node = new CenterOnNode();
+        var node = new CenterOnNode(() => 0);
 
         node.Update(map, 10, 50, trigger: false);
         var untouched = map.Navigator.Viewport.CenterX;
@@ -54,7 +54,7 @@ public class NodeSwitchesTests
         // Home (its Initial pins) runs on the first draw and overwrote the move.
         var map = new MapNode().Update(out _);
         map.Navigator.SetSize(800, 600);
-        var node = new CenterOnNode();
+        var node = new CenterOnNode(() => 0);
 
         node.Update(map, 10, 50, trigger: true);       // frame 1: not drawn yet
         Nav.Drawn(map);                                 // the renderer's first draw runs Home
@@ -72,7 +72,7 @@ public class NodeSwitchesTests
     public void ZoomToLevel_zooms_only_on_the_rising_edge()
     {
         var map = SizedMap();
-        var node = new ZoomToLevelNode();
+        var node = new ZoomToLevelNode(() => 0);
         var before = map.Navigator.Viewport.Resolution;
 
         for (int frame = 0; frame < 5; frame++) node.Update(map, 3, trigger: false);
