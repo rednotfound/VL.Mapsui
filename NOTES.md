@@ -1,4 +1,4 @@
-﻿# VL.Mapsui — measurement log
+# VL.Mapsui — measurement log
 
 Running record of what was actually measured, with dates. Claims without a measurement behind
 them do not belong here.
@@ -27,8 +27,16 @@ them do not belong here.
   Test-Install: 30 of 30 from the installed package. All against the PREVIEW build.
 - **Found on the way:** `Test-Install` never deleted its default temp folder - 12 GB a run (every
   help patch compiles into a self-contained program). It deletes it now, pass or fail.
-- **Not done yet:** the official 8.0 installed and the run repeated on it; a look in vvvv 8.0;
-  whether 8.0's "saving no longer changes pack versions" makes `Normalize-HelpPatches` unnecessary.
+- **On the official 8.0, the same evening** (`vvvv_gamma_8.0-win-x64`, installed by the maintainer; `Find-Vvvv`
+  picks it over the preview): SkiaSharp 2.88.8 / ExCSS 4.0.5 / VL.Core 2026.8.0.1 measured; pack,
+  Test-VLPackage, Compile-HelpPatches (30 of 30) and Test-Install (30 of 30) PASS, no temp leftovers.
+  **Opened in vvvv 8.0** through `Open-HelpPatch`: `HowTo Draw a geometry` draws its square over Kyoto
+  with the graticule (photographed); restore resolved VL.Mapsui 0.0.6-alpha, VL.NetTopologySuite
+  0.0.10-alpha, Mapsui 4.1.9, SkiaSharp 2.88.9 with no restore message; WM_CLOSE closed it, no
+  process left; no file in the repository changed. This install is portable: its restore and
+  build caches are under the install folder's `data\`.
+- **Not done yet:** the other 29 patches run in 8.0 (only compiled); whether 8.0's "saving no
+  longer changes pack versions" makes `Normalize-HelpPatches` unnecessary.
 
 ---
 

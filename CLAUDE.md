@@ -30,8 +30,8 @@ a user has to delete by hand.
 is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
 
 **vvvv 8.0 (2026-12-09, branch `feature/vvvv8`, not merged):** retargeted to net10.0 and VL 2026.8.0; 490 tests,
-static checks, 30 help patches compiled by 8.0's vvvvc and an install-back all pass (NOTES 2026-12-09). Not yet:
-the OFFICIAL 8.0 release installed (only the 8.0-0328 preview is), a look in vvvv 8.0, Normalize under 8.0.
+static checks, 30 help patches compiled by 8.0's vvvvc and an install-back all pass ON THE OFFICIAL 8.0, and
+`HowTo Draw a geometry` was opened and seen in it (NOTES 2026-12-09). Not yet: the other patches run in 8.0, Normalize under 8.0.
 **WHERE TO RESUME (2026-12-09):** every 0.1.0 feature item is built (ROADMAP: 52 of 64 samples, 81%);
 phase 2 (2.12-2.16) and phase 3's small version are merged into `main` and pushed, not published.
 Left: the maintainer's review (PLAN-NODES "For the maintainer's review") and their own testing, then
