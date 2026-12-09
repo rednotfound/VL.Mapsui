@@ -5,6 +5,29 @@ them do not belong here.
 
 ---
 
+## 2026-12-09 — what every help patch draws, compared with a picture (`tools\Test-HelpPictures.ps1`)
+
+- **63 reference pictures** in `test\VL.Mapsui.PatchTests\Pictures` (2.2 MB): every help patch's map
+  window(s) and its editor, taken in vvvv 8.0 by `vvvv-dev\tools\Shoot-Patch.ps1`. Each one was
+  looked at before it became a reference (tile layers off, so four patches show only the graticule).
+  Two windows with one title (two `Skia` Renderers) are numbered.
+- **Stable:** a second run against them found 61 of 63 identical, the other two at 0.15 % (the
+  editor of `Drive the map with the mouse`) and 0.03 % (`Move points smoothly`, an animation). A
+  picture fails above 0.2 % of pixels differing by more than 30 in R+G+B, or when a window that is
+  in the references did not open.
+- **Negative-tested:** the graticule's default grey turned a little blue in src - `HowTo Draw a
+  geometry`'s map failed at 0.64 %, its editor stayed 0.00 %. Restored and rebuilt.
+- **"vvvv does not exit" was our camera, not the package.** Shoot-Patch posted WM_CLOSE to every
+  window at once; with two Renderers - two EMPTY Skia Renderers and no VL.Mapsui node were enough -
+  or a heavy frame (`HowTo Draw a heavy layer smoothly`, 50,000 points, 1.35 s a frame offscreen),
+  vvvv 8.0 stayed alive with its renderer open, no CPU, answering messages. Closing only the editor,
+  as a user does, exits every time (both patches, and the two-renderer one). Shoot-Patch now closes
+  the main window first and the rest only 14 s later; the earlier "lingers after 2.15/2.16" may be
+  the same thing. Our nodes dispose a 50,000-point map in 0 ms (a probe, not kept).
+- About 30 minutes for all 30 patches (45 s wait each: a cold start sometimes opened the renderer
+  after 35 s). It needs this machine's screen and no other vvvv running.
+
+---
 ## 2026-12-09 — a test for every input pin (PinCoverageTests, 648 tests)
 
 - **177 input pins on 39 C# nodes** (MapWindow is patched), read from the assembly by `NodeScan`.

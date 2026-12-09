@@ -448,6 +448,11 @@ node, a throwing patch, a real help patch with a throw injected. About a minute;
 traps (NUnit 3.14, no assert nodes for 8.0, an STA thread with WinForms' context). It proves a patch STARTS
 without an exception, not what it draws.
 
+**The third: `.\tools\Test-HelpPictures.ps1`** (2026-12-09) opens every help patch in vvvv 8 through
+`vvvv-dev\tools\Shoot-Patch.ps1`, photographs its map window(s) and editor, and compares them with the 63 pictures in
+`test\VL.Mapsui.PatchTests\Pictures` (fail above 0.2 % of pixels). About 30 minutes, the screen, no other vvvv.
+After a change meant to show, `-Name <patch> -Update`, LOOK at the new picture, commit it with the change.
+
 `dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 648 tests, about 14 seconds. **Every input pin has a test**
 (2026-12-09): `PinCoverageTests` reads the 177 pins from the assembly and fails for one without a case in
 `LayerSwitchesTests` (Opacity/Name/Enabled) or `PinSensitivityTests` (changed, it must change the picture, view,
