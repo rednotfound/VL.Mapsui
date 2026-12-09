@@ -314,8 +314,9 @@ wired to it, and the advice belongs in the tooltip and the help. Measured the sa
 - `MapWindow` outputs `Map`, `Success`, `Error Message` (read in the decompiled `VL.Mapsui.vl.dll`).
   The help: every box and note says `Error Message`; `Cache tiles` shows `Folder In Use`, `Show tiles
   from a folder` shows `Max Zoom Level` (both links read in the generated C#). Test-Patches 61 + 3.
-- **Not yet:** the help pictures retaken (`Test-HelpPictures`, the screen for ~30 min), the
-  maintainer's look, VL.Overworld's patches, the family's other packages.
+- **Not yet:** the maintainer opens and checks every help patch (their call, 2026-12-10: the node
+  tests are enough from me); the help pictures are retaken after that check, not before.
+  VL.Overworld's patches and the family's other packages later.
 
 ## Phase 3: a map in another CRS (agreed 2026-12-05, after phase 2)
 
