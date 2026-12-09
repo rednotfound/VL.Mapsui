@@ -35,10 +35,10 @@ All four test layers pass on the official 8.0 (docs/GUIDE.md "Testing", docs/REL
 0.0.6-alpha on"): 648 C# tests with every input pin covered, every help patch run a frame in 8.0's runtime
 (`Test-Patches`), every help patch photographed and matching its picture (`Test-HelpPictures`), install-back.
 Not yet checked: whether Normalize-HelpPatches is still needed under 8.0 (8.0 no longer rewrites pack versions).
-**PHASE 4 (2026-12-10, branch `feature/phase4`, not merged):** every node's `Status` output is
+**PHASE 4 (2026-12-10, merged into `main` as PR #8 and pushed, not published):** every node's `Status` output is
 `Success` + `Error Message` (empty on success, one short fact, no advice; off and nothing connected
 are no failure) - nodes, tests (650), `MapWindow` and the help done; the help pictures not retaken
-yet. PLAN-NODES "Phase 4". The help walk stopped at 9 of 30 (`Draw geometry in another CRS`, to be
+yet - the maintainer opens every help patch first (next session: one by one). PLAN-NODES "Phase 4". The help walk stopped at 9 of 30 (`Draw geometry in another CRS`, to be
 redone as one square written in three CRSs). **WHERE TO RESUME (2026-12-09):** every 0.1.0 feature item is built (ROADMAP: 52 of 64 samples, 81%);
 phase 2 (2.12-2.16) and phase 3's small version are merged into `main` and pushed, not published.
 Left: the maintainer's review (PLAN-NODES "For the maintainer's review") and their own testing, then
