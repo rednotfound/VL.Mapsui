@@ -40,9 +40,18 @@ public class NodeShapeTests
             if (trigger >= 0 && trigger != lastBeforeEnabled)
                 yield return $"{node}: Trigger is input {trigger + 1} of {inputs.Count}, not the last (before Enabled)";
 
-            int status = outputs.IndexOf("status");
-            if (status >= 0 && status != outputs.Count - 1)
-                yield return $"{node}: Status is not the last output";
+            // Phase 4 (2026-12-09): an outcome is Success then Error Message, the last two outputs,
+            // vvvv's own pair; the free-text Status is gone.
+            if (outputs.Contains("status"))
+                yield return $"{node}: has a Status output - it is Success and Error Message since phase 4";
+            int success = outputs.IndexOf("success"), error = outputs.IndexOf("errorMessage");
+            if ((success >= 0) != (error >= 0))
+                yield return $"{node}: Success and Error Message come as a pair";
+            else if (success >= 0 && (success != outputs.Count - 2 || error != outputs.Count - 1))
+                yield return $"{node}: Success and Error Message are not the last two outputs";
+            foreach (var p in node.Outputs.Where(p => p.Name is "success" or "errorMessage"))
+                if (p.ParameterType.GetElementType() != (p.Name == "success" ? typeof(bool) : typeof(string)))
+                    yield return $"{node}: {p.Name} is a {p.ParameterType.GetElementType()?.Name}";
 
             foreach (var axis in new[] { "x", "y", "previousX", "previousY" })
                 if (inputs.Contains(axis) || outputs.Contains(axis))
@@ -54,8 +63,8 @@ public class NodeShapeTests
                 foreach (var pin in new[] { "opacity", "name", "enabled" })
                     if (!inputs.Contains(pin))
                         yield return $"{node}: a layer node without {pin}";
-                if (!outputs.Contains("status"))
-                    yield return $"{node}: a layer node without a Status output";
+                if (!outputs.Contains("success"))
+                    yield return $"{node}: a layer node without Success and Error Message";
             }
         }
     }

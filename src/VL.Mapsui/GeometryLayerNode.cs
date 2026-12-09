@@ -28,7 +28,7 @@ namespace VL.Mapsui;
 //
 // The SRID on a geometry is read, since 2026-11-15 (VL.PROJ made non-4326 geometry a thing a patch
 // can hold): 0 and 4326 are longitude and latitude and are projected, 3857 is already the map's
-// own system and is copied as it is, and anything else is NOT drawn and Status says so. It is not
+// own system and is copied as it is, and anything else is NOT drawn and Error Message says so. It is not
 // reprojected here: that needs PROJ, and a map engine has no business requiring a native library
 // to draw a point. VL.PROJ's Reproject is one node upstream.
 //
@@ -77,7 +77,8 @@ public class GeometryLayerNode : IDisposable
     /// The geometries are compared by identity, so build them once rather than every frame.
     /// </remarks>
     /// <param name="layersBuilt">How many times the layer was built. It should settle at 1.</param>
-    /// <param name="status">The number of shapes, and any that are not drawn because of their SRID.</param>
+    /// <param name="success">False while some geometry is not drawn.</param>
+    /// <param name="errorMessage">What is not drawn and why, e.g. its SRID; empty when all is. Reproject with VL.PROJ.</param>
     /// <param name="geometries">The shapes to draw, in longitude and latitude.</param>
     /// <param name="fillColor">Fill for polygons and points.</param>
     /// <param name="lineColor">Colour of lines and outlines.</param>
@@ -88,7 +89,8 @@ public class GeometryLayerNode : IDisposable
     /// <returns>The layer, for a Map's Layers, or nothing while there is no geometry.</returns>
     public ILayer? Update(
         out int layersBuilt,
-        out string status,
+        out bool success,
+        out string errorMessage,
         IEnumerable<Geometry>? geometries = null,
         Color4? fillColor = null,
         Color4? lineColor = null,
@@ -119,10 +121,10 @@ public class GeometryLayerNode : IDisposable
             _srids = srids;
         }
 
-        // Status was swallowed here until 2026-11-15, when it had only style warnings to give and
+        // The outcome was swallowed here until 2026-11-15, when it had only style warnings to give and
         // this node builds its own style. A geometry in a CRS the map cannot take is a thing it can
         // now say, and an empty map with no reason is the failure this family keeps paying for.
-        return _layer.Update(out layersBuilt, out status, _features,
+        return _layer.Update(out layersBuilt, out success, out errorMessage, _features,
             _style.Update(fillColor, lineColor, lineWidth), opacity, name, enabled);
     }
 
@@ -176,12 +178,6 @@ public class GeometryLayerNode : IDisposable
         copy.SRID = mapSrid;
         return copy;
     }
-
-    /// <summary>What to do with geometry the map cannot take, for a Status.</summary>
-    internal static string Advice(int mapSrid)
-        => MapCrs.IsWebMercator(mapSrid)
-            ? "The map takes longitude and latitude (SRID 4326 or 0) or EPSG:3857. Reproject to 4326 first."
-            : $"The map draws in {MapCrs.Code(mapSrid)} (its SRID) and takes that only. Reproject to {mapSrid} first.";
 
     /// <summary>The geometry handed back out of the map: longitude and latitude from 3857, the map's own SRID otherwise.</summary>
     internal static Geometry FromMap(Geometry geometry, int mapSrid)

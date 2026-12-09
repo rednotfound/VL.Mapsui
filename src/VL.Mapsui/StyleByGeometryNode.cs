@@ -28,7 +28,7 @@ namespace VL.Mapsui;
 // geometry type through this node puts down exactly the pixels its style puts down alone.
 //
 // An unwired pin draws nothing for that geometry type, silently. Mapsui does not object; the
-// features are simply absent. FeatureLayer's Status is what says so, because it is the node that
+// features are simply absent. FeatureLayer's Error Message is what says so, because it is the node that
 // can see the features and the style at once.
 //
 // Stateful for its identity, like every style node here: a layer treats a new style object as a
@@ -39,7 +39,7 @@ namespace VL.Mapsui;
 /// </summary>
 /// <remarks>
 /// Use it when a layer holds more than one kind of geometry.
-/// An unwired pin draws nothing for that kind, and FeatureLayer's Status says so.
+/// An unwired pin draws nothing for that kind, and FeatureLayer's Error Message says so.
 /// </remarks>
 [ProcessNode(Name = "StyleByGeometry", Category = "Mapsui.Styles")]
 public class StyleByGeometryNode

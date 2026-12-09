@@ -55,12 +55,12 @@ public sealed class ImageSymbolStyleTests : IDisposable
         var file = Write("pin.png", ImageSymbolFacts.Png());
         var node = new ImageSymbolStyleNode();
 
-        var centred = ImageSymbolFacts.Render(node.Update(out var status, new VLPath(file)));
-        _out.WriteLine(status);
-        Assert.StartsWith("pin.png", status);
+        var centred = ImageSymbolFacts.Render(node.Update(out var success, out var status, new VLPath(file)));
+        Assert.True(success);
+        Assert.Equal("", status);
         Assert.InRange(ImageSymbolFacts.Rows(centred, Red).top, 178, 182);
 
-        var bottom = ImageSymbolFacts.Render(node.Update(out _, new VLPath(file), anchor: RectangleAnchor.BottomCenter));
+        var bottom = ImageSymbolFacts.Render(node.Update(out _, out _, new VLPath(file), anchor: RectangleAnchor.BottomCenter));
         Assert.InRange(ImageSymbolFacts.Rows(bottom, Blue).bottom, 197, 201);
     }
 
@@ -69,27 +69,27 @@ public sealed class ImageSymbolStyleTests : IDisposable
     {
         // vvvv 7.4's ExCSS breaks Mapsui's SVG reader (ImageSymbolFacts); nothing may reach it
         var file = Write("icon.svg", ImageSymbolFacts.Svg);
-        var style = (MapsuiSymbolStyle)new ImageSymbolStyleNode().Update(out var status, new VLPath(file));
+        var style = (MapsuiSymbolStyle)new ImageSymbolStyleNode().Update(out _, out var status, new VLPath(file));
         _out.WriteLine(status);
         Assert.False(style.Enabled);
-        Assert.Contains("is an SVG", status);
-        Assert.Contains("use a PNG", status);
+        Assert.Equal("icon.svg: SVG is not supported", status);
     }
 
     [Fact]
     public void Nothing_a_folder_or_a_missing_file_draws_nothing_and_says_why()
     {
         var node = new ImageSymbolStyleNode();
-        var none = (MapsuiSymbolStyle)node.Update(out var s1);
+        var none = (MapsuiSymbolStyle)node.Update(out var noneOk, out var s1);
         Assert.False(none.Enabled);
-        Assert.StartsWith("no image: connect", s1);
+        Assert.True(noneOk);           // nothing connected is no failure
+        Assert.Equal("", s1);
 
         // an EMPTY Path IOBox hands the node the patch's folder (CLAUDE.md rule 8)
-        Assert.False(((MapsuiSymbolStyle)node.Update(out var s2, new VLPath(_dir))).Enabled);
-        Assert.Contains("is a folder", s2);
+        Assert.False(((MapsuiSymbolStyle)node.Update(out _, out var s2, new VLPath(_dir))).Enabled);
+        Assert.EndsWith(" is a folder", s2);
 
-        Assert.False(((MapsuiSymbolStyle)node.Update(out var s3, new VLPath(Path.Combine(_dir, "gone.png")))).Enabled);
-        Assert.Contains("does not exist", s3);
+        Assert.False(((MapsuiSymbolStyle)node.Update(out _, out var s3, new VLPath(Path.Combine(_dir, "gone.png")))).Enabled);
+        Assert.Equal("file not found: gone.png", s3);
         _out.WriteLine($"{s1}\n{s2}\n{s3}");
     }
 
@@ -98,8 +98,8 @@ public sealed class ImageSymbolStyleTests : IDisposable
     {
         var file = new VLPath(Write("pin.png", ImageSymbolFacts.Png()));
         var node = new ImageSymbolStyleNode();
-        var first = node.Update(out _, file);
-        for (int i = 0; i < 100; i++) Assert.Same(first, node.Update(out _, file));
+        var first = node.Update(out _, out _, file);
+        for (int i = 0; i < 100; i++) Assert.Same(first, node.Update(out _, out _, file));
         Assert.Equal(1, node.StylesBuilt);
         Assert.True(node.FilesRead <= 1);
     }
@@ -111,12 +111,12 @@ public sealed class ImageSymbolStyleTests : IDisposable
         var a = new VLPath(Write("a.png", ImageSymbolFacts.Png()));
         var b = new VLPath(Write("b.png", ImageSymbolFacts.Png()));
         var node = new ImageSymbolStyleNode();
-        int idA = ((MapsuiSymbolStyle)node.Update(out _, a)).BitmapId;
-        int idB = ((MapsuiSymbolStyle)node.Update(out _, b)).BitmapId;
+        int idA = ((MapsuiSymbolStyle)node.Update(out _, out _, a)).BitmapId;
+        int idB = ((MapsuiSymbolStyle)node.Update(out _, out _, b)).BitmapId;
         for (int i = 0; i < 50; i++)
         {
-            Assert.Equal(idA, ((MapsuiSymbolStyle)node.Update(out _, a)).BitmapId);
-            Assert.Equal(idB, ((MapsuiSymbolStyle)node.Update(out _, b)).BitmapId);
+            Assert.Equal(idA, ((MapsuiSymbolStyle)node.Update(out _, out _, a)).BitmapId);
+            Assert.Equal(idB, ((MapsuiSymbolStyle)node.Update(out _, out _, b)).BitmapId);
         }
         Assert.NotEqual(idA, idB);
         Assert.Equal(2, node.FilesRead);
@@ -127,10 +127,10 @@ public sealed class ImageSymbolStyleTests : IDisposable
     {
         var path = Write("live.png", ImageSymbolFacts.Png());
         var node = new ImageSymbolStyleNode();
-        int before = ((MapsuiSymbolStyle)node.Update(out _, new VLPath(path))).BitmapId;
+        int before = ((MapsuiSymbolStyle)node.Update(out _, out _, new VLPath(path))).BitmapId;
         File.WriteAllBytes(path, ImageSymbolFacts.Png());
         File.SetLastWriteTimeUtc(path, DateTime.UtcNow.AddSeconds(5));
-        int after = ((MapsuiSymbolStyle)node.Update(out _, new VLPath(path))).BitmapId;
+        int after = ((MapsuiSymbolStyle)node.Update(out _, out _, new VLPath(path))).BitmapId;
         Assert.NotEqual(before, after);
     }
 
@@ -138,20 +138,22 @@ public sealed class ImageSymbolStyleTests : IDisposable
     public void A_file_that_is_not_an_image_says_so()
     {
         var path = Write("notes.png", "this is not a picture");
-        var style = (MapsuiSymbolStyle)new ImageSymbolStyleNode().Update(out var status, new VLPath(path));
+        var style = (MapsuiSymbolStyle)new ImageSymbolStyleNode().Update(out _, out var status, new VLPath(path));
         _out.WriteLine(status);
         Assert.False(style.Enabled);
-        Assert.StartsWith("cannot read notes.png", status);
+        Assert.Equal("cannot read notes.png: not a picture", status);
         ImageSymbolFacts.Render(style);   // and drawing it throws nothing
     }
 
     [Fact]
-    public void Status_gives_the_pictures_size()
+    public void A_second_node_on_a_registered_picture_succeeds_too()
     {
         var file = new VLPath(Write("pin.png", ImageSymbolFacts.Png()));
-        new ImageSymbolStyleNode().Update(out var status, file);
-        Assert.Equal("pin.png, 20 x 40 px", status);
-        new ImageSymbolStyleNode().Update(out var again, file);   // a second node: the registry already holds it
-        Assert.Equal(status, again);
+        var first = (MapsuiSymbolStyle)new ImageSymbolStyleNode().Update(out var ok, out _, file);
+        // a second node: the registry already holds the picture, and it is not read again
+        var second = (MapsuiSymbolStyle)new ImageSymbolStyleNode().Update(out var again, out var message, file);
+        Assert.True(ok && again);
+        Assert.Equal("", message);
+        Assert.Equal(first.BitmapId, second.BitmapId);
     }
 }

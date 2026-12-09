@@ -97,7 +97,7 @@ static class TileCache
     /// A path arrives from a pin, so it can be anything at all. Falling back to the default on a
     /// bad path would be the worst outcome: files would appear somewhere the author did not ask
     /// for, and nothing would say so. This reports the problem instead and leaves the cache off,
-    /// which the node surfaces on its status pin.
+    /// which the node surfaces on its Error Message pin.
     /// </remarks>
     public static TileDiskCache Create(string path)
     {
@@ -107,7 +107,7 @@ static class TileCache
         // directory happens to be? CreateDirectory would pick the last of those and write tiles
         // somewhere nobody could predict. Say so instead.
         if (!Path.IsPathRooted(path))
-            return new TileDiskCache(path, null, "a relative path has no defined location here - give an absolute folder");
+            return new TileDiskCache(path, null, "the path is relative");
 
         try
         {
@@ -144,11 +144,9 @@ static class TileCache
     /// </summary>
     public static TileDiskCache Default() => _default.Value;
 
-    /// <summary>One line for a status pin: where this cache writes, or why it does not.</summary>
-    public static string Describe(TileDiskCache cache)
-        => cache.Problem is not null ? $"cannot cache to {cache.Folder}: {cache.Problem}"
-         : !cache.IsOn               ? $"off - every restart refetches the same view ({cache.Folder})"
-         :                             Describe(cache.Folder);
+    /// <summary>Why this cache cannot write, for an Error Message, or null. Switched off is not an error.</summary>
+    public static string? Error(TileDiskCache cache)
+        => cache.Problem is not null ? $"cannot cache to {cache.Folder}: {cache.Problem}" : null;
 
     // ── Size, without hammering the disk ──────────────────────────────────────
     //
@@ -199,14 +197,5 @@ static class TileCache
 
         Remembered[path] = (now, tiles, bytes);
         return (tiles, bytes);
-    }
-
-    /// <summary>
-    /// One line for a status pin: where the cache is and how much is in it.
-    /// </summary>
-    public static string Describe(string path)
-    {
-        var (tiles, bytes) = Stats(path);
-        return $"{path} — {tiles} tiles, {bytes / 1024.0 / 1024.0:0.0} MB";
     }
 }

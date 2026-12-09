@@ -36,7 +36,7 @@ public class InteractionTests
     /// <summary>A sized map at zoom 12 with instant wheel zoom, and the layer that draws it.</summary>
     static (Map map, MapsuiLayer layer, ToSkiaLayerNode node) Scene(MapNode mapNode, bool interactive = true)
     {
-        var map = mapNode.Update(out _, NoLayers);
+        var map = mapNode.Update(out _, out _, NoLayers);
         map.Navigator.SetSize(Client.X, Client.Y);
         var ladder = new List<double>();
         for (int level = 0; level <= 20; level++) ladder.Add(156543.033928 / Math.Pow(2, level));
@@ -114,7 +114,7 @@ public class InteractionTests
         var before = map.Navigator.Viewport.Resolution;
 
         Send(layer, Wheel(400, 300, delta));
-        mapNode.Update(out _, NoLayers);       // the frame tick that lands the zoom
+        mapNode.Update(out _, out _, NoLayers);       // the frame tick that lands the zoom
 
         var after = map.Navigator.Viewport.Resolution;
         Assert.Equal(zoomsIn ? before / 2 : before * 2, after, 6);
@@ -159,7 +159,7 @@ public class InteractionTests
         var before = map.Navigator.Viewport;
 
         Send(layer, Down(400, 300), Move(600, 400), Up(600, 400), Wheel(400, 300, 120));
-        mapNode.Update(out _, NoLayers);
+        mapNode.Update(out _, out _, NoLayers);
 
         Assert.Equal(before.CenterX, map.Navigator.Viewport.CenterX);
         Assert.Equal(before.Resolution, map.Navigator.Viewport.Resolution);
@@ -224,7 +224,7 @@ public class InteractionTests
         NavigateNodes.ZoomByWheel(map, new Vector2(400, 300), wheelDelta: 0f);   // the node has been running
         Send(layer, Wheel(400, 300, 120));
         NavigateNodes.ZoomByWheel(map, new Vector2(400, 300), wheelDelta: 1f);
-        mapNode.Update(out _, NoLayers);
+        mapNode.Update(out _, out _, NoLayers);
 
         Assert.Equal(before / 2, map.Navigator.Viewport.Resolution, 6);
     }
@@ -262,7 +262,7 @@ public class InteractionTests
     {
         // Delete the Drag node from a running patch and the stamp stops being renewed.
         using var mapNode = new MapNode();
-        var map = mapNode.Update(out _, NoLayers);
+        var map = mapNode.Update(out _, out _, NoLayers);
         map.Navigator.SetSize(Client.X, Client.Y);
         map.Navigator.OverridePanBounds = new MRect(-20037508, -20037508, 20037508, 20037508);
         var interaction = new MapInteraction();
@@ -295,7 +295,7 @@ public class InteractionTests
         for (int frame = 0; frame < 1000; frame++)
         {
             Send(layer, Move(400 + frame % 50, 300 + frame % 30));
-            Assert.Same(map, mapNode.Update(out _, NoLayers));
+            Assert.Same(map, mapNode.Update(out _, out _, NoLayers));
             Assert.Same(layer, node.Update(map));
         }
 

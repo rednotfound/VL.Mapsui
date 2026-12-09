@@ -15,7 +15,7 @@ namespace VL.Mapsui;
 // Mapsui's TileLayer ignores the CRS the map hands it in FetchInfo: on a map in Japan's plane
 // rectangular zone IX it fetched Web Mercator tiles of the Gulf of Guinea and drew them
 // (CrsMapFacts). This one reads FetchInfo.CRS - the map's own word, with no frame of delay - and
-// fetches nothing on another map, and draws nothing it already holds. The node says why in Status.
+// fetches nothing on another map, and draws nothing it already holds. The node says why in Error Message.
 //
 // TileLayer.RefreshData is not virtual; Map calls it through IAsyncDataFetcher, which this class
 // implements again, so the map's call lands here first.

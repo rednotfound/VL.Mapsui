@@ -180,7 +180,7 @@ sealed class MapsuiLayer : ILayer, IDisposable
         // both the TileCache node and the layer node report that on a pin - which is the better
         // place for it anyway, being something a patch can read and act on.
         Line(attached
-            ? "cache      on (see the layer node's Cache Status pin)"
+            ? "cache      on (see TileCache's Folder In Use)"
             : "cache      off - every restart refetches the same view");
 
         // Widgets, and whether they can be clicked at all. Envelope is written by the renderer

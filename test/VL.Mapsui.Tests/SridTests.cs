@@ -21,7 +21,7 @@ namespace VL.Mapsui.Tests;
 /// nothing, and no readout said why.
 ///
 /// 0 and 4326 are projected, 3857 is the map's own system and is taken as it is, anything else is
-/// left off the layer and named in Status.
+/// left off the layer and named in Error Message.
 /// </remarks>
 public class SridTests
 {
@@ -47,12 +47,12 @@ public class SridTests
     {
         using var node = new FeatureLayerNode();
 
-        var layer = node.Update(out _, out var status, new[] { Feature(PointIn(srid, Lon, Lat)) });
+        var layer = node.Update(out _, out _, out var status, new[] { Feature(PointIn(srid, Lon, Lat)) });
 
         var at = Assert.Single(Drawn(layer));
         Assert.InRange(at.X, 15558800, 15558805);
         Assert.InRange(at.Y, 4256841, 4256846);
-        Assert.Equal("1 feature", status);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -63,12 +63,12 @@ public class SridTests
         // left alone.
         using var node = new FeatureLayerNode();
 
-        var layer = node.Update(out _, out var status, new[] { Feature(PointIn(3857, 15558802.4, 4256843.2)) });
+        var layer = node.Update(out _, out _, out var status, new[] { Feature(PointIn(3857, 15558802.4, 4256843.2)) });
 
         var at = Assert.Single(Drawn(layer));
         Assert.Equal(15558802.4, at.X, 6);
         Assert.Equal(4256843.2, at.Y, 6);
-        Assert.Equal("1 feature", status);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -77,7 +77,7 @@ public class SridTests
         using var node = new FeatureLayerNode();
         var mercator = GeometryLayerNode.ToMercator(PointIn(4326, Lon, Lat));
 
-        var layer = node.Update(out _, out _, new[]
+        var layer = node.Update(out _, out _, out _, new[]
         {
             Feature(PointIn(4326, Lon, Lat)),
             Feature(PointIn(3857, mercator.Coordinate.X, mercator.Coordinate.Y)),
@@ -99,13 +99,11 @@ public class SridTests
         // in EPSG:28992 would draw this point.
         using var node = new FeatureLayerNode();
 
-        var layer = node.Update(out var built, out var status, new[] { Feature(PointIn(28992, 85065, 446394)) });
+        var layer = node.Update(out var built, out _, out var status, new[] { Feature(PointIn(28992, 85065, 446394)) });
 
         Assert.Empty(Drawn(layer));
         Assert.Equal(1, built);
-        Assert.Contains("EPSG:28992", status);
-        Assert.Contains("NOT drawn", status);
-        Assert.Contains("Reproject", status);
+        Assert.Equal("not drawn: EPSG:28992", status);
     }
 
     [Fact]
@@ -113,7 +111,7 @@ public class SridTests
     {
         using var node = new FeatureLayerNode();
 
-        var layer = node.Update(out _, out var status, new[]
+        var layer = node.Update(out _, out _, out var status, new[]
         {
             Feature(PointIn(4326, Lon, Lat)),
             Feature(PointIn(28992, 85065, 446394)),
@@ -122,7 +120,7 @@ public class SridTests
         });
 
         Assert.Single(Drawn(layer));
-        Assert.StartsWith("4 features, but 3 of them are in EPSG:2263, EPSG:28992 and NOT drawn.", status);
+        Assert.Equal("3 of 4 not drawn: EPSG:2263, EPSG:28992", status);
     }
 
     [Fact]
@@ -134,7 +132,7 @@ public class SridTests
         var polygon = new GeometryFactory(new PrecisionModel(), 28992)
             .CreatePolygon(new[] { new Coordinate(0, 0), new Coordinate(1, 0), new Coordinate(1, 1), new Coordinate(0, 0) });
 
-        node.Update(out _, out var status, new[] { Feature(polygon) }, new SymbolStyleNode().Update());
+        node.Update(out _, out _, out var status, new[] { Feature(polygon) }, new SymbolStyleNode().Update());
 
         Assert.Contains("EPSG:28992", status);
         Assert.DoesNotContain("SymbolStyle", status);
@@ -150,7 +148,7 @@ public class SridTests
 
         // New objects every frame, as a static node upstream would hand them over.
         for (int frame = 0; frame < 100; frame++)
-            node.Update(out built, out _, new[] { Feature(PointIn(28992, 85065, 446394)) });
+            node.Update(out built, out _, out _, new[] { Feature(PointIn(28992, 85065, 446394)) });
 
         Assert.Equal(1, built);
         Assert.Equal(0, node.FeatureSetsBuilt);
@@ -163,7 +161,7 @@ public class SridTests
         var built = -1;
 
         for (int frame = 0; frame < 100; frame++)
-            node.Update(out built, out _, new[]
+            node.Update(out built, out _, out _, new[]
             {
                 Feature(PointIn(3857, 15558802.4, 4256843.2)),
                 Feature(PointIn(28992, 85065, 446394)),
@@ -180,8 +178,8 @@ public class SridTests
         // 4326 and in 3857, so comparing coordinates alone would keep drawing the old one.
         using var node = new FeatureLayerNode();
 
-        var asDegrees = Drawn(node.Update(out _, out _, new[] { Feature(PointIn(4326, 10, 20)) })).Single();
-        var asMetres = Drawn(node.Update(out _, out _, new[] { Feature(PointIn(3857, 10, 20)) })).Single();
+        var asDegrees = Drawn(node.Update(out _, out _, out _, new[] { Feature(PointIn(4326, 10, 20)) })).Single();
+        var asMetres = Drawn(node.Update(out _, out _, out _, new[] { Feature(PointIn(3857, 10, 20)) })).Single();
 
         Assert.Equal(2, node.FeatureSetsBuilt);
         Assert.Equal(10, asMetres.X, 6);
@@ -198,15 +196,15 @@ public class SridTests
         var point = PointIn(4326, 10, 20);
         var features = new[] { Feature(point) };
 
-        node.Update(out _, out _, features);
+        node.Update(out _, out _, out _, features);
         point.SRID = 3857;
-        var at = Drawn(node.Update(out _, out _, features)).Single();
+        var at = Drawn(node.Update(out _, out _, out _, features)).Single();
 
         Assert.Equal(2, node.FeatureSetsBuilt);
         Assert.Equal(10, at.X, 6);
 
         point.SRID = 28992;
-        Assert.Empty(Drawn(node.Update(out _, out var status, features)));
+        Assert.Empty(Drawn(node.Update(out _, out _, out var status, features)));
         Assert.Contains("EPSG:28992", status);
     }
 
@@ -235,14 +233,14 @@ public class SridTests
     {
         using var node = new GeometryLayerNode();
 
-        var layer = node.Update(out _, out var status, new Geometry[] { PointIn(28992, 85065, 446394) });
+        var layer = node.Update(out _, out _, out var status, new Geometry[] { PointIn(28992, 85065, 446394) });
 
         Assert.Empty(Drawn(layer));
         Assert.Contains("EPSG:28992", status);
 
-        var drawn = node.Update(out _, out status, new Geometry[] { PointIn(3857, 15558802.4, 4256843.2) });
+        var drawn = node.Update(out _, out _, out status, new Geometry[] { PointIn(3857, 15558802.4, 4256843.2) });
         Assert.Equal(15558802.4, Drawn(drawn).Single().X, 6);
-        Assert.Equal("1 feature", status);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -253,18 +251,18 @@ public class SridTests
         // equal, and NTS's equality does not look at the SRID.
         using var node = new GeometryLayerNode();
 
-        var asDegrees = Drawn(node.Update(out _, out _, new Geometry[] { PointIn(4326, 10, 20) })).Single();
-        var asMetres = Drawn(node.Update(out _, out _, new Geometry[] { PointIn(3857, 10, 20) })).Single();
+        var asDegrees = Drawn(node.Update(out _, out _, out _, new Geometry[] { PointIn(4326, 10, 20) })).Single();
+        var asMetres = Drawn(node.Update(out _, out _, out _, new Geometry[] { PointIn(3857, 10, 20) })).Single();
         Assert.True(asDegrees.X > 1_000_000);
         Assert.Equal(10, asMetres.X, 6);
 
-        Assert.Empty(Drawn(node.Update(out _, out var status, new Geometry[] { PointIn(28992, 10, 20) })));
+        Assert.Empty(Drawn(node.Update(out _, out _, out var status, new Geometry[] { PointIn(28992, 10, 20) })));
         Assert.Contains("EPSG:28992", status);
 
         // And a hundred frames of the same thing build once. Four sets: 4326, 3857, the empty one the
         // kept layer holds for 28992 (since phase 3 it is emptied, not thrown away), 3857 again.
         for (int frame = 0; frame < 100; frame++)
-            node.Update(out _, out _, new Geometry[] { PointIn(3857, 10, 20) });
+            node.Update(out _, out _, out _, new Geometry[] { PointIn(3857, 10, 20) });
         Assert.Equal(4, node.FeatureSetsBuilt);
     }
 
@@ -284,10 +282,10 @@ public class SridTests
         });
 
         using var layerNode = new FeatureLayerNode();
-        var layer = layerNode.Update(out _, out _, new[] { Feature(square) })!;
+        var layer = layerNode.Update(out _, out _, out _, new[] { Feature(square) })!;
 
         var mapNode = new MapNode();
-        var map = mapNode.Update(out _, new[] { layer });
+        var map = mapNode.Update(out _, out _, new[] { layer });
         map.Navigator.SetSize(400, 400);
         map.Navigator.CenterOn(0, 0);
         map.Navigator.ZoomTo(400);

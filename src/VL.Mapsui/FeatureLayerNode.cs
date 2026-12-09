@@ -33,7 +33,7 @@ namespace VL.Mapsui;
 // a copy, so the geometry the patch still holds is not silently turned into metres.
 //
 // The geometry's SRID decides what happens to it (2026-11-15, see GeometryLayerNode): 0 and 4326
-// are projected, 3857 is copied, anything else is left off the layer and named in Status.
+// are projected, 3857 is copied, anything else is left off the layer and named in Error Message.
 // On a map with another SRID (phase 3, 2026-12-06) only geometry in that SRID is drawn, as it is.
 // The map's SRID arrives through MapCrs, one frame late; so the layer is kept, empty, while there
 // are features and none suits the map - returning no layer would take it off the map, where it would
@@ -49,7 +49,7 @@ namespace VL.Mapsui;
 /// Geometry is in longitude and latitude (WGS84), x first.
 /// A geometry whose SRID is 3857 is drawn as it is; any other SRID but 0 and 4326 is not drawn.
 /// On a map with another SRID, only geometry in that SRID is drawn.
-/// Status says when some of the features will not be drawn, and why.
+/// Success is false while some features are not drawn; Error Message says which and why.
 /// </remarks>
 [ProcessNode(Name = "FeatureLayer", Category = "Mapsui.Layers")]
 public class FeatureLayerNode : IDisposable
@@ -81,14 +81,15 @@ public class FeatureLayerNode : IDisposable
     // saw a new layer each time and rebuilt in turn, and the whole thing flickered. Seen on screen
     // before any test caught it.
     //
-    // Status exists for what will NOT be drawn: this node is the only place that sees the features
-    // and the style together (see Describe below).
+    // Error Message exists for what will NOT be drawn: this node is the only place that sees the
+    // features and the style together (see Problem below).
 
     /// <summary>
     /// Configures the feature layer.
     /// </summary>
     /// <param name="layersBuilt">How many times the layer was built. It should settle at 1.</param>
-    /// <param name="status">The number of features, and any that the style will not draw.</param>
+    /// <param name="success">False while some features are not drawn.</param>
+    /// <param name="errorMessage">Which features are not drawn and why; empty when all are. Reproject other SRIDs with VL.PROJ.</param>
     /// <param name="features">The features to draw, in longitude and latitude.</param>
     /// <param name="style">How to draw them. Unconnected gives a default style.</param>
     /// <param name="opacity">0 is invisible, 1 is opaque.</param>
@@ -97,7 +98,8 @@ public class FeatureLayerNode : IDisposable
     /// <returns>The layer, for a Map's Layers, or nothing while there are no features.</returns>
     public ILayer? Update(
         out int layersBuilt,
-        out string status,
+        out bool success,
+        out string errorMessage,
         IEnumerable<NtsFeature>? features = null,
         IStyle? style = null,
         float opacity = 1f,
@@ -110,9 +112,9 @@ public class FeatureLayerNode : IDisposable
         var wanted = style ?? Styles.Default;
         var mapSrid = MapCrs.Of(_layer);
 
-        status = Describe(incoming, wanted, mapSrid);
+        Outcome.Set(Problem(incoming, wanted, mapSrid), out success, out errorMessage);
 
-        // Only what the map can take goes on the layer. The rest is in Status, by name; drawing
+        // Only what the map can take goes on the layer. The rest is in Error Message; drawing
         // Dutch grid metres as degrees puts nothing on screen and says nothing about why.
         var drawable = incoming;
         if (Array.Exists(incoming, f => !GeometryLayerNode.CanDraw(f.Geometry, mapSrid)))
@@ -239,7 +241,7 @@ public class FeatureLayerNode : IDisposable
     /// read off the assemblies rather than from an example, since Mapsui ships no XML docs.
     /// </remarks>
     /// <summary>
-    /// What the layer holds, and — the reason this pin exists — <b>what of it will not be drawn</b>.
+    /// <b>What of the features will not be drawn</b>, as one short fact, or null when all will.
     /// </summary>
     /// <remarks>
     /// This node is the only place that sees the features and the style at the same time, which
@@ -254,30 +256,30 @@ public class FeatureLayerNode : IDisposable
     /// polygon renderer finds the second one. So the check is not "is there a SymbolStyle" but
     /// "is there a SymbolStyle and nothing else that can draw a shape".
     /// </remarks>
-    static string Describe(NtsFeature[] features, IStyle style, int mapSrid)
+    static string? Problem(NtsFeature[] features, IStyle style, int mapSrid)
     {
-        if (features.Length == 0) return "nothing connected";
+        // Nothing connected is not a failure: nothing was refused.
+        if (features.Length == 0) return null;
 
+        var all = features.Length;
         var shapes = features.Count(f => f.Geometry is not null && !IsPointLike(f.Geometry));
-        var plural = features.Length == 1 ? "feature" : "features";
 
         // First, because it is the most complete way to draw nothing: a geometry in a CRS the map
-        // cannot take is left off the layer whatever the style says.
+        // cannot take is left off the layer whatever the style says. The map's own CRS is named
+        // when it is not 3857, because then even degrees are refused and the reader needs to know why.
         var foreign = features.Count(f => !GeometryLayerNode.CanDraw(f.Geometry, mapSrid));
         if (foreign > 0)
         {
             var codes = features.Where(f => !GeometryLayerNode.CanDraw(f.Geometry, mapSrid))
                 .Select(f => f.Geometry.SRID).Distinct().OrderBy(s => s)
                 .Select(s => GeometryLayerNode.IsLonLat(s) ? "longitude/latitude" : $"EPSG:{s}").Distinct();
-            return $"{features.Length} {plural}, but {foreign} of them "
-                 + $"{(foreign == 1 ? "is" : "are")} in {string.Join(", ", codes)} and NOT drawn. "
-                 + GeometryLayerNode.Advice(mapSrid);
+            var map = MapCrs.IsWebMercator(mapSrid) ? "" : $" on a map in {MapCrs.Code(mapSrid)}";
+            return Outcome.NotDrawn(foreign, all, $"{string.Join(", ", codes)}{map}");
         }
 
         // A bare SymbolStyle over anything but points: the shapes are simply absent.
         if (shapes > 0 && DrawsPointsOnly(style))
-            return $"{features.Length} {plural}, but {shapes} of them are not points and a "
-                 + "SymbolStyle draws NOTHING for those. Use StyleByGeometry.";
+            return Outcome.NotDrawn(shapes, all, "a SymbolStyle draws points only");
 
         // A StyleByGeometry with a pin nobody wired does the same thing one level up, and Mapsui
         // does not object to it either - measured 2026-08-16, a null from GetStyle draws 0 pixels
@@ -286,12 +288,14 @@ public class FeatureLayerNode : IDisposable
         {
             var missing = features
                 .Where(f => f.Geometry is not null && !theme.CanDraw(f.Geometry))
-                .GroupBy(f => GeometryTheme.Name(f.Geometry))
-                .Select(g => $"{g.Count()} {(g.Count() == 1 ? "feature needs" : "features need")} StyleByGeometry's {g.Key} pin")
                 .ToArray();
 
             if (missing.Length > 0)
-                return $"{features.Length} {plural}, but nothing is wired for some: {string.Join("; ", missing)}.";
+            {
+                var pins = missing.Select(f => GeometryTheme.Name(f.Geometry)).Distinct().ToArray();
+                return Outcome.NotDrawn(missing.Length, all,
+                    $"StyleByGeometry's {string.Join(", ", pins)} {(pins.Length == 1 ? "pin is" : "pins are")} not wired");
+            }
         }
 
         // StyleByValue has two ways to draw nothing, and both are invisible from the map: a theme
@@ -302,16 +306,14 @@ public class FeatureLayerNode : IDisposable
         if (FindValueTheme(style) is { } valueTheme)
         {
             if (valueTheme.Refusal() is { } refusal)
-                return $"{features.Length} {plural}, but StyleByValue draws NOTHING: {refusal}.";
+                return Outcome.NotDrawn(all, all, $"StyleByValue: {refusal}");
 
             var unreadable = features.Count(f => !valueTheme.CanStyle(f.Attributes));
             if (unreadable > 0)
-                return $"{features.Length} {plural}, but {unreadable} of them "
-                     + $"{(unreadable == 1 ? "has" : "have")} no numeric '{valueTheme.Attribute}' "
-                     + $"attribute and StyleByValue draws NOTHING for {(unreadable == 1 ? "it" : "those")}.";
+                return Outcome.NotDrawn(unreadable, all, $"no numeric '{valueTheme.Attribute}' attribute");
         }
 
-        return $"{features.Length} {plural}";
+        return null;
     }
 
     /// <summary>The value theme in a style, wherever it sits — alone, in a collection, or on one of StyleByGeometry's pins.</summary>

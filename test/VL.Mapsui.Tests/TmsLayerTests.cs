@@ -32,7 +32,7 @@ public class TmsLayerTests : IDisposable
         // The whole difference from XYZ. Row 5 from the bottom at zoom 7 (128 rows) is row 122 from
         // the top, and the schema's index is what the renderer asks for.
         using var node = new TmsTileLayerNode();
-        var source = SourceOf(node.Update(out _, out _, Template, enabled: true, cache: NoDisk))!;
+        var source = SourceOf(node.Update(out _, out _, out _, Template, enabled: true, cache: NoDisk))!;
 
         Assert.Equal(YAxis.TMS, source.Schema.YAxis);
         Assert.Equal("https://tms.example/7/3/5.png", source.GetUri(new TileInfo { Index = new TileIndex(3, 5, 7) }).ToString());
@@ -43,7 +43,7 @@ public class TmsLayerTests : IDisposable
     {
         // JOSM's imagery index lists IGN Argentina's service with {-y}.
         using var node = new TmsTileLayerNode();
-        var layer = node.Update(out _, out _, "https://tms.example/{z}/{x}/{-y}.png", enabled: true, cache: NoDisk);
+        var layer = node.Update(out _, out _, out _, "https://tms.example/{z}/{x}/{-y}.png", enabled: true, cache: NoDisk);
 
         Assert.Equal("https://tms.example/7/3/5.png", SourceOf(layer)!.GetUri(new TileInfo { Index = new TileIndex(3, 5, 7) }).ToString());
     }
@@ -54,8 +54,8 @@ public class TmsLayerTests : IDisposable
         // Rather than flipping silently, which would make the two nodes one node under two names.
         using var node = new XyzTileLayerNode();
 
-        Assert.Null(node.Update(out _, out var status, "https://tms.example/{z}/{x}/{-y}.png", enabled: true, cache: NoDisk));
-        Assert.Contains("TMS", status);
+        Assert.Null(node.Update(out _, out _, out var status, "https://tms.example/{z}/{x}/{-y}.png", enabled: true, cache: NoDisk));
+        Assert.Equal("the template has {-y}, rows from the bottom", status);
     }
 
     [Fact]
@@ -63,9 +63,9 @@ public class TmsLayerTests : IDisposable
     {
         using var node = new TmsTileLayerNode();
 
-        Assert.Null(node.Update(out var built, out var status, Template));
+        Assert.Null(node.Update(out var built, out _, out var status, Template));
         Assert.Equal(0, built);
-        Assert.Equal("off - switch Enabled on to fetch", status);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -74,7 +74,7 @@ public class TmsLayerTests : IDisposable
         using var node = new TmsTileLayerNode();
 
         for (int frame = 0; frame < 100; frame++)
-            node.Update(out _, out _, Template, "© Example", enabled: true, cache: NoDisk);
+            node.Update(out _, out _, out _, Template, "© Example", enabled: true, cache: NoDisk);
 
         Assert.Equal(1, node.LayersBuilt);
     }
@@ -84,7 +84,7 @@ public class TmsLayerTests : IDisposable
     {
         using var node = new TmsTileLayerNode();
 
-        var layer = node.Update(out _, out _, Template, "© Example", enabled: true, cache: NoDisk)!;
+        var layer = node.Update(out _, out _, out _, Template, "© Example", enabled: true, cache: NoDisk)!;
 
         Assert.Equal("© Example", layer.Attribution.Text);
         Assert.Equal("TMS", layer.Name);
@@ -99,8 +99,8 @@ public class TmsLayerTests : IDisposable
         using var xyz = new XyzTileLayerNode();
         using var tms = new TmsTileLayerNode();
 
-        var a = RootOf(SourceOf(xyz.Update(out _, out _, Template, enabled: true, cache: disk))!.PersistentCache);
-        var b = RootOf(SourceOf(tms.Update(out _, out _, Template, enabled: true, cache: disk))!.PersistentCache);
+        var a = RootOf(SourceOf(xyz.Update(out _, out _, out _, Template, enabled: true, cache: disk))!.PersistentCache);
+        var b = RootOf(SourceOf(tms.Update(out _, out _, out _, Template, enabled: true, cache: disk))!.PersistentCache);
 
         Assert.NotNull(a);
         Assert.NotNull(b);

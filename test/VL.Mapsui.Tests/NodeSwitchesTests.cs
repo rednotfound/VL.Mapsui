@@ -18,7 +18,7 @@ public class NodeSwitchesTests
 {
     static Map SizedMap()
     {
-        var map = new MapNode().Update(out _);
+        var map = new MapNode().Update(out _, out _);
         map.Navigator.SetSize(800, 600);
         return Nav.Drawn(map);
     }
@@ -52,7 +52,7 @@ public class NodeSwitchesTests
     {
         // Seen in vvvv 2026-12-05: a Bang firing on the first frame moved nothing, because the map's
         // Home (its Initial pins) runs on the first draw and overwrote the move.
-        var map = new MapNode().Update(out _);
+        var map = new MapNode().Update(out _, out _);
         map.Navigator.SetSize(800, 600);
         var node = new CenterOnNode(() => 0);
 
@@ -87,15 +87,15 @@ public class NodeSwitchesTests
     {
         using var node = new GraticuleNode();
 
-        var on = node.Update(out _, out var onStatus)!;
-        var off = node.Update(out _, out var offStatus, opacity: 0.4f, name: "grid", enabled: false)!;
+        var on = node.Update(out _, out _, out _, out var onStatus)!;
+        var off = node.Update(out _, out _, out _, out var offStatus, opacity: 0.4f, name: "grid", enabled: false)!;
 
         Assert.Same(on, off);
         Assert.False(off.Enabled);
         Assert.Equal(0.4, off.Opacity, precision: 3);
         Assert.Equal("grid", off.Name);
-        Assert.Equal("not drawn yet", onStatus);
-        Assert.Equal("off", offStatus);
+        Assert.Equal("", onStatus);
+        Assert.Equal("", offStatus);
     }
 
     [Fact]
@@ -104,11 +104,11 @@ public class NodeSwitchesTests
         using var node = new GeometryLayerNode();
         var shapes = new[] { new GeometryFactory().CreatePoint(new Coordinate(139.7, 35.6)) };
 
-        var first = node.Update(out _, out _, shapes)!;
+        var first = node.Update(out _, out _, out _, shapes)!;
         ILayer? last = null;
         int built = 0;
         for (int frame = 0; frame < 20; frame++)
-            last = node.Update(out built, out _, shapes, opacity: 0.5f, name: "stations", enabled: frame % 2 == 0);
+            last = node.Update(out built, out _, out _, shapes, opacity: 0.5f, name: "stations", enabled: frame % 2 == 0);
 
         Assert.Same(first, last);
         Assert.Equal(1, built);

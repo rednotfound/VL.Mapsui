@@ -48,18 +48,19 @@ public class XyzTileLayerNode : IDisposable
     /// <summary>Layers built by this node. It should reach 1 and stay there.</summary>
     internal int LayersBuilt => _tiles.LayersBuilt;
 
-    /// <summary>Where this layer's tiles go, or why they are not kept.</summary>
-    internal string CacheStatus => _tiles.CacheStatus;
+    /// <summary>What keeps tiles from being drawn or kept, or null.</summary>
+    internal string? Error => _tiles.Error;
 
     /// <summary>
     /// Configures the XYZ tile layer.
     /// </summary>
     /// <remarks>
     /// Off until Enabled is switched on; then fetches the tiles a drawn map shows.
-    /// A template without {x}, {y} and {z} is refused, and Status says why.
+    /// A template without {x}, {y} and {z} is refused; one with {-y} counts rows from the bottom and belongs in TMS.
     /// </remarks>
     /// <param name="layersBuilt">How many times the layer was built. It should stay at 1 until an input changes.</param>
-    /// <param name="status">The folder tiles are kept in and how much is there, or why nothing is fetched.</param>
+    /// <param name="success">False while the template is refused or the cache folder cannot be used.</param>
+    /// <param name="errorMessage">Why no tiles are fetched or kept; empty otherwise.</param>
     /// <param name="urlTemplate">The tile URL with {z}, {x} and {y} placeholders.</param>
     /// <param name="attribution">The credit the tile service requires. It is printed bottom right on the map.</param>
     /// <param name="opacity">0 is invisible, 1 is opaque.</param>
@@ -69,7 +70,8 @@ public class XyzTileLayerNode : IDisposable
     /// <returns>The layer, for a Map's Layers, or nothing while Enabled is off or the template is unusable.</returns>
     public ILayer? Update(
         out int layersBuilt,
-        out string status,
+        out bool success,
+        out string errorMessage,
         // Without this the pin reads "Url Template": VL builds a pin name by splitting the
         // parameter at its capitals, and the C# name cannot carry an acronym through that.
         [Pin(Name = "URL Template")] string urlTemplate = "",
@@ -81,7 +83,7 @@ public class XyzTileLayerNode : IDisposable
     {
         var layer = _tiles.UpdateTemplate(urlTemplate, attribution, YAxis.OSM, opacity, name, cache, enabled);
         layersBuilt = LayersBuilt;
-        status = CacheStatus;
+        Outcome.Set(Error, out success, out errorMessage);
         return layer;
     }
 

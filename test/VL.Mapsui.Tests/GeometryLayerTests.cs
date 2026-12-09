@@ -108,7 +108,7 @@ public class GeometryLayerTests
         var geometries = new Geometry[] { Tokyo().Buffer(0.002) };
 
         for (int frame = 0; frame < 100; frame++)
-            node.Update(out _, out _, geometries);
+            node.Update(out _, out _, out _, geometries);
 
         Assert.Equal(1, node.LayersBuilt);
     }
@@ -119,9 +119,9 @@ public class GeometryLayerTests
         using var node = new GeometryLayerNode();
         var geometries = new Geometry[] { Tokyo() };
 
-        var first = node.Update(out _, out _, geometries);
+        var first = node.Update(out _, out _, out _, geometries);
         for (int frame = 0; frame < 10; frame++)
-            Assert.Same(first, node.Update(out _, out _, geometries));
+            Assert.Same(first, node.Update(out _, out _, out _, geometries));
     }
 
     [Fact]
@@ -130,12 +130,12 @@ public class GeometryLayerTests
         // VL.NetTopologySuite 0.0.8 gives an empty geometry where it gave null; Mapsui 4.1.9 reads an
         // empty geometry's extent as the box (-1, -1)-(0, 0), so the layer reached the mercator origin.
         using var node = new GeometryLayerNode();
-        var layer = node.Update(out _, out _, new Geometry[] { Tokyo().Buffer(0.002), Factory.CreateGeometryCollection() });
+        var layer = node.Update(out _, out _, out _, new Geometry[] { Tokyo().Buffer(0.002), Factory.CreateGeometryCollection() });
         Assert.NotNull(layer);
         Assert.True(layer!.Extent!.Left > 1_000_000, $"extent reaches {layer.Extent.Left}");
 
         using var alone = new GeometryLayerNode();
-        Assert.Null(alone.Update(out _, out _, new Geometry[] { Factory.CreatePolygon() }));
+        Assert.Null(alone.Update(out _, out _, out _, new Geometry[] { Factory.CreatePolygon() }));
     }
 
     [Fact]
@@ -145,8 +145,8 @@ public class GeometryLayerTests
         // its layer list.
         using var node = new GeometryLayerNode();
 
-        Assert.Null(node.Update(out _, out _, null));
-        Assert.Null(node.Update(out _, out _, Array.Empty<Geometry>()));
+        Assert.Null(node.Update(out _, out _, out _, null));
+        Assert.Null(node.Update(out _, out _, out _, Array.Empty<Geometry>()));
         Assert.Equal(0, node.LayersBuilt);
     }
 
@@ -171,9 +171,9 @@ public class GeometryLayerTests
         // a Map compares, and handing out a new one made the whole map flicker.
         using var node = new GeometryLayerNode();
 
-        for (int frame = 0; frame < 5; frame++) node.Update(out _, out _, new Geometry[] { Tokyo() });
+        for (int frame = 0; frame < 5; frame++) node.Update(out _, out _, out _, new Geometry[] { Tokyo() });
         for (int frame = 0; frame < 5; frame++)
-            node.Update(out _, out _, new Geometry[] { Factory.CreatePoint(new Coordinate(1, 1)) });
+            node.Update(out _, out _, out _, new Geometry[] { Factory.CreatePoint(new Coordinate(1, 1)) });
 
         Assert.Equal(1, node.LayersBuilt);        // one layer, kept
         Assert.Equal(2, node.FeatureSetsBuilt);   // two distinct shapes, two replacements
@@ -188,10 +188,10 @@ public class GeometryLayerTests
         using var node = new GeometryLayerNode();
         var geometries = new Geometry[] { Tokyo() };
 
-        var first = node.Update(out _, out _, geometries);
+        var first = node.Update(out _, out _, out _, geometries);
         var firstStyle = ((global::Mapsui.Layers.MemoryLayer)first!).Style;
 
-        var second = node.Update(out _, out _, geometries, fillColor: new Color4(0f, 1f, 0f, 1f));
+        var second = node.Update(out _, out _, out _, geometries, fillColor: new Color4(0f, 1f, 0f, 1f));
 
         Assert.Same(first, second);                                                   // same layer
         Assert.NotSame(firstStyle, ((global::Mapsui.Layers.MemoryLayer)second!).Style); // new style on it
@@ -204,7 +204,7 @@ public class GeometryLayerTests
         // VL hands out nulls where a node upstream had nothing to give.
         using var node = new GeometryLayerNode();
 
-        var layer = node.Update(out _, out _, new Geometry?[] { null, Tokyo() }!);
+        var layer = node.Update(out _, out _, out _, new Geometry?[] { null, Tokyo() }!);
 
         Assert.NotNull(layer);
     }
@@ -213,7 +213,7 @@ public class GeometryLayerTests
     public void Dispose_is_safe_to_call_twice()
     {
         var node = new GeometryLayerNode();
-        node.Update(out _, out _, new Geometry[] { Tokyo() });
+        node.Update(out _, out _, out _, new Geometry[] { Tokyo() });
 
         node.Dispose();
         node.Dispose();

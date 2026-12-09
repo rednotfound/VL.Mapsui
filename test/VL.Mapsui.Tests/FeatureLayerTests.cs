@@ -32,20 +32,21 @@ public class FeatureLayerStatusTests
     {
         var features = new[] { Wkt("POINT (0 0)"), Wkt("POLYGON ((0 0, 1 0, 1 1, 0 0))") };
 
-        new FeatureLayerNode().Update(out _, out var pointsOnly, features, new SymbolStyleNode().Update());
-        Assert.Contains("SymbolStyle", pointsOnly);
-        Assert.Contains("StyleByGeometry", pointsOnly);
+        new FeatureLayerNode().Update(out _, out var drawnAll, out var pointsOnly, features, new SymbolStyleNode().Update());
+        Assert.False(drawnAll);
+        Assert.Equal("1 of 2 not drawn: a SymbolStyle draws points only", pointsOnly);
 
         // Dispatching by geometry type is the fix, so there is nothing left to say.
         var theme = new StyleByGeometryNode().Update(
             point: new SymbolStyleNode().Update(), polygon: new VectorStyleNode().Update());
-        new FeatureLayerNode().Update(out _, out var dispatched, features, theme);
-        Assert.Equal("2 features", dispatched);
+        new FeatureLayerNode().Update(out _, out var ok, out var dispatched, features, theme);
+        Assert.True(ok);
+        Assert.Equal("", dispatched);
 
         // Points only: a SymbolStyle is exactly right and must not be nagged about.
-        new FeatureLayerNode().Update(out _, out var allPoints, new[] { Wkt("POINT (0 0)") },
+        new FeatureLayerNode().Update(out _, out _, out var allPoints, new[] { Wkt("POINT (0 0)") },
             new SymbolStyleNode().Update());
-        Assert.Equal("1 feature", allPoints);
+        Assert.Equal("", allPoints);
     }
 
     /// <summary>
@@ -63,11 +64,10 @@ public class FeatureLayerStatusTests
     {
         var pointsOnly = new StyleByGeometryNode().Update(point: new SymbolStyleNode().Update());
 
-        new FeatureLayerNode().Update(out _, out var status,
+        new FeatureLayerNode().Update(out _, out _, out var status,
             new[] { Wkt("POINT (0 0)"), Wkt("POLYGON ((0 0, 1 0, 1 1, 0 0))") }, pointsOnly);
 
-        Assert.Contains("Polygon pin", status);
-        Assert.Contains("1 feature needs", status);
+        Assert.Equal("1 of 2 not drawn: StyleByGeometry's Polygon pin is not wired", status);
     }
 
     /// <summary>A LabelStyle wrapping the theme must not hide it from the check.</summary>
@@ -77,17 +77,18 @@ public class FeatureLayerStatusTests
         var theme = new StyleByGeometryNode().Update(point: new SymbolStyleNode().Update());
         var chain = new LabelStyleNode().Update(theme, "name");
 
-        new FeatureLayerNode().Update(out _, out var status,
+        new FeatureLayerNode().Update(out _, out _, out var status,
             new[] { Wkt("POLYGON ((0 0, 1 0, 1 1, 0 0))") }, chain);
 
-        Assert.Contains("Polygon pin", status);
+        Assert.Equal("not drawn: StyleByGeometry's Polygon pin is not wired", status);
     }
 
     [Fact]
-    public void Nothing_connected_says_so()
+    public void Nothing_connected_is_not_a_failure()
     {
-        new FeatureLayerNode().Update(out _, out var status, null, null);
-        Assert.Equal("nothing connected", status);
+        new FeatureLayerNode().Update(out _, out var success, out var status, null, null);
+        Assert.True(success);
+        Assert.Equal("", status);
     }
 }
 
@@ -208,7 +209,7 @@ public class FeatureLayerTests
         var features = new[] { At(0, 0), At(1, 1) };
 
         for (int frame = 0; frame < 100; frame++)
-            layer.Update(out _, out _, features, style.Update());
+            layer.Update(out _, out _, out _, features, style.Update());
 
         Assert.Equal(1, layer.LayersBuilt);
     }
@@ -223,15 +224,15 @@ public class FeatureLayerTests
         using var node = new FeatureLayerNode();
         var features = new[] { At(0, 0) };
 
-        var on = node.Update(out _, out _, features, enabled: true);
-        var off = node.Update(out _, out _, features, enabled: false);
+        var on = node.Update(out _, out _, out _, features, enabled: true);
+        var off = node.Update(out _, out _, out _, features, enabled: false);
 
         Assert.Same(on, off);
         Assert.False(off!.Enabled);
         Assert.Equal(1, node.LayersBuilt);
         Assert.Equal(1, node.FeatureSetsBuilt);
 
-        Assert.True(node.Update(out _, out _, features, enabled: true)!.Enabled);
+        Assert.True(node.Update(out _, out _, out _, features, enabled: true)!.Enabled);
         Assert.Equal(1, node.FeatureSetsBuilt);   // nothing was rebuilt on the way back
     }
 
@@ -241,8 +242,8 @@ public class FeatureLayerTests
         // So a Map can be wired up before there is anything to draw.
         using var node = new FeatureLayerNode();
 
-        Assert.Null(node.Update(out _, out _, Array.Empty<NtsFeature>()));
-        Assert.Null(node.Update(out _, out _, null));
+        Assert.Null(node.Update(out _, out _, out _, Array.Empty<NtsFeature>()));
+        Assert.Null(node.Update(out _, out _, out _, null));
     }
 
     [Fact]
@@ -251,7 +252,7 @@ public class FeatureLayerTests
         // Good defaults are public API: a feature layer with nothing but features must be visible.
         using var node = new FeatureLayerNode();
 
-        var layer = node.Update(out _, out _, new[] { At(0, 0) });
+        var layer = node.Update(out _, out _, out _, new[] { At(0, 0) });
 
         Assert.NotNull(layer);
         Assert.NotNull(((global::Mapsui.Layers.MemoryLayer)layer!).Style);
@@ -266,8 +267,8 @@ public class FeatureLayerTests
         var first = new[] { At(0, 0) };
         var second = new[] { At(0, 0), At(1, 1) };
 
-        for (int frame = 0; frame < 10; frame++) node.Update(out _, out _, first);
-        for (int frame = 0; frame < 10; frame++) node.Update(out _, out _, second);
+        for (int frame = 0; frame < 10; frame++) node.Update(out _, out _, out _, first);
+        for (int frame = 0; frame < 10; frame++) node.Update(out _, out _, out _, second);
 
         Assert.Equal(1, node.LayersBuilt);
         Assert.Equal(2, node.FeatureSetsBuilt);
@@ -295,7 +296,7 @@ public class FeatureLayerTests
             // Exactly what the patch computes per frame: a fresh geometry, a fresh feature.
             var geometry = Factory.CreatePoint(new Coordinate(139.7671, 35.6812));
             var feature = FeatureHelper.Feature(geometry);
-            layer.Update(out _, out _, new[] { feature }, style.Update());
+            layer.Update(out _, out _, out _, new[] { feature }, style.Update());
         }
 
         Assert.Equal(1, layer.LayersBuilt);
@@ -315,8 +316,8 @@ public class FeatureLayerTests
         var style = new VectorStyleNode();
         using var node = new FeatureLayerNode();
 
-        var first = node.Update(out _, out _, new[] { At(0, 0) }, style.Update());
-        var second = node.Update(out _, out _, new[] { At(0, 0) }, style.Update());
+        var first = node.Update(out _, out _, out _, new[] { At(0, 0) }, style.Update());
+        var second = node.Update(out _, out _, out _, new[] { At(0, 0) }, style.Update());
 
         Assert.Same(first, second);
     }
@@ -339,7 +340,7 @@ public class FeatureLayerTests
         using var layer = new FeatureLayerNode();
 
         for (int frame = 0; frame < 60; frame++)
-            layer.Update(out _, out _, features, style.Update());
+            layer.Update(out _, out _, out _, features, style.Update());
 
         Assert.Equal(1, layer.LayersBuilt);
         Assert.Equal(1, style.StylesBuilt);
@@ -357,9 +358,9 @@ public class FeatureLayerTests
         var geometry = new Geometry[] { Factory.CreatePoint(new Coordinate(139.7671, 35.6812)) };
 
         for (int frame = 0; frame < 100; frame++)
-            node.Update(out var built, out _, geometry, lineWidth: 4f);
+            node.Update(out var built, out _, out _, geometry, lineWidth: 4f);
 
-        var layer = node.Update(out var layersBuilt, out _, geometry, lineWidth: 4f);
+        var layer = node.Update(out var layersBuilt, out _, out _, geometry, lineWidth: 4f);
 
         Assert.NotNull(layer);
         Assert.Equal(1, layersBuilt);

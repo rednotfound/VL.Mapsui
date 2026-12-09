@@ -26,7 +26,7 @@ namespace VL.Mapsui;
 // Bounds is a geometry because that is how this family passes a place: VL.NetTopologySuite's
 // Rectangle (Join Points) makes one from two corners, and any shape's bounding box works. Its SRID is
 // read as Geometry reads it: 0 and 4326 are longitude/latitude, 3857 is metres as they are, anything
-// else is not drawn and Status names it. The picture is stretched in Web Mercator, as Leaflet does, so
+// else is not drawn and Error Message names it. The picture is stretched in Web Mercator, as Leaflet does, so
 // a picture spanning many degrees of latitude is not a true projection of itself.
 //
 // Mapsui draws a RasterFeature with a RasterStyle (RasterRenderingFacts). The style keeps the decoded
@@ -42,7 +42,7 @@ namespace VL.Mapsui;
 /// </summary>
 /// <remarks>
 /// The picture covers the bounding box of Bounds, read in longitude and latitude.
-/// PNG or JPG; Status says what was read or why nothing is drawn.
+/// PNG or JPG; Error Message says why nothing is drawn.
 /// </remarks>
 [ProcessNode(Name = "ImageLayer", Category = "Mapsui.Layers")]
 public class ImageLayerNode : IDisposable
@@ -50,9 +50,10 @@ public class ImageLayerNode : IDisposable
     readonly MemoryLayer _layer = new() { Name = "ImageLayer", Style = new RasterStyle() };
     string _fileKey = "";
     byte[]? _bytes;
-    string _picture = "";
     MRect? _extent;
-    string _status = "";
+
+    // Not shown: it stands for "Path or Bounds not connected", which draws nothing and is no failure.
+    static readonly string NothingConnected = new('-', 1);
 
     /// <summary>How many times the picture was placed. It should settle at 1.</summary>
     internal int RastersBuilt { get; private set; }
@@ -68,7 +69,8 @@ public class ImageLayerNode : IDisposable
     /// <remarks>
     /// A new file or new Bounds places the picture again; build Bounds once rather than every frame.
     /// </remarks>
-    /// <param name="status">The picture and where it lies, or why nothing is drawn.</param>
+    /// <param name="success">False while a connected picture cannot be drawn.</param>
+    /// <param name="errorMessage">Why the picture is not drawn; empty when it is. PNG or JPG, Bounds in SRID 4326 or 3857.</param>
     /// <param name="path">A PNG or JPG file.</param>
     /// <param name="bounds">A geometry whose bounding box the picture covers, in longitude and latitude.</param>
     /// <param name="opacity">0 is invisible, 1 is opaque.</param>
@@ -76,7 +78,8 @@ public class ImageLayerNode : IDisposable
     /// <param name="enabled">Hides the layer while off, without rebuilding it.</param>
     /// <returns>The layer, for a Map's Layers.</returns>
     public ILayer Update(
-        out string status,
+        out bool success,
+        out string errorMessage,
         VLPath? path = null,
         Geometry? bounds = null,
         float opacity = 1f,
@@ -86,19 +89,23 @@ public class ImageLayerNode : IDisposable
         // On a map with another SRID (MapCrs, one frame late) Bounds is read in that SRID.
         var mapSrid = MapCrs.Of(_layer);
         var problem = ReadFile(path);
-        var extent = problem is null ? ExtentOf(bounds, mapSrid, out problem) : null;
+        MRect? extent = null;
+        if (problem is null)
+        {
+            extent = ExtentOf(bounds, mapSrid, out var boundsProblem);
+            if (boundsProblem is not null)
+                problem = ReferenceEquals(boundsProblem, NothingConnected) ? boundsProblem : "not drawn: Bounds " + boundsProblem;
+        }
 
         if (problem is not null)
         {
             if (_layer.Features is not null && _extent is not null) Place(null);
             _extent = null;
-            _status = problem;
         }
         else if (_extent is null || !Same(_extent, extent!) || _placedKey != _fileKey)
         {
             _extent = extent;
             Place(new RasterFeature(new MRaster(_bytes!, extent!)));
-            _status = $"{_picture}, over {Describe(bounds!, extent!)}";
         }
         MapCrs.MarkBuilt(_layer, mapSrid);
 
@@ -106,7 +113,8 @@ public class ImageLayerNode : IDisposable
         _layer.Enabled = enabled;
         if (_layer.Name != name) _layer.Name = name;
 
-        status = _status;
+        // A missing Path or Bounds is nothing connected, not a failure (the marker string is ours).
+        Outcome.Set(ReferenceEquals(problem, NothingConnected) ? null : problem, out success, out errorMessage);
         return _layer;
     }
 
@@ -133,7 +141,7 @@ public class ImageLayerNode : IDisposable
         {
             _fileKey = "";
             _bytes = null;
-            return problem!.Replace("no image:", "nothing drawn:");
+            return problem ?? NothingConnected;
         }
         if (key == _fileKey && _bytes is not null) return null;
 
@@ -143,9 +151,8 @@ public class ImageLayerNode : IDisposable
             var bytes = File.ReadAllBytes(file);
             using var data = SKData.CreateCopy(bytes);
             using var codec = SKCodec.Create(data);
-            if (codec is null) throw new InvalidDataException("not a picture Skia can read (PNG, JPG, WebP, GIF, BMP)");
+            if (codec is null) throw new InvalidDataException("not a picture");
             _bytes = bytes;
-            _picture = $"{Path.GetFileName(file)}, {codec.Info.Width} x {codec.Info.Height} px";
             _fileKey = key;
             return null;
         }
@@ -153,7 +160,7 @@ public class ImageLayerNode : IDisposable
         {
             _fileKey = "";
             _bytes = null;
-            return $"nothing drawn: cannot read {Path.GetFileName(file)}: {e.Message}";
+            return $"cannot read {Path.GetFileName(file)}: {e.Message}";
         }
     }
 
@@ -166,14 +173,16 @@ public class ImageLayerNode : IDisposable
         problem = null;
         if (bounds is null || bounds.IsEmpty)
         {
-            problem = "nothing drawn: connect a geometry to Bounds - the picture covers its bounding box";
+            problem = NothingConnected;
             return null;
         }
+        // The problems are said of the geometry, without a subject: ImageLayer says "Bounds ...",
+        // Map says "Max Bounds ...".
         if (!GeometryLayerNode.CanDraw(bounds, mapSrid))
         {
             problem = MapCrs.IsWebMercator(mapSrid)
-                ? $"nothing drawn: Bounds has SRID {bounds.SRID} - give it in longitude/latitude (4326) or Web Mercator (3857)"
-                : $"nothing drawn: Bounds has SRID {bounds.SRID} - the map draws in {MapCrs.Code(mapSrid)}: Reproject it to {mapSrid}";
+                ? $"is in EPSG:{bounds.SRID}"
+                : $"is in EPSG:{bounds.SRID}, the map in {MapCrs.Code(mapSrid)}";
             return null;
         }
 
@@ -182,7 +191,7 @@ public class ImageLayerNode : IDisposable
         var e = bounds.EnvelopeInternal;
         if (e.Width == 0 || e.Height == 0)
         {
-            problem = "nothing drawn: Bounds has no area - a point or a straight line covers nothing";
+            problem = "has no area";
             return null;
         }
         if (GeometryLayerNode.IsWebMercator(bounds.SRID) || !MapCrs.IsWebMercator(mapSrid))
@@ -196,14 +205,6 @@ public class ImageLayerNode : IDisposable
     static bool Same(MRect a, MRect b)
         => a.MinX == b.MinX && a.MinY == b.MinY && a.MaxX == b.MaxX && a.MaxY == b.MaxY;
 
-    static string Describe(Geometry bounds, MRect extent)
-    {
-        var e = bounds.EnvelopeInternal;
-        var metres = !GeometryLayerNode.IsLonLat(bounds.SRID);
-        var unit = metres ? " m" : "°";
-        string F(double v) => v.ToString(metres ? "0" : "0.####", CultureInfo.InvariantCulture);
-        return $"x {F(e.MinX)}..{F(e.MaxX)}{unit}, y {F(e.MinY)}..{F(e.MaxY)}{unit}";
-    }
 
     /// <summary>Releases the decoded picture.</summary>
     public void Dispose()

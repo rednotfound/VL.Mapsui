@@ -39,7 +39,7 @@ public class XyzLayerTests : IDisposable
         // z, x and y land where the provider's documentation says they will. Asserted on the Uri
         // rather than on a fetch, so this says something exact and touches no network.
         using var node = new XyzTileLayerNode();
-        var layer = node.Update(out _, out _, Template, enabled: true, cache: NoDisk);
+        var layer = node.Update(out _, out _, out _, Template, enabled: true, cache: NoDisk);
 
         var uri = SourceOf(layer)!.GetUri(new TileInfo { Index = new TileIndex(3, 5, 7) });
 
@@ -54,22 +54,24 @@ public class XyzLayerTests : IDisposable
         // a wrong host failing on the first fetch.
         using var node = new XyzTileLayerNode();
 
-        var layer = node.Update(out _, out var status, "https://tile.example.com/tile.png", enabled: true, cache: NoDisk);
+        var layer = node.Update(out _, out _, out var status, "https://tile.example.com/tile.png", enabled: true, cache: NoDisk);
 
         Assert.Null(layer);
-        Assert.StartsWith("cannot use", status);
+        Assert.Equal("the template has no {x}, {y}, {z}", status);
     }
 
     [Theory]
-    [InlineData("https://tile.example.com/{z}/{x}.png")]
-    [InlineData("https://tile.example.com/{x}/{y}.png")]
-    [InlineData("")]
-    [InlineData("   ")]
-    public void An_incomplete_template_gives_no_layer(string template)
+    [InlineData("https://tile.example.com/{z}/{x}.png", "the template has no {y}")]
+    [InlineData("https://tile.example.com/{x}/{y}.png", "the template has no {z}")]
+    [InlineData("", "")]      // no template is nothing connected, not a failure
+    [InlineData("   ", "")]
+    public void An_incomplete_template_gives_no_layer(string template, string expected)
     {
         using var node = new XyzTileLayerNode();
 
-        Assert.Null(node.Update(out _, out _, template, enabled: true, cache: NoDisk));
+        Assert.Null(node.Update(out _, out var success, out var message, template, enabled: true, cache: NoDisk));
+        Assert.Equal(expected, message);
+        Assert.Equal(expected.Length == 0, success);
     }
 
     [Fact]
@@ -79,7 +81,7 @@ public class XyzLayerTests : IDisposable
         // agreed to nothing. It matters more here - this is a server someone else chose.
         using var node = new XyzTileLayerNode();
 
-        Assert.Null(node.Update(out var built, out _, Template, enabled: false));
+        Assert.Null(node.Update(out var built, out _, out _, Template, enabled: false));
         Assert.Equal(0, built);
     }
 
@@ -89,7 +91,7 @@ public class XyzLayerTests : IDisposable
         using var node = new XyzTileLayerNode();
 
         for (int frame = 0; frame < 100; frame++)
-            node.Update(out _, out _, Template, "© Example", enabled: true, cache: NoDisk);
+            node.Update(out _, out _, out _, Template, "© Example", enabled: true, cache: NoDisk);
 
         Assert.Equal(1, node.LayersBuilt);
     }
@@ -100,9 +102,9 @@ public class XyzLayerTests : IDisposable
         // The URL is what the tile source *is*, so it belongs to the layer's identity.
         using var node = new XyzTileLayerNode();
 
-        for (int frame = 0; frame < 10; frame++) node.Update(out _, out _, Template, enabled: true, cache: NoDisk);
+        for (int frame = 0; frame < 10; frame++) node.Update(out _, out _, out _, Template, enabled: true, cache: NoDisk);
         for (int frame = 0; frame < 10; frame++)
-            node.Update(out _, out _, "https://other.example.com/{z}/{x}/{y}.png", enabled: true, cache: NoDisk);
+            node.Update(out _, out _, out _, "https://other.example.com/{z}/{x}/{y}.png", enabled: true, cache: NoDisk);
 
         Assert.Equal(2, node.LayersBuilt);
     }
@@ -115,7 +117,7 @@ public class XyzLayerTests : IDisposable
         // silently - so this asserts the text arrives on the layer, not merely that the pin exists.
         using var node = new XyzTileLayerNode();
 
-        var layer = node.Update(out _, out _, Template, "© Example contributors", enabled: true, cache: NoDisk);
+        var layer = node.Update(out _, out _, out _, Template, "© Example contributors", enabled: true, cache: NoDisk);
 
         Assert.Equal("© Example contributors", layer!.Attribution.Text);
     }
@@ -125,10 +127,10 @@ public class XyzLayerTests : IDisposable
     {
         using var node = new XyzTileLayerNode();
 
-        var layer = node.Update(out _, out var status, Template, enabled: true, cache: TileCache.Default());
+        var layer = node.Update(out _, out _, out var status, Template, enabled: true, cache: TileCache.Default());
 
         Assert.NotNull(SourceOf(layer)!.PersistentCache as BruTile.Cache.FileCache);
-        Assert.StartsWith(TileCache.DefaultDirectory, status);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -136,11 +138,11 @@ public class XyzLayerTests : IDisposable
     {
         using var node = new XyzTileLayerNode();
 
-        var layer = node.Update(out _, out var status, Template, enabled: true,
+        var layer = node.Update(out _, out _, out var status, Template, enabled: true,
             cache: TileCache.Off(TileCache.DefaultDirectory));
 
         Assert.Null(SourceOf(layer)!.PersistentCache as BruTile.Cache.FileCache);
-        Assert.StartsWith("off", status);
+        Assert.Equal("", status);   // a cache switched off is no failure
     }
     /// <summary>
     /// Removes the one folder <see cref="The_cache_is_attached_like_the_OpenStreetMap_layer_s"/>

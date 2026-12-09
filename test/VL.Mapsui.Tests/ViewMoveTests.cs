@@ -201,14 +201,14 @@ public class ViewMoveTests
     public void A_move_respects_the_maps_zoom_limit()
     {
         var mapNode = new MapNode();
-        var map = mapNode.Update(out _, maxZoomLevel: 12);
+        var map = mapNode.Update(out _, out _, maxZoomLevel: 12);
         map.Navigator.SetSize(800, 600);
         Nav.Drawn(map);
         var node = new ZoomToLevelNode(() => _t);
         for (var frame = 0; frame <= 30; frame++)
         {
             _t = frame / 30.0;
-            mapNode.Update(out _, maxZoomLevel: 12);
+            mapNode.Update(out _, out _, maxZoomLevel: 12);
             node.Update(map, 18, duration: 1, trigger: true);
         }
 

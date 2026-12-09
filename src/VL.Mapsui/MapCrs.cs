@@ -68,10 +68,10 @@ static class MapCrs
 
     internal static bool IsWebMercator(int srid) => srid == WebMercator;
 
-    /// <summary>A Web Mercator tile layer's Status on a map in another CRS, or null on a 3857 map.</summary>
+    /// <summary>A Web Mercator tile layer's Error Message on a map in another CRS, or null on a 3857 map.</summary>
     internal static string? OffMap(string kind, ILayer? layer)
         => layer is not null && Of(layer) is var srid && !IsWebMercator(srid)
-            ? $"nothing drawn: {kind} tiles are cut in Web Mercator (EPSG:3857), and the map draws in {Code(srid)}"
+            ? $"not drawn: {kind} tiles are EPSG:3857, the map {Code(srid)}"
             : null;
 
     internal static string Code(int srid) => "EPSG:" + srid.ToString(CultureInfo.InvariantCulture);

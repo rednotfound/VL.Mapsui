@@ -30,7 +30,7 @@ public class GraticuleTests
 
     static ILayer Layer(GraticuleNode node, double spacing, bool labels = true)
     {
-        var layer = node.Update(out _, out _, degreesSpacing: spacing, showLabels: labels);
+        var layer = node.Update(out _, out _, out _, out _, degreesSpacing: spacing, showLabels: labels);
         Assert.NotNull(layer);
         return layer!;
     }
@@ -94,6 +94,25 @@ public class GraticuleTests
         Assert.Equal(30, world);           // 360/6 = 60 wants the ladder's coarse end
         Assert.InRange(city, 0.005, 0.05); // a few kilometres of view wants hundredths
         Assert.True(city < world);
+
+        // The Spacing output says the same, on the frame after the view was drawn (phase 4: it
+        // was a sentence in Status before).
+        node.Update(out _, out var spacing, out var success, out var message, degreesSpacing: 0);
+        Assert.Equal(city, spacing);
+        Assert.True(success);
+        Assert.Equal("", message);
+    }
+
+    [Fact]
+    public void Spacing_is_0_before_anything_is_drawn_and_a_negative_spacing_is_an_error()
+    {
+        using var node = new GraticuleNode();
+        node.Update(out _, out var before, out _, out _, degreesSpacing: 10);
+        Assert.Equal(0, before);
+
+        node.Update(out _, out _, out var success, out var message, degreesSpacing: -10);
+        Assert.False(success);
+        Assert.Equal("Degrees Spacing is negative", message);
     }
 
     [Fact]
@@ -132,9 +151,9 @@ public class GraticuleTests
     public void A_negative_spacing_is_no_layer_and_zero_means_automatic()
     {
         using var node = new GraticuleNode();
-        Assert.Null(node.Update(out var lines, out _, degreesSpacing: -10));
+        Assert.Null(node.Update(out var lines, out _, out _, out _, degreesSpacing: -10));
         Assert.Equal(0, lines);
-        Assert.NotNull(node.Update(out _, out _, degreesSpacing: 0));
+        Assert.NotNull(node.Update(out _, out _, out _, out _, degreesSpacing: 0));
     }
 
     [Fact]
@@ -161,7 +180,7 @@ public class GraticuleTests
     static int Pixels(double spacing, bool showLabels)
     {
         using var node = new GraticuleNode();
-        var layer = node.Update(out _, out _, degreesSpacing: spacing, showLabels: showLabels);
+        var layer = node.Update(out _, out _, out _, out _, degreesSpacing: spacing, showLabels: showLabels);
 
         using var surface = SKSurface.Create(new SKImageInfo(400, 400));
         surface.Canvas.Clear(SKColors.White);

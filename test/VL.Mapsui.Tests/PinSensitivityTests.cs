@@ -26,7 +26,7 @@ using WKTReader = NetTopologySuite.IO.WKTReader;
 namespace VL.Mapsui.Tests;
 
 // Every input pin, changed from its default to another value, must change what comes out: the
-// picture, the view, a Status or an output value (2026-12-09, PinCoverageTests). A pin wired to
+// picture, the view, an Error Message or an output value (2026-12-09, PinCoverageTests). A pin wired to
 // nothing inside the node - read but never applied - fails here. It does NOT say the change is the
 // right one; the node's own test file does that. Each observation builds fresh nodes, so one case
 // cannot leak into the next. No network: tile layers are read back by the URL they would ask for.
@@ -103,7 +103,7 @@ public class PinSensitivityTests
 
     static Map NewMap(double lon = 0, double lat = 0)
     {
-        var map = new MapNode().Update(out _, initialCenterLongitude: lon, initialCenterLatitude: lat);
+        var map = new MapNode().Update(out _, out _, initialCenterLongitude: lon, initialCenterLatitude: lat);
         map.Navigator.SetSize(400, 400);
         return Nav.Drawn(map);
     }
@@ -133,7 +133,7 @@ public class PinSensitivityTests
     {
         public readonly string Folder = Path.Combine(Path.GetTempPath(), "vl-mapsui-pins-" + Guid.NewGuid().ToString("N")[..8]);
         public readonly TileDiskCache Cache;
-        public TempCache() => Cache = new TileCacheNode().Update(out _, out _, out _, new VLPath(Folder))!;
+        public TempCache() => Cache = new TileCacheNode().Update(out _, out _, out _, out _, out _, new VLPath(Folder))!;
         public void Dispose() { if (Directory.Exists(Folder)) Directory.Delete(Folder, true); }
     }
 
@@ -161,10 +161,10 @@ public class PinSensitivityTests
             case "SymbolStyle.fillColor": return c => LookStyle(new SymbolStyleNode().Update(fillColor: c ? red : null), Scene());
             case "SymbolStyle.outlineColor": return c => LookStyle(new SymbolStyleNode().Update(outlineColor: c ? red : null), Scene());
 
-            case "SymbolStyle (Image).path": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, c ? new VLPath(Tile) : new VLPath(Plan), scale: 0.1f), Scene());
-            case "SymbolStyle (Image).scale": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, new VLPath(Plan), scale: c ? 0.2f : 0.1f), Scene());
-            case "SymbolStyle (Image).rotation": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, new VLPath(Plan), scale: 0.1f, rotation: c ? 45 : 0), Scene());
-            case "SymbolStyle (Image).anchor": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, new VLPath(Plan), scale: 0.1f, anchor: c ? RectangleAnchor.BottomCenter : RectangleAnchor.Center), Scene());
+            case "SymbolStyle (Image).path": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, out _, c ? new VLPath(Tile) : new VLPath(Plan), scale: 0.1f), Scene());
+            case "SymbolStyle (Image).scale": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, out _, new VLPath(Plan), scale: c ? 0.2f : 0.1f), Scene());
+            case "SymbolStyle (Image).rotation": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, out _, new VLPath(Plan), scale: 0.1f, rotation: c ? 45 : 0), Scene());
+            case "SymbolStyle (Image).anchor": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, out _, new VLPath(Plan), scale: 0.1f, anchor: c ? RectangleAnchor.BottomCenter : RectangleAnchor.Center), Scene());
 
             case "LabelStyle.attribute": return c => Label(l => l.Update(attribute: c ? "name" : ""));
             case "LabelStyle.color": return c => Label(l => l.Update(attribute: "name", color: c ? red : null));
@@ -187,66 +187,66 @@ public class PinSensitivityTests
             case "StyleByValue.colors": return c => Choropleth(n => n.Update("v", 0, 100, Red(), Blue(), c ? new[] { new Color4(1, 1, 0, 1), new Color4(0, 0, 0, 1) } : null));
 
             // Layers, drawn.
-            case "FeatureLayer.features": return c => Look(new FeatureLayerNode().Update(out _, out _, new[] { Nts(c ? b : a) }));
-            case "FeatureLayer.style": return c => Look(new FeatureLayerNode().Update(out _, out _, new[] { Nts(a) }, c ? Red() : null));
+            case "FeatureLayer.features": return c => Look(new FeatureLayerNode().Update(out _, out _, out _, new[] { Nts(c ? b : a) }));
+            case "FeatureLayer.style": return c => Look(new FeatureLayerNode().Update(out _, out _, out _, new[] { Nts(a) }, c ? Red() : null));
 
-            case "Geometry.geometries": return c => Look(new GeometryLayerNode().Update(out _, out _, new Geometry[] { c ? b : a }));
-            case "Geometry.fillColor": return c => Look(new GeometryLayerNode().Update(out _, out _, new Geometry[] { a }, fillColor: c ? red : null));
-            case "Geometry.lineColor": return c => Look(new GeometryLayerNode().Update(out _, out _, new Geometry[] { a }, lineColor: c ? red : null));
-            case "Geometry.lineWidth": return c => Look(new GeometryLayerNode().Update(out _, out _, new Geometry[] { a }, lineWidth: c ? 10 : 2));
+            case "Geometry.geometries": return c => Look(new GeometryLayerNode().Update(out _, out _, out _, new Geometry[] { c ? b : a }));
+            case "Geometry.fillColor": return c => Look(new GeometryLayerNode().Update(out _, out _, out _, new Geometry[] { a }, fillColor: c ? red : null));
+            case "Geometry.lineColor": return c => Look(new GeometryLayerNode().Update(out _, out _, out _, new Geometry[] { a }, lineColor: c ? red : null));
+            case "Geometry.lineWidth": return c => Look(new GeometryLayerNode().Update(out _, out _, out _, new Geometry[] { a }, lineWidth: c ? 10 : 2));
 
-            case "Graticule.degreesSpacing": return c => Look(new GraticuleNode().Update(out _, out _, degreesSpacing: c ? 10 : 0), World);
-            case "Graticule.showLabels": return c => Look(new GraticuleNode().Update(out _, out _, degreesSpacing: 30, showLabels: !c), World);
-            case "Graticule.lineColor": return c => Look(new GraticuleNode().Update(out _, out _, degreesSpacing: 30, lineColor: c ? red : null), World);
-            case "Graticule.lineWidth": return c => Look(new GraticuleNode().Update(out _, out _, degreesSpacing: 30, lineWidth: c ? 4 : 1), World);
+            case "Graticule.degreesSpacing": return c => Look(new GraticuleNode().Update(out _, out _, out _, out _, degreesSpacing: c ? 10 : 0), World);
+            case "Graticule.showLabels": return c => Look(new GraticuleNode().Update(out _, out _, out _, out _, degreesSpacing: 30, showLabels: !c), World);
+            case "Graticule.lineColor": return c => Look(new GraticuleNode().Update(out _, out _, out _, out _, degreesSpacing: 30, lineColor: c ? red : null), World);
+            case "Graticule.lineWidth": return c => Look(new GraticuleNode().Update(out _, out _, out _, out _, degreesSpacing: 30, lineWidth: c ? 4 : 1), World);
 
-            case "ImageLayer.path": return c => Look(new ImageLayerNode().Update(out _, new VLPath(c ? Tile : Plan), a));
-            case "ImageLayer.bounds": return c => Look(new ImageLayerNode().Update(out _, new VLPath(Plan), c ? b : a));
+            case "ImageLayer.path": return c => Look(new ImageLayerNode().Update(out _, out _, new VLPath(c ? Tile : Plan), a));
+            case "ImageLayer.bounds": return c => Look(new ImageLayerNode().Update(out _, out _, new VLPath(Plan), c ? b : a));
 
             case "MovingPoints.features": return c => Moved(features: c ? 0.001 : 0);
             case "MovingPoints.key": return c => Moved(key: c ? "nothing here" : "ID");
             case "MovingPoints.duration": return c => Moved(duration: c ? 4 : 2);
             case "MovingPoints.transition": return c => Moved(transition: c ? TweenerTransition.Sine : TweenerTransition.Linear);
             case "MovingPoints.mode": return c => Moved(transition: TweenerTransition.Cubic, mode: c ? TweenerMode.Out : TweenerMode.In);
-            case "MovingPoints.style": return c => Look(new MovingPointsNode(() => 0).Update(out _, new[] { Nts(LonLat.CreatePoint(new Coordinate(0, 0)), 1) }, style: c ? new SymbolStyleNode().Update(scale: 2) : null));
+            case "MovingPoints.style": return c => Look(new MovingPointsNode(() => 0).Update(out _, out _, new[] { Nts(LonLat.CreatePoint(new Coordinate(0, 0)), 1) }, style: c ? new SymbolStyleNode().Update(scale: 2) : null));
 
             case "Rasterize.layer": return c =>
             {
-                var source = new FeatureLayerNode().Update(out _, out _, new[] { Nts(c ? b : a) });
-                return ((new RasterizeNode().Update(out _, source) as RasterizingTileLayer)?.SourceLayer.Extent)?.ToString() ?? "no layer";
+                var source = new FeatureLayerNode().Update(out _, out _, out _, new[] { Nts(c ? b : a) });
+                return ((new RasterizeNode().Update(out _, out _, source) as RasterizingTileLayer)?.SourceLayer.Extent)?.ToString() ?? "no layer";
             };
 
-            case "TileFolder.folder": return c => { new TileFolderNode().Update(out var s, new VLPath(c ? Help() : Help("plan tiles")), "jpg"); return s; };
-            case "TileFolder.format": return c => { new TileFolderNode().Update(out var s, new VLPath(Help("plan tiles")), c ? "png" : "jpg"); return s; };
-            case "TileFolder.tms": return c => ((new TileFolderNode().Update(out _, new VLPath(Help("plan tiles")), "jpg", tms: c) as TileLayer)?.TileSource.Schema.YAxis.ToString()) ?? "no layer";
-            case "TileFolder.attribution": return c => Credit(new TileFolderNode().Update(out _, new VLPath(Help("plan tiles")), "jpg", attribution: c ? "the plan's author" : ""));
+            case "TileFolder.folder": return c => { new TileFolderNode().Update(out _, out _, out _, out var s, new VLPath(c ? Help() : Help("plan tiles")), "jpg"); return s; };
+            case "TileFolder.format": return c => { new TileFolderNode().Update(out _, out _, out _, out var s, new VLPath(Help("plan tiles")), c ? "png" : "jpg"); return s; };
+            case "TileFolder.tms": return c => ((new TileFolderNode().Update(out _, out _, out _, out _, new VLPath(Help("plan tiles")), "jpg", tms: c) as TileLayer)?.TileSource.Schema.YAxis.ToString()) ?? "no layer";
+            case "TileFolder.attribution": return c => Credit(new TileFolderNode().Update(out _, out _, out _, out _, new VLPath(Help("plan tiles")), "jpg", attribution: c ? "the plan's author" : ""));
 
-            case "OpenStreetMap.cache": return c => TileStatus(cache => { new OpenStreetMapLayerNode().Update(out _, out var s, cache: cache, enabled: true); return s; }, c);
+            case "OpenStreetMap.cache": return c => CacheOf(cache => new OpenStreetMapLayerNode().Update(out _, out _, out _, cache: cache, enabled: true), c);
 
-            case "XYZ.urlTemplate": return c => Uri(new XyzTileLayerNode().Update(out _, out _, c ? "https://b.invalid/{z}/{x}/{y}.png" : "https://a.invalid/{z}/{x}/{y}.png", cache: NoDisk, enabled: true));
-            case "XYZ.attribution": return c => Credit(new XyzTileLayerNode().Update(out _, out _, "https://a.invalid/{z}/{x}/{y}.png", c ? "someone" : "", cache: NoDisk, enabled: true));
-            case "XYZ.cache": return c => TileStatus(cache => { new XyzTileLayerNode().Update(out _, out var s, "https://a.invalid/{z}/{x}/{y}.png", cache: cache, enabled: true); return s; }, c);
+            case "XYZ.urlTemplate": return c => Uri(new XyzTileLayerNode().Update(out _, out _, out _, c ? "https://b.invalid/{z}/{x}/{y}.png" : "https://a.invalid/{z}/{x}/{y}.png", cache: NoDisk, enabled: true));
+            case "XYZ.attribution": return c => Credit(new XyzTileLayerNode().Update(out _, out _, out _, "https://a.invalid/{z}/{x}/{y}.png", c ? "someone" : "", cache: NoDisk, enabled: true));
+            case "XYZ.cache": return c => CacheOf(cache => new XyzTileLayerNode().Update(out _, out _, out _, "https://a.invalid/{z}/{x}/{y}.png", cache: cache, enabled: true), c);
 
-            case "TMS.urlTemplate": return c => Uri(new TmsTileLayerNode().Update(out _, out _, c ? "https://b.invalid/{z}/{x}/{y}.png" : "https://a.invalid/{z}/{x}/{y}.png", cache: NoDisk, enabled: true));
-            case "TMS.attribution": return c => Credit(new TmsTileLayerNode().Update(out _, out _, "https://a.invalid/{z}/{x}/{y}.png", c ? "someone" : "", cache: NoDisk, enabled: true));
-            case "TMS.cache": return c => TileStatus(cache => { new TmsTileLayerNode().Update(out _, out var s, "https://a.invalid/{z}/{x}/{y}.png", cache: cache, enabled: true); return s; }, c);
+            case "TMS.urlTemplate": return c => Uri(new TmsTileLayerNode().Update(out _, out _, out _, c ? "https://b.invalid/{z}/{x}/{y}.png" : "https://a.invalid/{z}/{x}/{y}.png", cache: NoDisk, enabled: true));
+            case "TMS.attribution": return c => Credit(new TmsTileLayerNode().Update(out _, out _, out _, "https://a.invalid/{z}/{x}/{y}.png", c ? "someone" : "", cache: NoDisk, enabled: true));
+            case "TMS.cache": return c => CacheOf(cache => new TmsTileLayerNode().Update(out _, out _, out _, "https://a.invalid/{z}/{x}/{y}.png", cache: cache, enabled: true), c);
 
             case "WMS.url": return c => Uri(Wms(url: c ? "https://b.invalid/wms" : "https://a.invalid/wms"));
             case "WMS.layers": return c => Uri(Wms(layers: c ? "rivers" : "roads"));
             case "WMS.styles": return c => Uri(Wms(styles: c ? "dark" : ""));
             case "WMS.transparent": return c => Uri(Wms(transparent: c));
             case "WMS.attribution": return c => Credit(Wms(attribution: c ? "someone" : ""));
-            case "WMS.cache": return c => TileStatus(cache => { new WmsLayerNode().Update(out _, out var s, "https://a.invalid/wms", "roads", cache: cache, enabled: true); return s; }, c);
+            case "WMS.cache": return c => CacheOf(cache => new WmsLayerNode().Update(out _, out _, out _, "https://a.invalid/wms", "roads", cache: cache, enabled: true), c);
 
             // The map.
-            case "Map.layers": return c => { var m = new MapNode().Update(out var s, layers: c ? new[] { new MemoryLayer("one") } : null); return $"{m.Layers.Count} {s}"; };
-            case "Map.initialCenterLongitude": return c => View(Sized(new MapNode().Update(out _, initialCenterLongitude: c ? 10 : 0)));
-            case "Map.initialCenterLatitude": return c => View(Sized(new MapNode().Update(out _, initialCenterLatitude: c ? 10 : 0)));
-            case "Map.initialZoomLevel": return c => View(Sized(new MapNode().Update(out _, initialZoomLevel: c ? 5 : 12)));
-            case "Map.srid": return c => { var m = new MapNode().Update(out var s, srid: c ? 6677 : 3857); return $"{m.CRS} {s}"; };
-            case "Map.minZoomLevel": return c => View(Sized(new MapNode().Update(out _, minZoomLevel: c ? 14 : 0)));
-            case "Map.maxZoomLevel": return c => View(Sized(new MapNode().Update(out _, maxZoomLevel: c ? 10 : 0)));
-            case "Map.maxBounds": return c => View(Sized(new MapNode().Update(out _, initialCenterLongitude: 0, maxBounds: c ? Box(100, 10, 101, 11) : null)));
+            case "Map.layers": return c => { var m = new MapNode().Update(out _, out var s, layers: c ? new[] { new MemoryLayer("one") } : null); return $"{m.Layers.Count} {s}"; };
+            case "Map.initialCenterLongitude": return c => View(Sized(new MapNode().Update(out _, out _, initialCenterLongitude: c ? 10 : 0)));
+            case "Map.initialCenterLatitude": return c => View(Sized(new MapNode().Update(out _, out _, initialCenterLatitude: c ? 10 : 0)));
+            case "Map.initialZoomLevel": return c => View(Sized(new MapNode().Update(out _, out _, initialZoomLevel: c ? 5 : 12)));
+            case "Map.srid": return c => { var m = new MapNode().Update(out _, out var s, srid: c ? 6677 : 3857); return $"{m.CRS} {s}"; };
+            case "Map.minZoomLevel": return c => View(Sized(new MapNode().Update(out _, out _, minZoomLevel: c ? 14 : 0)));
+            case "Map.maxZoomLevel": return c => View(Sized(new MapNode().Update(out _, out _, maxZoomLevel: c ? 10 : 0)));
+            case "Map.maxBounds": return c => View(Sized(new MapNode().Update(out _, out _, initialCenterLongitude: 0, maxBounds: c ? Box(100, 10, 101, 11) : null)));
 
             // The Navigate nodes: the view after the action. A `map` case hands the node another map
             // and looks at the first: the node moves the map it is given and no other.
@@ -329,23 +329,22 @@ public class PinSensitivityTests
             case "TileCache.folder": return c =>
             {
                 using var one = new TempCache(); using var two = new TempCache();
-                new TileCacheNode().Update(out _, out _, out var s, new VLPath(c ? two.Folder : one.Folder));
+                new TileCacheNode().Update(out _, out _, out var s, out _, out _, new VLPath(c ? two.Folder : one.Folder));
                 return s.Replace(one.Folder, "THE FOLDER").Replace(two.Folder, "ANOTHER FOLDER");
             };
             case "TileCache.enabled": return c =>
             {
                 using var one = new TempCache();
-                new TileCacheNode().Update(out _, out _, out var s, new VLPath(one.Folder), !c);
-                return s;
+                return new TileCacheNode().Update(out _, out _, out _, out _, out _, new VLPath(one.Folder), !c).IsOn.ToString();
             };
 
             case "ToSkiaLayer.map": return c => (new ToSkiaLayerNode().Update(c ? NewMap() : null) as MapsuiLayer)?.Map is null ? "no map" : "a map";
             case "ToSkiaLayer.diagnostics": return c => ((MapsuiLayer)new ToSkiaLayerNode().Update(NewMap(), diagnostics: c)!).Diagnostics.ToString();
             case "ToSkiaLayer.interactive": return c => ((MapsuiLayer)new ToSkiaLayerNode().Update(NewMap(), interactive: !c)!).Interactive.ToString();
 
-            case "VisibleRange.layer": return c => { VisibleRangeNodes.VisibleRange(c ? new MemoryLayer() : null, out var s, 3, 9); return s; };
-            case "VisibleRange.fromZoom": return c => { var l = VisibleRangeNodes.VisibleRange(new MemoryLayer(), out _, c ? 5 : 0, 30)!; return $"{l.MinVisible:G6}..{l.MaxVisible:G6}"; };
-            case "VisibleRange.toZoom": return c => { var l = VisibleRangeNodes.VisibleRange(new MemoryLayer(), out _, 0, c ? 10 : 30)!; return $"{l.MinVisible:G6}..{l.MaxVisible:G6}"; };
+            case "VisibleRange.layer": return c => VisibleRangeNodes.VisibleRange(c ? new MemoryLayer() : null, out _, out _, 3, 9) is { } l ? $"{l.MinVisible:G6}..{l.MaxVisible:G6}" : "no layer";
+            case "VisibleRange.fromZoom": return c => { var l = VisibleRangeNodes.VisibleRange(new MemoryLayer(), out _, out _, c ? 5 : 0, 30)!; return $"{l.MinVisible:G6}..{l.MaxVisible:G6}"; };
+            case "VisibleRange.toZoom": return c => { var l = VisibleRangeNodes.VisibleRange(new MemoryLayer(), out _, out _, 0, c ? 10 : 30)!; return $"{l.MinVisible:G6}..{l.MaxVisible:G6}"; };
         }
         return null;
     }
@@ -362,15 +361,17 @@ public class PinSensitivityTests
         F("POLYGON ((-40 -50, 40 -50, 40 50, -40 50, -40 -50))", "v", 50),
         F("POLYGON ((50 -50, 150 -50, 150 50, 50 50, 50 -50))", "v", 100));
 
-    // A tile layer's Status with the caches off, and with one in a folder of its own.
-    static string TileStatus(Func<TileDiskCache, string> run, bool withFolder)
+    // The cache a tile layer's source holds, with the caches off and with one in a folder of its own:
+    // since phase 4 neither is an error, so the source itself is asked (a FileCache or none).
+    static string CacheOf(Func<TileDiskCache, ILayer?> run, bool withFolder)
     {
         using var temp = new TempCache();
-        return run(withFolder ? temp.Cache : NoDisk).Replace(temp.Folder, "THE FOLDER");
+        var source = (run(withFolder ? temp.Cache : NoDisk) as TileLayer)?.TileSource as BruTile.Web.HttpTileSource;
+        return source?.PersistentCache?.GetType().Name ?? "no source";
     }
 
     static ILayer? Wms(string url = "https://a.invalid/wms", string layers = "roads", string styles = "", bool transparent = false, string attribution = "") =>
-        new WmsLayerNode().Update(out _, out _, url, layers, styles, transparent, attribution, cache: NoDisk, enabled: true);
+        new WmsLayerNode().Update(out _, out _, out _, url, layers, styles, transparent, attribution, cache: NoDisk, enabled: true);
 
     // A point given ID 1 at t = 0, moved 0.001 degrees at t = 1, looked at a quarter of 2 s later.
     static string Moved(double features = 0, string key = "ID", float duration = 2,
@@ -379,11 +380,11 @@ public class PinSensitivityTests
         var clock = new Clock();
         var node = new MovingPointsNode(() => clock.T);
         NtsFeature At(double lon) => Nts(LonLat.CreatePoint(new Coordinate(lon, 0)), 1);
-        node.Update(out _, new[] { At(features) }, key, duration: duration, transition: transition, mode: mode);
+        node.Update(out _, out _, new[] { At(features) }, key, duration: duration, transition: transition, mode: mode);
         clock.T = 1;
-        node.Update(out _, new[] { At(features + 0.001) }, key, duration: duration, transition: transition, mode: mode);
+        node.Update(out _, out _, new[] { At(features + 0.001) }, key, duration: duration, transition: transition, mode: mode);
         clock.T = 1.5;
-        var layer = (MemoryLayer)node.Update(out var status, new[] { At(features + 0.001) }, key, duration: duration, transition: transition, mode: mode)!;
+        var layer = (MemoryLayer)node.Update(out _, out var status, new[] { At(features + 0.001) }, key, duration: duration, transition: transition, mode: mode)!;
         var xs = layer.Features.Cast<GeometryFeature>().Select(f => f.Geometry!.Coordinate.X.ToString("F2"));
         return string.Join(" ", xs) + " | " + status;
     }
@@ -417,7 +418,7 @@ public class PinSensitivityTests
         return settle ? Settled(a) : View(a);
     }
 
-    static ILayer Data(Polygon box) => new FeatureLayerNode().Update(out _, out _, new[] { Nts(box) })!;
+    static ILayer Data(Polygon box) => new FeatureLayerNode().Update(out _, out _, out _, new[] { Nts(box) })!;
 
     static Map WithData(Polygon box) { var m = NewMap(); m.Layers.Add(Data(box)); return m; }
 
