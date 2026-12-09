@@ -5,6 +5,20 @@ them do not belong here.
 
 ---
 
+## 2026-12-09 — vvvv staying behind after the 2.15 and 2.16 patches: the maintainer's answer
+
+- **The cause, from the maintainer (not measured here):** a patch changed during the session makes
+  vvvv ask whether to save, in a modal dialog; until someone answers it the process cannot exit,
+  which is what WM_CLOSE met on 2026-12-06 (every window closed, the process idle). The CRS patch,
+  unchanged, closed normally.
+- **The maintainer's rule from now on:** to close a vvvv this repository started, killing that
+  process is fine (`%TEMP%\vl-mapsui-vvvv.pid` only; another session's vvvv is still never touched).
+- **The label's clearance above a `SymbolStyle (Image)` marker** (the 32 px default instead of the
+  picture's height, PLAN-NODES 2.4): settled by the maintainer as no problem - `LabelStyle`'s
+  `Offset` pin already moves the label by any amount on top of the clearance.
+
+---
+
 ## 2026-12-06 — a map in another CRS (PLAN-NODES phase 3, the small version): `Map`'s `SRID`
 
 - **Measured first, `CrsMapFacts` (6 tests)**, Mapsui 4.1.9 with `Map.CRS = "EPSG:6677"` (JGD2011,

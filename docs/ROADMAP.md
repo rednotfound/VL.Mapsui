@@ -31,8 +31,9 @@ above (the other 34 and why: [MAPSUI-SURFACE.md](MAPSUI-SURFACE.md), top).
 
 | | samples within the goal |
 |---|---|
-| doable now (2026-12-05) | **33 of 64 (52%)**, 43 with the partial ones |
-| with everything below | **55 of 64 (86%)** |
+| when this was written (2026-12-05) | 33 of 64 (52%), 43 with the partial ones |
+| planned with everything below | 55 of 64 (86%) |
+| **done, 2026-12-06** (every item below built; 2.17 dropped, so 52, not 55) | **52 of 64 (81%)**, 62 with the partial ones |
 | still out after it | 9: centre-only limits and a pan lock (partly: `Max Bounds` keeps the whole view, `ToSkiaLayer`'s Interactive stops all of the mouse), SVG (3, blocked by vvvv's bundled ExCSS 4.0.5; Mapsui needs 4.2), an image atlas, animated symbols, a geometry-simplifying provider, a theme over a Shapefile |
 
 Judged from each sample's code, not run. Re-measure when an item lands.
@@ -59,7 +60,10 @@ Also before 0.1.0:
 - **The maintainer reviews phase 2 as a whole** (agreed when the plan was written).
 - **VL.Overworld moves to the new pins** (`Position`, the Trigger on `CenterOn` / `ZoomToLevel`,
   `Status`); put aside for now by the maintainer, but its patches open red against 0.1.0 otherwise.
-- **A label's clearance above an image marker** uses the 32 px default; settle it.
+- ~~A label's clearance above an image marker~~ - settled 2026-12-09 by the maintainer: the 32 px
+  default stays, `LabelStyle`'s `Offset` adjusts it.
+- VL.Overworld's migration stays put aside (the maintainer, 2026-12-09).
+- The release only after the maintainer has tested everything (2026-12-09).
 - **The release itself** follows the `vvvv-package-release` skill and [RELEASE.md](RELEASE.md): the
   gate, the install-back from nuget.org, the maintainer's upload. Whether 0.1.0 drops the `-alpha`
   suffix is the maintainer's call at release time (the family has been prerelease-only so far;

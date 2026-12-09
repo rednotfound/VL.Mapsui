@@ -29,10 +29,11 @@ a user has to delete by hand.
 **THE GOAL: [docs/ROADMAP.md](docs/ROADMAP.md)** (2026-12-05, with the maintainer): what this package
 is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
 
-**WHERE TO RESUME (2026-12-06):** phase 2 (2.12-2.16) and phase 3's small version are MERGED into `main`
-(0883dd5, the maintainer: "分支上的东西可以提交合并"), not pushed, not published. Open: vvvv's process
-stays behind after closing the 2.15 and 2.16 patches (NOTES.md 2026-12-06, cause not found), and the
-rest of the review list in [docs/PLAN-NODES.md](docs/PLAN-NODES.md). **Phase 3, the small version (the maintainer chose it,
+**WHERE TO RESUME (2026-12-09):** every 0.1.0 feature item is built (ROADMAP: 52 of 64 samples, 81%);
+phase 2 (2.12-2.16) and phase 3's small version are merged into `main` and pushed, not published.
+Left: the maintainer's review (PLAN-NODES "For the maintainer's review") and their own testing, then
+the release. vvvv staying behind after a patch was a save dialog waiting (the maintainer; killing
+OUR pid is fine - NOTES 2026-12-09); the label clearance is settled; Overworld's migration waits. **Phase 3, the small version (the maintainer chose it,
 2026-12-06: "跨仓库今后再处理")**: `Map`/`MapWindow` optional `SRID` (3857); a map in another projected CRS
 takes geometry in that SRID only (layer nodes keep an EMPTY layer instead of none, so they stay on the
 map to hear its SRID - `MapCrs.cs`), frames its layers, Web Mercator tile layers refuse by FetchInfo.CRS
