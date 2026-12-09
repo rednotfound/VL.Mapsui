@@ -298,6 +298,25 @@ wired to it, and the advice belongs in the tooltip and the help. Measured the sa
   NodeShapeTests and PinSensitivityTests follow. The family's other packages (VL.NetTopologySuite,
   VL.Globe, ...) get the same rule when next touched (skill `vvvv-node-design`, section 6).
 
+**Built 2026-12-10 on branch `feature/phase4`** (commits d1ad864 nodes + tests, 23a026e patches):
+- Every node's `Status` is `Success` + `Error Message`, last; `Map`'s pair comes first in C#
+  (`Update(out success, out errorMessage, ...)`) and so last on the pin list after `Result`.
+  `src\VL.Mapsui\Outcome.cs` sets the pair and words "not drawn" / "n of m not drawn".
+- **Nothing connected is not a failure either** (no Path, no URL, no Bounds, no layer): `Success`
+  true, message empty. Off, busy, a cache switched off: the same.
+- Typed outputs where the reading was what a patch shows: `Graticule`'s `Spacing` (0 until a view is
+  drawn), `TileCache`'s `Folder In Use`, `TileFolder`'s `Min Zoom Level` / `Max Zoom Level`. Dropped:
+  feature counts, the picture's size, "drawn into tiles", "waiting to frame".
+- A tile layer whose cache cannot be used says so too (`cannot cache to Z:\...: ...`), the same
+  message as `TileCache`'s.
+- `NodeShapeTests` fails a `Status` output and checks the pair (negative-tested: a `Status` put back
+  on `VisibleRange` turns it red). 650 tests.
+- `MapWindow` outputs `Map`, `Success`, `Error Message` (read in the decompiled `VL.Mapsui.vl.dll`).
+  The help: every box and note says `Error Message`; `Cache tiles` shows `Folder In Use`, `Show tiles
+  from a folder` shows `Max Zoom Level` (both links read in the generated C#). Test-Patches 61 + 3.
+- **Not yet:** the help pictures retaken (`Test-HelpPictures`, the screen for ~30 min), the
+  maintainer's look, VL.Overworld's patches, the family's other packages.
+
 ## Phase 3: a map in another CRS (agreed 2026-12-05, after phase 2)
 
 The map is Web Mercator today. Mapsui can draw a map in any projected CRS (its `WMS Projection`

@@ -385,15 +385,17 @@ Two facts about `ThemeStyle` worth knowing before touching it:
   implementation looks; the compiler answers `CS0506`. Pass the dispatch to the base constructor as
   a function over the constructor's *parameters* — C# forbids `this` there.
 - **A `null` from `GetStyle` draws nothing and throws nothing.** So an unwired geometry pin is a
-  silent disappearance, and `FeatureLayer`'s `Status` names it: *"1 feature needs StyleByGeometry's
-  Polygon pin"*.
+  silent disappearance, and `FeatureLayer`'s `Error Message` names it: *"not drawn: StyleByGeometry's
+  Polygon pin is not wired"*.
 
-### `FeatureLayer.Status`
+### `FeatureLayer.Status` (since phase 4, 2026-12-10: `Success` and `Error Message`)
 
 An output pin, added because this node is **the only one that sees the features and the style at the
 same time**. Everything else in a patch can be truthful while the screen is empty: `Parses` reads 1,
-`Layers Built` reads 1, and a polygon is missing because the style cannot draw it. It reports the
-count normally, and otherwise says which features will not be drawn and what to wire.
+`Layers Built` reads 1, and a polygon is missing because the style cannot draw it. It said the
+count normally, and otherwise which features will not be drawn and what to wire; since phase 4 it
+gives `Success` and one short `Error Message` (*"1 of 5 not drawn: no numeric 'v' attribute"*), the
+advice in the tooltip and the help.
 
 The claim it replaces was written from memory about how Mapsui divides work between its renderers,
 in a document whose whole purpose is to be trusted about exactly that. Left as a marker: plausible
