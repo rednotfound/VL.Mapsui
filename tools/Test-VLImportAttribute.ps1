@@ -22,7 +22,7 @@
     The names of the import attributes found. Empty if none.
 
 .EXAMPLE
-    .\tools\Test-VLImportAttribute.ps1 -Path .\dist\VL.Mapsui\lib\net8.0\VL.Mapsui.dll
+    .\tools\Test-VLImportAttribute.ps1 -Path .\dist\VL.Mapsui\lib\net10.0\VL.Mapsui.dll
 #>
 param(
     [Parameter(Mandatory)][string]$Path

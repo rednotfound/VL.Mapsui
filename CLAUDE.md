@@ -29,9 +29,12 @@ a user has to delete by hand.
 **THE GOAL: [docs/ROADMAP.md](docs/ROADMAP.md)** (2026-12-05, with the maintainer): what this package
 is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
 
-**vvvv 8.0 (2026-12-09, branch `feature/vvvv8`, not merged):** retargeted to net10.0 and VL 2026.8.0; 490 tests,
-static checks, 30 help patches compiled by 8.0's vvvvc and an install-back all pass ON THE OFFICIAL 8.0, and
-`HowTo Draw a geometry` was opened and seen in it (NOTES 2026-12-09). Not yet: the other patches run in 8.0, Normalize under 8.0.
+**`main` IS vvvv 8.0 since 2026-12-09** (`feature/vvvv8` fast-forwarded into it, NOT pushed - the maintainer
+pushes): net10.0, VL 2026.8.0; 0.0.6-alpha and later do not load in 7.x (0.0.5-alpha is the last for 7.x).
+All four test layers pass on the official 8.0 (docs/GUIDE.md "Testing", docs/RELEASE.md "The gate from
+0.0.6-alpha on"): 648 C# tests with every input pin covered, every help patch run a frame in 8.0's runtime
+(`Test-Patches`), every help patch photographed and matching its picture (`Test-HelpPictures`), install-back.
+Not yet checked: whether Normalize-HelpPatches is still needed under 8.0 (8.0 no longer rewrites pack versions).
 **WHERE TO RESUME (2026-12-09):** every 0.1.0 feature item is built (ROADMAP: 52 of 64 samples, 81%);
 phase 2 (2.12-2.16) and phase 3's small version are merged into `main` and pushed, not published.
 Left: the maintainer's review (PLAN-NODES "For the maintainer's review") and their own testing, then

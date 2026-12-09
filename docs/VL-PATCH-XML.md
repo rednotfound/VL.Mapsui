@@ -11,7 +11,7 @@ time — a link can point at the wrong pin of the right type, and a value can be
 mechanically are checked by `tools\Test-VLPackage.ps1` on every help patch.
 
 Counts like "2,920 shipped regions" come from scanning
-`C:\Program Files\vvvv\vvvv_gamma_7.4-win-x64\packs\` and
+`C:\Program Files\vvvv\vvvv_gamma_8.0-win-x64\packs\` (7.4's until 2026-12-09) and
 `%LOCALAPPDATA%\vvvv\gamma\nugets\` — 1,558 `.vl` files.
 
 ---
@@ -80,8 +80,8 @@ minutes old, and "excise the damage" needs to know the extent of the damage.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="…" LanguageVersion="2025.7.4" Version="0.128">
-  <NugetDependency Id="…" Location="VL.CoreLib" Version="2025.7.4" />
+<Document xmlns:p="property" xmlns:r="reflection" Id="…" LanguageVersion="2026.8.0" Version="0.128">
+  <NugetDependency Id="…" Location="VL.CoreLib" Version="2026.8.0" />
   <NugetDependency Id="…" Location="VL.Mapsui" Version="0.0.0" />
   <Patch Id="…">
     <Canvas Id="…" DefaultCategory="Main" CanvasType="FullCategory" />

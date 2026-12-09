@@ -19,26 +19,29 @@ that draws the map into VL.Skia.
 new names, and a patch of yours made before shows `Read WKT` unresolved - put `FromWKT` in its place.
 How a release gets to nuget.org, and what
 each check before and after that proves, is in [docs/RELEASE.md](RELEASE.md). It works — a map renders in vvvv
-7.4, pans, zooms, draws geometry from any NetTopologySuite source and tells you which feature is
+gamma 8.0, pans, zooms, draws geometry from any NetTopologySuite source and tells you which feature is
 under the mouse — but the node surface can still change between versions, and Mapsui is far larger
 than what is wrapped (51 of its 306 public types, measured 2026-12-05; see
 [docs/MAPSUI-SURFACE.md](MAPSUI-SURFACE.md)).
 
 | | |
 |---|---|
-| ✅ | 37 nodes: a map in one node with its window (`MapWindow`), tile layers (OpenStreetMap, XYZ, TMS, WMS), a disk cache, geometry and feature layers, a picture over a place (`ImageLayer`), a lat/lon graticule, six styles (picture markers among them), navigation, picking (the topmost feature or all under the point), pixel↔degree conversion, widgets; every layer has Opacity, Name and Enabled |
-| ✅ | 27 help patches, every node opens one on F1; each compiles headlessly and was opened in vvvv before release |
-| ✅ | 379 tests, no network, shaped like frame loops because the expensive bugs here were about lifetime |
-| ⚠️ | Mapsui 4.1.9, not 5.x: Mapsui 5 needs SkiaSharp 3 and vvvv ships 2.88 |
+| ✅ | 41 nodes: a map in one node with its window (`MapWindow`), tile layers (OpenStreetMap, XYZ, TMS, WMS, a folder of tiles), a disk cache, geometry and feature layers, moving points, a picture over a place (`ImageLayer`), rasterizing a heavy layer, a lat/lon graticule, six styles (picture markers among them), navigation with glides and flights, zoom and area limits, picking (the topmost feature or all under the point), pixel↔degree conversion, widgets; every layer has Opacity, Name and Enabled |
+| ✅ | 30 help patches, every node opens one on F1 |
+| ✅ | Three test suites (see *Testing* below): 648 C# tests with a test for every input pin; every help patch compiled and run in vvvv 8's own runtime; every help patch photographed in vvvv and compared with a reference picture |
+| ⚠️ | Requires vvvv gamma 8.0 (.NET 10) from 0.0.6-alpha on; 0.0.5-alpha and older are for 7.x |
+| ⚠️ | Mapsui 4.1.9, not 5.x: Mapsui 5 needs SkiaSharp 3 and vvvv 8.0 still ships 2.88 |
 | 🧭 | What comes next and what 0.1.0 needs: [ROADMAP.md](ROADMAP.md) |
-| ❌ | Not wrapped yet: editing geometry on the map, WFS, rasterizing layers, navigation limits and rotation, most widgets. The map is WebMercator; reprojection is VL.PROJ's |
+| ❌ | Not wrapped yet: editing geometry on the map, WFS, rotation, most widgets. A map in another projected CRS takes geometry in that CRS only; reprojection is VL.PROJ's |
 
 ## Install and your first map
 
 VL.Mapsui is listed at [vvvv.org/packs](https://vvvv.org/packs) and on
-[nuget.org](https://www.nuget.org/packages/VL.Mapsui). Verified in vvvv gamma **7.4**.
+[nuget.org](https://www.nuget.org/packages/VL.Mapsui). Requires vvvv gamma **8.0** or newer
+(0.0.6-alpha on; for vvvv 7.x stay on 0.0.5-alpha).
 
-**1. Install.** In vvvv gamma 7.x: Quad menu → **Manage Nugets → Commandline**, then
+**1. Install.** With **Packman** (Ctrl+F3: Browse → the pack → Add, which installs and references
+it in one step), or on the command line: Quad menu → **Manage Nugets → Commandline**, then
 
 ```
 nuget install VL.Mapsui -pre
@@ -46,10 +49,9 @@ nuget install VL.Mapsui -pre
 
 `-pre` is needed because every version so far is a prerelease. It brings
 [VL.NetTopologySuite](https://github.com/rednotfound/VL.NetTopologySuite) along, which is what
-*makes* the geometry this package draws. vvvv gamma 8.0 previews also have **Packman** (Ctrl+F3:
-Browse → the pack → Add, which installs and references it in one step); that path has not been
-tried with this package, and its announcement does not say whether prereleases are listed — if
-VL.Mapsui does not show up there, use the command line above.
+*makes* the geometry this package draws. Packman has not yet been tried with this package, and its
+announcement does not say whether prereleases are listed — if VL.Mapsui does not show up there,
+use the command line above.
 
 **2. See it work.** Press **F1** with nothing selected to open the Help Browser, go to **Learn**
 and find VL.Mapsui. Start with `Explanation Overview of available nodes`, then open
@@ -152,8 +154,10 @@ package and is retired.
 ## Building
 
 ```powershell
-dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj   # 379 tests, ~2 s, no network
+dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj   # 648 tests, ~14 s, no network
 .\build.ps1                                                # build + stage dist\
+.\tools\Test-Patches.ps1                                   # every help patch run one frame in vvvv 8's runtime, ~1 min
+.\tools\Test-HelpPictures.ps1                              # every help patch photographed and compared, ~30 min
 .\pack.ps1                                                 # + a .nupkg in dist\feed
 .\tools\Test-VLPackage.ps1                                 # static package checks
 .\tools\Test-VLPatch.ps1                                   # every help patch, and F1 for every node
@@ -165,6 +169,21 @@ dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj   # 379 tests, ~2 s, no 
 vvvv must be closed while building: a running one holds the staged assemblies open. Launch through
 `Open-HelpPatch.ps1` (or double-click `Open-HelpPatch.cmd`), never by hand — it needs three package
 repository folders, and a missing one fails with an error naming something else.
+
+## Testing
+
+Four layers, each catching what the one before cannot (2026-12-09; NOTES.md has the measurements):
+
+| | what it proves | how |
+|---|---|---|
+| `dotnet test` | a node computes the right thing, builds once, and **every input pin is wired** | xunit, frame loops, no vvvv. `PinCoverageTests` reads all 177 input pins from the assembly and fails for one without a case; `PinSensitivityTests` changes each from its default and requires the picture (Mapsui's renderer, offscreen), the view, a Status or an output to change |
+| `Test-Patches.ps1` | every help patch **starts** in vvvv 8 without an error | VL.TestFramework (vvvv's own NUnit harness): its compiler, then one frame of its runtime. Three negative tests must fail with their own message |
+| `Test-HelpPictures.ps1` | every help patch **draws** what it drew before | vvvv opened, map window and editor photographed, compared with `test\VL.Mapsui.PatchTests\Pictures` (fail above 0.2 % of pixels) |
+| a person in vvvv | the mouse, live tiles, how it feels | the help patches, with Enabled switched on |
+
+Every check was negative-tested: something broken on purpose, and the check went red for it. A
+change meant to show on screen updates its picture: `Test-HelpPictures.ps1 -Name <patch> -Update`,
+look at it, commit it with the change.
 
 ## Reading
 

@@ -47,6 +47,29 @@ without `.signature.p7s`.
 
 ---
 
+## The gate from 0.0.6-alpha on (vvvv gamma 8.0, written 2026-12-09)
+
+The table above is the first release as it happened. From 0.0.6-alpha the package targets .NET 10
+and vvvv 8.0, and the gate is longer by two suites that did not exist then. In this order, each on
+the commit to be released, every one green before the next:
+
+| step | proves | time |
+|---|---|---|
+| `git fetch`, `main` = `origin/main` + what is to be released | nothing published from a stale tree | — |
+| `dotnet test test\VL.Mapsui.Tests` | nodes compute, build once, every input pin is wired | ~14 s |
+| `.\build.ps1` → `tools\Test-VLPackage.ps1` → `tools\Test-VLPatch.ps1` | the package and every `.vl` are well formed, F1 everywhere | ~1 min |
+| `tools\Test-Patches.ps1` | every help patch compiles and runs a frame in vvvv 8's runtime; the negatives fail | ~1 min |
+| `.\pack.ps1` → `tools\Compile-HelpPatches.ps1` | every node resolves against the **packed** nupkg, process nodes built in `Create` | ~5 min |
+| `tools\Test-HelpPictures.ps1` | every help patch draws what its reference picture shows | ~30 min |
+| `tools\Test-Install.ps1 -FromNuGetOrg` | dependencies from nuget.org itself, the installed help compiles | ~5 min |
+| the maintainer in vvvv 8.0 | the mouse, live tiles with Enabled on, the patches read right | theirs |
+| publish, tag, GitHub release, bump | as above - the maintainer's steps | theirs |
+
+**Release notes for 0.0.6-alpha must say first that it needs vvvv gamma 8.0** (the nuspec already
+does): a 7.x user who updates gets a package that does not load.
+
+---
+
 ## Versioning
 
 - **Every release is a prerelease for now**, `0.0.1-alpha` first — the same suffix as the family,
