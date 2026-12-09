@@ -441,6 +441,13 @@ vl-mapsui/
 
 ## Tests
 
+**Two suites since 2026-12-09.** `.\build.ps1 ; .\tools\Test-Patches.ps1` is the second: every help patch
+compiled by vvvv 8's own compiler and run for ONE frame by its own runtime (VL.TestFramework, NUnit,
+`test\VL.Mapsui.PatchTests`), plus three negative tests that must fail with their own message - an unknown
+node, a throwing patch, a real help patch with a throw injected. About a minute; NOTES 2026-12-09 has the
+traps (NUnit 3.14, no assert nodes for 8.0, an STA thread with WinForms' context). It proves a patch STARTS
+without an exception, not what it draws.
+
 `dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 490 tests, about two seconds. No
 network and no vvvv: the tile source is faked, and the geometry tests use a MemoryLayer.
 

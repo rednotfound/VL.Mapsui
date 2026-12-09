@@ -5,6 +5,38 @@ them do not belong here.
 
 ---
 
+## 2026-12-09 — patch tests in vvvv's own runtime: VL.TestFramework (`tools\Test-Patches.ps1`)
+
+- **What VL.TestFramework 2026.8.0 is** (decompiled with ilspycmd; its docs are thin): NUnit,
+  net10.0, 31 KB. `TestEnvironmentLoader.Load(vvvv.exe, searchPaths)` loads the INSTALLED vvvv's
+  assemblies into the test process; `searchPaths` are the package repositories. `LoadAndTestAsync(file)`
+  loads and compiles a document and fails on any compile message >= error, a package-reference
+  error, an unresolved dependency or an unused symbol. `runEntryPoint: true` then builds the
+  document's entry point and runs **one** `Step` - one frame - and disposes it; an exception in it
+  fails the test.
+- **Three traps, each measured:**
+  - **NUnit 3.14, not 4**: the framework calls `Assert.IsFalse`, which NUnit 4 moved.
+  - **No assert nodes for 8.0**: `VL.TestNodes` stops at 2025.7.4 (net8) and 8.0 does not ship it. A
+    patch fails a test by throwing (CoreLib's `Throw (Message)`, category Control).
+  - **The SynchronizationContext**: a plain one set on the test thread is gone after the first
+    await inside LoadAndTestAsync ("Running the entry point requires a SynchronizationContext").
+    An STA thread with `WindowsFormsSynchronizationContext` and `Application.Run` works - and help
+    patches open windows anyway.
+  - NUnit records a failed assertion before throwing, so a test cannot catch its own expected
+    failure: negative tests are `[Explicit, Category("Negative")]` and the script inverts them.
+- **Negative-tested**, three ways, each failing with its own message: an unknown node (`Not found:
+  GeometryThatDoesNotExist`), a hand-written patch that throws, and **`HowTo Draw a geometry` with a
+  throw injected** - the last one proves the help patches' own entry points run, so "runs a frame"
+  cannot pass on a patch that never started. A first attempt at a runtime negative (integer `/` by
+  0) did not compile at all - "Unable to resolve adaptive node /" in vvvvc too - so it was the
+  patch, not the harness.
+- **Result:** 30 help patches compiled + 30 run for a frame + 1 = 61 passed, 3 negatives failed as
+  they must, about a minute, no vvvv process or temp folder left.
+- **What it does not prove:** what a patch draws, or anything after the first frame or a click.
+  Those are the next layers (pin coverage; pictures compared against a baseline).
+
+---
+
 ## 2026-12-09 — the move to vvvv gamma 8.0 (branch `feature/vvvv8`)
 
 - **Why:** vvvv gamma 8.0 was released 2026-12-08 (.NET 10, C# 14, VL.* 2026.8.0); the maintainer
