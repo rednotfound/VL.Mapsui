@@ -19,21 +19,22 @@ public class TileFolderTests : IDisposable
     public void Dispose() { if (Directory.Exists(_root)) Directory.Delete(_root, true); }
 
     [Fact]
-    public void A_hundred_frames_build_one_layer_and_Status_names_the_levels()
+    public void A_hundred_frames_build_one_layer_and_the_levels_come_out()
     {
         TileFolderFacts.Level1(_root);
         var node = new TileFolderNode();
         global::Mapsui.Layers.ILayer? first = null;
-        string status = "";
+        int min = -1, max = -1;
+        string status = "x";
         for (int i = 0; i < 100; i++)
         {
-            var layer = node.Update(out status, new VLPath(_root));
+            var layer = node.Update(out min, out max, out _, out status, new VLPath(_root));
             first ??= layer;
             Assert.Same(first, layer);
         }
-        _out.WriteLine(status);
         Assert.Equal(1, node.LayersBuilt);
-        Assert.StartsWith("zoom 1 from ", status);
+        Assert.Equal((1, 1), (min, max));
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -41,8 +42,8 @@ public class TileFolderTests : IDisposable
     {
         TileFolderFacts.Level1(_root);
         var node = new TileFolderNode();
-        var (n, s) = TileFolderFacts.NorthSouth(node.Update(out _, new VLPath(_root))!, 1);
-        var (tn, ts) = TileFolderFacts.NorthSouth(node.Update(out _, new VLPath(_root), tms: true)!, 1);
+        var (n, s) = TileFolderFacts.NorthSouth(node.Update(out _, out _, out _, out _, new VLPath(_root))!, 1);
+        var (tn, ts) = TileFolderFacts.NorthSouth(node.Update(out _, out _, out _, out _, new VLPath(_root), tms: true)!, 1);
 
         _out.WriteLine($"xyz {n}/{s}, tms {tn}/{ts}");
         Assert.Equal(SKColors.Red, n);
@@ -57,9 +58,9 @@ public class TileFolderTests : IDisposable
     {
         var missing = Path.Combine(_root, "typo");
         var node = new TileFolderNode();
-        Assert.Null(node.Update(out var status, new VLPath(missing)));
-        _out.WriteLine(status);
-        Assert.Contains("does not exist", status);
+        Assert.Null(node.Update(out _, out _, out var success, out var status, new VLPath(missing)));
+        Assert.False(success);
+        Assert.Equal("folder not found: typo", status);
         Assert.False(Directory.Exists(missing));
     }
 
@@ -69,22 +70,24 @@ public class TileFolderTests : IDisposable
         Directory.CreateDirectory(_root);
         var node = new TileFolderNode();
 
-        Assert.Null(node.Update(out var none));
-        Assert.Equal("nothing drawn: connect a Path to a folder of tiles", none);
+        Assert.Null(node.Update(out _, out _, out var noneOk, out var none));
+        Assert.True(noneOk);            // nothing connected is no failure
+        Assert.Equal("", none);
 
         var file = Path.Combine(_root, "a.png");
         File.WriteAllBytes(file, TileFolderFacts.Solid(SKColors.Red));
-        Assert.Null(node.Update(out var isFile, new VLPath(file)));
-        Assert.Contains("is a file", isFile);
+        Assert.Null(node.Update(out _, out _, out _, out var isFile, new VLPath(file)));
+        Assert.Equal("a.png is a file, not a folder", isFile);
 
-        Assert.Null(node.Update(out var empty, new VLPath(_root)));
-        Assert.Contains("no zoom level folders", empty);
+        Assert.Null(node.Update(out _, out _, out _, out var empty, new VLPath(_root)));
+        Assert.Equal($"no zoom level folders in {Path.GetFileName(_root)}", empty);
 
         TileFolderFacts.Level1(_root);
-        Assert.Null(node.Update(out var wrong, new VLPath(_root), format: "jpg"));
-        Assert.Equal("nothing drawn: the tiles are .png files and Format is jpg", wrong);
+        Assert.Null(node.Update(out _, out _, out _, out var wrong, new VLPath(_root), format: "jpg"));
+        Assert.Equal("the tiles are .png, Format is jpg", wrong);
 
-        Assert.NotNull(node.Update(out var ok, new VLPath(_root), format: ".PNG"));
+        Assert.NotNull(node.Update(out _, out _, out _, out var ok, new VLPath(_root), format: ".PNG"));
+        Assert.Equal("", ok);
         _out.WriteLine($"{none} | {isFile} | {empty} | {wrong} | {ok}");
     }
 
@@ -93,8 +96,8 @@ public class TileFolderTests : IDisposable
     {
         TileFolderFacts.Level1(_root);
         var node = new TileFolderNode();
-        var on = node.Update(out _, new VLPath(_root))!;
-        var off = node.Update(out _, new VLPath(_root), enabled: false)!;
+        var on = node.Update(out _, out _, out _, out _, new VLPath(_root))!;
+        var off = node.Update(out _, out _, out _, out _, new VLPath(_root), enabled: false)!;
         Assert.Same(on, off);
         Assert.False(off.Enabled);
         Assert.Equal(1, node.LayersBuilt);
@@ -153,15 +156,16 @@ public class TileFolderTests : IDisposable
         var help = HelpFolder();
         var bounds = new global::NetTopologySuite.IO.WKTReader().Read(
             "POLYGON ((135.752 34.982, 135.764 34.982, 135.764 34.99, 135.752 34.99, 135.752 34.982))");
-        using var picture = Draw(new ImageLayerNode().Update(out _, new VLPath(Path.Combine(help, "plan.png")), bounds));
+        using var picture = Draw(new ImageLayerNode().Update(out _, out _, new VLPath(Path.Combine(help, "plan.png")), bounds));
 
         var node = new TileFolderNode();
-        using var tms = Draw(node.Update(out var status, new VLPath(Path.Combine(help, "plan tiles")), format: "jpg", tms: true)!);
-        using var xyz = Draw(new TileFolderNode().Update(out _, new VLPath(Path.Combine(help, "plan tiles")), format: "jpg")!);
+        using var tms = Draw(node.Update(out var min, out var max, out _, out var status, new VLPath(Path.Combine(help, "plan tiles")), format: "jpg", tms: true)!);
+        using var xyz = Draw(new TileFolderNode().Update(out _, out _, out _, out _, new VLPath(Path.Combine(help, "plan tiles")), format: "jpg")!);
 
         double right = MeanDifference(picture, tms), wrong = MeanDifference(picture, xyz);
         _out.WriteLine($"{status}; mean difference with TMS {right:0.0}, without {wrong:0.0}");
-        Assert.Equal("zooms 14 to 16 from plan tiles", status);
+                Assert.Equal((14, 16), (min, max));
+        Assert.Equal("", status);
         Assert.True(right < 6, $"the tiles do not match the picture: {right:0.0}");
         Assert.True(wrong > right * 3, $"TMS made no difference: {wrong:0.0} vs {right:0.0}");
     }
@@ -172,8 +176,8 @@ public class TileFolderTests : IDisposable
         TileFolderFacts.Level1(_root);
         var before = Directory.GetFileSystemEntries(_root, "*", SearchOption.AllDirectories).Length;
         var node = new TileFolderNode();
-        TileFolderFacts.NorthSouth(node.Update(out _, new VLPath(_root))!, 1);
-        TileFolderFacts.NorthSouth(node.Update(out _, new VLPath(_root))!, 0);   // a level the folder lacks
+        TileFolderFacts.NorthSouth(node.Update(out _, out _, out _, out _, new VLPath(_root))!, 1);
+        TileFolderFacts.NorthSouth(node.Update(out _, out _, out _, out _, new VLPath(_root))!, 0);   // a level the folder lacks
         var after = Directory.GetFileSystemEntries(_root, "*", SearchOption.AllDirectories).Length;
         Assert.Equal(before, after);
     }

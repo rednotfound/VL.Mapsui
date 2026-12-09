@@ -125,7 +125,7 @@ family's rule, set by `SetSRID` in VL.NetTopologySuite and `Reproject` in VL.PRO
 |---|---|
 | 0 (unset) or 4326 | longitude and latitude: projected, as always |
 | 3857 | already the map's own system: copied as it is |
-| anything else | **not drawn**, and `Status` names the code and says to `Reproject` to 4326 |
+| anything else | **not drawn**, and `Error Message` names the code (`not drawn: EPSG:28992`); the help says to `Reproject` to 4326 |
 
 Nothing is reprojected here. That takes PROJ, which is VL.PROJ's, one node upstream; this package
 does not depend on it and will not, because a map engine has no business requiring a native

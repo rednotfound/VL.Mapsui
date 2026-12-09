@@ -36,7 +36,7 @@ public class NavigateTests
         // one polygon's fill filled the whole window: a full-screen solid colour with every
         // readout healthy. The fallback must supply the number the schema would have held.
         using var node = new MapNode();
-        var map = node.Update(out _, initialZoomLevel: 11);   // no layers at all
+        var map = node.Update(out _, out _, initialZoomLevel: 11);   // no layers at all
 
         map.Navigator.SetSize(896, 752);
         Nav.Drawn(map);
@@ -57,7 +57,7 @@ public class NavigateTests
 
     static Map TileLessMap(MapNode node)
     {
-        var map = node.Update(out _);                 // no layers, no OverrideResolutions from the test
+        var map = node.Update(out _, out _);                 // no layers, no OverrideResolutions from the test
         map.Navigator.SetSize(800f, 600f);
         map.Navigator.MouseWheelAnimation.Duration = 0;
         Nav.Drawn(map);
@@ -118,13 +118,13 @@ public class NavigateTests
         // it asserts the RESOLUTION after Home and never the CENTRE, and its map has no layers,
         // so nothing existed for a viewport limiter to clamp against.
         using var layerNode = new FeatureLayerNode();
-        var layer = layerNode.Update(out _, out _,
+        var layer = layerNode.Update(out _, out _, out _,
             new[] { new NtsFeature(new global::NetTopologySuite.IO.WKTReader().Read("POINT (0 0)"),
                                    new global::NetTopologySuite.Features.AttributesTable()) },
             new SymbolStyleNode().Update());
 
         using var node = new MapNode();
-        var map = node.Update(out _, layers: new[] { layer! },
+        var map = node.Update(out _, out _, layers: new[] { layer! },
                               initialCenterLongitude: Lon,
                               initialCenterLatitude: Lat,
                               initialZoomLevel: 2);
@@ -143,12 +143,12 @@ public class NavigateTests
     {
         // What a drag looks like.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
 
         for (int frame = 0; frame < 200; frame++)
         {
             Nav.CenterOn(map, Lon + frame * 0.001, Lat + frame * 0.001);
-            node.Update(out _);
+            node.Update(out _, out _);
         }
 
         Assert.Equal(1, node.MapsBuilt);
@@ -160,7 +160,7 @@ public class NavigateTests
         // The layer node is not even in this graph, which is the point: where the map looks and
         // what it is made of are separate concerns now.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
 
         for (int frame = 0; frame < 100; frame++)
             NavigateNodes.DragBetween(map, new Vector2(100f + frame, 100f), new Vector2(100f + frame - 1, 100f));
@@ -175,7 +175,7 @@ public class NavigateTests
         // frame. Passing it through would ask Mapsui to refresh sixty times a second for no
         // change at all.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
 
         Nav.CenterOn(map, Lon, Lat);
         var before = map.Navigator.Viewport;
@@ -193,7 +193,7 @@ public class NavigateTests
         // Otherwise pressing the button would jump the map by however far the pointer happened
         // to be from wherever it was last time.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
         Nav.CenterOn(map, Lon, Lat);
         var before = map.Navigator.Viewport;
 
@@ -209,7 +209,7 @@ public class NavigateTests
     {
         // The pointer moves across the window all the time. Only the gate decides.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
         Nav.CenterOn(map, Lon, Lat);
         var before = map.Navigator.Viewport;
 
@@ -226,7 +226,7 @@ public class NavigateTests
         // The position at the moment of the new press is the new origin; the gap between
         // gestures must not be applied as movement.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
         var drag = new DragNode();
 
         drag.Update(map, new Vector2(100f, 100f), dragging: true);
@@ -245,7 +245,7 @@ public class NavigateTests
     {
         // A wheel that is not being turned reports zero on every frame.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
 
         var before = map.Navigator.Viewport.Resolution;
         for (int frame = 0; frame < 50; frame++)
@@ -263,7 +263,7 @@ public class NavigateTests
 
     static Map SizedMap(MapNode node)
     {
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
         map.Navigator.SetSize(800f, 600f);
 
         // Zoom levels normally come from a tile layer's schema, and an empty map therefore has
@@ -291,7 +291,7 @@ public class NavigateTests
         // FrameDifference reports zero on every frame the wheel is not being turned, which is
         // most of them.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
         var before = map.Navigator.Viewport.Resolution;
 
         for (int frame = 0; frame < 50; frame++)
@@ -333,7 +333,7 @@ public class NavigateTests
         // and the animation never advanced", which is the split two rounds of GUI poking could not
         // establish.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
         map.Navigator.SetSize(800f, 600f);
         var ladder = new List<double>();
         for (int level = 0; level <= 20; level++) ladder.Add(156543.033928 / Math.Pow(2, level));
@@ -349,7 +349,7 @@ public class NavigateTests
         var deadline = DateTime.UtcNow.AddMilliseconds(Math.Max(duration, 100) * 3 + 500);
         while (DateTime.UtcNow < deadline && map.Navigator.Viewport.Resolution == before)
         {
-            node.Update(out _);          // the Map node calls UpdateAnimations, as in the patch
+            node.Update(out _, out _);          // the Map node calls UpdateAnimations, as in the patch
             System.Threading.Thread.Sleep(8);
         }
 
@@ -444,14 +444,14 @@ public class NavigateTests
         var zin = new ZoomInNode();
         var zout = new ZoomOutNode();
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
 
         for (int frame = 0; frame < 100; frame++)
         {
             NavigateNodes.ZoomByWheel(map, new Vector2(100f, 100f), wheelDelta: frame % 2 == 0 ? 120f : -120f);
             zin.Update(map, trigger: frame % 4 == 0);
             zout.Update(map, trigger: frame % 5 == 0);
-            node.Update(out _);
+            node.Update(out _, out _);
         }
 
         Assert.Equal(1, node.MapsBuilt);
@@ -464,7 +464,7 @@ public class NavigateTests
         // Coordinate order is longitude first, and getting that backwards is the classic bug
         // in this domain.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
 
         Nav.CenterOn(map, Lon, Lat);
         MapInfoNodes.ViewportInfo(map, out var lon, out var lat, out _, out _, out _);
@@ -479,7 +479,7 @@ public class NavigateTests
         // Tokyo is at 139.7E 35.68N. Reading back 35.68 as the longitude would mean the pair
         // got swapped somewhere, and the map would quietly show the wrong part of the world.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
 
         Nav.CenterOn(map, Lon, Lat);
         MapInfoNodes.ViewportInfo(map, out var lon, out var lat, out _, out _, out _);
@@ -493,7 +493,7 @@ public class NavigateTests
     {
         // The level is a pin, so anything can arrive on it.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
 
         Nav.ZoomToLevel(map, -5);
         Nav.ZoomToLevel(map, 999);
@@ -505,7 +505,7 @@ public class NavigateTests
     public void LayerInfo_reports_an_empty_map_as_empty()
     {
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
 
         MapInfoNodes.LayerInfo(map, out var count, out var busy, out var names);
 
@@ -520,7 +520,7 @@ public class NavigateTests
         // Each node returns the map it was given, so a patch can run several in a row on one
         // wire rather than fanning out from the map node.
         using var node = new MapNode();
-        var map = node.Update(out _);
+        var map = node.Update(out _, out _);
 
         var chained = Nav.ZoomToLevel(Nav.CenterOn(map, Lon, Lat), 10);
 

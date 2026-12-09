@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using TileLayer = global::Mapsui.Tiling.Layers.TileLayer;
 using HttpTileSource = BruTile.Web.HttpTileSource;
@@ -27,14 +28,12 @@ namespace VL.Mapsui;
 // Internal on purpose: no node is made of it (ImportAsIs imports public types only).
 internal sealed class UrlTileLayer : IDisposable
 {
-    internal const string Off = "off - switch Enabled on to fetch";
-
     readonly string _kind;
 
     TileLayer? _layer;
     TileDiskCache? _attached;
     string _key = string.Empty;
-    string _status = Off;
+    string? _error;
     int _mapSrid = MapCrs.WebMercator;
 
     // One tile source per identity this layer has been given, kept for reuse.
@@ -57,12 +56,9 @@ internal sealed class UrlTileLayer : IDisposable
 
     internal int LayersBuilt { get; private set; }
 
-    /// <summary>Where this layer's tiles go, or why they are not kept.</summary>
-    internal string CacheStatus => _layer is not null && _offMap is { } off
-        ? off
-        : _layer is not null && _attached is { IsOn: true }
-        ? TileCache.Describe(_attached.Folder)
-        : _status;
+    /// <summary>What keeps tiles from being drawn or kept, for Error Message; null when nothing does.</summary>
+    /// <remarks>Off is not an error, and neither is no URL at all: nothing was refused.</remarks>
+    internal string? Error => _layer is not null && _offMap is { } off ? off : _error;
 
     string? _offMap;
 
@@ -94,7 +90,7 @@ internal sealed class UrlTileLayer : IDisposable
         if (problem is not null)
         {
             Release();
-            _status = problem;
+            _error = problem.Length == 0 ? null : problem;   // "" stands for no URL at all
             return null;
         }
 
@@ -106,7 +102,8 @@ internal sealed class UrlTileLayer : IDisposable
             || !string.Equals(key, _key, StringComparison.Ordinal))
         {
             Release();
-            _layer = Build(key, cacheKey, attribution, axis, format, request, wanted, tileSrid, out _status);
+            _layer = Build(key, cacheKey, attribution, axis, format, request, wanted, tileSrid);
+            _error = TileCache.Error(wanted);
             _attached = wanted;
             _key = key;
             LayersBuilt++;
@@ -150,30 +147,33 @@ internal sealed class UrlTileLayer : IDisposable
     {
         problem = null;
 
+        // "" for no URL at all: nothing connected, which is not an error.
         if (string.IsNullOrWhiteSpace(url))
         {
-            problem = "off - no URL template";
+            problem = "";
             return false;
         }
 
+        // The XYZ node's tooltip says to use TMS for this; the message names the fact.
         if (url.Contains("{-y}", StringComparison.Ordinal))
         {
-            problem = $"cannot use {url}: {{-y}} counts rows from the bottom - use the TMS node, where {{y}} does";
+            problem = "the template has {-y}, rows from the bottom";
             return false;
         }
 
-        foreach (var placeholder in new[] { "{x}", "{y}", "{z}" })
-            if (!url.Contains(placeholder, StringComparison.Ordinal))
-            {
-                problem = $"cannot use {url}: the template needs {{x}}, {{y}} and {{z}} - without them every tile is the same URL";
-                return false;
-            }
+        // Without all three every tile is the same URL.
+        var missing = new[] { "{x}", "{y}", "{z}" }.Where(p => !url.Contains(p, StringComparison.Ordinal)).ToArray();
+        if (missing.Length > 0)
+        {
+            problem = $"the template has no {string.Join(", ", missing)}";
+            return false;
+        }
 
         return true;
     }
 
     TileLayer Build(string key, string cacheKey, string attribution, YAxis axis, string format,
-        Func<ITileSchema, IRequest> request, TileDiskCache cache, int tileSrid, out string status)
+        Func<ITileSchema, IRequest> request, TileDiskCache cache, int tileSrid)
     {
         if (!_sources.TryGetValue(key, out var source))
         {
@@ -197,14 +197,12 @@ internal sealed class UrlTileLayer : IDisposable
         if (!cache.IsOn)
         {
             source.PersistentCache = new BruTile.Cache.NullCache();
-            status = TileCache.Describe(cache);
             return layer;
         }
 
         // Keyed per source, so two services - or two styles from one service - never read each
         // other's tiles (TileDiskCache.CacheFor).
         source.PersistentCache = cache.CacheFor(cacheKey)!;
-        status = cache.Folder;      // CacheStatus re-reads the size every frame from here on
         return layer;
     }
 
@@ -222,7 +220,7 @@ internal sealed class UrlTileLayer : IDisposable
         _layer = null;
         _attached = null;
         _key = string.Empty;
-        _status = Off;
+        _error = null;
     }
 
     public void Dispose() => Release();

@@ -5,6 +5,27 @@ them do not belong here.
 
 ---
 
+## 2026-12-10 — phase 4: `Success` + `Error Message` instead of `Status` (branch `feature/phase4`)
+
+Why and the shape: docs/PLAN-NODES.md "Phase 4". What was measured while doing it:
+
+- **The test migration was mechanical, the assertions were not.** Adding one `out` before the old
+  status out took a script over 387 calls; 77 assertions then failed, every one on old wording,
+  rewritten to the exact new message (`Assert.Equal`, not `Contains`), so a reworded message fails.
+- **NodeShapeTests, negative-tested:** `VisibleRange`'s `errorMessage` renamed back to `status`
+  gave `VisibleRange: has a Status output - it is Success and Error Message since phase 4`.
+  **Trap on restoring:** `Copy-Item` from the backup kept the backup's OLD timestamp, MSBuild
+  skipped the file, and the next full run failed on the stale DLL. Touch the file after restoring.
+- **A wrong expectation of my own:** "a zone IX map frames nothing yet, so its centre is 0" - false,
+  Home puts the initial centre there before any framing (15,558,791 m). The assertion went.
+- **The help:** 70 `Status` pins of our nodes renamed by pin Id (all in VL.Mapsui's nodes, checked
+  by each node's `LastDependency`), 25 of them wired. The longer label "Error Message" ran into the
+  note beside four boxes (Test-VLPatch warned); those boxes were narrowed. `Test-Patches`: 61 pass,
+  3 negatives fail as they must. A run does not prove a link resolved, so the two rewired boxes were
+  read in the generated C# (`__pad_DoyV9... = Folder_In_Use_16`, `__pad_KOoJ... = Max_Zoom_Level_17`)
+  and `MapWindow_P.Update` in the decompiled `VL.Mapsui.0.0.6-alpha.vl.dll`
+  (`Success_Out = success; Error_Message_Out = errorMessage;`).
+
 ## 2026-12-09 — what every help patch draws, compared with a picture (`tools\Test-HelpPictures.ps1`)
 
 - **63 reference pictures** in `test\VL.Mapsui.PatchTests\Pictures` (2.2 MB): every help patch's map

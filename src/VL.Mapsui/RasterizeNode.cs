@@ -66,14 +66,16 @@ public class RasterizeNode : IDisposable
     /// <summary>
     /// Configures the rasterized layer.
     /// </summary>
-    /// <param name="status">What is drawn into tiles, or why nothing is.</param>
+    /// <param name="success">False when the layer is a tile layer already.</param>
+    /// <param name="errorMessage">Why rasterizing is wrong here; empty otherwise.</param>
     /// <param name="layer">The layer to draw into tiles: Geometry, FeatureLayer, Graticule.</param>
     /// <param name="opacity">0 is invisible, 1 is opaque.</param>
     /// <param name="name">The layer's name, as LayerInfo reports it. Pick reports the source's.</param>
     /// <param name="enabled">Hides the layer while off, without rebuilding it.</param>
     /// <returns>The layer, for a Map's Layers, or nothing while no layer is connected.</returns>
     public ILayer? Update(
-        out string status,
+        out bool success,
+        out string errorMessage,
         ILayer? layer = null,
         float opacity = 1f,
         string name = "Rasterize",
@@ -82,7 +84,7 @@ public class RasterizeNode : IDisposable
         if (layer is null)
         {
             Release();
-            status = "nothing connected";
+            Outcome.Set(null, out success, out errorMessage);
             return null;
         }
 
@@ -111,12 +113,10 @@ public class RasterizeNode : IDisposable
         tiles.Opacity = Math.Clamp(opacity, 0f, 1f);
         tiles.Enabled = enabled && layer.Enabled;
 
-        status = layer is TileLayer
-            ? $"'{layer.Name}' is tiles already: drawing it again into tiles gains nothing"
-            : !layer.Enabled ? $"'{layer.Name}' is switched off"
-            : !enabled ? "off"   // said "drawn into tiles" while hidden (seen in vvvv, 2026-12-06)
-            : tiles.Busy ? $"drawing '{layer.Name}' into tiles"
-            : $"'{layer.Name}' drawn into tiles";
+        // A tile layer is drawn, but into tiles twice over for nothing: a misuse worth naming.
+        // Off (here or at the source) is not a failure, and "drawing" or "drawn" was a reading only.
+        Outcome.Set(layer is TileLayer ? $"'{layer.Name}' is a tile layer already" : null,
+            out success, out errorMessage);
         return tiles;
     }
 

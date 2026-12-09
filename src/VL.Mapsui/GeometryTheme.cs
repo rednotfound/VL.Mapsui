@@ -81,7 +81,7 @@ public sealed class GeometryTheme : ThemeStyle
         _ => GeometryKind.Other,
     };
 
-    /// <summary>Whether this theme has a style for the given geometry — what <c>Status</c> asks.</summary>
+    /// <summary>Whether this theme has a style for the given geometry — what FeatureLayer's <c>Error Message</c> asks.</summary>
     internal bool CanDraw(NtsGeometry geometry) => Kind(geometry) switch
     {
         GeometryKind.Point => Point is not null,
@@ -90,7 +90,7 @@ public sealed class GeometryTheme : ThemeStyle
         _ => (Polygon ?? Line ?? Point) is not null,
     };
 
-    /// <summary>The word a status line uses for what is missing.</summary>
+    /// <summary>The word an Error Message uses for what is missing.</summary>
     internal static string Name(NtsGeometry geometry) => Kind(geometry) switch
     {
         GeometryKind.Point => "Point",

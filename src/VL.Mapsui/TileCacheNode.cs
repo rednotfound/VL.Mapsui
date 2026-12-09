@@ -47,7 +47,7 @@ public class TileCacheNode
     // tiles that were already drawn is what OpenStreetMap's policy asks for. Switching it off means
     // every restart refetches the same view, which is the behaviour the policy is against.
     //
-    // Status names the folder actually in use and how much is in it, or says why the cache is off.
+    // Folder In Use names the folder actually in use; Error Message says why one cannot be used.
     // A folder that cannot be used does NOT silently fall back to the default: files appearing
     // somewhere nobody asked for, with nothing to say so, is the worse outcome.
     //
@@ -62,14 +62,18 @@ public class TileCacheNode
     /// </remarks>
     /// <param name="tiles">How many tiles are in the folder.</param>
     /// <param name="sizeMB">How much disk the tiles take, in megabytes.</param>
-    /// <param name="status">The folder in use and how much is in it, or why the cache is off.</param>
+    /// <param name="folderInUse">The folder tiles go to, the default one when Folder is unconnected.</param>
+    /// <param name="success">False when the folder cannot be used; the cache is then off.</param>
+    /// <param name="errorMessage">Why the folder cannot be used; empty otherwise. Give an absolute folder.</param>
     /// <param name="folder">Where tiles go. Unconnected uses %LOCALAPPDATA%\VL.Mapsui\tiles.</param>
     /// <param name="enabled">Keeps drawn tiles on disk. On by default.</param>
     /// <returns>The cache, for a tile layer's Cache pin.</returns>
     public TileDiskCache Update(
         out int tiles,
         out float sizeMB,
-        out string status,
+        out string folderInUse,
+        out bool success,
+        out string errorMessage,
         VLPath? folder = null,
         bool enabled = true)
     {
@@ -96,7 +100,9 @@ public class TileCacheNode
             CachesBuilt++;
         }
 
-        status = TileCache.Describe(_cache);
+        // The folder is a reading of its own (it answers "where do tiles go?"), the problem an error.
+        folderInUse = wanted;
+        Outcome.Set(TileCache.Error(_cache), out success, out errorMessage);
 
         var (count, bytes) = TileCache.Stats(wanted);
         tiles = count;

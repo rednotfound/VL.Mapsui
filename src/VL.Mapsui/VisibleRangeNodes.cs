@@ -47,7 +47,7 @@ public static class VisibleRangeNodes
     //
     // A layer that is not a BaseLayer cannot be ranged - MinVisible and MaxVisible are read-only on
     // the ILayer interface and settable only on the base class. Every layer this package makes is
-    // one; a foreign one might not be, and Status says so rather than the range quietly doing
+    // one; a foreign one might not be, and Error Message says so rather than the range quietly doing
     // nothing.
 
     /// <summary>
@@ -58,34 +58,35 @@ public static class VisibleRangeNodes
     /// The same layer comes back, so it chains straight into a Map's Layers.
     /// </remarks>
     /// <param name="layer">Any layer this package makes.</param>
-    /// <param name="status">The range in force, or why it could not be set.</param>
+    /// <param name="success">False when the range could not be set.</param>
+    /// <param name="errorMessage">Why the range was not set; empty when it was.</param>
     /// <param name="fromZoom">The most zoomed-out level the layer is drawn at.</param>
     /// <param name="toZoom">The most zoomed-in level the layer is drawn at.</param>
     /// <returns>The same layer, now limited to the range.</returns>
     [Name("VisibleRange")]
     public static ILayer? VisibleRange(
         ILayer? layer,
-        out string status,
+        out bool success,
+        out string errorMessage,
         int fromZoom = 0,
         int toZoom = 30)
     {
         if (layer is null)
         {
-            status = "nothing connected";
+            Outcome.Set(null, out success, out errorMessage);
             return null;
         }
 
+        // Both failures leave the layer drawing at every zoom, as it did before.
         if (layer is not BaseLayer basic)
         {
-            status = $"{layer.GetType().Name} is not a BaseLayer, so its visible range cannot be set. "
-                   + "It will keep drawing at every zoom.";
+            Outcome.Set($"{layer.GetType().Name} cannot be ranged", out success, out errorMessage);
             return layer;
         }
 
         if (fromZoom > toZoom)
         {
-            status = $"From Zoom {fromZoom} is past To Zoom {toZoom}, so the range is empty and the "
-                   + "layer would never draw. Left unchanged.";
+            Outcome.Set($"From Zoom {fromZoom} is past To Zoom {toZoom}", out success, out errorMessage);
             return layer;
         }
 
@@ -93,9 +94,7 @@ public static class VisibleRangeNodes
         basic.MaxVisible = Resolution(fromZoom) * HalfLevel;
         basic.MinVisible = Resolution(toZoom) / HalfLevel;
 
-        status = fromZoom == toZoom
-            ? $"only at zoom {fromZoom}"
-            : $"zoom {fromZoom} to {toZoom}";
+        Outcome.Set(null, out success, out errorMessage);
         return layer;
     }
 

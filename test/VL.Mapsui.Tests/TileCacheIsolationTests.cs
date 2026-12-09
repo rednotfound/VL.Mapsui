@@ -108,10 +108,10 @@ public class TileCacheIsolationTests : IDisposable
         var disk = TileCache.Create(_root);
 
         using var osm = new OpenStreetMapLayerNode();
-        var osmLayer = osm.Update(out _, out _, enabled: true, cache: disk);
+        var osmLayer = osm.Update(out _, out _, out _, enabled: true, cache: disk);
 
         using var xyz = new XyzTileLayerNode();
-        var xyzLayer = xyz.Update(out _, out _, urlTemplate: Topo, enabled: true, cache: disk);
+        var xyzLayer = xyz.Update(out _, out _, out _, urlTemplate: Topo, enabled: true, cache: disk);
 
         var a = RootOf(AttachedCache(osmLayer));
         var b = RootOf(AttachedCache(xyzLayer));
@@ -132,10 +132,10 @@ public class TileCacheIsolationTests : IDisposable
 
         using var node = new XyzTileLayerNode();
 
-        node.Update(out _, out _, urlTemplate: Topo, enabled: true, cache: disk);
-        var first = RootOf(AttachedCache(node.Update(out _, out _, urlTemplate: Topo, enabled: true, cache: disk)));
+        node.Update(out _, out _, out _, urlTemplate: Topo, enabled: true, cache: disk);
+        var first = RootOf(AttachedCache(node.Update(out _, out _, out _, urlTemplate: Topo, enabled: true, cache: disk)));
 
-        var second = RootOf(AttachedCache(node.Update(out _, out _, urlTemplate: Cycle, enabled: true, cache: disk)));
+        var second = RootOf(AttachedCache(node.Update(out _, out _, out _, urlTemplate: Cycle, enabled: true, cache: disk)));
 
         Assert.NotNull(first);
         Assert.NotNull(second);

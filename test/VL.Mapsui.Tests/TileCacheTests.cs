@@ -44,7 +44,7 @@ public class TileCacheTests
         // Attaching happens through a type test that could silently not apply, so it is worth
         // asserting the result rather than the intent.
         using var node = new OpenStreetMapLayerNode();
-        var layer = node.Update(out _, out _, enabled: true);
+        var layer = node.Update(out _, out _, out _, enabled: true);
 
         Assert.NotNull(AttachedCache(layer));
     }
@@ -59,7 +59,7 @@ public class TileCacheTests
         // actually attached write?
         using var node = new OpenStreetMapLayerNode();
 
-        var layer = node.Update(out _, out var status, enabled: true);
+        var layer = node.Update(out _, out _, out var status, enabled: true);
 
         // StartsWith rather than Equal since 2026-08-17: each source now caches into its own
         // subfolder. The question this test exists to ask is unchanged - is it UNDER the default
@@ -67,7 +67,7 @@ public class TileCacheTests
         var root = RootOf(AttachedCache(layer));
         Assert.NotNull(root);
         Assert.StartsWith(TileCache.DefaultDirectory + System.IO.Path.DirectorySeparatorChar, root);
-        Assert.StartsWith(TileCache.DefaultDirectory, status);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -77,13 +77,13 @@ public class TileCacheTests
         // absence, and the node could not tell "nobody said anything" from "somebody said no".
         // That ambiguity is what an empty Path IOBox exploited one level down.
         using var connected = new OpenStreetMapLayerNode();
-        var off = connected.Update(out _, out var offStatus, enabled: true, cache: TileCache.Off(TileCache.DefaultDirectory));
+        var off = connected.Update(out _, out _, out var offStatus, enabled: true, cache: TileCache.Off(TileCache.DefaultDirectory));
 
         Assert.Null(AttachedCache(off));
-        Assert.StartsWith("off", offStatus);
+        Assert.Equal("", offStatus);   // switched off is no failure
 
         using var unconnected = new OpenStreetMapLayerNode();
-        var byDefault = unconnected.Update(out _, out _, enabled: true, cache: null);
+        var byDefault = unconnected.Update(out _, out _, out _, enabled: true, cache: null);
 
         Assert.NotNull(AttachedCache(byDefault));
     }
@@ -96,8 +96,8 @@ public class TileCacheTests
         using var node = new OpenStreetMapLayerNode();
         var off = TileCache.Off(TileCache.DefaultDirectory);
 
-        for (int frame = 0; frame < 10; frame++) node.Update(out _, out _, enabled: true);
-        for (int frame = 0; frame < 10; frame++) node.Update(out _, out _, enabled: true, cache: off);
+        for (int frame = 0; frame < 10; frame++) node.Update(out _, out _, out _, enabled: true);
+        for (int frame = 0; frame < 10; frame++) node.Update(out _, out _, out _, enabled: true, cache: off);
 
         Assert.Equal(2, node.LayersBuilt);
     }
@@ -112,7 +112,7 @@ public class TileCacheTests
         using var layerNode = new OpenStreetMapLayerNode();
 
         for (int frame = 0; frame < 100; frame++)
-            layerNode.Update(out _, out _, enabled: true, cache: cacheNode.Update(out _, out _, out _));
+            layerNode.Update(out _, out _, out _, enabled: true, cache: cacheNode.Update(out _, out _, out _, out _, out _));
 
         Assert.Equal(1, layerNode.LayersBuilt);
         Assert.Equal(1, cacheNode.CachesBuilt);
@@ -164,9 +164,9 @@ public class TileCacheTests
         var b = Path.Combine(Path.GetTempPath(), "vl-mapsui-cache-b");
 
         for (int frame = 0; frame < 10; frame++)
-            layerNode.Update(out _, out _, enabled: true, cache: cacheNode.Update(out _, out _, out _, folder: new VLPath(a)));
+            layerNode.Update(out _, out _, out _, enabled: true, cache: cacheNode.Update(out _, out _, out _, out _, out _, folder: new VLPath(a)));
         for (int frame = 0; frame < 10; frame++)
-            layerNode.Update(out _, out _, enabled: true, cache: cacheNode.Update(out _, out _, out _, folder: new VLPath(b)));
+            layerNode.Update(out _, out _, out _, enabled: true, cache: cacheNode.Update(out _, out _, out _, out _, out _, folder: new VLPath(b)));
 
         Assert.Equal(2, cacheNode.CachesBuilt);
         Assert.Equal(2, layerNode.LayersBuilt);
@@ -180,27 +180,27 @@ public class TileCacheTests
         var node = new TileCacheNode();
         var dir = Path.Combine(Path.GetTempPath(), "vl-mapsui-cache-case");
 
-        node.Update(out _, out _, out _, folder: new VLPath(dir));
-        node.Update(out _, out _, out _, folder: new VLPath(dir.ToUpperInvariant()));
-        node.Update(out _, out _, out _, folder: new VLPath("  " + dir + " "));
+        node.Update(out _, out _, out _, out _, out _, folder: new VLPath(dir));
+        node.Update(out _, out _, out _, out _, out _, folder: new VLPath(dir.ToUpperInvariant()));
+        node.Update(out _, out _, out _, out _, out _, folder: new VLPath("  " + dir + " "));
 
         Assert.Equal(1, node.CachesBuilt);
     }
 
     [Fact]
-    public void The_status_pin_names_the_folder_actually_in_use()
+    public void Folder_In_Use_names_the_folder_the_layer_writes_to()
     {
         var cacheNode = new TileCacheNode();
         using var layerNode = new OpenStreetMapLayerNode();
         var mine = Path.Combine(Path.GetTempPath(), "vl-mapsui-cache-status");
 
-        var cache = cacheNode.Update(out _, out _, out var cacheStatus, folder: new VLPath(mine));
-        layerNode.Update(out _, out var layerStatus, enabled: true, cache: cache);
+        var cache = cacheNode.Update(out _, out _, out var inUse, out var ok, out _, folder: new VLPath(mine));
+        var layer = layerNode.Update(out _, out var layerOk, out _, enabled: true, cache: cache);
 
-        // Both nodes report, and they cannot disagree: there is one folder and one cache object.
-        Assert.Contains(mine, cacheStatus);
-        Assert.Contains("tiles", cacheStatus);
-        Assert.Contains(mine, layerStatus);
+        // They cannot disagree: there is one folder and one cache object.
+        Assert.Equal(mine, inUse);
+        Assert.True(ok && layerOk);
+        Assert.StartsWith(mine, RootOf(AttachedCache(layer)));
     }
 
     [Fact]
@@ -211,12 +211,15 @@ public class TileCacheTests
         var cacheNode = new TileCacheNode();
         using var layerNode = new OpenStreetMapLayerNode();
 
-        var cache = cacheNode.Update(out _, out _, out var status, folder: new VLPath(@"Z:\no\such\drive\tiles"));
-        var layer = layerNode.Update(out _, out var layerStatus, enabled: true, cache: cache);
+        var cache = cacheNode.Update(out _, out _, out _, out var ok, out var status, folder: new VLPath(@"Z:\no\such\drive\tiles"));
+        var layer = layerNode.Update(out _, out var layerOk, out var layerStatus, enabled: true, cache: cache);
 
         Assert.False(cache.IsOn);
         Assert.NotNull(layer);                       // the map still works, just uncached
-        Assert.StartsWith("cannot cache", status);
+        Assert.False(ok);
+        Assert.False(layerOk);                       // the layer says it too: its tiles are not kept
+        Assert.StartsWith(@"cannot cache to Z:\no\such\drive\tiles: ", status);
+        Assert.Equal(status, layerStatus);
         Assert.Null(AttachedCache(layer));
         Assert.DoesNotContain(TileCache.DefaultDirectory, status);
 
@@ -235,10 +238,10 @@ public class TileCacheTests
         // tiles written somewhere nobody could predict, silently.
         var node = new TileCacheNode();
 
-        var cache = node.Update(out _, out _, out var status, folder: new VLPath(@"tiles\"));
+        var cache = node.Update(out _, out _, out _, out _, out var status, folder: new VLPath(@"tiles\"));
 
         Assert.False(cache.IsOn);
-        Assert.Contains("relative", status);
+        Assert.Equal(@"cannot cache to tiles\: the path is relative", status);
         Assert.DoesNotContain(TileCache.DefaultDirectory, status);
     }
 
@@ -251,7 +254,7 @@ public class TileCacheTests
         var node = new TileCacheNode();
 
         for (int frame = 0; frame < 100; frame++)
-            node.Update(out _, out _, out _, folder: new VLPath(@"Z:\no\such\drive\tiles"));
+            node.Update(out _, out _, out _, out _, out _, folder: new VLPath(@"Z:\no\such\drive\tiles"));
 
         Assert.Equal(1, node.CachesBuilt);
     }
@@ -263,10 +266,11 @@ public class TileCacheTests
     {
         // The reason this node exists: the default cannot be the pin's initial value, so it has to
         // be reachable some other way. Unconnected in, default out.
-        var cache = new TileCacheNode().Update(out _, out _, out var status);
+        var cache = new TileCacheNode().Update(out _, out _, out var inUse, out _, out var status);
 
         Assert.Equal(TileCache.DefaultDirectory, cache.Folder);
-        Assert.StartsWith(TileCache.DefaultDirectory, status);
+        Assert.Equal(TileCache.DefaultDirectory, inUse);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -278,7 +282,7 @@ public class TileCacheTests
         Directory.CreateDirectory(dir);
         File.WriteAllBytes(Path.Combine(dir, "tile.png"), new byte[2048]);
 
-        new TileCacheNode().Update(out var tiles, out var sizeMB, out _, folder: new VLPath(dir));
+        new TileCacheNode().Update(out var tiles, out var sizeMB, out _, out _, out _, folder: new VLPath(dir));
 
         Assert.True(tiles > 0);
         Assert.True(sizeMB > 0f);
@@ -293,12 +297,12 @@ public class TileCacheTests
         Directory.CreateDirectory(dir);
         File.WriteAllBytes(Path.Combine(dir, "tile.png"), new byte[4096]);
 
-        var cache = new TileCacheNode().Update(out var tiles, out _, out var status,
+        var cache = new TileCacheNode().Update(out var tiles, out _, out _, out _, out var status,
             enabled: false, folder: new VLPath(dir));
 
         Assert.False(cache.IsOn);         // off is a value, not an absence
         Assert.Null(cache.Problem);       // and "off" is not the same as "that folder did not work"
-        Assert.StartsWith("off", status);
+        Assert.Equal("", status);         // so it is no failure either
         Assert.True(tiles > 0);
     }
 
@@ -308,10 +312,10 @@ public class TileCacheTests
         // VL evaluates it on every frame of every patch it sits in. The throttle is what makes that
         // safe; without it this node would be a directory walk at 60fps.
         var node = new TileCacheNode();
-        node.Update(out _, out _, out _);
+        node.Update(out _, out _, out _, out _, out _);
 
         var sw = System.Diagnostics.Stopwatch.StartNew();
-        for (int frame = 0; frame < 10_000; frame++) node.Update(out _, out _, out _);
+        for (int frame = 0; frame < 10_000; frame++) node.Update(out _, out _, out _, out _, out _);
         sw.Stop();
 
         Assert.True(sw.ElapsedMilliseconds < 300,

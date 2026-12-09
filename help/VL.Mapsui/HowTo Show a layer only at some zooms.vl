@@ -92,9 +92,9 @@
             <Pin Id="Mi3bliHH48cdgkMKwSoHnQ" Name="From Zoom" Kind="InputPin" />
             <Pin Id="PX4bfwsJW5K9bbNOxOJDpX" Name="To Zoom" Kind="InputPin" />
             <Pin Id="MyvPWrTzjZ9YovxsGcylML" Name="Output" Kind="OutputPin" />
-            <Pin Id="V4PLQpm4rL4VwJ8EcFpbrk" Name="Status" Kind="OutputPin" />
+            <Pin Id="V4PLQpm4rL4VwJ8EcFpbrk" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="N13aIAF0JBf4K6sGfaMM4u" Comment="Status" Bounds="167,410,95,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="N13aIAF0JBf4K6sGfaMM4u" Comment="Error Message" Bounds="167,410,95,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="94,430,110,19" Id="KnFHCQ8kXwwSF3EwYBccOM">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -226,7 +226,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="DF80ONaSdgpaiDptQVZKoh" Bounds="444,421,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; The same layer object comes back with two properties set, so the map does not rebuild. Status says so if a layer cannot be ranged.">
+          <Pad Id="DF80ONaSdgpaiDptQVZKoh" Bounds="444,421,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; The same layer object comes back with two properties set, so the map does not rebuild. Error Message says so if a layer cannot be ranged.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

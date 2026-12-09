@@ -28,7 +28,7 @@ public class PickAllFacts
 
     static global::Mapsui.Map MapOf(params global::Mapsui.Layers.ILayer[] layers)
     {
-        var map = new MapNode().Update(out _, layers);
+        var map = new MapNode().Update(out _, out _, layers);
         map.Navigator.SetSize(400, 400);
         map.Navigator.CenterOn(0, 0);
         map.Navigator.ZoomTo(400);
@@ -44,8 +44,8 @@ public class PickAllFacts
         using var lower = new FeatureLayerNode();
         using var upper = new FeatureLayerNode();
         var map = MapOf(
-            lower.Update(out _, out _, new[] { Square("big", 0.5), Square("small", 0.2) }, name: "Lower")!,
-            upper.Update(out _, out _, new[] { Square("top", 0.3) }, name: "Upper")!);
+            lower.Update(out _, out _, out _, new[] { Square("big", 0.5), Square("small", 0.2) }, name: "Lower")!,
+            upper.Update(out _, out _, out _, new[] { Square("top", 0.3) }, name: "Upper")!);
 
         var info = new MapRenderer().GetMapInfo(200, 200, map.Navigator.Viewport, map.Layers, margin: 0);
         _out.WriteLine(string.Join(", ", Names(info)));
@@ -61,7 +61,7 @@ public class PickAllFacts
         // iterator hands each style over separately. Measured, not assumed: see the output.
         using var layerNode = new FeatureLayerNode();
         var styled = new LabelStyleNode().Update(Styles.Default, attribute: "name");
-        var map = MapOf(layerNode.Update(out _, out _, new[] { Square("labelled", 0.5) }, styled, name: "L")!);
+        var map = MapOf(layerNode.Update(out _, out _, out _, new[] { Square("labelled", 0.5) }, styled, name: "L")!);
 
         var info = new MapRenderer().GetMapInfo(200, 200, map.Navigator.Viewport, map.Layers, margin: 0);
         _out.WriteLine(string.Join(", ", Names(info)));
@@ -82,7 +82,7 @@ public class PickAllTests
 
     static global::Mapsui.Map MapOf(params global::Mapsui.Layers.ILayer[] layers)
     {
-        var map = new MapNode().Update(out _, layers);
+        var map = new MapNode().Update(out _, out _, layers);
         map.Navigator.SetSize(400, 400);
         map.Navigator.CenterOn(0, 0);
         map.Navigator.ZoomTo(400);
@@ -98,8 +98,8 @@ public class PickAllTests
         using var upper = new FeatureLayerNode();
         var labelled = new LabelStyleNode().Update(Styles.Default, attribute: "name");
         var map = MapOf(
-            lower.Update(out _, out _, new[] { Square("big", 0.5), Square("small", 0.2) }, labelled, name: "Lower")!,
-            upper.Update(out _, out _, new[] { Square("top", 0.3) }, name: "Upper")!);
+            lower.Update(out _, out _, out _, new[] { Square("big", 0.5), Square("small", 0.2) }, labelled, name: "Lower")!,
+            upper.Update(out _, out _, out _, new[] { Square("top", 0.3) }, name: "Upper")!);
 
         var top = new PickNode().Update(map, out var hit, out var layer, out var features, out var layers, Centre);
 
@@ -115,7 +115,7 @@ public class PickAllTests
     public void Over_nothing_both_spreads_are_empty()
     {
         using var layerNode = new FeatureLayerNode();
-        var map = MapOf(layerNode.Update(out _, out _, new[] { Square("a", 0.2) })!);
+        var map = MapOf(layerNode.Update(out _, out _, out _, new[] { Square("a", 0.2) })!);
 
         new PickNode().Update(map, out var hit, out _, out var features, out var layers, new(5, 5));
 
@@ -129,7 +129,7 @@ public class PickAllTests
     {
         // VL compares by identity: a new spread every frame would ripple through every node downstream.
         using var layerNode = new FeatureLayerNode();
-        var map = MapOf(layerNode.Update(out _, out _, new[] { Square("a", 0.5), Square("b", 0.2) })!);
+        var map = MapOf(layerNode.Update(out _, out _, out _, new[] { Square("a", 0.5), Square("b", 0.2) })!);
         var pick = new PickNode();
 
         var first = pick.Update(map, out _, out _, out var features, out var layers, Centre);
@@ -147,7 +147,7 @@ public class PickAllTests
     public void Moving_off_and_back_builds_again_and_only_then()
     {
         using var layerNode = new FeatureLayerNode();
-        var map = MapOf(layerNode.Update(out _, out _, new[] { Square("a", 0.2) })!);
+        var map = MapOf(layerNode.Update(out _, out _, out _, new[] { Square("a", 0.2) })!);
         var pick = new PickNode();
 
         foreach (var p in new Stride.Core.Mathematics.Vector2[] { Centre, Centre, new(5, 5), new(5, 5), Centre })

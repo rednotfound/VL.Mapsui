@@ -70,9 +70,9 @@
             <Pin Id="EwKSpS7rWshzFGt05NV9eS" Name="Bounds" Kind="InputPin" />
             <Pin Id="Kq1jsfUwaD88NhoY2NivDZ" Name="Opacity" Kind="InputPin" />
             <Pin Id="PxXzjVJ2PsSDnNr7jzqqYx" Name="Result" Kind="OutputPin" />
-            <Pin Id="OHcVi0grLk85eGh3RH8a1s" Name="Status" Kind="OutputPin" />
+            <Pin Id="OHcVi0grLk85eGh3RH8a1s" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="TcMqmy1dMUtFlwiY65Euw1" Comment="Status" Bounds="268,340,320,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="TcMqmy1dMUtFlwiY65Euw1" Comment="Error Message" Bounds="268,340,284,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="QgCEXlY1TXqgDl6JOvGuAG" Comment="Enabled" Bounds="432,365,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
@@ -157,7 +157,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Cppyhx2b2tiOzhbQnkDIsl" Bounds="640,330,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Status names the picture and where it lies, or says why nothing is drawn.">
+          <Pad Id="Cppyhx2b2tiOzhbQnkDIsl" Bounds="640,330,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Error Message says why nothing is drawn: a file not found, Bounds in another CRS.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

@@ -316,7 +316,7 @@
             <Pin Id="U7vVs30TfyVg6lNRtRKCvd" Name="Name" Kind="InputPin" />
             <Pin Id="Ck0b9Fm6W6GxEbNGJgeI05" Name="Result" Kind="OutputPin" />
             <Pin Id="UX2Q4zuDSJ3FicIQjybU4g" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="E7DqT98X5uXN6ZjAHUm3GF" Name="Status" Kind="OutputPin" />
+            <Pin Id="E7DqT98X5uXN6ZjAHUm3GF" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="190,1590,110,19" Id="Uap6qMPmqPyqpm6OmKwWZU">
             <p:NodeReference LastCategoryFullName="Mapsui.Maps" LastDependency="VL.Mapsui.vl">

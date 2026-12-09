@@ -258,6 +258,66 @@ decided or left unseen without them; each line says where to look.
   cannot take. Help `HowTo Draw the map in another CRS`, laid out by script - please arrange it.
   Seen in vvvv.
 
+## The maintainer's walk through the help, 2026-12-09 (stopped at 9 of 30)
+
+One patch at a time in Help.xml's order, opened by script (`Open-HelpPatch.ps1`, our pid only). Seen:
+1 Overview - 8 Draw a geometry without remarks; **resume at 9, `HowTo Draw geometry in another CRS`**.
+Patches 1-8 were saved from vvvv 8 during the walk (8 files modified, not committed: layouts, and
+8.0 writes `<NugetDependency>` WITHOUT a Version, which `Test-VLPackage` now fails - see below).
+
+- **#9 `Draw geometry in another CRS`**: hard to read - two squares, and the third (EPSG:28992, "in
+  Norway" if read as degrees) is not drawn by design, so there is nothing to look for. Proposed: the
+  same square in Kyoto written three ways (4326 drawn, 3857 drawn on top of it, a local plane CRS
+  refused), the refusal shown next to it.
+- **The `Status` output reads like a comment** (the maintainer, on #9's third `Geometry`: "这个更像是
+  注释，而不是能是一个pin的status的output"). Decided: **phase 4 below, route B.**
+
+## Phase 4: `Success` and `Error Message` instead of `Status` (decided 2026-12-09, route B)
+
+**Why.** A `Status` string with a sentence in it ("1 feature, but 1 of them is in EPSG:28992 and NOT
+drawn. The map takes ... Reproject to 4326 first.") is documentation in an output: nothing can be
+wired to it, and the advice belongs in the tooltip and the help. Measured the same day:
+- vvvv's C# packs (out parameters read from metadata): `stateOutput` 54, **`success` 31**, `error` 27,
+  **`errorMessage` 12** (CoreLib's `Try...` nodes: the pair), `status` 8, `isOpen` 3 (MIDI devices).
+- 498 `.vl` files (vvvv 7.4's packs + the community in the NuGet cache), output pins: **`Success`
+  2984**, `Error` 431, **`Error Message` 397**, `Last Error` 236, `Failure` 171, `Status` 119 (mostly
+  one pack, VL.Fuse). Nobody puts a sentence of advice in an output.
+
+**The shape** (route A - keep `Status`, shorten it - was offered and not chosen):
+- Every node that has `Status` now ends its outputs with **`Success`** (bool) and **`Error Message`**
+  (string), in that order, last. `Success` = what was given was used (drawn, fetched, read);
+  `Error Message` = empty when `Success`, otherwise ONE short fact, no advice: `EPSG:28992 not
+  supported`, `folder not found: D:\tiles`, `no zoom folders`, `cannot read pin.svg: SVG`.
+- **Off is not a failure**: `Enabled` off gives `Success` true and an empty message (the toggle shows
+  that it is off; vvvv's own fetching nodes say nothing when disabled).
+- **Readouts become typed outputs or go**: counts, cache size, "zooms 14 to 16 from plan tiles" are
+  not errors. Kept only where a patch needs the number (`TileCache` already has typed outputs);
+  the rest is the diagnostics overlay's.
+- The advice moves to the pin's `///` remarks and the help patch's notes.
+- Breaks every saved link to `Status`: help migrated by script, VL.Overworld's patches after,
+  NodeShapeTests and PinSensitivityTests follow. The family's other packages (VL.NetTopologySuite,
+  VL.Globe, ...) get the same rule when next touched (skill `vvvv-node-design`, section 6).
+
+**Built 2026-12-10 on branch `feature/phase4`** (commits d1ad864 nodes + tests, 23a026e patches):
+- Every node's `Status` is `Success` + `Error Message`, last; `Map`'s pair comes first in C#
+  (`Update(out success, out errorMessage, ...)`) and so last on the pin list after `Result`.
+  `src\VL.Mapsui\Outcome.cs` sets the pair and words "not drawn" / "n of m not drawn".
+- **Nothing connected is not a failure either** (no Path, no URL, no Bounds, no layer): `Success`
+  true, message empty. Off, busy, a cache switched off: the same.
+- Typed outputs where the reading was what a patch shows: `Graticule`'s `Spacing` (0 until a view is
+  drawn), `TileCache`'s `Folder In Use`, `TileFolder`'s `Min Zoom Level` / `Max Zoom Level`. Dropped:
+  feature counts, the picture's size, "drawn into tiles", "waiting to frame".
+- A tile layer whose cache cannot be used says so too (`cannot cache to Z:\...: ...`), the same
+  message as `TileCache`'s.
+- `NodeShapeTests` fails a `Status` output and checks the pair (negative-tested: a `Status` put back
+  on `VisibleRange` turns it red). 650 tests.
+- `MapWindow` outputs `Map`, `Success`, `Error Message` (read in the decompiled `VL.Mapsui.vl.dll`).
+  The help: every box and note says `Error Message`; `Cache tiles` shows `Folder In Use`, `Show tiles
+  from a folder` shows `Max Zoom Level` (both links read in the generated C#). Test-Patches 61 + 3.
+- **Not yet:** the maintainer opens and checks every help patch (their call, 2026-12-10: the node
+  tests are enough from me); the help pictures are retaken after that check, not before.
+  VL.Overworld's patches and the family's other packages later.
+
 ## Phase 3: a map in another CRS (agreed 2026-12-05, after phase 2)
 
 The map is Web Mercator today. Mapsui can draw a map in any projected CRS (its `WMS Projection`

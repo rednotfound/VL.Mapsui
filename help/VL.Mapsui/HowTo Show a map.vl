@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="RAEsVUCWG6WhgIn2NnR0rw" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="J3tEOKZqGKop0lI27fNx6y" Location="VL.CoreLib" Version="2026.8.0" />
-  <NugetDependency Id="OGeypgvLlvO0hXiVN8Xbzw" Location="VL.Skia" Version="2026.8.0" />
+  <NugetDependency Id="J3tEOKZqGKop0lI27fNx6y" Location="VL.CoreLib" />
+  <NugetDependency Id="OGeypgvLlvO0hXiVN8Xbzw" Location="VL.Skia" />
   <Patch Id="D74bqTO2CSdhSCJXtXEUBy">
     <Canvas Id="GSwq0umbthKjHOnHJ8W5ys" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -34,7 +34,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="C34N3DvgyZxzRD4K5lXvfe" Comment="Enabled" Bounds="62,181,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="C34N3DvgyZxzRD4K5lXvfe" Comment="Enabled" Bounds="167,161,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -48,14 +48,16 @@
               <Choice Kind="ProcessAppFlag" Name="OpenStreetMap" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
-            <Pin Id="UCq2nfX8ndDgz4nHHmYjzL" Name="Enabled" Kind="InputPin" />
+            <Pin Id="F4i8LMYwNHaLvNpbd5DCfI" Name="Opacity" Kind="InputPin" />
+            <Pin Id="LllEa3IxvpFNwNJkGG2D5M" Name="Name" Kind="InputPin" />
             <Pin Id="QJyAl256DoQPmVfgcvNSdb" Name="Cache" Kind="InputPin" />
             <Pin Id="E5EVBoCRU2JVnGpi5t6flN" Name="Result" Kind="OutputPin" />
             <Pin Id="KMkqs4rOCF5OHSdf3YS6rN" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="JVwvo5Ebko6Nig1dNkjZDk" Name="Status" Kind="OutputPin" />
+            <Pin Id="JVwvo5Ebko6Nig1dNkjZDk" Name="Error Message" Kind="OutputPin" />
+            <Pin Id="UCq2nfX8ndDgz4nHHmYjzL" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="K2urXzHUi8TvAVi84yZkkG" Comment="Layers Built" Bounds="114,370,40,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="JKSePl9En70NtUtfgLmflc" Comment="Cache Status" Bounds="167,301,80,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="JKSePl9En70NtUtfgLmflc" Comment="Error Message" Bounds="167,301,204,42" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="60,460,39,19" Id="CDl17bv6hin8V7ibGvoXq6">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -91,6 +93,11 @@
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="MMgrgCR2FOZTsj1dFaU9wF" Name="Result" Kind="OutputPin" />
+            <Pin Id="SAYZGBAxhzLQPTpwf165AL" Name="SRID" Kind="InputPin" IsHidden="true" />
+            <Pin Id="NYugkGppX7fMZwhVb08wsU" Name="Min Zoom Level" Kind="InputPin" IsHidden="true" />
+            <Pin Id="UBozE2WmEeLNKF4pC8tQam" Name="Max Zoom Level" Kind="InputPin" IsHidden="true" />
+            <Pin Id="GdOKJa3EOf6OGLB2BXXhzo" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
+            <Pin Id="GcEkedgooxvLJuPScYrKC4" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,830,130,19" Id="JrlTesMElENbfQKTqWCOmd">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
@@ -106,6 +113,7 @@
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="RcXS635i9NUHllOZOQAXPc" Name="Result" Kind="OutputPin" />
+            <Pin Id="Ggwlt1GvUH4NeV9GcfguI8" Name="Interactive" Kind="InputPin" />
           </Node>
           <Node Bounds="20,910,185,19" Id="UGy2DaiAHoiBn9nh4mJjXA">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
@@ -215,7 +223,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OejScpElXYiL3YgUfDaP2x" Bounds="153,188,255,22" ShowValueBox="true" isIOBox="true" Value="&lt;----  Switch on to see the source map">
+          <Pad Id="OejScpElXYiL3YgUfDaP2x" Bounds="258,168,255,22" ShowValueBox="true" isIOBox="true" Value="&lt;----  Switch on to see the source map">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -254,5 +262,5 @@
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="ErWrqmRrGmTKGrUx2v7MM7" Location="VL.Mapsui" Version="0.0.0" />
+  <NugetDependency Id="ErWrqmRrGmTKGrUx2v7MM7" Location="VL.Mapsui" />
 </Document>

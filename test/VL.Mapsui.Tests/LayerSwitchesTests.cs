@@ -38,58 +38,58 @@ public class LayerSwitchesTests
             case "FeatureLayer":
             {
                 var n = new FeatureLayerNode(); var f = OnePoint();
-                return ((o, s, e) => (n.Update(out _, out var st, f, null, o, s, e), st), false);
+                return ((o, s, e) => (n.Update(out _, out _, out var st, f, null, o, s, e), st), false);
             }
             case "Geometry":
             {
                 var n = new GeometryLayerNode(); var g = new Geometry[] { LonLat.CreatePoint(new Coordinate(139.7, 35.6)) };
-                return ((o, s, e) => (n.Update(out _, out var st, g, opacity: o, name: s, enabled: e), st), false);
+                return ((o, s, e) => (n.Update(out _, out _, out var st, g, opacity: o, name: s, enabled: e), st), false);
             }
             case "Graticule":
             {
                 var n = new GraticuleNode();
-                return ((o, s, e) => (n.Update(out _, out var st, opacity: o, name: s, enabled: e), st), false);
+                return ((o, s, e) => (n.Update(out _, out _, out _, out var st, opacity: o, name: s, enabled: e), st), false);
             }
             case "ImageLayer":
             {
                 var n = new ImageLayerNode(); var png = new VLPath(Path.Combine(Help(), "plan.png"));
                 var box = LonLat.ToGeometry(new Envelope(0, 10, 0, 10));
-                return ((o, s, e) => (n.Update(out var st, png, box, o, s, e), st), false);
+                return ((o, s, e) => (n.Update(out _, out var st, png, box, o, s, e), st), false);
             }
             case "MovingPoints":
             {
                 var n = new MovingPointsNode(() => 0); var f = OnePoint();
-                return ((o, s, e) => (n.Update(out var st, f, opacity: o, name: s, enabled: e), st), false);
+                return ((o, s, e) => (n.Update(out _, out var st, f, opacity: o, name: s, enabled: e), st), false);
             }
             case "Rasterize":
             {
-                var n = new RasterizeNode(); var source = new FeatureLayerNode().Update(out _, out _, OnePoint());
-                return ((o, s, e) => (n.Update(out var st, source, o, s, e), st), false);
+                var n = new RasterizeNode(); var source = new FeatureLayerNode().Update(out _, out _, out _, OnePoint());
+                return ((o, s, e) => (n.Update(out _, out var st, source, o, s, e), st), false);
             }
             case "TileFolder":
             {
                 var n = new TileFolderNode(); var folder = new VLPath(Path.Combine(Help(), "plan tiles"));
-                return ((o, s, e) => (n.Update(out var st, folder, "jpg", opacity: o, name: s, enabled: e), st), false);
+                return ((o, s, e) => (n.Update(out _, out _, out _, out var st, folder, "jpg", opacity: o, name: s, enabled: e), st), false);
             }
             case "OpenStreetMap":
             {
                 var n = new OpenStreetMapLayerNode();
-                return ((o, s, e) => (n.Update(out _, out var st, o, s, NoDisk, e), st), true);
+                return ((o, s, e) => (n.Update(out _, out _, out var st, o, s, NoDisk, e), st), true);
             }
             case "XYZ":
             {
                 var n = new XyzTileLayerNode();
-                return ((o, s, e) => (n.Update(out _, out var st, "https://tiles.invalid/{z}/{x}/{y}.png", opacity: o, name: s, cache: NoDisk, enabled: e), st), true);
+                return ((o, s, e) => (n.Update(out _, out _, out var st, "https://tiles.invalid/{z}/{x}/{y}.png", opacity: o, name: s, cache: NoDisk, enabled: e), st), true);
             }
             case "TMS":
             {
                 var n = new TmsTileLayerNode();
-                return ((o, s, e) => (n.Update(out _, out var st, "https://tiles.invalid/{z}/{x}/{y}.png", opacity: o, name: s, cache: NoDisk, enabled: e), st), true);
+                return ((o, s, e) => (n.Update(out _, out _, out var st, "https://tiles.invalid/{z}/{x}/{y}.png", opacity: o, name: s, cache: NoDisk, enabled: e), st), true);
             }
             case "WMS":
             {
                 var n = new WmsLayerNode();
-                return ((o, s, e) => (n.Update(out _, out var st, "https://wms.invalid/wms", "roads", opacity: o, name: s, cache: NoDisk, enabled: e), st), true);
+                return ((o, s, e) => (n.Update(out _, out _, out var st, "https://wms.invalid/wms", "roads", opacity: o, name: s, cache: NoDisk, enabled: e), st), true);
             }
         }
         throw new ArgumentException(node);
@@ -124,7 +124,7 @@ public class LayerSwitchesTests
         if (fetches)
         {
             Assert.Null(off);
-            Assert.Contains("off", offStatus);
+            Assert.Equal("", offStatus);   // off is no failure
         }
         else
         {

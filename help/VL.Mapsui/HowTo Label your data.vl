@@ -204,9 +204,9 @@
             <Pin Id="QDuAmsORhLvZr3OYQjnVcn" Name="Name" Kind="InputPin" />
             <Pin Id="OhvqoRVejOGqJhXhMAsTK2" Name="Result" Kind="OutputPin" />
             <Pin Id="FOXWdWHgH7XB9zRaXCAtw4" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="JtuuEAKgLgCJyEu3tQczJ7" Name="Status" Kind="OutputPin" />
+            <Pin Id="JtuuEAKgLgCJyEu3tQczJ7" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="F9MFPgsWSjbDHHLHrByqvO" Comment="Status" Bounds="167,610,300,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="F9MFPgsWSjbDHHLHrByqvO" Comment="Error Message" Bounds="167,610,300,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="94,680,110,19" Id="Gi9EiHUIGKRH3hFt7oHb22">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -305,7 +305,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="EbgxaRfkONLGVpuVkmbDFR" Bounds="940,598,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; A feature without the attribute gets no label and no error. Status counts what is drawn.">
+          <Pad Id="EbgxaRfkONLGVpuVkmbDFR" Bounds="940,598,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; A feature without the attribute gets no label and no error.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

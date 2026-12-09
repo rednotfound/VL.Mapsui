@@ -104,7 +104,7 @@
             <Pin Id="RnhjICcMzBjggo27ctgDCD" Name="Name" Kind="InputPin" />
             <Pin Id="Fiuwu0HRjWwFOBvxPOF0sN" Name="Result" Kind="OutputPin" />
             <Pin Id="PF76FKbTn4epK9dvpCPJqz" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="IrYgXQw6xyxaMb06QfvVSf" Name="Status" Kind="OutputPin" />
+            <Pin Id="IrYgXQw6xyxaMb06QfvVSf" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="MgX7mHc3oBQFsMgKETfzAh" Comment="small, red" Bounds="500,190,340,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((135.7551 34.9834, 135.7611 34.9834, 135.7611 34.9884, 135.7551 34.9884, 135.7551 34.9834))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -175,7 +175,7 @@
             <Pin Id="BEbVyjBdmO8NFLHcnqkE4I" Name="Name" Kind="InputPin" />
             <Pin Id="VmMT4eA7dabvfh6DCo9osR" Name="Result" Kind="OutputPin" />
             <Pin Id="Lsj4vFuY3cYjlrP7JNDYU4" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="BS61UOlfqpg3LTFrq3FftC" Name="Status" Kind="OutputPin" />
+            <Pin Id="BS61UOlfqpg3LTFrq3FftC" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,460,110,19" Id="KKpP1Z4jZNQn17ceKAA680">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">

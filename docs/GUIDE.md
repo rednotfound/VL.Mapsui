@@ -176,7 +176,7 @@ Four layers, each catching what the one before cannot (2026-12-09; NOTES.md has 
 
 | | what it proves | how |
 |---|---|---|
-| `dotnet test` | a node computes the right thing, builds once, and **every input pin is wired** | xunit, frame loops, no vvvv. `PinCoverageTests` reads all 177 input pins from the assembly and fails for one without a case; `PinSensitivityTests` changes each from its default and requires the picture (Mapsui's renderer, offscreen), the view, a Status or an output to change |
+| `dotnet test` | a node computes the right thing, builds once, and **every input pin is wired** | xunit, frame loops, no vvvv. `PinCoverageTests` reads all 177 input pins from the assembly and fails for one without a case; `PinSensitivityTests` changes each from its default and requires the picture (Mapsui's renderer, offscreen), the view, an Error Message or an output to change |
 | `Test-Patches.ps1` | every help patch **starts** in vvvv 8 without an error | VL.TestFramework (vvvv's own NUnit harness): its compiler, then one frame of its runtime. Three negative tests must fail with their own message |
 | `Test-HelpPictures.ps1` | every help patch **draws** what it drew before | vvvv opened, map window and editor photographed, compared with `test\VL.Mapsui.PatchTests\Pictures` (fail above 0.2 % of pixels) |
 | a person in vvvv | the mouse, live tiles, how it feels | the help patches, with Enabled switched on |

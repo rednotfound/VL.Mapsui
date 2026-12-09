@@ -70,7 +70,9 @@ public class GraticuleNode : IDisposable
     /// Configures the graticule layer, ready to hand to a Map.
     /// </summary>
     /// <param name="linesBuilt">The lines in the most recently drawn view.</param>
-    /// <param name="status">The spacing the last view was drawn at, or why there is no grid.</param>
+    /// <param name="spacing">Degrees between the lines of the last view drawn; 0 before the first.</param>
+    /// <param name="success">False while there is no grid: a negative spacing, or a map not in EPSG:3857.</param>
+    /// <param name="errorMessage">Why there is no grid; empty when there is one.</param>
     /// <param name="degreesSpacing">Degrees between lines. 0 picks a round spacing for the zoom; negative gives no layer.</param>
     /// <param name="showLabels">Labels the line crossings with their coordinates.</param>
     /// <param name="lineColor">Unconnected gives a translucent grey.</param>
@@ -81,7 +83,9 @@ public class GraticuleNode : IDisposable
     /// <returns>The layer, for a Map's Layers.</returns>
     public ILayer? Update(
         out int linesBuilt,
-        out string status,
+        out double spacing,
+        out bool success,
+        out string errorMessage,
         double degreesSpacing = 0,
         bool showLabels = true,
         Color4? lineColor = null,
@@ -93,7 +97,8 @@ public class GraticuleNode : IDisposable
         if (degreesSpacing < 0)
         {
             linesBuilt = 0;
-            status = "no grid: Degrees Spacing is negative";
+            spacing = 0;
+            Outcome.Set("Degrees Spacing is negative", out success, out errorMessage);
             return null;
         }
 
@@ -121,11 +126,14 @@ public class GraticuleNode : IDisposable
         if (_layer.Name != name) _layer.Name = name;
 
         linesBuilt = _layer.LinesInView;
-        status = !enabled ? "off"
-            : !MapCrs.IsWebMercator(MapCrs.Of(_layer))
-                ? $"nothing drawn: the lines are longitude and latitude, and the map draws in {MapCrs.Code(MapCrs.Of(_layer))} - a graticule needs a Web Mercator map (3857)"
-            : linesBuilt == 0 ? "not drawn yet"
-            : string.Create(CultureInfo.InvariantCulture, $"{linesBuilt} lines, {_layer.EffectiveSpacing:0.###} degrees apart");
+        // The spacing is a reading, not an error: an output of its own, for the automatic spacing's
+        // sake (0 picks one per zoom, and a patch may want to show which). Off is not a failure.
+        spacing = linesBuilt == 0 ? 0 : _layer.EffectiveSpacing;
+        var mapSrid = MapCrs.Of(_layer);
+        Outcome.Set(enabled && !MapCrs.IsWebMercator(mapSrid)
+                ? $"not drawn: the map is in {MapCrs.Code(mapSrid)}, not EPSG:3857"
+                : null,
+            out success, out errorMessage);
         return _layer;
     }
 

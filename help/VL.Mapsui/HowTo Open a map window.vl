@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="N7V3eTvg4zivl9Hem783vS" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="LkpdTtrzaWh5foJeLINqFW" Location="VL.CoreLib" Version="2026.8.0" />
-  <NugetDependency Id="UHxFtz54Bs40vGgdygkQXa" Location="VL.Skia" Version="2026.8.0" />
+  <NugetDependency Id="LkpdTtrzaWh5foJeLINqFW" Location="VL.CoreLib" />
+  <NugetDependency Id="UHxFtz54Bs40vGgdygkQXa" Location="VL.Skia" />
   <Patch Id="HWtlguU9PN4WaUIbS8uUKU">
     <Canvas Id="HcPWf6IvwUJRiHkxX8z67g" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -17,7 +17,7 @@
       <Patch Id="Hc7TP9bqdkPPepkChcfwhv">
         <Canvas Id="CHNrxdz5adPVVvKHYDXbOk" CanvasType="Group">
           <Pad Id="RBizgUTcj8NQBJXfEerLQS" Bounds="60,40,240,41" ShowValueBox="true" isIOBox="true" Value="Use MapWindow!">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -26,7 +26,7 @@
             </p:ValueBoxSettings>
           </Pad>
           <Pad Id="Nb7gwZRj59pK2AWurF7dwF" Bounds="60,90,560,64" ShowValueBox="true" isIOBox="true" Value="A map in one node. Connect layers and the window answers the mouse: left drag pans, the wheel zooms. This patch ships with Enabled off - switch it on to fetch OpenStreetMap.">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -34,7 +34,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="LSZhWC2nOoaiMUrWiWzzsf" Comment="Enabled" Bounds="62,180,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="LSZhWC2nOoaiMUrWiWzzsf" Comment="Enabled" Bounds="167,190,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -43,7 +43,7 @@
             </p:ValueBoxSettings>
           </Pad>
           <Pad Id="OvIhyVNYemrPgzEU05CfHz" Bounds="300,180,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Switch on to fetch tiles. In your own patch a tile layer is on from the start; help patches ship switched off.">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -57,11 +57,16 @@
               <Choice Kind="ProcessAppFlag" Name="OpenStreetMap" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="FHkVzIwBgGcQGw8xJK5LFV" Name="Opacity" Kind="InputPin" />
+            <Pin Id="I4GcuaOW2EHPX6KxTCjVDY" Name="Name" Kind="InputPin" />
+            <Pin Id="KAUoTUVeoALMvfl3ZwMw5c" Name="Cache" Kind="InputPin" />
             <Pin Id="VhDNfsNSJbcdn5eWIIfR1K" Name="Enabled" Kind="InputPin" />
             <Pin Id="FI692OcxMAR2sDMzjdpLNn" Name="Result" Kind="OutputPin" />
+            <Pin Id="U5ye9VwHGTxNdYwYhqZVFf" Name="Layers Built" Kind="OutputPin" />
+            <Pin Id="MoDtdSa5NTcMDzzfVu1pNM" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="HDbUPtD8hdTORMjcuo8O0f" Bounds="300,250,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; OpenStreetMap is a layer like any other. Whatever you connect is drawn, bottom first.">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -78,27 +83,36 @@
             <Pin Id="NJpSaFpiOopEc5anSGgNlS" Name="Input" Kind="InputPin" />
             <Pin Id="OMKgdzhnJk9PiyecsRgVrK" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,345,130,19" Id="OGCJpgsURlYIQG7vPtRqey">
+          <Node Bounds="60,345,145,19" Id="OGCJpgsURlYIQG7vPtRqey">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MapWindow" />
               <PinReference Kind="InputPin" Name="Bound to Document" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
-            <Pin Id="VbAfixkKJU9N0OIE4ElShf" Name="Layers" Kind="InputPin" />
-            <Pin Id="JCKzX7HwYJYF5SEEuq5z59" Name="Initial Center Longitude" Kind="InputPin" />
-            <Pin Id="Jczb4qMQYtxJNHyhugLJpo" Name="Initial Center Latitude" Kind="InputPin" />
-            <Pin Id="PPdRU6ze60szP5azTye6WM" Name="Initial Zoom Level" Kind="InputPin" />
-            <Pin Id="LziLG5zmc5MFi8EuFZuLK8" Name="Interactive" Kind="InputPin" />
+            <Pin Id="UZkJxLmiXJGM2LywEDJ1zJ" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="DimoccKieHOL8JX0YLSVC0" Name="Bounds" Kind="InputPin" DefaultValue="1000, 40, 900, 560" IsHidden="true" />
             <Pin Id="KI1TAvkjVFovB05cTyMTFX" Name="Bound to Document" Kind="InputPin" DefaultValue="True">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Boolean" />
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="KP0bfXFgDgo7rRkP56gXDO" Name="Map" Kind="OutputPin" />
+            <Pin Id="VbAfixkKJU9N0OIE4ElShf" Name="Layers" Kind="InputPin" />
+            <Pin Id="UTKZXgtkvbVNg9kU1jpGIm" Name="Title" Kind="InputPin" />
+            <Pin Id="JCKzX7HwYJYF5SEEuq5z59" Name="Initial Center Longitude" Kind="InputPin" />
+            <Pin Id="Jczb4qMQYtxJNHyhugLJpo" Name="Initial Center Latitude" Kind="InputPin" />
+            <Pin Id="PPdRU6ze60szP5azTye6WM" Name="Initial Zoom Level" Kind="InputPin" />
+            <Pin Id="RAf5r7yERlyM6M6iGjFnXr" Name="SRID" Kind="InputPin" IsHidden="true" />
+            <Pin Id="GQXXecJw3P7NnNUj9ZBdIn" Name="Min Zoom Level" Kind="InputPin" IsHidden="true" />
+            <Pin Id="I9wF3rQBArDOBjKUzhhdou" Name="Max Zoom Level" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Avl1bHvk5JNPgO6djzIAdk" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
+            <Pin Id="LziLG5zmc5MFi8EuFZuLK8" Name="Interactive" Kind="InputPin" />
+            <Pin Id="Mtc3COnIWrUPdODGGWz4yD" Name="Enabled" Kind="InputPin" />
+            <Pin Id="LckIFs1VGkIPoj8yxQf6Ss" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="SzJHfAxton67O40ROsmxTP" Bounds="300,330,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; The window, the map and the mouse in one node. Initial Center and Initial Zoom Level are where it opens; Interactive off makes it ignore the mouse.">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -116,11 +130,13 @@
             <Pin Id="I7P4QqAim9YFt0TJroh8bZ" Name="Center Longitude" Kind="OutputPin" />
             <Pin Id="EfDWU2YyUI63HGVxy1QPob" Name="Center Latitude" Kind="OutputPin" />
             <Pin Id="FErD6mXrOmmuMFfwvesKf0" Name="Resolution" Kind="OutputPin" />
+            <Pin Id="NTNFqUyIR4SLNXbSaX9dof" Name="Width" Kind="OutputPin" />
+            <Pin Id="F3ZuGJMBSQBPybHepzYXsx" Name="Height" Kind="OutputPin" />
           </Node>
-          <Pad Id="UZZl2B2VqcJOEP87hXhtED" Comment="Center Longitude" Bounds="60,455,70,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="KSgw8FnKjG5Y2XdRnY4Y0W" Comment="Center Latitude" Bounds="95,490,70,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="UZZl2B2VqcJOEP87hXhtED" Comment="Center Longitude" Bounds="62,451,70,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="KSgw8FnKjG5Y2XdRnY4Y0W" Comment="Center Latitude" Bounds="88,490,70,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="VRFTttj39jBmOw2plnpwKI" Bounds="300,418,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The Map output is the map itself: for ViewportInfo, Pick and the Navigate nodes. Drag the map and watch the centre.">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -129,7 +145,7 @@
             </p:ValueBoxSettings>
           </Pad>
           <Pad Id="S3HOTmYlEguFUaCweCByNw" Bounds="300,488,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; To draw anything else in the same window, use the parts instead: HowTo Show a map.">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -153,5 +169,5 @@
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="M43SmcifmULRmqF7zJv0Zx" Location="VL.Mapsui" Version="0.0.0" />
+  <NugetDependency Id="M43SmcifmULRmqF7zJv0Zx" Location="VL.Mapsui" />
 </Document>

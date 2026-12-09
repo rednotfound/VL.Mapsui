@@ -43,7 +43,7 @@ public class ImageLayerTests : IDisposable
     public void The_picture_lies_over_the_bounding_box_in_web_mercator()
     {
         using var node = new ImageLayerNode();
-        var layer = node.Update(out var status, Png, Box(0, 0, 10, 10));
+        var layer = node.Update(out _, out var status, Png, Box(0, 0, 10, 10));
 
         var r = Raster(layer)!.Raster!;
         var (maxX, maxY) = global::Mapsui.Projections.SphericalMercator.FromLonLat(10, 10);
@@ -51,7 +51,7 @@ public class ImageLayerTests : IDisposable
         Assert.Equal(0, r.MinY, 3);
         Assert.Equal(maxX, r.MaxX, 3);
         Assert.Equal(maxY, r.MaxY, 3);
-        Assert.StartsWith("red-over-blue.png, 4 x 4 px, over x 0..10°, y 0..10°", status);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public class ImageLayerTests : IDisposable
     {
         // Through the renderer: the extent of RasterRenderingFacts, given as Web Mercator metres.
         using var node = new ImageLayerNode();
-        var layer = node.Update(out _, Png, Box(-5000, -5000, 5000, 0, new GeometryFactory(new PrecisionModel(), 3857)));
+        var layer = node.Update(out _, out _, Png, Box(-5000, -5000, 5000, 0, new GeometryFactory(new PrecisionModel(), 3857)));
 
         using var bmp = RasterRenderingFacts.Render(layer);
         Assert.True(bmp.GetPixel(50, 55).Red > 200);
@@ -73,7 +73,7 @@ public class ImageLayerTests : IDisposable
         using var node = new ImageLayerNode();
         // A new but equal Bounds every frame, as a static node upstream hands out.
         for (int frame = 0; frame < 100; frame++)
-            node.Update(out _, Png, Box(0, 0, 10, 10));
+            node.Update(out _, out _, Png, Box(0, 0, 10, 10));
 
         Assert.Equal(1, node.FilesRead);
         Assert.Equal(1, node.RastersBuilt);
@@ -90,7 +90,7 @@ public class ImageLayerTests : IDisposable
         using var node = new ImageLayerNode();
         for (int i = 0; i < 100; i++)
         {
-            var layer = node.Update(out _, Png, Box(-5000 + 10 * i, -5000, 5000 + 10 * i, 0, metres));
+            var layer = node.Update(out _, out _, Png, Box(-5000 + 10 * i, -5000, 5000 + 10 * i, 0, metres));
             using var drawn = RasterRenderingFacts.Render(layer);
         }
 
@@ -103,9 +103,9 @@ public class ImageLayerTests : IDisposable
     public void A_changed_file_is_read_again()
     {
         using var node = new ImageLayerNode();
-        node.Update(out _, Png, Box(0, 0, 10, 10));
+        node.Update(out _, out _, Png, Box(0, 0, 10, 10));
         File.SetLastWriteTimeUtc(_png, DateTime.UtcNow.AddMinutes(1));
-        node.Update(out _, Png, Box(0, 0, 10, 10));
+        node.Update(out _, out _, Png, Box(0, 0, 10, 10));
 
         Assert.Equal(2, node.FilesRead);
         Assert.Equal(2, node.RastersBuilt);
@@ -115,50 +115,54 @@ public class ImageLayerTests : IDisposable
     public void Enabled_off_hides_without_rebuilding()
     {
         using var node = new ImageLayerNode();
-        node.Update(out _, Png, Box(0, 0, 10, 10));
-        var layer = node.Update(out _, Png, Box(0, 0, 10, 10), enabled: false);
+        node.Update(out _, out _, Png, Box(0, 0, 10, 10));
+        var layer = node.Update(out _, out _, Png, Box(0, 0, 10, 10), enabled: false);
 
         Assert.False(layer.Enabled);
         Assert.Equal(1, node.RastersBuilt);
     }
 
     [Fact]
-    public void Nothing_connected_draws_nothing_and_says_why()
+    public void Nothing_connected_draws_nothing_and_is_no_failure()
     {
         using var node = new ImageLayerNode();
-        var layer = node.Update(out var status);
+        var layer = node.Update(out var success, out var status);
 
         Assert.Null(Raster(layer));
-        Assert.StartsWith("nothing drawn: connect a Path", status);
+        Assert.True(success);
+        Assert.Equal("", status);
     }
 
     [Fact]
     public void Each_unusable_input_says_why_and_takes_the_picture_away()
     {
         using var node = new ImageLayerNode();
-        node.Update(out _, Png, Box(0, 0, 10, 10));
+        node.Update(out _, out _, Png, Box(0, 0, 10, 10));
 
-        var layer = node.Update(out var noBounds, Png, null);
+        // Bounds unconnected is nothing connected: no picture, and no failure either.
+        var layer = node.Update(out var noBoundsOk, out var noBounds, Png, null);
         Assert.Null(Raster(layer));
-        Assert.StartsWith("nothing drawn: connect a geometry to Bounds", noBounds);
+        Assert.True(noBoundsOk);
+        Assert.Equal("", noBounds);
 
-        node.Update(out var flat, Png, LonLat.CreateLineString(new[] { new Coordinate(0, 0), new Coordinate(10, 0) }));
-        Assert.StartsWith("nothing drawn: Bounds has no area", flat);
+        node.Update(out _, out var flat, Png, LonLat.CreateLineString(new[] { new Coordinate(0, 0), new Coordinate(10, 0) }));
+        Assert.Equal("not drawn: Bounds has no area", flat);
 
-        node.Update(out var srid, Png, Box(0, 0, 10, 10, new GeometryFactory(new PrecisionModel(), 25832)));
-        Assert.Contains("SRID 25832", srid);
+        node.Update(out _, out var srid, Png, Box(0, 0, 10, 10, new GeometryFactory(new PrecisionModel(), 25832)));
+        Assert.Equal("not drawn: Bounds is in EPSG:25832", srid);
 
         var notPng = Path.Combine(_dir, "x.png");
         File.WriteAllText(notPng, "not a picture");
-        node.Update(out var bad, new VLPath(notPng), Box(0, 0, 10, 10));
-        Assert.StartsWith("nothing drawn: cannot read x.png", bad);
+        node.Update(out _, out var bad, new VLPath(notPng), Box(0, 0, 10, 10));
+        Assert.Equal("cannot read x.png: not a picture", bad);
 
-        // the file's name first: vvvv's Status box showed only "nothing drawn: C:" for a full path
-        node.Update(out var missing, new VLPath(Path.Combine(_dir, "missing.png")), Box(0, 0, 10, 10));
-        Assert.StartsWith("nothing drawn: missing.png does not exist in ", missing);
+        // the file's name only: vvvv's narrow box showed only "nothing drawn: C:" for a full path
+        node.Update(out var missingOk, out var missing, new VLPath(Path.Combine(_dir, "missing.png")), Box(0, 0, 10, 10));
+        Assert.False(missingOk);
+        Assert.Equal("file not found: missing.png", missing);
 
         // and back: the picture returns
-        layer = node.Update(out _, Png, Box(0, 0, 10, 10));
+        layer = node.Update(out _, out _, Png, Box(0, 0, 10, 10));
         Assert.NotNull(Raster(layer));
     }
 
@@ -167,7 +171,7 @@ public class ImageLayerTests : IDisposable
     {
         // ZoomToLayer reads the layer's extent; a raster feature gives it one.
         using var node = new ImageLayerNode();
-        var layer = node.Update(out _, Png, Box(0, 0, 10, 10));
+        var layer = node.Update(out _, out _, Png, Box(0, 0, 10, 10));
 
         Assert.NotNull(layer.Extent);
         Assert.True(layer.Extent!.Width > 1_000_000);

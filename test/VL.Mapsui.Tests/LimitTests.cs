@@ -28,7 +28,7 @@ public class LimitTests
     static Map Drawn(MapNode node, int min = 0, int max = 0, Geometry? maxBounds = null, int initialZoom = 12,
         double lon = 139.7, double lat = 35.68)
     {
-        var map = node.Update(out _, initialCenterLongitude: lon, initialCenterLatitude: lat, initialZoomLevel: initialZoom,
+        var map = node.Update(out _, out _, initialCenterLongitude: lon, initialCenterLatitude: lat, initialZoomLevel: initialZoom,
             minZoomLevel: min, maxZoomLevel: max, maxBounds: maxBounds);
         map.Navigator.SetSize(800, 600);
         map.Navigator.MouseWheelAnimation.Duration = 0;
@@ -47,8 +47,9 @@ public class LimitTests
         Assert.Null(map.Navigator.OverrideZoomBounds);
         Assert.IsType<ViewportLimiter>(map.Navigator.Limiter);
         Assert.Equal(-20037508.342789244, map.Navigator.OverridePanBounds!.MinX);
-        node.Update(out var status);
-        Assert.Equal("zoom as the layers allow, the whole world", status);
+        node.Update(out var success, out var status);
+        Assert.True(success);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -61,7 +62,7 @@ public class LimitTests
         Assert.Equal(Level(10), map.Navigator.Viewport.Resolution, precision: 6);
 
         for (int i = 0; i < 10; i++) NavigateNodes.ZoomByWheel(map, new Vector2(400, 300), wheelDelta: i + 1);
-        for (int i = 0; i < 10; i++) node.Update(out _, maxZoomLevel: 10);
+        for (int i = 0; i < 10; i++) node.Update(out _, out _, maxZoomLevel: 10);
         Assert.True(map.Navigator.Viewport.Resolution >= Level(10) - 1e-6);
     }
 
@@ -74,7 +75,7 @@ public class LimitTests
 
         NavigateNodes.ZoomByWheel(map, new Vector2(400, 300), wheelDelta: 1f);
         NavigateNodes.ZoomByWheel(map, new Vector2(400, 300), wheelDelta: -3f);
-        for (int i = 0; i < 10; i++) node.Update(out _, minZoomLevel: 12, maxZoomLevel: 12);
+        for (int i = 0; i < 10; i++) node.Update(out _, out _, minZoomLevel: 12, maxZoomLevel: 12);
         Nav.ZoomToLevel(map, 3);
 
         Assert.Equal(Level(12), map.Navigator.Viewport.Resolution, precision: 6);
@@ -106,7 +107,7 @@ public class LimitTests
         using var node = new MapNode();
         var map = Drawn(node, initialZoom: 14);
 
-        node.Update(out _, maxZoomLevel: 11);
+        node.Update(out _, out _, maxZoomLevel: 11);
 
         Assert.Equal(Level(11), map.Navigator.Viewport.Resolution, precision: 6);
     }
@@ -118,7 +119,7 @@ public class LimitTests
         var map = Drawn(node, maxBounds: Tokyo());
 
         Nav.CenterOn(map, 135.5, 34.7);   // Osaka
-        node.Update(out _, maxBounds: Tokyo());
+        node.Update(out _, out _, maxBounds: Tokyo());
 
         var view = map.Navigator.Viewport.ToExtent();
         var (west, south) = SphericalMercator.FromLonLat(139.56, 35.52);
@@ -154,7 +155,7 @@ public class LimitTests
         using var node = new MapNode();
         var map = Drawn(node, maxBounds: Tokyo());
 
-        node.Update(out _);
+        node.Update(out _, out _);
         Nav.CenterOn(map, 135.5, 34.7);
 
         var (x, _) = SphericalMercator.ToLonLat(map.Navigator.Viewport.CenterX, map.Navigator.Viewport.CenterY);
@@ -186,7 +187,7 @@ public class LimitTests
         var deadline = DateTime.UtcNow.AddMilliseconds(1500);
         while (DateTime.UtcNow < deadline && map.Navigator.Viewport.Resolution == before)
         {
-            node.Update(out _, maxBounds: Tokyo());
+            node.Update(out _, out _, maxBounds: Tokyo());
             System.Threading.Thread.Sleep(8);
         }
 
@@ -200,7 +201,7 @@ public class LimitTests
         Map? first = null;
         for (int frame = 0; frame < 100; frame++)
         {
-            var map = node.Update(out _, minZoomLevel: 3, maxZoomLevel: 15, maxBounds: Tokyo());
+            var map = node.Update(out _, out _, minZoomLevel: 3, maxZoomLevel: 15, maxBounds: Tokyo());
             first ??= map;
             Assert.Same(first, map);
         }
@@ -208,40 +209,41 @@ public class LimitTests
     }
 
     [Theory]
-    [InlineData(12, 8, "zoom limits not applied: Min Zoom Level 12 is above Max Zoom Level 8")]
-    [InlineData(-1, 0, "zoom limits not applied: a zoom level is 0 or more")]
-    [InlineData(3, 0, "zoom 3..layers', the whole world")]
-    [InlineData(0, 16, "zoom layers'..16, the whole world")]
-    public void Status_says_what_holds_the_zoom(int min, int max, string expected)
+    [InlineData(12, 8, "Min Zoom Level 12 is above Max Zoom Level 8, not applied")]
+    [InlineData(-1, 0, "a zoom level below 0, zoom limits not applied")]
+    [InlineData(3, 0, "")]
+    [InlineData(0, 16, "")]
+    public void Error_Message_names_a_zoom_range_that_is_refused(int min, int max, string expected)
     {
         using var node = new MapNode();
-        node.Update(out var status, minZoomLevel: min, maxZoomLevel: max);
+        node.Update(out var success, out var status, minZoomLevel: min, maxZoomLevel: max);
         Assert.Equal(expected, status);
+        Assert.Equal(expected.Length == 0, success);
     }
 
     [Fact]
     public void A_bad_zoom_range_is_not_applied()
     {
         using var node = new MapNode();
-        var map = node.Update(out _, minZoomLevel: 12, maxZoomLevel: 8);
+        var map = node.Update(out _, out _, minZoomLevel: 12, maxZoomLevel: 8);
         Assert.Null(map.Navigator.OverrideZoomBounds);
     }
 
     [Fact]
-    public void Status_names_a_bounds_that_cannot_be_used()
+    public void Error_Message_names_a_bounds_that_cannot_be_used()
     {
         using var node = new MapNode();
 
-        node.Update(out var srid, maxBounds: new GeometryFactory(new PrecisionModel(), 6677).ToGeometry(new Envelope(0, 1, 0, 1)));
-        Assert.StartsWith("Max Bounds not applied: it has SRID 6677", srid);
+        node.Update(out _, out var srid, maxBounds: new GeometryFactory(new PrecisionModel(), 6677).ToGeometry(new Envelope(0, 1, 0, 1)));
+        Assert.Equal("Max Bounds is in EPSG:6677, not applied", srid);
 
-        node.Update(out var empty, maxBounds: Factory.CreatePolygon());
-        Assert.Equal("Max Bounds not applied: the geometry is empty", empty);
+        node.Update(out _, out var empty, maxBounds: Factory.CreatePolygon());
+        Assert.Equal("Max Bounds is empty, not applied", empty);
 
-        node.Update(out var line, maxBounds: Factory.CreateLineString(new[] { new Coordinate(139, 35), new Coordinate(140, 35) }));
-        Assert.StartsWith("Max Bounds not applied: it has no area", line);
+        node.Update(out _, out var line, maxBounds: Factory.CreateLineString(new[] { new Coordinate(139, 35), new Coordinate(140, 35) }));
+        Assert.Equal("Max Bounds has no area, not applied", line);
 
-        node.Update(out var ok, maxBounds: Tokyo());
-        Assert.Equal("zoom as the layers allow, view kept inside Max Bounds", ok);
+        node.Update(out _, out var ok, maxBounds: Tokyo());
+        Assert.Equal("", ok);
     }
 }

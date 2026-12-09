@@ -75,8 +75,8 @@ public class RasterizeNodeTests
         ILayer? first = null;
         for (int i = 0; i < 100; i++)
         {
-            var source = features.Update(out _, out _, Square(), style);
-            var tiles = node.Update(out _, source);
+            var source = features.Update(out _, out _, out _, Square(), style);
+            var tiles = node.Update(out _, out _, source);
             first ??= tiles;
             Assert.Same(first, tiles);
         }
@@ -92,21 +92,21 @@ public class RasterizeNodeTests
         var red = Fill(new Color4(1, 0, 0, 1));
         var blue = Fill(new Color4(0, 0, 1, 1));
 
-        var tiles = node.Update(out var status, features.Update(out _, out _, Square(), red))!;
+        var tiles = node.Update(out _, out var status, features.Update(out _, out _, out _, Square(), red))!;
         Assert.True(Settle(tiles));
         var before = Centre(tiles);
 
-        tiles = node.Update(out _, features.Update(out _, out _, Square(), blue))!;
+        tiles = node.Update(out _, out _, features.Update(out _, out _, out _, Square(), blue))!;
         Assert.True(Settle(tiles));
         var after = Centre(tiles);
-        node.Update(out var settled, features.Update(out _, out _, Square(), blue));
+        node.Update(out _, out var settled, features.Update(out _, out _, out _, Square(), blue));
 
         _out.WriteLine($"before {before}, after {after}; status '{status}' then '{settled}'");
         Assert.True(before.Red > 200 && before.Blue < 60, $"not red: {before}");
         Assert.True(after.Blue > 200 && after.Red < 60, $"the new style was not drawn: {after}");
         Assert.Equal(1, node.Redraws);
         Assert.Equal(1, node.LayersBuilt);
-        Assert.Equal("'Features' drawn into tiles", settled);
+        Assert.Equal("", settled);
     }
 
     [Fact]
@@ -116,12 +116,12 @@ public class RasterizeNodeTests
         var node = new RasterizeNode();
         var red = Fill(new Color4(1, 0, 0, 1));
 
-        var tiles = node.Update(out _, features.Update(out _, out _, Square(), red))!;
+        var tiles = node.Update(out _, out _, features.Update(out _, out _, out _, Square(), red))!;
         Assert.True(Settle(tiles));
         var before = Centre(tiles);
 
         var away = new[] { new NtsFeature(new global::NetTopologySuite.IO.WKTReader().Read("POINT (5 5)"), new global::NetTopologySuite.Features.AttributesTable()) };
-        tiles = node.Update(out _, features.Update(out _, out _, away, red))!;
+        tiles = node.Update(out _, out _, features.Update(out _, out _, out _, away, red))!;
         Assert.True(Settle(tiles));
         var after = Centre(tiles);
 
@@ -138,19 +138,19 @@ public class RasterizeNodeTests
         var node = new RasterizeNode();
         var red = Fill(new Color4(1, 0, 0, 1));
 
-        node.Update(out _, features.Update(out _, out _, Square(), red));
-        node.Update(out _, features.Update(out _, out _, Square(), red, opacity: 0.5f));
+        node.Update(out _, out _, features.Update(out _, out _, out _, Square(), red));
+        node.Update(out _, out _, features.Update(out _, out _, out _, Square(), red, opacity: 0.5f));
         Assert.Equal(1, node.Redraws);
 
-        var tiles = node.Update(out var status, features.Update(out _, out _, Square(), red, opacity: 0.5f, enabled: false))!;
+        var tiles = node.Update(out _, out var status, features.Update(out _, out _, out _, Square(), red, opacity: 0.5f, enabled: false))!;
         Assert.Equal(2, node.Redraws);
         Assert.False(tiles.Enabled);
-        Assert.Equal("'Features' is switched off", status);
+        Assert.Equal("", status);   // the source switched off is no failure
 
-        tiles = node.Update(out status, features.Update(out _, out _, Square(), red, opacity: 0.5f), enabled: false)!;
+        tiles = node.Update(out _, out status, features.Update(out _, out _, out _, Square(), red, opacity: 0.5f), enabled: false)!;
         Assert.False(tiles.Enabled);
-        Assert.Equal("off", status);   // not "drawn into tiles" while hidden (seen in vvvv, 2026-12-06)
-        tiles = node.Update(out _, features.Update(out _, out _, Square(), red, opacity: 0.5f), opacity: 0.25f)!;
+        Assert.Equal("", status);
+        tiles = node.Update(out _, out _, features.Update(out _, out _, out _, Square(), red, opacity: 0.5f), opacity: 0.25f)!;
         Assert.True(tiles.Enabled);
         Assert.Equal(0.25, tiles.Opacity, 3);
         Assert.Equal(3, node.Redraws);
@@ -161,11 +161,11 @@ public class RasterizeNodeTests
     {
         var node = new RasterizeNode();
         var red = Fill(new Color4(1, 0, 0, 1));
-        var one = new FeatureLayerNode().Update(out _, out _, Square(), red)!;
-        var two = new FeatureLayerNode().Update(out _, out _, Square(), red)!;
+        var one = new FeatureLayerNode().Update(out _, out _, out _, Square(), red)!;
+        var two = new FeatureLayerNode().Update(out _, out _, out _, Square(), red)!;
 
-        var a = node.Update(out _, one)!;
-        var b = node.Update(out _, two)!;
+        var a = node.Update(out _, out _, one)!;
+        var b = node.Update(out _, out _, two)!;
         Assert.NotSame(a, b);
         Assert.Equal(2, node.LayersBuilt);
 
@@ -173,9 +173,25 @@ public class RasterizeNodeTests
         var ex = Record.Exception(() => one.DataHasChanged());
         Assert.Null(ex);
 
-        Assert.Null(node.Update(out var status, null));
-        Assert.Equal("nothing connected", status);
+        Assert.Null(node.Update(out var nothingOk, out var status, null));
+        Assert.True(nothingOk);           // nothing connected is no failure
+        Assert.Equal("", status);
         node.Dispose();
+    }
+
+    [Fact]
+    public void A_tile_layer_is_named_as_a_misuse_and_still_drawn()
+    {
+        using var node = new RasterizeNode();
+        using var tiles = new XyzTileLayerNode();
+        var source = tiles.Update(out _, out _, out _, "https://a.invalid/{z}/{x}/{y}.png", name: "tiles",
+            cache: TileCache.Off(Path.GetTempPath()), enabled: true)!;
+
+        var layer = node.Update(out var success, out var message, source);
+
+        Assert.NotNull(layer);
+        Assert.False(success);
+        Assert.Equal($"'{source.Name}' is a tile layer already", message);
     }
 
     [Fact]
@@ -183,8 +199,8 @@ public class RasterizeNodeTests
     {
         var features = new FeatureLayerNode();
         var node = new RasterizeNode();
-        var source = features.Update(out _, out _, Square(), Fill(new Color4(1, 0, 0, 1)), name: "Parcels")!;
-        var tiles = node.Update(out _, source)!;
+        var source = features.Update(out _, out _, out _, Square(), Fill(new Color4(1, 0, 0, 1)), name: "Parcels")!;
+        var tiles = node.Update(out _, out _, source)!;
         Assert.True(Settle(tiles));
 
         var info = new MapRenderer().GetMapInfo(W / 2.0, H / 2.0, new Viewport(0, 0, Resolution, 0, W, H),

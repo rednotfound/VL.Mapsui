@@ -32,7 +32,7 @@ public class WmsLayerTests : IDisposable
     public void A_tile_is_a_GetMap_of_its_own_extent()
     {
         using var node = new WmsLayerNode();
-        var url = TileUrl(node.Update(out _, out _, Url, "OSM-WMS", enabled: true, cache: NoDisk));
+        var url = TileUrl(node.Update(out _, out _, out _, Url, "OSM-WMS", enabled: true, cache: NoDisk));
 
         Assert.StartsWith(Url + "?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&BBOX=", url, StringComparison.Ordinal);
         // The north-west quarter of the world, west,south,east,north in metres.
@@ -50,7 +50,7 @@ public class WmsLayerTests : IDisposable
     {
         // WMS 1.1.1 requires the parameter; terrestris refused a request without it (2026-12-05).
         using var node = new WmsLayerNode();
-        var url = TileUrl(node.Update(out _, out _, Url, "OSM-WMS", enabled: true, cache: NoDisk));
+        var url = TileUrl(node.Update(out _, out _, out _, Url, "OSM-WMS", enabled: true, cache: NoDisk));
 
         Assert.Contains("&STYLES=&", url + "&");
     }
@@ -59,7 +59,7 @@ public class WmsLayerTests : IDisposable
     public void Styles_pair_with_layers_by_position_and_keep_their_gaps()
     {
         using var node = new WmsLayerNode();
-        var url = TileUrl(node.Update(out _, out _, Url, " a , b , c ", " x ,, z ", transparent: true, enabled: true, cache: NoDisk));
+        var url = TileUrl(node.Update(out _, out _, out _, Url, " a , b , c ", " x ,, z ", transparent: true, enabled: true, cache: NoDisk));
 
         Assert.Contains("&LAYERS=a,b,c", url);
         Assert.Contains("&STYLES=x,,z", url);
@@ -78,16 +78,17 @@ public class WmsLayerTests : IDisposable
     }
 
     [Theory]
-    [InlineData("", "", "off - no URL")]
-    [InlineData("ftp://wms.example/x", "a", "cannot use ftp://wms.example/x")]
-    [InlineData("wms.example/service", "a", "cannot use wms.example/service")]
-    [InlineData(Url, " , ", "cannot use the service: Layers is empty")]
+    [InlineData("", "", "")]   // nothing connected: no layer, no failure
+    [InlineData("ftp://wms.example/x", "a", "the URL is not http:// or https://")]
+    [InlineData("wms.example/service", "a", "the URL is not http:// or https://")]
+    [InlineData(Url, " , ", "Layers is empty")]
     public void Unusable_inputs_give_no_layer_and_say_why(string url, string layers, string expected)
     {
         using var node = new WmsLayerNode();
 
-        Assert.Null(node.Update(out _, out var status, url, layers, enabled: true, cache: NoDisk));
-        Assert.StartsWith(expected, status);
+        Assert.Null(node.Update(out _, out var success, out var status, url, layers, enabled: true, cache: NoDisk));
+        Assert.Equal(expected, status);
+        Assert.Equal(expected.Length == 0, success);
     }
 
     [Fact]
@@ -95,9 +96,9 @@ public class WmsLayerTests : IDisposable
     {
         using var node = new WmsLayerNode();
 
-        Assert.Null(node.Update(out var built, out var status, Url, "OSM-WMS"));
+        Assert.Null(node.Update(out var built, out _, out var status, Url, "OSM-WMS"));
         Assert.Equal(0, built);
-        Assert.Equal("off - switch Enabled on to fetch", status);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -106,7 +107,7 @@ public class WmsLayerTests : IDisposable
         using var node = new WmsLayerNode();
 
         for (int frame = 0; frame < 100; frame++)
-            node.Update(out _, out _, Url, "OSM-WMS", attribution: "© Example", enabled: true, cache: NoDisk);
+            node.Update(out _, out _, out _, Url, "OSM-WMS", attribution: "© Example", enabled: true, cache: NoDisk);
 
         Assert.Equal(1, node.LayersBuilt);
     }
@@ -116,9 +117,9 @@ public class WmsLayerTests : IDisposable
     {
         // Rule 4: a new identity rebuilds the layer, never a second HttpClient for one seen before.
         using var node = new WmsLayerNode();
-        var a1 = SourceOf(node.Update(out _, out _, Url, "a", enabled: true, cache: NoDisk));
-        var b  = SourceOf(node.Update(out _, out _, Url, "b", enabled: true, cache: NoDisk));
-        var a2 = SourceOf(node.Update(out _, out _, Url, "a", enabled: true, cache: NoDisk));
+        var a1 = SourceOf(node.Update(out _, out _, out _, Url, "a", enabled: true, cache: NoDisk));
+        var b  = SourceOf(node.Update(out _, out _, out _, Url, "b", enabled: true, cache: NoDisk));
+        var a2 = SourceOf(node.Update(out _, out _, out _, Url, "a", enabled: true, cache: NoDisk));
 
         Assert.Equal(3, node.LayersBuilt);
         Assert.NotSame(a1, b);
@@ -130,7 +131,7 @@ public class WmsLayerTests : IDisposable
     {
         using var node = new WmsLayerNode();
 
-        var layer = node.Update(out _, out _, Url, "a", attribution: "© Example", enabled: true, cache: NoDisk)!;
+        var layer = node.Update(out _, out _, out _, Url, "a", attribution: "© Example", enabled: true, cache: NoDisk)!;
 
         Assert.Equal("© Example", layer.Attribution.Text);
         Assert.Equal("WMS", layer.Name);
@@ -144,8 +145,8 @@ public class WmsLayerTests : IDisposable
         using var one = new WmsLayerNode();
         using var two = new WmsLayerNode();
 
-        var a = RootOf(SourceOf(one.Update(out _, out _, Url, "a", enabled: true, cache: disk))!.PersistentCache);
-        var b = RootOf(SourceOf(two.Update(out _, out _, Url, "b", enabled: true, cache: disk))!.PersistentCache);
+        var a = RootOf(SourceOf(one.Update(out _, out _, out _, Url, "a", enabled: true, cache: disk))!.PersistentCache);
+        var b = RootOf(SourceOf(two.Update(out _, out _, out _, Url, "b", enabled: true, cache: disk))!.PersistentCache);
 
         Assert.NotNull(a);
         Assert.NotEqual(a, b);

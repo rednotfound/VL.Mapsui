@@ -48,7 +48,7 @@ public class OpenStreetMapLayerNode : IDisposable
 
     TileLayer? _layer;
     TileDiskCache? _attached;
-    string _status = "off - switch Enabled on to fetch";
+    string? _error;
 
     /// <summary>
     /// The OSM tile source, built once and reused for every layer this node makes.
@@ -64,14 +64,8 @@ public class OpenStreetMapLayerNode : IDisposable
     /// <summary>Layers built by this node.</summary>
     internal int LayersBuilt { get; private set; }
 
-    /// <summary>Where this layer's tiles go, or why they are not kept.</summary>
-    /// <remarks>
-    /// Read every frame rather than remembered from the build, so the count grows while tiles
-    /// arrive. The disk walk behind it is throttled to once every couple of seconds.
-    /// </remarks>
-    internal string CacheStatus => _layer is not null && _attached is { IsOn: true }
-        ? TileCache.Describe(_attached.Folder)
-        : _status;
+    /// <summary>What keeps tiles from being drawn or kept, for Error Message; null when nothing does.</summary>
+    internal string? Error => MapCrs.OffMap("OpenStreetMap", _layer) ?? _error;
 
     // Enabled defaults to off because opening a document in vvvv runs it. A layer that fetches the
     // moment a patch is opened gives whoever opened it no chance to decline.
@@ -87,10 +81,9 @@ public class OpenStreetMapLayerNode : IDisposable
     // next to two repositories while every guard reported success. A folder is now decided in one
     // place, by a node whose whole job that is.
     //
-    // Cache Status reports the folder this layer actually writes to and how much is in it, or the
-    // reason nothing is kept. A folder that cannot be used does NOT silently fall back to the
-    // default: files appearing somewhere nobody asked for, with nothing to say so, is the worse
-    // outcome.
+    // Error Message names a cache folder that cannot be used. Such a folder does NOT silently fall
+    // back to the default: files appearing somewhere nobody asked for, with nothing to say so, is
+    // the worse outcome. Where tiles go and how many there are is TileCache's to say.
     //
     // Layers Built should settle at 1 and stay there. A number that climbs frame after frame means
     // an input is changing every frame, and every rebuild starts a fresh round of tile requests -
@@ -102,7 +95,7 @@ public class OpenStreetMapLayerNode : IDisposable
     // decision of 2026-11-28 for the whole family ("我以为xyz什么的默认也是关的，只有render默认是开就行"),
     // measured against vvvv's own packs: UdpClient, VideoPlayer, SerialPort and the like are off,
     // renderers are on. From 2026-11-15 to 12-05 it was on, by the map libraries' habit. Opening a
-    // document runs it, and whoever opened it has agreed to nothing yet. Status says how to switch
+    // document runs it, and whoever opened it has agreed to nothing yet. Off is no error (phase 4); the toggle shows it. How to switch
     // it on. What protects OSM's servers once it is on is unchanged: one tile source per node however
     // often the layer is rebuilt, only drawn tiles requested, a week's disk cache, a User-Agent
     // naming this package.
@@ -118,7 +111,8 @@ public class OpenStreetMapLayerNode : IDisposable
     /// Tiles that were drawn are kept in %LOCALAPPDATA%\VL.Mapsui\tiles unless a TileCache node says otherwise.
     /// </remarks>
     /// <param name="layersBuilt">How many times the layer was built. It should stay at 1.</param>
-    /// <param name="status">The folder tiles are kept in and how much is there, or why nothing is fetched.</param>
+    /// <param name="success">False while the cache folder cannot be used, or the map is not in EPSG:3857.</param>
+    /// <param name="errorMessage">Why tiles are not drawn or kept; empty otherwise.</param>
     /// <param name="opacity">0 is invisible, 1 is opaque.</param>
     /// <param name="name">The layer's name, as LayerInfo reports it.</param>
     /// <param name="cache">The output of a TileCache node. Unconnected uses the default folder.</param>
@@ -126,7 +120,8 @@ public class OpenStreetMapLayerNode : IDisposable
     /// <returns>The layer, for a Map's Layers, or nothing while Enabled is off.</returns>
     public ILayer? Update(
         out int layersBuilt,
-        out string status,
+        out bool success,
+        out string errorMessage,
         float opacity = 1f,
         string name = "OpenStreetMap",
         TileDiskCache? cache = null,
@@ -136,7 +131,7 @@ public class OpenStreetMapLayerNode : IDisposable
         {
             Release();
             layersBuilt = LayersBuilt;
-            status = CacheStatus;
+            Outcome.Set(null, out success, out errorMessage);
             return null;
         }
 
@@ -152,7 +147,7 @@ public class OpenStreetMapLayerNode : IDisposable
         if (_layer is null || !ReferenceEquals(wanted, _attached))
         {
             Release();
-            _layer = Build(wanted, out _status);
+            _layer = Build(wanted, out _error);
             _attached = wanted;
             LayersBuilt++;
         }
@@ -161,11 +156,11 @@ public class OpenStreetMapLayerNode : IDisposable
         if (_layer.Name != name) _layer.Name = name;
 
         layersBuilt = LayersBuilt;
-        status = MapCrs.OffMap("OpenStreetMap", _layer) ?? CacheStatus;
+        Outcome.Set(Error, out success, out errorMessage);
         return _layer;
     }
 
-    TileLayer Build(TileDiskCache cache, out string status)
+    TileLayer Build(TileDiskCache cache, out string? error)
     {
         // Mapsui's factory is called ONCE and the source is kept; later rebuilds wrap it in a
         // fresh layer. Every HttpTileSource constructs an HttpClient and BruTile's is not
@@ -189,8 +184,8 @@ public class OpenStreetMapLayerNode : IDisposable
         // rebuilding one here out of BruTile primitives.
         if (layer.TileSource is not BruTile.Web.HttpTileSource http)
         {
-            status = cache.IsOn ? "cannot cache: the tile source is not an HttpTileSource"
-                                : TileCache.Describe(cache);
+            error = cache.IsOn ? "cannot cache: the tile source is not an HttpTileSource"
+                               : TileCache.Error(cache);
             return layer;
         }
 
@@ -200,14 +195,14 @@ public class OpenStreetMapLayerNode : IDisposable
         if (!cache.IsOn)
         {
             http.PersistentCache = new BruTile.Cache.NullCache();
-            status = TileCache.Describe(cache);
+            error = TileCache.Error(cache);
             return layer;
         }
 
         // Its own folder under the cache root. Sharing one with XYZ meant whichever source drew
         // first owned every tile, so switching basemaps did nothing at all - see TileDiskCache.CacheFor.
         http.PersistentCache = cache.CacheFor(CacheKey)!;
-        status = cache.Folder;      // CacheStatus re-reads the size every frame from here on
+        error = null;
         return layer;
     }
 
@@ -225,7 +220,7 @@ public class OpenStreetMapLayerNode : IDisposable
         _layer?.Dispose();
         _layer = null;
         _attached = null;
-        _status = "off - switch Enabled on to fetch";
+        _error = null;
     }
 
     /// <summary>Releases the layer and aborts any tile fetch still in flight.</summary>

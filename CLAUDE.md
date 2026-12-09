@@ -35,7 +35,11 @@ All four test layers pass on the official 8.0 (docs/GUIDE.md "Testing", docs/REL
 0.0.6-alpha on"): 648 C# tests with every input pin covered, every help patch run a frame in 8.0's runtime
 (`Test-Patches`), every help patch photographed and matching its picture (`Test-HelpPictures`), install-back.
 Not yet checked: whether Normalize-HelpPatches is still needed under 8.0 (8.0 no longer rewrites pack versions).
-**WHERE TO RESUME (2026-12-09):** every 0.1.0 feature item is built (ROADMAP: 52 of 64 samples, 81%);
+**PHASE 4 (2026-12-10, branch `feature/phase4`, not merged):** every node's `Status` output is
+`Success` + `Error Message` (empty on success, one short fact, no advice; off and nothing connected
+are no failure) - nodes, tests (650), `MapWindow` and the help done; the help pictures not retaken
+yet. PLAN-NODES "Phase 4". The help walk stopped at 9 of 30 (`Draw geometry in another CRS`, to be
+redone as one square written in three CRSs). **WHERE TO RESUME (2026-12-09):** every 0.1.0 feature item is built (ROADMAP: 52 of 64 samples, 81%);
 phase 2 (2.12-2.16) and phase 3's small version are merged into `main` and pushed, not published.
 Left: the maintainer's review (PLAN-NODES "For the maintainer's review") and their own testing, then
 the release. vvvv staying behind after a patch was a save dialog waiting (the maintainer; killing
@@ -229,7 +233,7 @@ writing any node; the four questions at the top of it would have prevented both.
 2. **`Enabled` is OFF by default on `OpenStreetMap` and `XYZ`** - again since 2026-12-05, the
    maintainer's rule for the whole family (2026-11-28: anything that fetches is off, renderers are
    on, as UdpClient, VideoPlayer or SerialPort are in vvvv's own packs). It was on from 2026-11-15
-   to 12-05. `Status` says "off - switch Enabled on to fetch". What protects OSM once it is on must
+   to 12-05. Off is not a failure: `Success` true, `Error Message` empty (phase 4). What protects OSM once it is on must
    stay: one tile source per node (rule 4), only drawn tiles requested, a week's disk cache, a
    User-Agent naming this package - OpenStreetMap runs on donated hardware and its policy forbids
    bulk downloading. **Help patches ship with the toggle wired and off** (`Normalize-HelpPatches`
@@ -459,7 +463,7 @@ After a change meant to show, `-Name <patch> -Update`, LOOK at the new picture, 
 `dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 648 tests, about 14 seconds. **Every input pin has a test**
 (2026-12-09): `PinCoverageTests` reads the 177 pins from the assembly and fails for one without a case in
 `LayerSwitchesTests` (Opacity/Name/Enabled) or `PinSensitivityTests` (changed, it must change the picture, view,
-Status or output). A new pin needs a case there AND a correctness test in its node's file. No
+Error Message or output). A new pin needs a case there AND a correctness test in its node's file. No
 network and no vvvv: the tile source is faked, and the geometry tests use a MemoryLayer.
 
 They exist because the expensive bug here was a **lifetime** bug, not an arithmetic one, so

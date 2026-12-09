@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TxSCCrnBthEdXhMVk3A9ND" Bounds="60,90,620,64" ShowValueBox="true" isIOBox="true" Value="The SRID on a geometry says which coordinate system its numbers are in, and the layers read it. SetSRID (VL.NetTopologySuite) only labels: it moves nothing. Type another SRID into a box and watch Status.">
+          <Pad Id="TxSCCrnBthEdXhMVk3A9ND" Bounds="60,90,620,64" ShowValueBox="true" isIOBox="true" Value="The SRID on a geometry says which coordinate system its numbers are in, and the layers read it. SetSRID (VL.NetTopologySuite) only labels: it moves nothing. Type another SRID into a box and watch Error Message.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -97,9 +97,9 @@
             </Pin>
             <Pin Id="ITPfUPvSZX6JIiebRV9taf" Name="Result" Kind="OutputPin" />
             <Pin Id="RPH7d0J54boLeMmXpcg0nc" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="EHLrjeD2lAbQ6vXFMuK5E8" Name="Status" Kind="OutputPin" />
+            <Pin Id="EHLrjeD2lAbQ6vXFMuK5E8" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="DRiKKSNVruBP4M6qVyE26U" Comment="Status" Bounds="167,500,94,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="DRiKKSNVruBP4M6qVyE26U" Comment="Error Message" Bounds="167,500,94,15" ShowValueBox="true" isIOBox="true" />
           <Overlay Id="OCuSUZDWHot4QyJwYTjbo6" Name="SRID 3857" Bounds="360,160,320,445" />
           <Pad Id="QVAZdNSC9zrJK5gUnQckUi" Bounds="380,212,280,44" ShowValueBox="true" isIOBox="true" Value="&lt; Web Mercator metres, the map's own system. Drawn as it is.">
             <p:TypeAnnotation>
@@ -162,11 +162,11 @@
             </Pin>
             <Pin Id="KCzH66V50o3Zyn9YrR6ThF" Name="Result" Kind="OutputPin" />
             <Pin Id="UN1NlDljHOwPgGDMtvpb8d" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="Bz4G1YaWSSdxByATCfabOa" Name="Status" Kind="OutputPin" />
+            <Pin Id="Bz4G1YaWSSdxByATCfabOa" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="AozgxyDO2ZgNXjnuh8rxs8" Comment="Status" Bounds="487,500,94,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="AozgxyDO2ZgNXjnuh8rxs8" Comment="Error Message" Bounds="487,500,94,15" ShowValueBox="true" isIOBox="true" />
           <Overlay Id="K7ox9STP5gOSfru6w2YTIk" Name="Any other SRID" Bounds="680,160,320,445" />
-          <Pad Id="CzPCeYeJ7UZWsNl93XD6Ek" Bounds="700,212,280,44" ShowValueBox="true" isIOBox="true" Value="&lt; Not drawn, and Status says so. Reproject (VL.PROJ) moves it to 4326.">
+          <Pad Id="CzPCeYeJ7UZWsNl93XD6Ek" Bounds="700,212,280,44" ShowValueBox="true" isIOBox="true" Value="&lt; Not drawn, and Error Message says so. Reproject (VL.PROJ) moves it to 4326.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -227,9 +227,9 @@
             </Pin>
             <Pin Id="VEekPAupwgzBWtR55MYxxH" Name="Result" Kind="OutputPin" />
             <Pin Id="PiN6pmGOYoEJYyiK2satwv" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="J6TNsN5YWMdFvDNQyo9ZLk" Name="Status" Kind="OutputPin" />
+            <Pin Id="J6TNsN5YWMdFvDNQyo9ZLk" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="BG9WzmG99fZCnHqmbfX3fM" Comment="Status" Bounds="700,510,285,84" ShowValueBox="true" isIOBox="true">
+          <Pad Id="BG9WzmG99fZCnHqmbfX3fM" Comment="Error Message" Bounds="700,510,285,84" ShowValueBox="true" isIOBox="true">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

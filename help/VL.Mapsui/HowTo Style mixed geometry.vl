@@ -179,9 +179,9 @@
             <Pin Id="D8LdepWLLI33yq5sNABJfn" Name="Name" Kind="InputPin" />
             <Pin Id="MvGNZhq9J5uFJwJq5nKAvU" Name="Result" Kind="OutputPin" />
             <Pin Id="EV8f63aFUNJzAWynJ1bAYs" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="Ev9bfXWGNa1KwaRfrVOQfF" Name="Status" Kind="OutputPin" />
+            <Pin Id="Ev9bfXWGNa1KwaRfrVOQfF" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="RMrb39PRbDp63Un2U8Hxgg" Comment="Status" Bounds="167,640,102,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="RMrb39PRbDp63Un2U8Hxgg" Comment="Error Message" Bounds="167,640,102,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="165,670,110,19" Id="CZNK34pvuxTxd5vN9tDg27">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -262,7 +262,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="PqViQbP3SqvFw5ujB3A4Nd" Bounds="700,567,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; One style per geometry type, chosen per feature as it is drawn. An unwired pin draws nothing, and Status names it.">
+          <Pad Id="PqViQbP3SqvFw5ujB3A4Nd" Bounds="700,567,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; One style per geometry type, chosen per feature as it is drawn. An unwired pin draws nothing, and Error Message names it.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -271,7 +271,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="N7oETLx8N1iYBI8u37gBWb" Bounds="700,649,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Try it: disconnect the Polygon pin. The square vanishes and Status says &quot;1 feature needs StyleByGeometry's Polygon pin&quot;.">
+          <Pad Id="N7oETLx8N1iYBI8u37gBWb" Bounds="700,649,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Try it: disconnect the Polygon pin. The square vanishes and Error Message says &quot;not drawn: StyleByGeometry's Polygon pin is not wired&quot;.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

@@ -68,7 +68,7 @@ public class TileSourceReuseTests : IDisposable
         for (var i = 0; i < 10; i++)
         {
             var url = i % 2 == 0 ? Topo : Cycle;
-            var layer = node.Update(out _, out _, urlTemplate: url, enabled: true, cache: disk);
+            var layer = node.Update(out _, out _, out _, urlTemplate: url, enabled: true, cache: disk);
             var source = SourceOf(layer);
             Assert.NotNull(source);
             seen.Add(source!);
@@ -84,9 +84,9 @@ public class TileSourceReuseTests : IDisposable
         var disk = TileCache.Create(_root);
         using var node = new XyzTileLayerNode();
 
-        var first  = node.Update(out _, out _, urlTemplate: Topo,  enabled: true, cache: disk);
-        node.Update(out _, out _, urlTemplate: Cycle, enabled: true, cache: disk);
-        var third  = node.Update(out _, out _, urlTemplate: Topo,  enabled: true, cache: disk);
+        var first  = node.Update(out _, out _, out _, urlTemplate: Topo,  enabled: true, cache: disk);
+        node.Update(out _, out _, out _, urlTemplate: Cycle, enabled: true, cache: disk);
+        var third  = node.Update(out _, out _, out _, urlTemplate: Topo,  enabled: true, cache: disk);
 
         Assert.NotSame(first, third);                       // the layer really was rebuilt
         Assert.Same(SourceOf(first), SourceOf(third));      // the expensive half was not
@@ -101,8 +101,8 @@ public class TileSourceReuseTests : IDisposable
         var second = TileCache.Create(Path.Combine(_root, "two"));
         using var node = new XyzTileLayerNode();
 
-        var a = node.Update(out _, out _, urlTemplate: Topo, enabled: true, cache: first);
-        var b = node.Update(out _, out _, urlTemplate: Topo, enabled: true, cache: second);
+        var a = node.Update(out _, out _, out _, urlTemplate: Topo, enabled: true, cache: first);
+        var b = node.Update(out _, out _, out _, urlTemplate: Topo, enabled: true, cache: second);
 
         Assert.Same(SourceOf(a), SourceOf(b));
         Assert.StartsWith(Path.Combine(_root, "two"), RootOf(SourceOf(b)!.PersistentCache)!);
@@ -117,15 +117,15 @@ public class TileSourceReuseTests : IDisposable
         var disk = TileCache.Create(_root);
         using var node = new XyzTileLayerNode();
 
-        var on  = node.Update(out _, out _, urlTemplate: Topo, enabled: true, cache: disk);
+        var on  = node.Update(out _, out _, out _, urlTemplate: Topo, enabled: true, cache: disk);
         Assert.IsType<FileCache>(SourceOf(on)!.PersistentCache);
 
-        var off = node.Update(out _, out var status, urlTemplate: Topo, enabled: true,
+        var off = node.Update(out _, out _, out var status, urlTemplate: Topo, enabled: true,
             cache: TileCache.Off(_root));
 
         Assert.Same(SourceOf(on), SourceOf(off));
         Assert.IsNotType<FileCache>(SourceOf(off)!.PersistentCache);
-        Assert.StartsWith("off", status);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -137,9 +137,9 @@ public class TileSourceReuseTests : IDisposable
         var disk = TileCache.Create(_root);
         using var node = new OpenStreetMapLayerNode();
 
-        var first = node.Update(out _, out _, enabled: true, cache: disk);
-        node.Update(out _, out _, enabled: false, cache: disk);
-        var again = node.Update(out _, out _, enabled: true, cache: disk);
+        var first = node.Update(out _, out _, out _, enabled: true, cache: disk);
+        node.Update(out _, out _, out _, enabled: false, cache: disk);
+        var again = node.Update(out _, out _, out _, enabled: true, cache: disk);
 
         Assert.NotNull(SourceOf(first));
         Assert.NotSame(first, again);

@@ -19,7 +19,7 @@ namespace VL.Mapsui;
 // asks for one image per view, re-requested on every pan, with no disk cache.
 //
 // Fixed inside, as Leaflet's defaults: WMS 1.1.1 (SRS=EPSG:3857), PNG, 256 px. A server that does
-// not offer EPSG:3857 answers with an error image or nothing: Status cannot know which, the map shows it.
+// not offer EPSG:3857 answers with an error image or nothing: Error Message cannot know which, the map shows it.
 // On a map with another SRID (phase 3) the SRS is the map's: the server draws in that CRS.
 //
 // STYLES is always sent, empty when no style is named. WMS 1.1.1 makes the parameter mandatory and
@@ -52,18 +52,19 @@ public class WmsLayerNode : IDisposable
     /// <summary>Layers built by this node. It should reach 1 and stay there.</summary>
     internal int LayersBuilt => _tiles.LayersBuilt;
 
-    /// <summary>Where this layer's tiles go, or why they are not kept.</summary>
-    internal string CacheStatus => _tiles.CacheStatus;
+    /// <summary>What keeps tiles from being drawn or kept, or null.</summary>
+    internal string? Error => _tiles.Error;
 
     /// <summary>
     /// Configures the WMS layer.
     /// </summary>
     /// <remarks>
     /// Off until Enabled is switched on; then asks for the tiles a drawn map shows.
-    /// A missing URL or Layers is refused, and Status says why.
+    /// A URL that is not http(s), or an empty Layers, is refused; Error Message says which.
     /// </remarks>
     /// <param name="layersBuilt">How many times the layer was built. It should stay at 1 until an input changes.</param>
-    /// <param name="status">The folder tiles are kept in and how much is there, or why nothing is fetched.</param>
+    /// <param name="success">False while the inputs are refused or the cache folder cannot be used.</param>
+    /// <param name="errorMessage">Why no tiles are fetched or kept; empty otherwise. Layers as GetCapabilities lists them.</param>
     /// <param name="url">The service address, e.g. https://ows.terrestris.de/osm/service</param>
     /// <param name="layers">The service's layer names to draw, comma separated, bottom first.</param>
     /// <param name="styles">One style name per layer, comma separated. Empty uses the service's default.</param>
@@ -76,7 +77,8 @@ public class WmsLayerNode : IDisposable
     /// <returns>The layer, for a Map's Layers, or nothing while Enabled is off or the inputs are unusable.</returns>
     public ILayer? Update(
         out int layersBuilt,
-        out string status,
+        out bool success,
+        out string errorMessage,
         [Pin(Name = "URL")] string url = "",
         string layers = "",
         string styles = "",
@@ -95,7 +97,7 @@ public class WmsLayerNode : IDisposable
             ? Array.Empty<string>()
             : styles.Split(',', StringSplitOptions.TrimEntries);
         if (problem is null && layerList.Length == 0)
-            problem = "cannot use the service: Layers is empty - name at least one layer, as its GetCapabilities lists them";
+            problem = "Layers is empty";
 
         var credit = attribution ?? string.Empty;
         var layersText = string.Join(",", layerList);
@@ -115,7 +117,7 @@ public class WmsLayerNode : IDisposable
             opacity, name, cache, enabled, followsMap: true);
 
         layersBuilt = LayersBuilt;
-        status = CacheStatus;
+        Outcome.Set(Error, out success, out errorMessage);
         return layer;
     }
 
@@ -125,15 +127,16 @@ public class WmsLayerNode : IDisposable
         problem = null;
         var text = (url ?? string.Empty).Trim();
 
+        // "" for no URL at all: nothing connected, which is not an error (UrlTileLayer).
         if (text.Length == 0)
         {
-            problem = "off - no URL";
+            problem = "";
             return string.Empty;
         }
 
         if (!Uri.TryCreate(text, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
         {
-            problem = $"cannot use {text}: the URL must start with http:// or https://";
+            problem = "the URL is not http:// or https://";
             return string.Empty;
         }
 

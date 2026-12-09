@@ -31,9 +31,9 @@ namespace VL.Mapsui;
 // What interpolates (Mapsui's table, measured here): between two VectorStyles the fill colour, line
 // colour and line width scale linearly; between two SymbolStyles the scale does. Values outside
 // [Min, Max] clamp to the end styles rather than extrapolate. Wire the SAME KIND of style into both
-// pins - Mapsui refuses a mix, so this node draws nothing for it and FeatureLayer's Status says so.
+// pins - Mapsui refuses a mix, so this node draws nothing for it and FeatureLayer's Error Message says so.
 //
-// A feature whose attribute is missing or not numeric is NOT DRAWN, and Status counts them. That is
+// A feature whose attribute is missing or not numeric is NOT DRAWN, and Error Message counts them. That is
 // this node's one deliberate departure from raw Mapsui, which reads the attribute with
 // Convert.ToDouble mid-render: a missing attribute silently becomes 0 - a wrong answer wearing the
 // Min style - and a non-numeric one throws inside the render loop. Both violate the rule this family
@@ -65,7 +65,7 @@ namespace VL.Mapsui;
 /// </summary>
 /// <remarks>
 /// Wire the same kind of style into both pins, for example two VectorStyles.
-/// A feature whose attribute is missing or not a number is not drawn, and FeatureLayer's Status counts it.
+/// A feature whose attribute is missing or not a number is not drawn, and FeatureLayer's Error Message counts it.
 /// </remarks>
 [ProcessNode(Name = "StyleByValue", Category = "Mapsui.Styles")]
 public class StyleByValueNode

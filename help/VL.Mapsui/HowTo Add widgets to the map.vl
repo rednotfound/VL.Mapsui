@@ -52,7 +52,7 @@
             <Pin Id="MGfIfuhUe9ZE3EOCh85gZE" Name="Cache" Kind="InputPin" />
             <Pin Id="UQLRKWwocEuhbmfR21lA4g" Name="Result" Kind="OutputPin" />
             <Pin Id="ORNJygaar35qHtQbsQOdDR" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="MbLmux7Yz1O6V5uDE4vmAC" Name="Status" Kind="OutputPin" />
+            <Pin Id="MbLmux7Yz1O6V5uDE4vmAC" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="200,240,110,19" Id="RYFARWfwHdHbAgEle5wJpL">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">

@@ -37,7 +37,7 @@ public class MovingPointsTests
     static MemoryLayer Run(MovingPointsNode node, params Feature[] f) => Run(node, out _, f);
 
     static MemoryLayer Run(MovingPointsNode node, out string status, params Feature[] f)
-        => (MemoryLayer)node.Update(out status, f, duration: 1f)!;
+        => (MemoryLayer)node.Update(out _, out status, f, duration: 1f)!;
 
     static Point[] Points(MemoryLayer layer)
         => layer.Features.Cast<MapsuiGeometryFeature>().Select(g => (Point)g.Geometry!).ToArray();
@@ -113,17 +113,17 @@ public class MovingPointsTests
     {
         // Linear by default; CubicOut at half time is vvvv's CubicEaseOut(0.5) = 0.875.
         var node = Node();
-        node.Update(out _, new[] { P(1, 0, 0) });
-        node.Update(out _, new[] { P(1, 1000, 0) }, duration: 1f,
+        node.Update(out _, out _, new[] { P(1, 0, 0) });
+        node.Update(out _, out _, new[] { P(1, 1000, 0) }, duration: 1f,
             transition: VL.Lib.Mathematics.TweenerTransition.Cubic, mode: VL.Lib.Mathematics.TweenerMode.Out);
 
         _t = 0.5;
-        var layer = (MemoryLayer)node.Update(out _, new[] { P(1, 1000, 0) }, duration: 1f,
+        var layer = (MemoryLayer)node.Update(out _, out _, new[] { P(1, 1000, 0) }, duration: 1f,
             transition: VL.Lib.Mathematics.TweenerTransition.Cubic, mode: VL.Lib.Mathematics.TweenerMode.Out)!;
         Assert.Equal(875, Points(layer)[0].X, 3);
 
         _t = 1;
-        layer = (MemoryLayer)node.Update(out _, new[] { P(1, 1000, 0) }, duration: 1f,
+        layer = (MemoryLayer)node.Update(out _, out _, new[] { P(1, 1000, 0) }, duration: 1f,
             transition: VL.Lib.Mathematics.TweenerTransition.Cubic, mode: VL.Lib.Mathematics.TweenerMode.Out)!;
         Assert.Equal(1000, Points(layer)[0].X);
     }
@@ -132,8 +132,8 @@ public class MovingPointsTests
     public void Duration_zero_jumps()
     {
         var node = Node();
-        node.Update(out _, new[] { P(1, 0, 0) }, duration: 0);
-        var layer = (MemoryLayer)node.Update(out _, new[] { P(1, 1000, 0) }, duration: 0)!;
+        node.Update(out _, out _, new[] { P(1, 0, 0) }, duration: 0);
+        var layer = (MemoryLayer)node.Update(out _, out _, new[] { P(1, 1000, 0) }, duration: 0)!;
         Assert.Equal(1000, Points(layer)[0].X);
     }
 
@@ -147,7 +147,7 @@ public class MovingPointsTests
             _t = frame / 60.0;
             // A new position every ten frames, as a feed would.
             var x = (frame / 10) * 100;
-            var layer = node.Update(out _, new[] { P(1, x, 0), P(2, 0, x) }, duration: 1f);
+            var layer = node.Update(out _, out _, new[] { P(1, x, 0), P(2, 0, x) }, duration: 1f);
             first ??= layer;
             Assert.Same(first, layer);
         }
@@ -160,22 +160,20 @@ public class MovingPointsTests
     public void Longitude_and_latitude_are_projected()
     {
         var node = Node();
-        var layer = (MemoryLayer)node.Update(out _, new[] { P(1, 180, 0, srid: 4326) })!;
+        var layer = (MemoryLayer)node.Update(out _, out _, new[] { P(1, 180, 0, srid: 4326) })!;
         Assert.Equal(20037508.34, Points(layer)[0].X, 1);
     }
 
     [Fact]
-    public void Status_names_what_will_not_move_or_not_be_drawn()
+    public void Error_Message_names_what_will_not_move_or_not_be_drawn()
     {
         var node = Node();
         var line = new Feature(new LineString(new[] { new Coordinate(0, 0), new Coordinate(1, 1) }), new AttributesTable());
-        node.Update(out var status, new[] { P(1, 0, 0), P(1, 5, 5), P(null, 0, 0), line, P(3, 0, 0, srid: 2056) });
+        node.Update(out var success, out var status, new[] { P(1, 0, 0), P(1, 5, 5), P(null, 0, 0), line, P(3, 0, 0, srid: 2056) });
 
-        Assert.StartsWith("3 points", status);
-        Assert.Contains("1 not a point", status);
-        Assert.Contains("1 in a CRS", status);
-        Assert.Contains("1 without a 'ID'", status);
-        Assert.Contains("1 sharing a 'ID'", status);
+        Assert.False(success);
+        Assert.Equal("1 of 5 not drawn: not points; 1 of 5 not drawn: SRID not 4326 or 3857; "
+                   + "1 of 5 jump: no 'ID' attribute; 1 of 5 jump: 'ID' used twice", status);
     }
 
     [Fact]
@@ -183,7 +181,7 @@ public class MovingPointsTests
     {
         var node = Node();
         var a = new AttributesTable { { "ID", 7 }, { "line", "U6" } };
-        var layer = (MemoryLayer)node.Update(out _, new[] { new Feature(new Point(13.4, 52.5), a) })!;
+        var layer = (MemoryLayer)node.Update(out _, out _, new[] { new Feature(new Point(13.4, 52.5), a) })!;
 
         var back = PickNode.ToNts(layer.Features.Single())!;
         Assert.Equal("U6", back.Attributes["line"]);
@@ -199,12 +197,12 @@ public class MovingPointsTests
         // draws the new place, not a cached one.
         var node = Node();
         var style = new MapsuiSymbolStyle();
-        node.Update(out _, new[] { P(1, -50, 0) }, style: style, duration: 1f);
-        var layer = (MemoryLayer)node.Update(out _, new[] { P(1, 50, 0) }, style: style, duration: 1f)!;
+        node.Update(out _, out _, new[] { P(1, -50, 0) }, style: style, duration: 1f);
+        var layer = (MemoryLayer)node.Update(out _, out _, new[] { P(1, 50, 0) }, style: style, duration: 1f)!;
 
         var before = MarkerCentreX(layer);
         _t = 1;
-        node.Update(out _, new[] { P(1, 50, 0) }, style: style, duration: 1f);
+        node.Update(out _, out _, new[] { P(1, 50, 0) }, style: style, duration: 1f);
         var after = MarkerCentreX(layer);
 
         Assert.InRange(before, 40, 60);     // world -50 at 1 m/px in a 200 px view centred on 0

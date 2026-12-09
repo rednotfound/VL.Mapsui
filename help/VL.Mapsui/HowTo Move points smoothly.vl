@@ -192,7 +192,7 @@
             <Pin Id="M5EMcGiFdlXKsDtgTIuPFK" Name="Features" Kind="InputPin" />
             <Pin Id="Aec6EwVsPFuN61pGqNxRaN" Name="Style" Kind="InputPin" />
             <Pin Id="Mm6QiJHKeLF1Y1Hw0fzZiA" Name="Result" Kind="OutputPin" />
-            <Pin Id="QpsOMqnVJff9brQtmF6sAv" Name="Status" Kind="OutputPin" />
+            <Pin Id="QpsOMqnVJff9brQtmF6sAv" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="QhSwv32x8Le8W1mq6XLIye" Bounds="560,565,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; FeatureLayer draws each report where it is: the grey ring jumps once a second.">
             <p:TypeAnnotation>
@@ -268,9 +268,9 @@
             <Pin Id="MHjn4F8hUnoPzKP7VvVQNM" Name="Transition" Kind="InputPin" />
             <Pin Id="SDpNntu2cK6NfBO6izXQZx" Name="Mode" Kind="InputPin" />
             <Pin Id="JDIDY6QtAPFpJcL2Cuba11" Name="Result" Kind="OutputPin" />
-            <Pin Id="NjGJI0BFy0Z9DyrXaDZhLh" Name="Status" Kind="OutputPin" />
+            <Pin Id="NjGJI0BFy0Z9DyrXaDZhLh" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="MIcXtMBQuMQgSMxMa05Gbj" Comment="Status" Bounds="60,710,300,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="MIcXtMBQuMQgSMxMa05Gbj" Comment="Error Message" Bounds="60,710,300,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="To1XmhHeHnFQDqFGDoRWu7" Bounds="560,665,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; MovingPoints slides the red dot from where it is to each new report, over Duration seconds.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
@@ -310,7 +310,7 @@
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="PlS1sMXkcDZqDpom8DpeQN" Name="Result" Kind="OutputPin" />
-            <Pin Id="FtkAqStJpW6W6WCCNPn4W9" Name="Status" Kind="OutputPin" />
+            <Pin Id="FtkAqStJpW6W6WCCNPn4W9" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="220,750,39,19" Id="L0SRZaABAI7Dc3hV5c4Ab1">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">

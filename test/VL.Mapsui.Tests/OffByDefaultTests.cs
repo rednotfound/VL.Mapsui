@@ -20,9 +20,9 @@ public class OffByDefaultTests
     {
         using var node = new OpenStreetMapLayerNode();
 
-        Assert.Null(node.Update(out var built, out var status));
+        Assert.Null(node.Update(out var built, out _, out var status));
         Assert.Equal(0, built);
-        Assert.Equal("off - switch Enabled on to fetch", status);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -30,9 +30,9 @@ public class OffByDefaultTests
     {
         using var node = new XyzTileLayerNode();
 
-        Assert.Null(node.Update(out var built, out var status, urlTemplate: "https://tile.example/{z}/{x}/{y}.png"));
+        Assert.Null(node.Update(out var built, out _, out var status, urlTemplate: "https://tile.example/{z}/{x}/{y}.png"));
         Assert.Equal(0, built);
-        Assert.Equal("off - switch Enabled on to fetch", status);
+        Assert.Equal("", status);
     }
 
     [Fact]
@@ -40,7 +40,7 @@ public class OffByDefaultTests
     {
         using var node = new OpenStreetMapLayerNode();
 
-        var layer = Assert.IsAssignableFrom<TileLayer>(node.Update(out var built, out _, enabled: true));
+        var layer = Assert.IsAssignableFrom<TileLayer>(node.Update(out var built, out _, out _, enabled: true));
 
         Assert.Equal(1, built);
         Assert.Contains("OpenStreetMap", layer.Attribution.Text);
@@ -53,10 +53,10 @@ public class OffByDefaultTests
     {
         using var node = new OpenStreetMapLayerNode();
 
-        var first = node.Update(out _, out _, enabled: true);
+        var first = node.Update(out _, out _, out _, enabled: true);
         var built = 0;
         for (int frame = 0; frame < 100; frame++)
-            Assert.Same(first, node.Update(out built, out _, opacity: frame / 100f, name: $"basemap {frame % 3}", enabled: true));
+            Assert.Same(first, node.Update(out built, out _, out _, opacity: frame / 100f, name: $"basemap {frame % 3}", enabled: true));
 
         Assert.Equal(1, built);
         Assert.Equal(0.99, first!.Opacity, precision: 3);

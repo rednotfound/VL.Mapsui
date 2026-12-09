@@ -58,8 +58,8 @@ public class CrsMapTests
 
         public Map Frame(IEnumerable<NtsFeature> features, int srid, params ILayer?[] more)
         {
-            Built = Layer.Update(out _, out LayerStatus, features);
-            Map = MapNode.Update(out MapStatus, new[] { Built }.Concat(more).Where(l => l is not null)!, srid: srid);
+            Built = Layer.Update(out _, out _, out LayerStatus, features);
+            Map = MapNode.Update(out _, out MapStatus, new[] { Built }.Concat(more).Where(l => l is not null)!, srid: srid);
             if (!Map.HomeIsCalledOnce) Map.Navigator.SetSize(400, 400);
             return Nav.Drawn(Map);
         }
@@ -82,7 +82,7 @@ public class CrsMapTests
         var f = Assert.Single(Drawn(p.Built));
         Assert.Equal(-6400, f.Geometry!.EnvelopeInternal.MinX, 6);
         Assert.Equal(-35800, f.Geometry.EnvelopeInternal.MinY, 6);
-        Assert.Equal("1 feature", p.LayerStatus);
+        Assert.Equal("", p.LayerStatus);
     }
 
     [Fact]
@@ -95,8 +95,7 @@ public class CrsMapTests
         p.Frame(features, Zone9);
 
         Assert.Single(Drawn(p.Built));
-        Assert.Contains("1 of them is in longitude/latitude and NOT drawn", p.LayerStatus);
-        Assert.Contains("Reproject to 6677", p.LayerStatus);
+        Assert.Equal("1 of 2 not drawn: longitude/latitude on a map in EPSG:6677", p.LayerStatus);
     }
 
     [Fact]
@@ -107,8 +106,7 @@ public class CrsMapTests
         p.Frame(new[] { Feature(Block()) }, 3857);
 
         Assert.Empty(Drawn(p.Built));
-        Assert.Contains("EPSG:6677 and NOT drawn", p.LayerStatus);
-        Assert.Contains("Reproject to 4326", p.LayerStatus);
+        Assert.Equal("not drawn: EPSG:6677", p.LayerStatus);
     }
 
     [Theory]
@@ -120,7 +118,7 @@ public class CrsMapTests
         using var p = new Patch();
         p.Frame(new[] { Feature(Block()) }, srid);
 
-        Assert.Contains($"SRID {srid} not applied", p.MapStatus);
+        Assert.Equal(srid == 0 ? "SRID 0 is not an EPSG code, not applied" : $"SRID {srid} is in degrees, not applied", p.MapStatus);
         Assert.Equal("EPSG:3857", p.Map.CRS);
     }
 
@@ -135,11 +133,12 @@ public class CrsMapTests
         p.Frame(features, Zone9);
         Assert.Equal(0, p.Map.Navigator.Viewport.CenterX);
 
-        // A map with nothing in its SRID says what it waits for.
+        // A map with nothing in its SRID waits, which is no failure of the map's; the layer says why.
         using (var empty = new Patch())
         {
             for (int frame = 0; frame < 3; frame++) empty.Frame(new[] { Feature(In(4326, "POINT(139.767 35.681)")) }, Zone9);
-            Assert.Contains("waiting for a layer in EPSG:6677 to frame", empty.MapStatus);
+            Assert.Equal("", empty.MapStatus);
+            Assert.Equal("not drawn: longitude/latitude on a map in EPSG:6677", empty.LayerStatus);
         }
 
         p.Frame(features, Zone9);
@@ -148,7 +147,7 @@ public class CrsMapTests
         Assert.Equal(-5900, v.CenterX, 0);
         Assert.Equal(-35300, v.CenterY, 0);
         Assert.InRange(v.Resolution, 2.9, 3.1);   // 1 km and a 10% margin each side, 1.2 km, in 400 px
-        Assert.Equal("EPSG:6677, zoom as the layers allow, the whole world", p.MapStatus);
+        Assert.Equal("", p.MapStatus);
     }
 
     [Fact]
@@ -225,13 +224,13 @@ public class CrsMapTests
         string status = "";
         for (int frame = 0; frame < 3; frame++)
         {
-            var g = grid.Update(out _, out status);
+            var g = grid.Update(out _, out _, out _, out status);
             p.Frame(features, Zone9, g);
         }
 
         var layer = p.Map.Layers.Single(l => l.Name == "Graticule");
         Assert.Empty(layer.GetFeatures(p.Map.Navigator.Viewport.ToExtent()!, p.Map.Navigator.Viewport.Resolution));
-        Assert.Contains("map draws in EPSG:6677", status);
+        Assert.Equal("not drawn: the map is in EPSG:6677, not EPSG:3857", status);
     }
 
     [Fact]
@@ -308,11 +307,11 @@ public class CrsMapTests
         string status = "";
         for (int frame = 0; frame < 3; frame++)
         {
-            var t = xyz.Update(out _, out status, "https://tiles.example/{z}/{x}/{y}.png", enabled: true, cache: NoDisk);
+            var t = xyz.Update(out _, out _, out status, "https://tiles.example/{z}/{x}/{y}.png", enabled: true, cache: NoDisk);
             p.Frame(features, Zone9, t);
         }
 
-        Assert.Equal("nothing drawn: XYZ tiles are cut in Web Mercator (EPSG:3857), and the map draws in EPSG:6677", status);
+        Assert.Equal("not drawn: XYZ tiles are EPSG:3857, the map EPSG:6677", status);
         Assert.IsType<CrsTileLayer>(p.Map.Layers.Single(l => l.Name == "XYZ"));
     }
 
@@ -326,7 +325,7 @@ public class CrsMapTests
         string status = "";
         for (int frame = 0; frame < 100; frame++)
         {
-            w = wms.Update(out _, out status, "https://wms.example/service", "plan", enabled: true, cache: NoDisk);
+            w = wms.Update(out _, out _, out status, "https://wms.example/service", "plan", enabled: true, cache: NoDisk);
             p.Frame(features, Zone9, w);
         }
 
@@ -334,12 +333,12 @@ public class CrsMapTests
         var url = source.GetUri(new TileInfo { Index = new TileIndex(0, 0, 1) }).ToString();
         Assert.Contains("&SRS=EPSG:6677", url);
         Assert.Equal(2, wms.LayersBuilt);   // once for 3857 on the first frame, once for 6677, then never
-        Assert.DoesNotContain("nothing drawn", status);
+        Assert.Equal("", status);
 
         // Off and on again: one layer, for 6677 straight away - the node kept the SRID it heard.
-        p.Frame(features, Zone9, wms.Update(out _, out _, "https://wms.example/service", "plan", enabled: false, cache: NoDisk));
+        p.Frame(features, Zone9, wms.Update(out _, out _, out _, "https://wms.example/service", "plan", enabled: false, cache: NoDisk));
         for (int frame = 0; frame < 10; frame++)
-            p.Frame(features, Zone9, wms.Update(out _, out _, "https://wms.example/service", "plan", enabled: true, cache: NoDisk));
+            p.Frame(features, Zone9, wms.Update(out _, out _, out _, "https://wms.example/service", "plan", enabled: true, cache: NoDisk));
         Assert.Equal(3, wms.LayersBuilt);
     }
 }

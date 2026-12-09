@@ -99,9 +99,9 @@
             <Pin Id="ETvrQuhlH4gdoSPjDU385m" Name="Rotation" Kind="InputPin" />
             <Pin Id="SfXd7gUjBqdgV666Kxo1r2" Name="Anchor" Kind="InputPin" />
             <Pin Id="OxXEqeMsjbYoPfmDBJnShp" Name="Result" Kind="OutputPin" />
-            <Pin Id="EyoUHngj5LJmlBETS6NrFg" Name="Status" Kind="OutputPin" />
+            <Pin Id="EyoUHngj5LJmlBETS6NrFg" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="Je17hZt9M6NpuratLgVyNl" Comment="Status" Bounds="300,470,220,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="Je17hZt9M6NpuratLgVyNl" Comment="Error Message" Bounds="300,470,180,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="60,520,110,19" Id="SrvcuRUeXioHcMQaHlfmRd">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -112,7 +112,7 @@
             <Pin Id="SDw7sLwRXbs0hOQrZESIHT" Name="Style" Kind="InputPin" />
             <Pin Id="Cbipv8dbxDu7ss1NuPt6Gq" Name="Result" Kind="OutputPin" />
             <Pin Id="A5DypMLSbYbb8RyB1sjFJG" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="Td7wI21UcTZAk3wa37BXV1" Name="Status" Kind="OutputPin" />
+            <Pin Id="Td7wI21UcTZAk3wa37BXV1" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,570,39,19" Id="VkrMz8TRv7ailTTa963aQ6">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -162,7 +162,7 @@
             </Pin>
             <Pin Id="QI2pHtj1ZGx5DKsvNgMvN1" Name="Map" Kind="OutputPin" />
           </Node>
-          <Pad Id="QLOtsCAv9y6FQgH1qcdj5H" Bounds="568,355,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Path is relative to this patch. An empty Path box would be this folder: Status says so instead of drawing.">
+          <Pad Id="QLOtsCAv9y6FQgH1qcdj5H" Bounds="568,355,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Path is relative to this patch. An empty Path box would be this folder: Error Message says so instead of drawing.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

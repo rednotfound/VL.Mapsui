@@ -59,7 +59,7 @@ Also before 0.1.0:
 
 - **The maintainer reviews phase 2 as a whole** (agreed when the plan was written).
 - **VL.Overworld moves to the new pins** (`Position`, the Trigger on `CenterOn` / `ZoomToLevel`,
-  `Status`); put aside for now by the maintainer, but its patches open red against 0.1.0 otherwise.
+  `Status` become `Success` + `Error Message` in phase 4); put aside for now by the maintainer, but its patches open red against 0.1.0 otherwise.
 - ~~A label's clearance above an image marker~~ - settled 2026-12-09 by the maintainer: the 32 px
   default stays, `LabelStyle`'s `Offset` adjusts it.
 - VL.Overworld's migration stays put aside (the maintainer, 2026-12-09).

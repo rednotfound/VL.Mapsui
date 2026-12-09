@@ -65,7 +65,7 @@ public sealed class ValueTheme : ThemeStyle
 
     static Func<MapsuiFeature, IStyle> MakeDispatch(string attribute, double min, double max, IStyle? minStyle, IStyle? maxStyle, Color4[]? colors)
     {
-        // Theme-level refusals, decided once. Draw nothing; FeatureLayer's Status names the reason.
+        // Theme-level refusals, decided once. Draw nothing; FeatureLayer's Error Message names the reason.
         if (string.IsNullOrWhiteSpace(attribute)
             || minStyle is null
             || maxStyle is null
@@ -132,7 +132,7 @@ public sealed class ValueTheme : ThemeStyle
         return double.IsFinite(value);
     }
 
-    /// <summary>Whether this theme can draw a feature with the given attributes — what <c>Status</c> asks.</summary>
+    /// <summary>Whether this theme can draw a feature with the given attributes — what FeatureLayer's <c>Error Message</c> asks.</summary>
     internal bool CanStyle(IAttributesTable? attributes)
         => attributes is not null
         && attributes.Exists(Attribute)
@@ -141,12 +141,12 @@ public sealed class ValueTheme : ThemeStyle
     /// <summary>A theme-level reason nothing at all will be drawn, or null when the theme is usable.</summary>
     internal string? Refusal()
     {
-        if (string.IsNullOrWhiteSpace(Attribute)) return "its Attribute pin is empty";
-        if (MinStyle is null && MaxStyle is null) return "its Min Style and Max Style pins are unwired";
-        if (MinStyle is null) return "its Min Style pin is unwired";
-        if (MaxStyle is null) return "its Max Style pin is unwired";
+        if (string.IsNullOrWhiteSpace(Attribute)) return "Attribute is empty";
+        if (MinStyle is null && MaxStyle is null) return "Min Style and Max Style are not wired";
+        if (MinStyle is null) return "Min Style is not wired";
+        if (MaxStyle is null) return "Max Style is not wired";
         if (MinStyle.GetType() != MaxStyle.GetType())
-            return $"Min Style is a {MinStyle.GetType().Name} and Max Style is a {MaxStyle.GetType().Name}, and they must be the same kind";
+            return $"Min Style is a {MinStyle.GetType().Name}, Max Style a {MaxStyle.GetType().Name}";
         return null;
     }
 }

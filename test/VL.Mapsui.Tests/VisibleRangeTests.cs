@@ -85,7 +85,7 @@ public class VisibleRangeTests
     public void The_layer_draws_at_both_ends_of_the_range_and_not_outside_it()
     {
         var layer = BigSquare();
-        VisibleRangeNodes.VisibleRange(layer, out var status, fromZoom: 4, toZoom: 8);
+        VisibleRangeNodes.VisibleRange(layer, out _, out var status, fromZoom: 4, toZoom: 8);
         _out.WriteLine($"status: {status}");
 
         foreach (var zoom in new[] { 3, 4, 6, 8, 9 })
@@ -105,7 +105,7 @@ public class VisibleRangeTests
     public void From_Zoom_sets_MaxVisible_because_a_higher_zoom_is_a_smaller_resolution()
     {
         var layer = BigSquare();
-        VisibleRangeNodes.VisibleRange(layer, out _, fromZoom: 4, toZoom: 8);
+        VisibleRangeNodes.VisibleRange(layer, out _, out _, fromZoom: 4, toZoom: 8);
 
         _out.WriteLine($"fromZoom 4 -> MaxVisible {layer.MaxVisible:0.##}");
         _out.WriteLine($"toZoom   8 -> MinVisible {layer.MinVisible:0.##}");
@@ -127,9 +127,10 @@ public class VisibleRangeTests
     public void One_level_is_a_legal_range()
     {
         var layer = BigSquare();
-        VisibleRangeNodes.VisibleRange(layer, out var status, fromZoom: 6, toZoom: 6);
+        VisibleRangeNodes.VisibleRange(layer, out var success, out var status, fromZoom: 6, toZoom: 6);
 
-        Assert.Contains("only at zoom 6", status);
+        Assert.True(success);
+        Assert.Equal("", status);
         Assert.True(DrawnAtZoom(layer, 6) > 0);
         Assert.Equal(0, DrawnAtZoom(layer, 5));
         Assert.Equal(0, DrawnAtZoom(layer, 7));
@@ -147,17 +148,17 @@ public class VisibleRangeTests
     public void A_backwards_range_is_refused_rather_than_making_the_layer_vanish()
     {
         var layer = BigSquare();
-        VisibleRangeNodes.VisibleRange(layer, out var status, fromZoom: 12, toZoom: 4);
+        VisibleRangeNodes.VisibleRange(layer, out var success, out var status, fromZoom: 12, toZoom: 4);
 
-        _out.WriteLine($"status: {status}");
-        Assert.Contains("empty", status);
+        Assert.False(success);
+        Assert.Equal("From Zoom 12 is past To Zoom 4", status);
         Assert.True(DrawnAtZoom(layer, 6) > 0, "the layer must be left alone, not hidden");
     }
 
     [Fact]
     public void Nothing_connected_says_so()
     {
-        Assert.Null(VisibleRangeNodes.VisibleRange(null, out var status));
-        Assert.Equal("nothing connected", status);
+        Assert.Null(VisibleRangeNodes.VisibleRange(null, out _, out var status));
+        Assert.Equal("", status);
     }
 }

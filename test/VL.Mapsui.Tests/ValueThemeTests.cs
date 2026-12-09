@@ -182,20 +182,19 @@ public class ValueThemeTests
         => new(new WKTReader().Read(wkt), attributes ?? new AttributesTable());
 
     [Fact]
-    public void Status_names_an_unwired_pin()
+    public void Error_Message_names_an_unwired_pin()
     {
         using var layer = new FeatureLayerNode();
         var theme = (ValueTheme)new StyleByValueNode().Update("pop", 0, 100, minStyle: Red(), maxStyle: null);
 
-        layer.Update(out _, out var status, new[] { Nts(ABox) }, theme);
+        layer.Update(out _, out _, out var status, new[] { Nts(ABox) }, theme);
 
         _out.WriteLine(status);
-        Assert.Contains("Max Style", status);
-        Assert.Contains("NOTHING", status);
+        Assert.Equal("not drawn: StyleByValue: Max Style is not wired", status);
     }
 
     [Fact]
-    public void Status_counts_features_whose_attribute_is_missing_or_not_numeric()
+    public void Error_Message_counts_features_whose_attribute_is_missing_or_not_numeric()
     {
         using var layer = new FeatureLayerNode();
         var theme = Theme();
@@ -204,24 +203,23 @@ public class ValueThemeTests
         var missing = Nts(ABox);
         var text = Nts(ABox, new AttributesTable { { "pop", "twelve" } });
 
-        layer.Update(out _, out var status, new[] { readable, missing, text }, theme);
+        layer.Update(out _, out _, out var status, new[] { readable, missing, text }, theme);
 
         _out.WriteLine(status);
-        Assert.Contains("2 of them", status);
-        Assert.Contains("pop", status);
+        Assert.Equal("2 of 3 not drawn: no numeric 'pop' attribute", status);
     }
 
     [Fact]
-    public void Status_sees_a_value_theme_hiding_inside_style_by_geometry()
+    public void Error_Message_sees_a_value_theme_hiding_inside_style_by_geometry()
     {
         using var layer = new FeatureLayerNode();
         var inner = (ValueTheme)new StyleByValueNode().Update("", 0, 100, Red(), Blue());
         var outer = new StyleByGeometryNode().Update(polygon: inner);
 
-        layer.Update(out _, out var status, new[] { Nts(ABox) }, outer);
+        layer.Update(out _, out _, out var status, new[] { Nts(ABox) }, outer);
 
         _out.WriteLine(status);
-        Assert.Contains("Attribute pin is empty", status);
+        Assert.Equal("not drawn: StyleByValue: Attribute is empty", status);
     }
 
     // ---------- pixels, because a style object proves nothing about the screen ----------

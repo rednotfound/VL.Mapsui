@@ -92,10 +92,12 @@ public class MapNode : IDisposable
     /// <param name="maxZoomLevel">The map never zooms in further than this level. 0: as far as the layers go.</param>
     /// <param name="srid">The CRS the map draws in, an EPSG code in metres. 3857 is Web Mercator, the tiles' CRS.</param>
     /// <param name="maxBounds">The view stays inside this geometry's bounding box, in longitude/latitude or Web Mercator. Unconnected: the whole world.</param>
-    /// <param name="status">Why a limit is not applied, or what holds the view.</param>
+    /// <param name="success">False while the SRID or a limit is refused.</param>
+    /// <param name="errorMessage">What is refused and why; empty otherwise. SRID takes a projected CRS, in metres.</param>
     /// <returns>The map, ready for the navigation and drawing nodes.</returns>
     public Map Update(
-        out string status,
+        out bool success,
+        out string errorMessage,
         IEnumerable<ILayer>? layers = null,
         double initialCenterLongitude = 139.7,
         double initialCenterLatitude = 35.68,
@@ -168,11 +170,12 @@ public class MapNode : IDisposable
         }
 
         ApplySrid(srid);
-        status = ApplyLimits(minZoomLevel, maxZoomLevel, maxBounds);
+        var limits = ApplyLimits(minZoomLevel, maxZoomLevel, maxBounds);
         if (_framePending && _map.HomeIsCalledOnce && _map.Navigator.Viewport.Width > 0)
             _framePending = !TryFrame(_map.Navigator);
-        status = _sridProblem ?? (MapCrs.IsWebMercator(_srid) ? status
-            : $"{MapCrs.Code(_srid)}, {status}{(_framePending ? "; waiting for a layer in " + MapCrs.Code(_srid) + " to frame" : "")}");
+        // What the map draws in and what holds the view were readings; only what was refused is said.
+        Outcome.Set(_sridProblem is null ? limits : limits is null ? _sridProblem : _sridProblem + "; " + limits,
+            out success, out errorMessage);
 
         // The frame tick Mapsui's own hosts give it. **Both calls are needed and they do
         // different things.** Map.UpdateAnimations only walks the layers - read it in Mapsui
@@ -216,10 +219,12 @@ public class MapNode : IDisposable
 
     internal static string? RefuseSrid(int srid)
     {
+        // A map is drawn in a projected CRS (metres): 3857, a UTM zone, a national grid. The pin's
+        // tooltip says so; the message names the fact only.
         if (srid <= 0)
-            return $"SRID {srid} not applied: give an EPSG code, 3857 for Web Mercator";
+            return $"SRID {srid} is not an EPSG code, not applied";
         if (srid == GeometryLayerNode.Wgs84 || IsGeographic(srid))
-            return $"SRID {srid} not applied: it is longitude/latitude in degrees, and a map is drawn in a projected CRS (metres) - 3857, a UTM zone, a national grid";
+            return $"SRID {srid} is in degrees, not applied";
         return null;
     }
 
@@ -259,7 +264,7 @@ public class MapNode : IDisposable
     // Sets the navigator's limits when they changed, then clamps the view that is already there:
     // Mapsui limits only the viewports it is asked to set (LimitFacts), so a lowered Max Zoom Level
     // would otherwise wait for the next wheel turn.
-    string ApplyLimits(int minZoomLevel, int maxZoomLevel, Geometry? bounds)
+    string? ApplyLimits(int minZoomLevel, int maxZoomLevel, Geometry? bounds)
     {
         var navigator = _map.Navigator;
         bool changed = false;
@@ -270,12 +275,12 @@ public class MapNode : IDisposable
             _boundsProblem = null;
             MRect? extent = null;
             if (bounds is { IsEmpty: true })
-                _boundsProblem = "Max Bounds not applied: the geometry is empty";
+                _boundsProblem = "Max Bounds is empty, not applied";
             else if (bounds is not null)
             {
                 // ImageLayer reads a box from a geometry the same way: SRID 0/4326 or 3857, an area.
                 extent = ImageLayerNode.ExtentOf(bounds, _srid, out var problem);
-                if (problem is not null) _boundsProblem = "Max Bounds not applied: " + problem.Replace("nothing drawn: Bounds", "it");
+                if (problem is not null) _boundsProblem = $"Max Bounds {problem}, not applied";
             }
             // A Max Bounds rebuilt upstream every frame is a new geometry every frame: compare the box.
             if (!SameRect(extent, _panBounds))
@@ -317,21 +322,15 @@ public class MapNode : IDisposable
         if (changed && _map.HomeIsCalledOnce && navigator.Viewport.Width > 0)
             navigator.SetViewport(navigator.Viewport);
 
-        return zoomProblem ?? _boundsProblem ?? Describe(minZoomLevel, maxZoomLevel);
+        return zoomProblem is null ? _boundsProblem
+             : _boundsProblem is null ? zoomProblem
+             : zoomProblem + "; " + _boundsProblem;
     }
 
     static string? ZoomProblem(int minZoomLevel, int maxZoomLevel)
-        => minZoomLevel < 0 || maxZoomLevel < 0 ? "zoom limits not applied: a zoom level is 0 or more"
-         : maxZoomLevel > 0 && minZoomLevel > maxZoomLevel ? $"zoom limits not applied: Min Zoom Level {minZoomLevel} is above Max Zoom Level {maxZoomLevel}"
+        => minZoomLevel < 0 || maxZoomLevel < 0 ? "a zoom level below 0, zoom limits not applied"
+         : maxZoomLevel > 0 && minZoomLevel > maxZoomLevel ? $"Min Zoom Level {minZoomLevel} is above Max Zoom Level {maxZoomLevel}, not applied"
          : null;
-
-    string Describe(int minZoomLevel, int maxZoomLevel)
-    {
-        var zoom = minZoomLevel > 0 || maxZoomLevel > 0
-            ? $"zoom {(minZoomLevel > 0 ? minZoomLevel.ToString() : "layers'")}..{(maxZoomLevel > 0 ? maxZoomLevel.ToString() : "layers'")}"
-            : "zoom as the layers allow";
-        return _panBounds is null ? $"{zoom}, the whole world" : $"{zoom}, view kept inside Max Bounds";
-    }
 
     static bool SameRect(MRect? a, MRect? b)
         => a is null ? b is null

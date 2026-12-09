@@ -88,7 +88,8 @@ public class MovingPointsNode : IDisposable
     /// <summary>
     /// Configures the layer of moving points.
     /// </summary>
-    /// <param name="status">The number of points, and any that will not move or not be drawn.</param>
+    /// <param name="success">False while some points are not drawn or jump instead of moving.</param>
+    /// <param name="errorMessage">Which points are not drawn or jump, and why; empty when all move.</param>
     /// <param name="features">The points, in longitude and latitude, each with its Key attribute.</param>
     /// <param name="key">The attribute that says which point is which from one update to the next.</param>
     /// <param name="style">How to draw them. Unconnected gives a default style.</param>
@@ -100,7 +101,8 @@ public class MovingPointsNode : IDisposable
     /// <param name="enabled">Hides the layer while off, without rebuilding it.</param>
     /// <returns>The layer, for a Map's Layers, or nothing while there are no points.</returns>
     public ILayer? Update(
-        out string status,
+        out bool success,
+        out string errorMessage,
         IEnumerable<NtsFeature>? features = null,
         string key = "ID",
         IStyle? style = null,
@@ -174,7 +176,7 @@ public class MovingPointsNode : IDisposable
             membershipChanged = true;
         }
 
-        status = Describe(order.Count, notPoints, foreign, unkeyed, shared, key, mapSrid);
+        Outcome.Set(Problem(order.Count, notPoints, foreign, unkeyed, shared, key, mapSrid), out success, out errorMessage);
 
         // Kept, empty, while points wait for the map's SRID: no layer would never hear it (MapCrs).
         if (order.Count == 0 && foreign == 0)
@@ -264,22 +266,23 @@ public class MovingPointsNode : IDisposable
     // A point with no key of its own is known by its place in the input.
     sealed record Unkeyed(int Index);
 
-    static string Describe(int drawn, int notPoints, int foreign, int unkeyed, int shared, string key, int mapSrid)
+    // A point that jumps instead of moving is a failure too: the node did not do what it is for.
+    // Each kind is one short fact; several are joined, so none hides behind another.
+    static string? Problem(int drawn, int notPoints, int foreign, int unkeyed, int shared, string key, int mapSrid)
     {
-        if (drawn + notPoints + foreign == 0) return "nothing connected";
-
-        var parts = new List<string> { $"{drawn} {(drawn == 1 ? "point" : "points")}" };
+        var all = drawn + notPoints + foreign;
+        var parts = new List<string>();
         if (notPoints > 0)
-            parts.Add($"{notPoints} not {(notPoints == 1 ? "a point" : "points")} and NOT drawn: MovingPoints draws points only");
+            parts.Add(Outcome.NotDrawn(notPoints, all, "not points"));
         if (foreign > 0)
-            parts.Add(MapCrs.IsWebMercator(mapSrid)
-                ? $"{foreign} in a CRS other than 4326 or 3857 and NOT drawn: reproject to 4326 first"
-                : $"{foreign} not in the map's {MapCrs.Code(mapSrid)} and NOT drawn: reproject to {mapSrid} first");
+            parts.Add(Outcome.NotDrawn(foreign, all, MapCrs.IsWebMercator(mapSrid)
+                ? "SRID not 4326 or 3857"
+                : $"SRID not the map's {MapCrs.Code(mapSrid)}"));
         if (unkeyed > 0)
-            parts.Add($"{unkeyed} without a '{key}' attribute: they jump instead of moving");
+            parts.Add($"{unkeyed} of {all} jump: no '{key}' attribute");
         if (shared > 0)
-            parts.Add($"{shared} sharing a '{key}' with an earlier point: they jump instead of moving");
-        return string.Join("; ", parts);
+            parts.Add($"{shared} of {all} jump: '{key}' used twice");
+        return parts.Count == 0 ? null : string.Join("; ", parts);
     }
 
     void Release()
