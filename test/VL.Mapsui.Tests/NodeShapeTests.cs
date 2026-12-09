@@ -20,35 +20,9 @@ namespace VL.Mapsui.Tests;
 /// </summary>
 public class NodeShapeTests
 {
-    static readonly Assembly Package = typeof(MapNode).Assembly;
+    static IEnumerable<NodeScan.Node> Nodes() => NodeScan.Nodes();
 
-    record NodeShape(string Name, MethodInfo Method, bool IsProcess)
-    {
-        public ParameterInfo[] Inputs => Method.GetParameters().Where(p => !p.IsOut).ToArray();
-        public ParameterInfo[] Outputs => Method.GetParameters().Where(p => p.IsOut).ToArray();
-        public override string ToString() => Name;
-    }
-
-    static IEnumerable<NodeShape> Nodes()
-    {
-        foreach (var type in Package.GetExportedTypes())
-        {
-            var process = type.GetCustomAttribute<ProcessNodeAttribute>();
-            if (process is not null)
-            {
-                var update = type.GetMethod("Update", BindingFlags.Public | BindingFlags.Instance);
-                if (update is not null)
-                    yield return new NodeShape(process.Name ?? type.Name, update, true);
-            }
-            else if (type.IsAbstract && type.IsSealed && type.Name.EndsWith("Nodes"))
-            {
-                foreach (var m in type.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly))
-                    yield return new NodeShape(m.Name, m, false);
-            }
-        }
-    }
-
-    static NodeShape Node(string name) => Nodes().Single(n => n.Name == name);
+    static NodeScan.Node Node(string name) => Nodes().Single(n => n.Name == name);
 
     static IEnumerable<string> Problems()
     {

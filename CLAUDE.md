@@ -448,7 +448,10 @@ node, a throwing patch, a real help patch with a throw injected. About a minute;
 traps (NUnit 3.14, no assert nodes for 8.0, an STA thread with WinForms' context). It proves a patch STARTS
 without an exception, not what it draws.
 
-`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 490 tests, about two seconds. No
+`dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj` — 648 tests, about 14 seconds. **Every input pin has a test**
+(2026-12-09): `PinCoverageTests` reads the 177 pins from the assembly and fails for one without a case in
+`LayerSwitchesTests` (Opacity/Name/Enabled) or `PinSensitivityTests` (changed, it must change the picture, view,
+Status or output). A new pin needs a case there AND a correctness test in its node's file. No
 network and no vvvv: the tile source is faked, and the geometry tests use a MemoryLayer.
 
 They exist because the expensive bug here was a **lifetime** bug, not an arithmetic one, so

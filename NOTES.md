@@ -5,6 +5,24 @@ them do not belong here.
 
 ---
 
+## 2026-12-09 — a test for every input pin (PinCoverageTests, 648 tests)
+
+- **177 input pins on 39 C# nodes** (MapWindow is patched), read from the assembly by `NodeScan`.
+  `PinCoverageTests` fails for any pin without a case, so a new pin cannot ship untested.
+- **Two kinds of case.** `LayerSwitchesTests`: Opacity, Name and Enabled on all 11 layer nodes -
+  set, changed on the same node, switched off (a fetching layer gives no layer and says "off"),
+  on again. `PinSensitivityTests`: every other pin (144), changed from its default, must change
+  what comes out - the picture (Mapsui's own renderer, offscreen, hashed), the view, a Status or an
+  output. It proves the pin is WIRED; the node's own test file proves the change is the right one.
+- **Negative-tested:** five pins broken in src at once (VectorStyle Line Join, LabelStyle Halo
+  Width, MovingPoints Mode, ScaleBar Units, WMS Transparent) - exactly those five failed, 139 passed.
+- **No node bug found.** The ten first failures were the cases' own mistakes, and three are worth
+  knowing: FlyTo with Duration 0 still takes time (it chooses by distance, as MapLibre); the default
+  label halo is white, invisible on white; at a world view the automatic graticule spacing is 30
+  degrees, so 30 looks like "automatic".
+- The suite takes about 14 s now (2 s before): 144 offscreen renders.
+
+---
 ## 2026-12-09 — patch tests in vvvv's own runtime: VL.TestFramework (`tools\Test-Patches.ps1`)
 
 - **What VL.TestFramework 2026.8.0 is** (decompiled with ilspycmd; its docs are thin): NUnit,
