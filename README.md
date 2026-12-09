@@ -14,7 +14,8 @@ Maps for vvvv gamma, built on [Mapsui](https://mapsui.com):
 For use with vvvv, the visual live-programming environment for .NET: http://vvvv.org
 
 ## Getting started
-- Install as [described here](https://thegraybook.vvvv.org/reference/hde/managing-nugets.html) via commandline:
+- Requires vvvv gamma 8.0 or newer.
+- Install with vvvv's [package manager](https://thegraybook.vvvv.org/reference/hde/packman.html), or as [described here](https://thegraybook.vvvv.org/reference/hde/managing-nugets.html) via commandline:
 
     `nuget install VL.Mapsui -pre`
 

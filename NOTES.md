@@ -5,6 +5,33 @@ them do not belong here.
 
 ---
 
+## 2026-12-09 — the move to vvvv gamma 8.0 (branch `feature/vvvv8`)
+
+- **Why:** vvvv gamma 8.0 was released 2026-12-08 (.NET 10, C# 14, VL.* 2026.8.0); the maintainer
+  moved this package to it the next day and stopped releasing for 7.x. Only this repository for now.
+- **Measured in the installed 8.0 build (`vvvv_gamma_8.0-0328-g2d427d5a66`, a PREVIEW: its packs are
+  `2026.8.0-0328-g2d427d5a66`; the release's are `2026.8.0`):** SkiaSharp 2.88.8 (assembly 2.88.0.0)
+  and ExCSS 4.0.5, both unchanged from 7.4 - so Mapsui 4.1.9 still fits, Mapsui 5 (SkiaSharp 3)
+  still does not, and SVG markers stay blocked. The install is slim: no help patches, no packs and
+  no `tools\NuGet.exe` inside it.
+- **Changed:** both projects net8.0 -> net10.0, LangVersion 14, VL.Core / VL.Core.Skia / VL.CoreLib
+  2026.8.0; nuspec lib\net10.0; `VL.Mapsui.vl` forwards `./lib/net10.0/`; every `.vl`'s
+  LanguageVersion and VL.CoreLib / VL.Skia / VL.ImGui.Skia dependencies 2026.8.0 (scripted, counts
+  asserted); `Find-Vvvv` 8.x only, release folder before preview, `-NuGet` from any install;
+  `Open-HelpPatch` and `Test-Install` through `Find-Vvvv` instead of a fixed 7.4 path.
+- **One API change:** `NodeContext.FrameClock` is obsolete in VL.Core 2026.8 ("Use
+  Clocks.FrameClock"); `CenterOn`, `ZoomToLevel`, `FlyTo` and `MovingPoints` take
+  `Clocks.FrameClock` in their constructors (the current thread's, i.e. the main loop's).
+- **Results:** build clean of that warning; 490 of 490 tests on net10.0; Test-VLPatch, Test-VLPackage
+  PASS; Compile-HelpPatches with 8.0's vvvvc: 30 of 30, every node resolved and built in Create;
+  Test-Install: 30 of 30 from the installed package. All against the PREVIEW build.
+- **Found on the way:** `Test-Install` never deleted its default temp folder - 12 GB a run (every
+  help patch compiles into a self-contained program). It deletes it now, pass or fail.
+- **Not done yet:** the official 8.0 installed and the run repeated on it; a look in vvvv 8.0;
+  whether 8.0's "saving no longer changes pack versions" makes `Normalize-HelpPatches` unnecessary.
+
+---
+
 ## 2026-12-09 — vvvv staying behind after the 2.15 and 2.16 patches: the maintainer's answer
 
 - **The cause, from the maintainer (not measured here):** a patch changed during the session makes

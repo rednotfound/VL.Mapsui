@@ -3,6 +3,7 @@ using Mapsui;
 using VL.Core;
 using VL.Core.Import;
 using VL.Lib.Mathematics;
+using VL.Lib.Animation;
 
 namespace VL.Mapsui;
 
@@ -34,7 +35,7 @@ public class ZoomToLevelNode
     /// <summary>Creates the node on vvvv's frame clock.</summary>
     public ZoomToLevelNode(NodeContext nodeContext)
     {
-        var clock = nodeContext.FrameClock;
+        var clock = Clocks.FrameClock;
         _move = new ViewMove(() => clock.Time.Seconds);
     }
 

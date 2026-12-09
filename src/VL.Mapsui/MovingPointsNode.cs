@@ -27,7 +27,7 @@ namespace VL.Mapsui;
 // from where the point is to where it is now said to be.
 //
 // What is ours instead:
-// - The clock is vvvv's frame clock (NodeContext.FrameClock), so a paused or offline-rendered
+// - The clock is vvvv's frame clock (Clocks.FrameClock), so a paused or offline-rendered
 //   patch moves its points with everything else in it. Tests hand in their own clock.
 // - A move starts from where the point IS, so a new position mid-move bends the path, not a jump.
 // - Progress is clamped: a late frame lands the point on its target, never short of it.
@@ -69,7 +69,7 @@ public class MovingPointsNode : IDisposable
     /// <summary>Creates the node on vvvv's frame clock.</summary>
     public MovingPointsNode(NodeContext nodeContext)
     {
-        var clock = nodeContext.FrameClock;
+        var clock = Clocks.FrameClock;
         _now = () => clock.Time.Seconds;
     }
 

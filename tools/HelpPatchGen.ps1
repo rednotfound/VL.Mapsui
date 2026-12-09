@@ -387,13 +387,13 @@ function Save-Doc($d, [string]$Path, [string[]]$Dependencies = @(), [switch]$Nts
     $docId = New-Id; $coreDep = New-Id; $patch = New-Id; $canvas = New-Id; $app = New-Id
     $appPatch = New-Id; $group = New-Id; $create = New-Id; $update = New-Id; $procDef = New-Id
     $frag1 = New-Id; $frag2 = New-Id; $ntsDep = New-Id
-    $extraDeps = @(@('VL.Skia') + $Dependencies | Select-Object -Unique | ForEach-Object { "  <NugetDependency Id=`"$(New-Id)`" Location=`"$_`" Version=`"2025.7.4`" />" })
+    $extraDeps = @(@('VL.Skia') + $Dependencies | Select-Object -Unique | ForEach-Object { "  <NugetDependency Id=`"$(New-Id)`" Location=`"$_`" Version=`"2026.8.0`" />" })
     if ($Nts) { $extraDeps += "  <NugetDependency Id=`"$(New-Id)`" Location=`"VL.NetTopologySuite`" Version=`"0.0.0`" />" }
     $rendered = @($d.Elements | ForEach-Object { Render-Element $_ })
     $xml = @(
         '<?xml version="1.0" encoding="utf-8"?>',
-        "<Document xmlns:p=`"property`" xmlns:r=`"reflection`" Id=`"$docId`" LanguageVersion=`"2025.7.4`" Version=`"0.128`">",
-        "  <NugetDependency Id=`"$coreDep`" Location=`"VL.CoreLib`" Version=`"2025.7.4`" />") + $extraDeps + @(
+        "<Document xmlns:p=`"property`" xmlns:r=`"reflection`" Id=`"$docId`" LanguageVersion=`"2026.8.0`" Version=`"0.128`">",
+        "  <NugetDependency Id=`"$coreDep`" Location=`"VL.CoreLib`" Version=`"2026.8.0`" />") + $extraDeps + @(
         "  <Patch Id=`"$patch`">",
         "    <Canvas Id=`"$canvas`" DefaultCategory=`"Main`" BordersChecked=`"false`" CanvasType=`"FullCategory`" />",
         '    <!--',

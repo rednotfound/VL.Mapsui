@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <LangVersion>12.0</LangVersion>
+    <LangVersion>14.0</LangVersion>
     <AssemblyName>VL.Mapsui</AssemblyName>
     <!--
       The VL node category comes from the namespace, not the assembly name. Keeping the two
@@ -34,16 +34,15 @@
       drops VL.Core.dll and VL.Core.Skia.dll next to our assembly, which is exactly the thing
       every note in VL.GIS warns against.
 
-      Pinned to 2025.7.4, which is what is installed here, so the minimum vvvv is 7.4. The
-      attributes this package needs ([Name], [SkipCategory]) arrived in 7.2, so 2025.7.2 would
-      also do and would widen the audience; revisit when there is a reason to care.
+      Pinned to 2026.8.0: vvvv gamma 8.0 (2026-12-08), .NET 10. The family stopped releasing for
+      7.x then (the maintainer, 2026-12-09), so the minimum vvvv is 8.0.
     -->
-    <PackageReference Include="VL.Core" Version="2025.7.4" ExcludeAssets="runtime" />
-    <PackageReference Include="VL.Core.Skia" Version="2025.7.4" ExcludeAssets="runtime" />
+    <PackageReference Include="VL.Core" Version="2026.8.0" ExcludeAssets="runtime" />
+    <PackageReference Include="VL.Core.Skia" Version="2026.8.0" ExcludeAssets="runtime" />
     <!-- MovingPoints' Transition and Mode are vvvv's own tweener enums (VL.Lib.Mathematics), so a
          patch links the same IOBox it gives a Tweener. Ships inside vvvv like VL.Core, and
          VL.Mapsui.vl already declares VL.CoreLib. -->
-    <PackageReference Include="VL.CoreLib" Version="2025.7.4" ExcludeAssets="runtime" />
+    <PackageReference Include="VL.CoreLib" Version="2026.8.0" ExcludeAssets="runtime" />
   </ItemGroup>
   <ItemGroup>
     <!--

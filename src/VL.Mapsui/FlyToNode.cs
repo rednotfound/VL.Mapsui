@@ -4,6 +4,7 @@ using Mapsui.Projections;
 using VL.Core;
 using VL.Core.Import;
 using VL.Lib.Mathematics;
+using VL.Lib.Animation;
 
 namespace VL.Mapsui;
 
@@ -45,7 +46,7 @@ public class FlyToNode
     /// <summary>Creates the node on vvvv's frame clock.</summary>
     public FlyToNode(NodeContext nodeContext)
     {
-        var clock = nodeContext.FrameClock;
+        var clock = Clocks.FrameClock;
         _now = () => clock.Time.Seconds;
     }
 

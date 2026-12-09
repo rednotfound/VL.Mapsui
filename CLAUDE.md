@@ -29,6 +29,9 @@ a user has to delete by hand.
 **THE GOAL: [docs/ROADMAP.md](docs/ROADMAP.md)** (2026-12-05, with the maintainer): what this package
 is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
 
+**vvvv 8.0 (2026-12-09, branch `feature/vvvv8`, not merged):** retargeted to net10.0 and VL 2026.8.0; 490 tests,
+static checks, 30 help patches compiled by 8.0's vvvvc and an install-back all pass (NOTES 2026-12-09). Not yet:
+the OFFICIAL 8.0 release installed (only the 8.0-0328 preview is), a look in vvvv 8.0, Normalize under 8.0.
 **WHERE TO RESUME (2026-12-09):** every 0.1.0 feature item is built (ROADMAP: 52 of 64 samples, 81%);
 phase 2 (2.12-2.16) and phase 3's small version are merged into `main` and pushed, not published.
 Left: the maintainer's review (PLAN-NODES "For the maintainer's review") and their own testing, then
@@ -88,8 +91,9 @@ yet. 303 tests; 335 with phase 2's first items (`StyleByValue`'s `Colors`, `Vect
 23 help patches); 363 with `TMS` and `WMS` (36 nodes, 25 help patches; XYZ, TMS and WMS share `UrlTileLayer.cs`);
 373 with `ImageLayer` (37 nodes, 26 help patches); 379 with `Pick`'s `Features`/`Layers` (27 help
 patches); 404 with `Map`'s limits (28 help patches); 422 with `MovingPoints` (38 nodes, 29 help patches); 441 with view animation and `FlyTo` (39 nodes, 30 help patches); 455 with `Rasterize` (40 nodes, 31 help patches); 467 with `TileFolder` (41 nodes, 32 help patches);
-490 with `Map`'s `SRID` (33 help patches; 30 since 2026-12-09, when three overlapping pairs were merged - Glide into Set the view, Pick everything into Pick what you clicked, TMS into Use any tile service). **`tools\Find-Vvvv.ps1` is capped below 8.0 since 2026-12-05**: before that the help
-compiled on the 8.0 preview while vvvv itself ran 7.4.
+490 with `Map`'s `SRID` (33 help patches; 30 since 2026-12-09, when three overlapping pairs were merged - Glide into Set the view, Pick everything into Pick what you clicked, TMS into Use any tile service). **`tools\Find-Vvvv.ps1` requires 8.x since 2026-12-09** (branch `feature/vvvv8`): the package targets
+.NET 10 / VL 2026.8.0 and the family stopped releasing for 7.x (the maintainer). It prefers a release
+folder over a preview build of the same version; 8.0 ships no NuGet.exe, so `-NuGet` borrows 7.4's.
 
 **2026-11-18: `0.0.5-alpha` is on nuget.org; working version `0.0.6-alpha`** (nuspec + UserAgent).
 No node changed: this package offers OpenStreetMap tiles to VL.NetTopologySuite's GeometryEditor

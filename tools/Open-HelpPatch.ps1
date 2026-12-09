@@ -54,7 +54,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $RepoRoot = Split-Path $PSScriptRoot -Parent
-$Vvvv     = 'C:\Program Files\vvvv\vvvv_gamma_7.4-win-x64\vvvv.exe'
+$Vvvv     = & (Join-Path $PSScriptRoot 'Find-Vvvv.ps1')
 $NtsRepo  = 'D:\2026_Projects\vl-nettopologysuite'
 
 if (-not (Test-Path $Vvvv)) {

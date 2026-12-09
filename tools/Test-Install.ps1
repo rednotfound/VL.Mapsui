@@ -66,9 +66,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $RepoRoot = Split-Path $PSScriptRoot -Parent
-$Vvvv     = 'C:\Program Files\vvvv\vvvv_gamma_7.4-win-x64'
-$NuGet    = Join-Path $Vvvv 'tools\NuGet.exe'
-$Vvvvc    = Join-Path $Vvvv 'vvvvc.exe'
+$Vvvvc    = & (Join-Path $PSScriptRoot 'Find-Vvvv.ps1') -Compiler
+$Vvvv     = Split-Path $Vvvvc -Parent
+$NuGet    = & (Join-Path $PSScriptRoot 'Find-Vvvv.ps1') -NuGet   # 8.0 ships none
 $SiblingFeed = 'D:\2026_Projects\vl-nettopologysuite\dist\feed'
 
 foreach ($tool in @($NuGet, $Vvvvc)) {
@@ -96,8 +96,16 @@ if ($expected.Count -eq 0) {
     Write-Host "the nuspec declares no dependencies - nothing to verify" -ForegroundColor DarkYellow
 }
 
-if (-not $OutputDirectory) {
+# A temp folder of our own is deleted at the end, pass or fail: each help patch compiles into a
+# self-contained program (~390 MB), and kept runs filled %TEMP% with 12 GB a run (2026-12-09).
+# Pass -OutputDirectory to keep what landed.
+$ownTemp = -not $OutputDirectory
+if ($ownTemp) {
     $OutputDirectory = Join-Path ([IO.Path]::GetTempPath()) "vl-mapsui-install-$PID"
+}
+function Exit-Install([int]$code) {
+    if ($ownTemp -and (Test-Path $OutputDirectory)) { cmd /c rd /s /q "`"$OutputDirectory`"" }
+    exit $code
 }
 New-Item -ItemType Directory $OutputDirectory -Force | Out-Null
 
@@ -121,7 +129,7 @@ $log = & $NuGet install $packageId -Version $Version -PreRelease @cacheFlags `
 if ($LASTEXITCODE -ne 0) {
     $log | Select-Object -Last 15 | ForEach-Object { Write-Host "   $_" -ForegroundColor Red }
     Write-Host "`nFAIL - the package does not even install." -ForegroundColor Red
-    exit 1
+    Exit-Install 1
 }
 
 # ---- 1. did the promised dependencies arrive? ------------------------------------------------
@@ -167,7 +175,7 @@ $helpPatches = @(Get-ChildItem (Join-Path $installed.FullName 'help') -Filter *.
 
 if ($helpPatches.Count -eq 0) {
     Write-Host "FAIL - the installed package contains no help patches." -ForegroundColor Red
-    exit 1
+    Exit-Install 1
 }
 
 # vvvvc needs the package FOLDER repository and, separately, a NuGet source for restore -
@@ -203,10 +211,10 @@ Write-Host ''
 if ($missing.Count -gt 0 -or $failed.Count -gt 0) {
     if ($missing.Count) { Write-Host "FAIL - missing dependencies: $($missing -join ', ')" -ForegroundColor Red }
     if ($failed.Count)  { Write-Host "FAIL - $($failed.Count) installed help patch(es) do not compile: $($failed -join ', ')" -ForegroundColor Red }
-    exit 1
+    Exit-Install 1
 }
 
 Write-Host "PASS - the package installs with its dependencies and every shipped help patch compiles from it." -ForegroundColor Green
 Write-Host "  This is resolution and node existence. It does not prove the patches RUN - that still needs a"
 Write-Host "  GUI round - and it does not prove nuget.org behaves like a local feed."
-exit 0
+Exit-Install 0

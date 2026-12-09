@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="RBxuijjoGZgFoG9nPKtzEK" LanguageVersion="2025.7.4" Version="0.128">
-  <NugetDependency Id="IoERApyxCPV1WIHnPTRXId" Location="VL.CoreLib" Version="2025.7.4" />
-  <NugetDependency Id="QYGBf7UAPzgcHiyHPbCy73" Location="VL.Skia" Version="2025.7.4" />
+<Document xmlns:p="property" xmlns:r="reflection" Id="RBxuijjoGZgFoG9nPKtzEK" LanguageVersion="2026.8.0" Version="0.128">
+  <NugetDependency Id="IoERApyxCPV1WIHnPTRXId" Location="VL.CoreLib" Version="2026.8.0" />
+  <NugetDependency Id="QYGBf7UAPzgcHiyHPbCy73" Location="VL.Skia" Version="2026.8.0" />
   <Patch Id="TVXKTkbnBePFzI3zzeDidZ">
     <Canvas Id="PyCZ9tdRQqeKA1R6174fFS" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--

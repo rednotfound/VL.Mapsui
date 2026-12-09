@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="CeNJHKySdhQKkAgJhUmv0v" LanguageVersion="2025.7.4" Version="0.128">
-  <NugetDependency Id="HhshjcU1Fd7J9jieZS8jOp" Location="VL.CoreLib" Version="2025.7.4" />
-  <NugetDependency Id="DLgYjh3JLu6hlqMXsIvjgj" Location="VL.Skia" Version="2025.7.4" />
+<Document xmlns:p="property" xmlns:r="reflection" Id="CeNJHKySdhQKkAgJhUmv0v" LanguageVersion="2026.8.0" Version="0.128">
+  <NugetDependency Id="HhshjcU1Fd7J9jieZS8jOp" Location="VL.CoreLib" Version="2026.8.0" />
+  <NugetDependency Id="DLgYjh3JLu6hlqMXsIvjgj" Location="VL.Skia" Version="2026.8.0" />
   <NugetDependency Id="Ix54JwgZflwI3q58oPKMOe" Location="VL.NetTopologySuite" Version="0.0.0" />
   <Patch Id="UH8xY0ZC1EZxiSuWACTVuJ">
     <Canvas Id="NJZiwefjqu0sVifkgTbltu" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />

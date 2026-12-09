@@ -31,19 +31,17 @@ param(
     [Parameter(ParameterSetName = 'Compiler')]
     [switch]$Compiler,
 
-    # Return the NuGet.exe that ships with vvvv, so packing needs no separate install.
+    # Return a NuGet.exe that ships with vvvv, so packing needs no separate install. 8.0 ships none
+    # (its install is slim), so this one takes any installed gamma that has it, ignoring the range.
     [Parameter(ParameterSetName = 'NuGet')]
     [switch]$NuGet,
 
-    # Lowest acceptable gamma version. 7.2 is when [Name] / [SkipCategory] arrived, which
-    # VL.GIS.Core uses to place its nodes; 6.0 was the first net8.0 release, so anything
-    # between the two builds but produces wrong node categories.
-    [version]$MinimumVersion = '7.2',
+    # Lowest acceptable gamma version. 8.0 (2026-12-08) runs on .NET 10, which this package targets
+    # since 2026-12-09; the family stopped releasing for 7.x then (the maintainer).
+    [version]$MinimumVersion = '8.0',
 
-    # Highest acceptable gamma version, exclusive. 7.x is the long-term-support line and every
-    # rung so far was verified on 7.4 (user, 2026-11-20); an 8.0 preview installed beside it
-    # was being picked as "newest". Raise this on purpose, not by installing something.
-    [version]$BelowVersion = '8.0',
+    # Highest acceptable gamma version, exclusive. Raise this on purpose, not by installing something.
+    [version]$BelowVersion = '9.0',
 
     [string]$SearchRoot = 'C:\Program Files\vvvv'
 )
@@ -74,8 +72,11 @@ $candidates = Get-ChildItem $SearchRoot -Directory -ErrorAction SilentlyContinue
             }
         }
     } |
-    Where-Object { $_.Version -ge $MinimumVersion -and $_.Version -lt $BelowVersion } |
-    Sort-Object Version -Descending
+    Where-Object { $NuGet -or ($_.Version -ge $MinimumVersion -and $_.Version -lt $BelowVersion) } |
+    # A release folder (vvvv_gamma_8.0-win-x64) before a preview build of the same version
+    # (vvvv_gamma_8.0-0328-g2d427d5a66-win-x64), whose packs carry a prerelease suffix.
+    Sort-Object @{ Expression = 'Version'; Descending = $true },
+                @{ Expression = { $_.Folder -match '^vvvv_gamma_\d+\.\d+-\d+-g' }; Descending = $false }
 
 if (-not $candidates) {
     throw "No vvvv gamma >= $MinimumVersion and < $BelowVersion with $relativeExe found under $SearchRoot"
