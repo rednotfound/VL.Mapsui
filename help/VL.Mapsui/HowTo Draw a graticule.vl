@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="EEKSb3XV3D61yBW3aO53kU" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="MOdkdvdRhR9o6NmTIBHs3h" Location="VL.CoreLib" Version="2026.8.0" />
-  <NugetDependency Id="BK207b9BE6S0CRSUeGJzEW" Location="VL.Skia" Version="2026.8.0" />
+  <NugetDependency Id="MOdkdvdRhR9o6NmTIBHs3h" Location="VL.CoreLib" />
+  <NugetDependency Id="BK207b9BE6S0CRSUeGJzEW" Location="VL.Skia" />
   <Patch Id="FheYcYFZMCtUaTlxGPItJo">
     <Canvas Id="TpZC4v4naTNQm5O224wENT" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -39,7 +39,7 @@
               <Choice Kind="TypeFlag" Name="Float64" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="T0PoUsgVJIcauZ11n2ayzN" Comment="Show Labels" Bounds="93,270,35,35" ShowValueBox="true" isIOBox="true" Value="True">
+          <Pad Id="T0PoUsgVJIcauZ11n2ayzN" Comment="Show Labels" Bounds="78,270,35,35" ShowValueBox="true" isIOBox="true" Value="True">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -47,7 +47,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="MI4x8IctAp67UY4Vro3JME" Comment="Line Width" Bounds="163,389,40,15" ShowValueBox="true" isIOBox="true" Value="1">
+          <Pad Id="MI4x8IctAp67UY4Vro3JME" Comment="Line Width" Bounds="118,381,40,15" ShowValueBox="true" isIOBox="true" Value="1">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float32" />
             </p:TypeAnnotation>
@@ -64,8 +64,12 @@
             <Pin Id="EMqadoJFf5PzCGWvV4mIFA" Name="Line Width" Kind="InputPin" />
             <Pin Id="PNkeRNjzzs322RsAckdwpN" Name="Result" Kind="OutputPin" />
             <Pin Id="SGNmWLwKkCt9J6mqRyYbu5" Name="Lines Built" Kind="OutputPin" />
+            <Pin Id="VK5bBHIZ05XQEPgfx2fsTH" Name="Opacity" Kind="InputPin" />
+            <Pin Id="M4JWiDVEPfzPryyEsw93M1" Name="Name" Kind="InputPin" />
+            <Pin Id="MIDNDrVkmGzO9P6YeokSNu" Name="Enabled" Kind="InputPin" />
+            <Pin Id="Sqm1rHUgP3UOcUt5dONoE6" Name="Status" Kind="OutputPin" />
           </Node>
-          <Pad Id="Por8hF9j6BARMJT5GQyJW5" Comment="Lines Built" Bounds="163,489,40,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="Por8hF9j6BARMJT5GQyJW5" Comment="Lines Built" Bounds="118,490,40,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="56,580,39,19" Id="DOsJTY63VtRmCrBQww4aQz">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -97,6 +101,11 @@
             </Pin>
             <Pin Id="Uj7KfoZ3TFGCHHGDk03xM8" Name="Initial Zoom Level" Kind="InputPin" />
             <Pin Id="TfnwK7zIIeijshcwdXQKX4" Name="Result" Kind="OutputPin" />
+            <Pin Id="DXb0cJHhwd5LDx0sx0etEY" Name="SRID" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Qkhc57iBMdZLrhSagDVjQs" Name="Min Zoom Level" Kind="InputPin" IsHidden="true" />
+            <Pin Id="A2idslJWocgOQYxUONGxoo" Name="Max Zoom Level" Kind="InputPin" IsHidden="true" />
+            <Pin Id="TryzOMUcLFKMJZIFnXWByO" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
+            <Pin Id="BKJu3Y9rsqzPfS6mTKpmKi" Name="Status" Kind="OutputPin" />
           </Node>
           <Node Bounds="56,770,130,19" Id="C62UMus9XWBbIfP6eXCOQ6">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
@@ -107,6 +116,7 @@
             <Pin Id="SgmcuHyMsX7xWDwMq1elhM" Name="Map" Kind="InputPin" />
             <Pin Id="FA14mZhnVq3uAIfDe4i4eY" Name="Diagnostics" Kind="InputPin" />
             <Pin Id="EhgwpMUmoFHex32Stf0uNN" Name="Result" Kind="OutputPin" />
+            <Pin Id="KmCMnXvaFmBLTnEGqRXIT2" Name="Interactive" Kind="InputPin" />
           </Node>
           <Node Bounds="16,830,185,19" Id="BjVXatvCPYkG1sg8BuVsAU">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
@@ -146,7 +156,7 @@
             <Pin Id="Cui8R3V7n5FMhTUmyePbwn" Name="ClientBounds" Kind="OutputPin" />
             <Pin Id="NbgeayGXRtwNtIXMifSdYO" Name="Render Time" Kind="OutputPin" />
           </Node>
-          <Pad Id="MY2VCfnTNGI5AgqIu6IW7p" Comment="Zoom Level" Bounds="163,690,40,15" ShowValueBox="true" isIOBox="true" Value="12">
+          <Pad Id="MY2VCfnTNGI5AgqIu6IW7p" Comment="Zoom Level" Bounds="93,681,40,15" ShowValueBox="true" isIOBox="true" Value="12">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
@@ -157,12 +167,16 @@
               <Choice Kind="ProcessAppFlag" Name="ZoomToLevel" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="ELF31KBGiBeLAHpOWKeTTQ" Name="Node Context" Kind="InputPin" IsHidden="true" />
             <Pin Id="JIa2AMKx0vFj1vv82TPSgW" Name="Map" Kind="InputPin" />
             <Pin Id="AXsPrzDeTtYMmS8p3Vxarh" Name="Zoom Level" Kind="InputPin" />
+            <Pin Id="HkBQPHRKcl8PeWPyzxQJWz" Name="Duration" Kind="InputPin" />
+            <Pin Id="V1X8GbsDJvBOsdyT65APfK" Name="Transition" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Br7zKkTrYnaNGOMRIzPT05" Name="Mode" Kind="InputPin" IsHidden="true" />
             <Pin Id="E9fot0UIMNwUiz5j1KlnqX" Name="Trigger" Kind="InputPin" />
             <Pin Id="EHyfvRGWe8krg4ABqP53SG" Name="Output" Kind="OutputPin" />
           </Node>
-          <Pad Id="VVHhuo1qXAVz26oZRsiWFx" Comment="Trigger" Bounds="285,680,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="VVHhuo1qXAVz26oZRsiWFx" Comment="Trigger" Bounds="227,680,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -206,7 +220,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="GEvnhM4gelhOhvFqFhshHP" Comment="Line Color" Bounds="128,350,136,15" ShowValueBox="true" isIOBox="true" Value="1, 0, 0, 1">
+          <Pad Id="GEvnhM4gelhOhvFqFhshHP" Comment="Line Color" Bounds="98,350,136,15" ShowValueBox="true" isIOBox="true" Value="1, 0, 0, 1">
             <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="RGBA" />
             </p:TypeAnnotation>
@@ -233,5 +247,5 @@
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="UD0pv2MfQDvvuBqY35hCtM" Location="VL.Mapsui" Version="0.0.0" />
+  <NugetDependency Id="UD0pv2MfQDvvuBqY35hCtM" Location="VL.Mapsui" />
 </Document>

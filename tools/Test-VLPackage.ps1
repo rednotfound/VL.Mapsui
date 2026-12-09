@@ -213,8 +213,11 @@ foreach ($helpDoc in $helpDocs) {
     # whichever version vvvv resolved while authoring -- see tools\Normalize-HelpPatches.ps1.
     # A patch may reference more than one of them, so check them all rather than the first.
     $localNames = @($Packages | ForEach-Object { $_.BaseName })
-    $pins = @([regex]::Matches($helpRaw, '<NugetDependency\b[^>]*\bLocation="([^"]*)"[^>]*\bVersion="([^"]*)"') |
-        Where-Object { $_.Groups[1].Value -in $localNames })
+    # vvvv 8.0 saves a dependency WITHOUT a Version (2026-12-09: 134 of its own VL.Skia/CoreLib help
+    # patches have none), which asks for no particular version - as good as the 0.0.0 sentinel.
+    $pins = @([regex]::Matches($helpRaw, '<NugetDependency\b[^>]*\bLocation="([^"]*)"[^>]*?/?>') |
+        Where-Object { $_.Groups[1].Value -in $localNames } |
+        ForEach-Object { [pscustomobject]@{ Name = $_.Groups[1].Value; Version = $(if ($_.Value -match '\bVersion="([^"]*)"') { $Matches[1] } else { '' }) } })
 
     if ($pins.Count -eq 0) {
         Fail "$label declares no dependency on any package in this repository, so none of its nodes will resolve."
@@ -240,8 +243,8 @@ foreach ($helpDoc in $helpDocs) {
         Fail "$label needs $($foreign -join ', '), which this package does not depend on, so it would open red for anyone installing VL.Mapsui alone. A patch spanning packages belongs in VL.Overworld."
     }
     foreach ($pin in $pins) {
-        if ($pin.Groups[2].Value -ne '0.0.0') {
-            Fail "$label pins $($pin.Groups[1].Value) $($pin.Groups[2].Value); it must be 0.0.0 or it will ask for that exact version forever. Run tools\Normalize-HelpPatches.ps1."
+        if ($pin.Version -notin @('', '0.0.0')) {
+            Fail "$label pins $($pin.Name) $($pin.Version); it must be 0.0.0 or absent or it will ask for that exact version forever. Run tools\Normalize-HelpPatches.ps1."
         }
     }
 
