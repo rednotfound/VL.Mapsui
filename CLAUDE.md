@@ -29,8 +29,8 @@ a user has to delete by hand.
 **THE GOAL: [docs/ROADMAP.md](docs/ROADMAP.md)** (2026-12-05, with the maintainer): what this package
 is for and is not, and the items that make **0.1.0** - when they are done, 0.1.0 is released.
 
-**`main` IS vvvv 8.0 since 2026-12-09** (`feature/vvvv8` fast-forwarded into it, NOT pushed - the maintainer
-pushes): net10.0, VL 2026.8.0; 0.0.6-alpha and later do not load in 7.x (0.0.5-alpha is the last for 7.x).
+**`main` IS vvvv 8.0 since 2026-12-09** (`feature/vvvv8` fast-forwarded into it, pushed 2026-12-09 at the maintainer's word -
+not published): net10.0, VL 2026.8.0; 0.0.6-alpha and later do not load in 7.x (0.0.5-alpha is the last for 7.x).
 All four test layers pass on the official 8.0 (docs/GUIDE.md "Testing", docs/RELEASE.md "The gate from
 0.0.6-alpha on"): 648 C# tests with every input pin covered, every help patch run a frame in 8.0's runtime
 (`Test-Patches`), every help patch photographed and matching its picture (`Test-HelpPictures`), install-back.
