@@ -13,8 +13,7 @@
 		<VLDocument link="HowTo Open a map window.vl" tags="mapWindow,window,map,first,smallest,start,openstreetmap,osm,tiles,mouse,drag,pan,wheel,zoom,interactive,viewportInfo,renderer" />
 		<VLDocument link="HowTo Show a map.vl" tags="map,tiles,openstreetmap,osm,enabled,toSkiaLayer,renderer,viewportInfo,diagnostics,smallest,first" />
 		<VLDocument link="HowTo Cache tiles.vl" tags="cache,tileCache,disk,folder,tiles,size,offline,expire,localappdata,path,policy" />
-		<VLDocument link="HowTo Use any tile service.vl" tags="xyz,tiles,url,template,slippy,tileServer,basemap,terrain,satellite,opentopomap,attribution,enabled,policy" />
-		<VLDocument link="HowTo Use a TMS service.vl" tags="tms,tiles,url,template,yAxis,flipped,bottom,osgeo,tileMapService,argentina,ign,attribution,enabled,policy" />
+		<VLDocument link="HowTo Use any tile service.vl" tags="xyz,tiles,url,template,slippy,tileServer,basemap,terrain,satellite,opentopomap,attribution,enabled,policy,tms,yAxis,flipped,bottom,osgeo,tileMapService,argentina,ign" />
 		<VLDocument link="HowTo Use a WMS service.vl" tags="wms,getMap,ogc,service,layers,styles,authority,government,terrestris,raster,tiles,attribution,enabled,policy,epsg3857" />
 		<VLDocument link="HowTo Draw a graticule.vl" tags="graticule,grid,meridian,parallel,latitude,longitude,offline,noTiles,coordinateSystem,webMercator,layer,map,zoomToLevel" />
 	</Topic>
@@ -41,14 +40,12 @@
 		<VLDocument link="HowTo Frame your data.vl" tags="zoomToLayer,zoomToLayers,frame,extent,fit,bounds,home,showAll,trigger,bang,margin,navigate" />
 	</Topic>
 	<Topic title="Where the map looks">
-		<VLDocument link="HowTo Set the view.vl" tags="centerOn,zoomToLevel,navigate,view,viewport,center,zoom,level,longitude,latitude" />
-		<VLDocument link="HowTo Glide the view.vl" tags="centerOn,zoomToLevel,duration,animation,animate,glide,flyTo,ease,easing,tween,tweener,transition,smooth,navigate,view" />
+		<VLDocument link="HowTo Set the view.vl" tags="centerOn,zoomToLevel,navigate,view,viewport,center,zoom,level,longitude,latitude,duration,animation,animate,glide,flyTo,ease,easing,tween,tweener,transition,smooth" />
 		<VLDocument link="HowTo Drive the map with the mouse.vl" tags="mouse,drag,pan,wheel,zoom,zoomByWheel,zoomIn,zoomOut,frameDifference,mouseState,console,interaction" />
 		<VLDocument link="HowTo Keep the map inside an area.vl" tags="limit,limits,minZoom,maxZoom,maxBounds,bounds,clamp,restrict,area,region,pan,zoom,range,keepInside,navigate,optional" />
 	</Topic>
 	<Topic title="Asking the map">
-		<VLDocument link="HowTo Pick what you clicked.vl" tags="pick,click,hit,hitTest,select,mapInfo,feature,attributes,split,tryGetValue,mouse" />
-		<VLDocument link="HowTo Pick everything under the pointer.vl" tags="pick,pickAll,features,layers,overlap,underPointer,hover,stack,mapInfo,hitTest" />
+		<VLDocument link="HowTo Pick what you clicked.vl" tags="pick,click,hit,hitTest,select,mapInfo,feature,attributes,split,tryGetValue,mouse,pickAll,features,layers,overlap,underPointer,hover,stack" />
 		<VLDocument link="HowTo Convert screen and world.vl" tags="screenToWorld,worldToScreen,project,pixel,screen,world,coordinates,longitude,latitude,mouse,cursor,console,mouseState" />
 	</Topic>
 	<Topic title="Sharing the window">

@@ -88,7 +88,7 @@ yet. 303 tests; 335 with phase 2's first items (`StyleByValue`'s `Colors`, `Vect
 23 help patches); 363 with `TMS` and `WMS` (36 nodes, 25 help patches; XYZ, TMS and WMS share `UrlTileLayer.cs`);
 373 with `ImageLayer` (37 nodes, 26 help patches); 379 with `Pick`'s `Features`/`Layers` (27 help
 patches); 404 with `Map`'s limits (28 help patches); 422 with `MovingPoints` (38 nodes, 29 help patches); 441 with view animation and `FlyTo` (39 nodes, 30 help patches); 455 with `Rasterize` (40 nodes, 31 help patches); 467 with `TileFolder` (41 nodes, 32 help patches);
-490 with `Map`'s `SRID` (33 help patches). **`tools\Find-Vvvv.ps1` is capped below 8.0 since 2026-12-05**: before that the help
+490 with `Map`'s `SRID` (33 help patches; 30 since 2026-12-09, when three overlapping pairs were merged - Glide into Set the view, Pick everything into Pick what you clicked, TMS into Use any tile service). **`tools\Find-Vvvv.ps1` is capped below 8.0 since 2026-12-05**: before that the help
 compiled on the 8.0 preview while vvvv itself ran 7.4.
 
 **2026-11-18: `0.0.5-alpha` is on nuget.org; working version `0.0.6-alpha`** (nuspec + UserAgent).
@@ -416,7 +416,7 @@ vl-mapsui/
 │   ├── ToSkiaLayerNode.cs, MapsuiLayer.cs # [ProcessNode] ToSkiaLayer; the VL.Skia.ILayer that draws, + overlay
 │   ├── DebugNodes.cs, DiagnosticsLayer.cs # static DiagnosticsLayer (category Mapsui.Debug)
 │   └── PixelSpace.cs, FeatureHelper.cs, AssemblyInfo.cs # pixel/VL space bridge; NTS<->Mapsui feature helper
-├── help/VL.Mapsui/               # Explanation + 32 HowTos (+ plan tiles, a sample tile folder) + Help.xml (9 domain topics); one High flag per node
+├── help/VL.Mapsui/               # Explanation + 29 HowTos (+ plan tiles, a sample tile folder) + Help.xml (9 domain topics); one High flag per node
 ├── test/VL.Mapsui.Tests/         # 284 xunit tests, no network, no vvvv
 ├── build.ps1, pack.ps1           # build + stage dist\, pack into dist\feed\
 ├── NuGet.config                  # sources pinned to nuget.org

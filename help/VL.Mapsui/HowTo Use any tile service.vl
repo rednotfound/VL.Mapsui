@@ -193,6 +193,183 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
+          <Pad Id="KdwfO1BtmWOFlz3Kr4izk4" Bounds="60,789,150,41" ShowValueBox="true" isIOBox="true" Value="Use TMS!">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">20</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="QXmS1eM8UP9rkgY4nNdUWy" Bounds="60,839,520,64" ShowValueBox="true" isIOBox="true" Value="Some services number their tile rows from the bottom of the world (TMS) instead of the top (XYZ). TMS is XYZ with that one difference. Nothing is fetched until you switch it on.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="T7SpSW0VtY5axq0VlB6uKJ" Comment="URL Template" Bounds="60,920,470,15" ShowValueBox="true" isIOBox="true" Value="https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/capabaseargenmap@EPSG:3857@png/{z}/{x}/{y}.png">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="PP2y2x4kQuwTGSM6dFOKig" Comment="Attribution" Bounds="97,1000,440,15" ShowValueBox="true" isIOBox="true" Value="Argenmap - Instituto Geográfico Nacional de la República Argentina">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="EARLp9uBTUgLNbHmy8bVRi" Comment="Enabled" Bounds="132,1080,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,1149,110,19" Id="H9O6cEuVgV3M3ijBnfR7eK">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="TMS" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
+            <Pin Id="Ba1RR5T6CWkVZpm5raQ1To" Name="URL Template" Kind="InputPin" />
+            <Pin Id="AOsWc4mkVNBtk1eSJQ6NsY" Name="Attribution" Kind="InputPin" />
+            <Pin Id="RMxG5N5PUqtWspTBy8ze8X" Name="Enabled" Kind="InputPin" />
+            <Pin Id="HiXmf5cvouSGIGopwZN6o3" Name="Cache" Kind="InputPin" />
+            <Pin Id="ByptGpT8tcutR06bwIOK2v" Name="Result" Kind="OutputPin" />
+            <Pin Id="TmqcnF9VexNj1VaLIj4Lfd" Name="Layers Built" Kind="OutputPin" />
+            <Pin Id="TtBZEYHNK1ynnnIgIiniY0" Name="Status" Kind="OutputPin" />
+          </Node>
+          <Pad Id="UDlKhwuELnFtjhaZHS0BBZ" Comment="Layers Built" Bounds="114,1239,40,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="MB1qprnUpx6R9abhNBs89m" Comment="Status" Bounds="167,1199,340,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="165,1299,110,19" Id="Q0yQ2U0RlcN84ea3gzZnHu">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Graticule" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="MFIgnsHJkoGrq0tIoP7chf" Name="Degrees Spacing" Kind="InputPin" />
+            <Pin Id="RlRGi1Gf8wQfYm5M4L1hyn" Name="Show Labels" Kind="InputPin" />
+            <Pin Id="C5xeZAKv3BnVRhbX4o5Fze" Name="Line Color" Kind="InputPin" />
+            <Pin Id="K0OP2yyEdfctPRmX6pLDhl" Name="Line Width" Kind="InputPin" />
+            <Pin Id="DYwSpEohpQ8sW6jdamRy04" Name="Result" Kind="OutputPin" />
+            <Pin Id="AoBbBnL74CL7rozcO6LVST" Name="Lines Built" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="60,1349,110,19" Id="JuJT6SjoX5WK375CJ9hoMx">
+            <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Cons" />
+              <CategoryReference Kind="RecordType" Name="Spread" NeedsToBeDirectParent="true" />
+            </p:NodeReference>
+            <Pin Id="ONXVjLzFZYK0Ucshzt4WdU" Name="Input" Kind="InputPin" />
+            <Pin Id="BBwztZsAI75Tk1Ja4wOrHg" Name="Input 2" Kind="InputPin" />
+            <Pin Id="T1Op59Cpz2J9kypfsw92hK" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="60,1399,110,19" Id="IQBKqrnh6h2hgRoZaRegHT">
+            <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="MapWindow" />
+              <PinReference Kind="InputPin" Name="Bound to Document" />
+              <PinReference Kind="InputPin" Name="Bounds" />
+              <PinReference Kind="InputPin" Name="Initial Center Longitude" />
+              <PinReference Kind="InputPin" Name="Initial Zoom Level" />
+              <PinReference Kind="InputPin" Name="Initial Center Latitude" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="Esbsr67CGuGMXFUgSPjBga" Name="Layers" Kind="InputPin" />
+            <Pin Id="LCesobou0jRlrCgFeHmwJH" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="-58.5">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="NsA01YK7sWMQaI5TY9SyCb" Name="Initial Center Latitude" Kind="InputPin" DefaultValue="-34.5">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="MlYq4B4fvbFsjpQvwPO43V" Name="Initial Zoom Level" Kind="InputPin" DefaultValue="10">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Integer32" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="PftQ1gG5KNzdVk59B7Pdr5" Name="Bounds" Kind="InputPin" DefaultValue="966, 154, 900, 560">
+              <p:TypeAnnotation LastCategoryFullName="System.Drawing" LastDependency="System.Drawing.dll">
+                <Choice Kind="TypeFlag" Name="Rectangle" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="P5V8IV3VoDReBoY4jUYAYy" Name="Bound to Document" Kind="InputPin" DefaultValue="True">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Boolean" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="O91HAsBQ4axi3QabiVFMFn" Name="Map" Kind="OutputPin" />
+          </Node>
+          <Pad Id="HMhO8z8sbw34nJGqlxMzGW" Bounds="640,909,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; {y} counts rows from the BOTTOM here. In XYZ the same URL would put every tile in the wrong row. {-y}, as JOSM and QGIS write it, works too.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="Hzyj64Wq992ltk3Cu5kmpw" Bounds="640,1000,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Attribution is the credit Mapsui prints bottom right for this layer. Nearly every service requires it; an empty pin credits nobody.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="NXSHqYf9kukK66jIig4QGp" Bounds="640,1074,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Enabled starts OFF. IGN Argentina's map of Argentina is public; read the institute's terms at ign.gob.ar before you use it in a project.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="HoXDs66jdU4o9DVYVbr3Mt" Bounds="640,1240,320,42" ShowValueBox="true" isIOBox="true" Value="&lt; Layers Built counts rebuilds: a new URL or a flip of Enabled is one each. It must never climb on its own.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="KcsPVR4iavLWIiUSO41wFn" Bounds="640,1154,325,42" ShowValueBox="true" isIOBox="true" Value="&lt; Cache unconnected = the default disk cache. HowTo Cache tiles has the node that owns it.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="HHMLiJyJkg6pbfnC75Pkmo" Bounds="640,1302,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The graticule is only here so the window is not blank while the tiles are off. It draws over them once they arrive.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="UuaKyRqVDpWuZh6aU0OqZy" Bounds="223,1087,255,22" ShowValueBox="true" isIOBox="true" Value="&lt;----  Switch on to see the source map">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
         </Canvas>
         <Patch Id="TEM63r6hvdLvck8PwxXXvp" Name="Create" />
         <Patch Id="QOvVm2VDUcEDNFSKqKB0c3" Name="Update" />
@@ -208,6 +385,14 @@
         <Link Id="Mhypo1hgN2Ve4yEEDzxNxm" Ids="UUmUZlPsSjoiIUmJGMVWBS,Ea765KjbsIS2ZUvY2QPKDf" />
         <Link Id="M9GGT8yqX1JxvvOdswUgYk" Ids="Jvba9kmqhpNZVMYwPRUUVt,OHJPG0ynL6aTHZuxQe6Kt7" />
         <Link Id="T6sQmu70AHDDkZgJirD8cH" Ids="BPl7XwNQMNkL2makFOmIXu,QHgyZMU3oyepQayB0wXOH4" />
+        <Link Id="VqhQGk4yLCx19WWrOVEmi6" Ids="T7SpSW0VtY5axq0VlB6uKJ,Ba1RR5T6CWkVZpm5raQ1To" />
+        <Link Id="ACD0lFs8CZoKXbcBHuEYZt" Ids="PP2y2x4kQuwTGSM6dFOKig,AOsWc4mkVNBtk1eSJQ6NsY" />
+        <Link Id="GV6T1s0hDAtai0uUgYBx9N" Ids="EARLp9uBTUgLNbHmy8bVRi,RMxG5N5PUqtWspTBy8ze8X" />
+        <Link Id="MSCnNCQu0BZXkMa3M1Qmaa" Ids="TmqcnF9VexNj1VaLIj4Lfd,UDlKhwuELnFtjhaZHS0BBZ" />
+        <Link Id="RqsvmYBpjZggO6uIsPI8Pm" Ids="TtBZEYHNK1ynnnIgIiniY0,MB1qprnUpx6R9abhNBs89m" />
+        <Link Id="T38hzYgE4kaIDF69vBND0D" Ids="ByptGpT8tcutR06bwIOK2v,ONXVjLzFZYK0Ucshzt4WdU" />
+        <Link Id="PPeFWmqSSXjxbhgDjWTJwt" Ids="DYwSpEohpQ8sW6jdamRy04,BBwztZsAI75Tk1Ja4wOrHg" />
+        <Link Id="EjSaEdsinPd4COQytXYWYR" Ids="T1Op59Cpz2J9kypfsw92hK,Esbsr67CGuGMXFUgSPjBga" />
       </Patch>
     </Node>
   </Patch>

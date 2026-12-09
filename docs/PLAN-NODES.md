@@ -201,6 +201,11 @@ imagery index (`https://josm.openstreetmap.de/maps`, every keyless `{-y}` source
 The maintainer, 2026-12-06: "我先不看了，你继续进行下去，然后记着，我最后统一看". Everything below was
 decided or left unseen without them; each line says where to look.
 
+- **Help merged, 2026-12-09 (the maintainer: merge the clear overlaps; layouts may change)**: `Glide
+  the view` now sits below `Set the view`, `Pick everything under the pointer` below `Pick what you
+  clicked`, `Use a TMS service` below `Use any tile service` - pasted as blocks, the base patches'
+  own nodes untouched; each merged patch opens two windows (the second 40 px offset). 33 -> 30
+  patches; please arrange the three.
 - **2.12 `MovingPoints`**: linear by default (not Mapsui's CubicOut); `InOut` as the default `Mode`
   (matters only once a curve is chosen); unkeyed or duplicate-key points jump instead of moving; the
   help `HowTo Move points smoothly` was laid out by script, not arranged - please arrange it.
