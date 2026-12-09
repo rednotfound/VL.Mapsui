@@ -158,9 +158,9 @@
             <Pin Id="G7XnrdQq03VHCvqHM1cSF7" Name="Name" Kind="InputPin" />
             <Pin Id="SlA97xDcPUgtLIALqCKXXm" Name="Result" Kind="OutputPin" />
             <Pin Id="Pndj6wK5etwyMIkLNZYNYS" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="HeAwoAYtYDtLgnPFS1EIcY" Name="Status" Kind="OutputPin" />
+            <Pin Id="HeAwoAYtYDtLgnPFS1EIcY" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="CyVhCkhYTqxWDwa3bR3MWw" Comment="Status" Bounds="167,530,79,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="CyVhCkhYTqxWDwa3bR3MWw" Comment="Error Message" Bounds="167,530,79,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="94,550,110,19" Id="P4uUQ2974Vm1ukLbWWPnY3">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -446,7 +446,7 @@
             </Pin>
             <Pin Id="BbBZcYjCXf0Xx3HlgJ1BA3" Name="Result" Kind="OutputPin" />
             <Pin Id="FMz2JsVfY0xNLBI75EILkz" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="BcU02ClLGlnBk05KrAaFeV" Name="Status" Kind="OutputPin" />
+            <Pin Id="BcU02ClLGlnBk05KrAaFeV" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="Vbf43ZjmJVw6leNWx7CcaC" Comment="Kyoto Station" Bounds="402,1070,330,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((135.7565 34.9848, 135.7597 34.9848, 135.7597 34.9870, 135.7565 34.9870, 135.7565 34.9848))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -496,7 +496,7 @@
             </Pin>
             <Pin Id="G68PJWxHUxbUCzSQHY2arq" Name="Result" Kind="OutputPin" />
             <Pin Id="AZEM6ycbdwPOoiQo4FPFAW" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="AGTChOMJeLe6UW0hB1VJiS" Name="Status" Kind="OutputPin" />
+            <Pin Id="AGTChOMJeLe6UW0hB1VJiS" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="20,1270,39,19" Id="F6gXXQLcdARFo47tFFbPb4">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">

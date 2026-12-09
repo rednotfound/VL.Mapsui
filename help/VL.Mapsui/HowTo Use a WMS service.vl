@@ -73,11 +73,11 @@
             <Pin Id="EcD3BfuPnlwewI945rz6Aj" Name="Cache" Kind="InputPin" />
             <Pin Id="MdrgTNRlTJfkUUyf8VOret" Name="Result" Kind="OutputPin" />
             <Pin Id="CFumRxYHLpXpLOoZQRTBeL" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="LCRqV2amKJUPcRGw0k6yKJ" Name="Status" Kind="OutputPin" />
+            <Pin Id="LCRqV2amKJUPcRGw0k6yKJ" Name="Error Message" Kind="OutputPin" />
             <Pin Id="B4vQGzD3bNCsKRUUGAZBfX" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="S46J8o431ZKoEyP8Pv320d" Comment="Layers Built" Bounds="114,490,40,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="HssZtso5z9TR3AXbgWfub9" Comment="Status" Bounds="222,450,183,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="HssZtso5z9TR3AXbgWfub9" Comment="Error Message" Bounds="222,450,183,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="165,550,110,19" Id="JohexAbuSg0GtC4akHYbs2">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -93,7 +93,7 @@
             <Pin Id="QuaQo2bBENwMBBnIS4ua5X" Name="Opacity" Kind="InputPin" />
             <Pin Id="V8o1zlrtkslLvxq8tAZ2F7" Name="Name" Kind="InputPin" />
             <Pin Id="JjAajgK7KjbOLnW3uEkvOy" Name="Enabled" Kind="InputPin" />
-            <Pin Id="KKQ4pXD8QqpMA6woayv8Ac" Name="Status" Kind="OutputPin" />
+            <Pin Id="KKQ4pXD8QqpMA6woayv8Ac" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,600,110,19" Id="PDQVZUL27s50XTS54H7n4Z">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -151,7 +151,7 @@
             <Pin Id="J3ysSXu9rxsNziIkKbN8Zz" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
             <Pin Id="E6r9fRZyvzZLiHQzUk0yr5" Name="Interactive" Kind="InputPin" />
             <Pin Id="V8KMFr1prsMMCwLxuhauLd" Name="Enabled" Kind="InputPin" />
-            <Pin Id="DmDFUYmxcviLnksvjjAe5j" Name="Status" Kind="OutputPin" />
+            <Pin Id="DmDFUYmxcviLnksvjjAe5j" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="CeKY3dgFTokW6HN58dxrP3" Bounds="640,160,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; URL is the service's address. Layers names what to draw, comma separated; the service's GetCapabilities lists them. It must offer EPSG:3857.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">

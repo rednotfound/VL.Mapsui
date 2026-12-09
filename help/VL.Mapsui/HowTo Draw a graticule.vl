@@ -67,7 +67,7 @@
             <Pin Id="VK5bBHIZ05XQEPgfx2fsTH" Name="Opacity" Kind="InputPin" />
             <Pin Id="M4JWiDVEPfzPryyEsw93M1" Name="Name" Kind="InputPin" />
             <Pin Id="MIDNDrVkmGzO9P6YeokSNu" Name="Enabled" Kind="InputPin" />
-            <Pin Id="Sqm1rHUgP3UOcUt5dONoE6" Name="Status" Kind="OutputPin" />
+            <Pin Id="Sqm1rHUgP3UOcUt5dONoE6" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="Por8hF9j6BARMJT5GQyJW5" Comment="Lines Built" Bounds="118,490,40,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="56,580,39,19" Id="DOsJTY63VtRmCrBQww4aQz">
@@ -105,7 +105,7 @@
             <Pin Id="Qkhc57iBMdZLrhSagDVjQs" Name="Min Zoom Level" Kind="InputPin" IsHidden="true" />
             <Pin Id="A2idslJWocgOQYxUONGxoo" Name="Max Zoom Level" Kind="InputPin" IsHidden="true" />
             <Pin Id="TryzOMUcLFKMJZIFnXWByO" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
-            <Pin Id="BKJu3Y9rsqzPfS6mTKpmKi" Name="Status" Kind="OutputPin" />
+            <Pin Id="BKJu3Y9rsqzPfS6mTKpmKi" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="56,770,130,19" Id="C62UMus9XWBbIfP6eXCOQ6">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">

@@ -52,12 +52,13 @@
             <Pin Id="SfXglcMkVIKhLj9qvJiEx0" Name="Result" Kind="OutputPin" />
             <Pin Id="HgA0Uq9Kvt9KiB9xplCmVr" Name="Tiles" Kind="OutputPin" />
             <Pin Id="LaovztPhRLemQYEVfLKNJg" Name="Size MB" Kind="OutputPin" />
+              <Pin Id="H3R9XSR6NxSvdMJIR1HvK3" Name="Folder In Use" Kind="OutputPin" />
             <Pin Id="OZHdF1jyNPwmeVc77lkipB" Name="Enabled" Kind="InputPin" />
-            <Pin Id="H9xZKqd9IpwD6JhJd0cuFf" Name="Status" Kind="OutputPin" />
+            <Pin Id="H9xZKqd9IpwD6JhJd0cuFf" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="BGJYeCEyjbPsit1g1lq19U" Comment="Tiles" Bounds="157,350,40,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="SzEgtlszu8qUzmsmAlNMUf" Comment="Size MB" Bounds="192,320,50,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="DoyV9GimM0WEQGzIygjNMf" Comment="Status" Bounds="227,391,340,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="DoyV9GimM0WEQGzIygjNMf" Comment="Folder In Use" Bounds="227,391,340,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="TvspEyqGgWCBymk2xZeCxe" Comment="Enabled" Bounds="157,470,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
@@ -77,10 +78,10 @@
             <Pin Id="Q7emKLHlbUKWVaAQ1x8wGS" Name="Cache" Kind="InputPin" />
             <Pin Id="MST1FXGa016nQBycfoP8kg" Name="Result" Kind="OutputPin" />
             <Pin Id="FJisHEaotcYjX4FG2K55Ee" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="IGoUU2l1YzqisLma3id0vi" Name="Status" Kind="OutputPin" />
+            <Pin Id="IGoUU2l1YzqisLma3id0vi" Name="Error Message" Kind="OutputPin" />
             <Pin Id="U66ycgZQ8JXMKE5Geuv3FW" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="DVhJsdFPkfctZZgVPnNJcP" Comment="Cache Status" Bounds="157,579,340,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="DVhJsdFPkfctZZgVPnNJcP" Comment="Error Message" Bounds="157,579,340,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="84,620,110,19" Id="HZGsgvGUtCwuZk24XyrJ3R">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -96,7 +97,7 @@
             <Pin Id="PBCPktxzU8TL8Rls0bcIig" Name="Opacity" Kind="InputPin" />
             <Pin Id="N39EnNSqUpUNgGknbbPwZb" Name="Name" Kind="InputPin" />
             <Pin Id="AAxzYsO3EQxOdt1yRpcsNQ" Name="Enabled" Kind="InputPin" />
-            <Pin Id="KSc6bOyv0gSMahewxXOGtL" Name="Status" Kind="OutputPin" />
+            <Pin Id="KSc6bOyv0gSMahewxXOGtL" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="50,660,39,19" Id="I5lnwnvkTo6zgDe4FtQZa0">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -154,7 +155,7 @@
             <Pin Id="MUeMdh22XVKQXnIs79Epso" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
             <Pin Id="Fg4F0IdqvCPMtRFqHymxAC" Name="Interactive" Kind="InputPin" />
             <Pin Id="VUqXBi54gvXPvLakoDjln5" Name="Enabled" Kind="InputPin" />
-            <Pin Id="CT4CSuIdDxKLBokhENFzAp" Name="Status" Kind="OutputPin" />
+            <Pin Id="CT4CSuIdDxKLBokhENFzAp" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="DSoq5GDNdbNHHO1ieJvHV3" Bounds="879,174,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Enabled defaults ON: a cache touches nobody's network, and keeping drawn tiles is what OSM's policy asks for. Off means every restart refetches the same view.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -192,7 +193,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="IBSciNasmGhH9NMr59RkLy" Bounds="879,560,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Status is where THIS layer writes. An unusable or relative folder is reported here, not replaced by the default.">
+          <Pad Id="IBSciNasmGhH9NMr59RkLy" Bounds="879,560,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Folder In Use is where tiles go. An unusable or relative folder is not replaced by the default: Error Message names it.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -229,7 +230,7 @@
         <Link Id="CGXZTXKTtjPSwMQzWPDbdp" Ids="D5SJ02YPIxY4sQs0rJCUvQ,OZHdF1jyNPwmeVc77lkipB" />
         <Link Id="QgclW2fWTm1EPZyy4q7Hzo" Ids="HgA0Uq9Kvt9KiB9xplCmVr,BGJYeCEyjbPsit1g1lq19U" />
         <Link Id="E4YK3qkpjytdJy77Yre1dj" Ids="LaovztPhRLemQYEVfLKNJg,SzEgtlszu8qUzmsmAlNMUf" />
-        <Link Id="BYENXcy4woBiZXJDjSqUl0" Ids="H9xZKqd9IpwD6JhJd0cuFf,DoyV9GimM0WEQGzIygjNMf" />
+        <Link Id="BYENXcy4woBiZXJDjSqUl0" Ids="H3R9XSR6NxSvdMJIR1HvK3,DoyV9GimM0WEQGzIygjNMf" />
         <Link Id="ELwR69lhdEwPNXYDxfjFkv" Ids="SfXglcMkVIKhLj9qvJiEx0,Q7emKLHlbUKWVaAQ1x8wGS" />
         <Link Id="ISd0buyymPbUqHMdGX7KZW" Ids="IGoUU2l1YzqisLma3id0vi,DVhJsdFPkfctZZgVPnNJcP" />
         <Link Id="Vf9XXpn3Qcfw6CAp84GetG" Ids="MST1FXGa016nQBycfoP8kg,MqiRWSoUebQOOy4tIvB9vU" />

@@ -87,9 +87,9 @@
             </Pin>
             <Pin Id="KxGytANTQI4lRyCEADLCLH" Name="Result" Kind="OutputPin" />
             <Pin Id="RCbJKbcW5OjUmw0LHGPQ8i" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="FAs9YHuFvAg5zHoknUNOms" Name="Status" Kind="OutputPin" />
+            <Pin Id="FAs9YHuFvAg5zHoknUNOms" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="PE3hBHlPqLIFz3SEjxdzqS" Comment="Status" Bounds="167,360,150,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="PE3hBHlPqLIFz3SEjxdzqS" Comment="Error Message" Bounds="167,360,150,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="EOOvakzl1fPi84mejcYMIY" Bounds="560,170,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Metres in JGD2011 / Japan Plane Rectangular CS IX (EPSG:6677): a square kilometre around Tokyo station. The map is in the same SRID, so it is drawn as it is.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
@@ -151,10 +151,10 @@
             </Pin>
             <Pin Id="EO9golowwgtaZyA2fYNuGr" Name="Result" Kind="OutputPin" />
             <Pin Id="UnTEjS9SbASsx2vVY6VlwZ" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="EA29H3a7jty9VI3rO5ffzi" Name="Status" Kind="OutputPin" />
+            <Pin Id="EA29H3a7jty9VI3rO5ffzi" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="J0hc1inwkKgJmlY6GzbLeS" Comment="Status" Bounds="167,610,330,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="NpwxaVETwSoBvTu9QjgMhm" Bounds="560,420,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Tokyo station in longitude and latitude. Not drawn here, and Status says so: degrees reach EPSG:6677 only through Reproject (VL.PROJ).">
+          <Pad Id="J0hc1inwkKgJmlY6GzbLeS" Comment="Error Message" Bounds="167,610,330,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="NpwxaVETwSoBvTu9QjgMhm" Bounds="560,420,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Tokyo station in longitude and latitude. Not drawn here, and Error Message says so: degrees reach EPSG:6677 only through Reproject (VL.PROJ).">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -199,9 +199,9 @@
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="O3fEaAirX9GaADPiUoUuFB" Name="Map" Kind="OutputPin" />
-            <Pin Id="DMPfqK11qufRWxu0qeM3nv" Name="Status" Kind="OutputPin" />
+            <Pin Id="DMPfqK11qufRWxu0qeM3nv" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="PuoePmfMsvylZueQ91fkS6" Comment="Status" Bounds="200,750,300,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="PuoePmfMsvylZueQ91fkS6" Comment="Error Message" Bounds="200,750,272,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="DAYqSIH5QjxIVbFRfVHBPw" Bounds="560,670,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; SRID is an optional pin (right-click the node, Configure). Degrees cannot be placed in 6677 here, so Initial Center is not used: the map frames its layers.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />

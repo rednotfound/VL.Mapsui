@@ -30,7 +30,8 @@
               <Pin Id="J6tSZ5mLZsWaT8x7TqIRJg" Name="Max Zoom Level" Kind="InputPin" />
               <Pin Id="MrhiJzK1Ua52z8BlEwFjls" Name="Max Bounds" Kind="InputPin" />
               <Pin Id="NqmZ6Krn614jfV40wMEaHX" Name="Result" Kind="OutputPin" />
-              <Pin Id="R05ROiRhjQzx8GMAGEYZDG" Name="Status" Kind="OutputPin" />
+              <Pin Id="ATbvsVkkP6ZBN9mxCyyxrO" Name="Success" Kind="OutputPin" />
+              <Pin Id="R05ROiRhjQzx8GMAGEYZDG" Name="Error Message" Kind="OutputPin" />
             </Node>
             <Node Bounds="100,220,130,19" Id="RhfrqMVqncda9SanGJ9kPO">
               <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.dll">
@@ -137,7 +138,12 @@
                 <Choice Kind="TypeFlag" Name="Map" />
               </p:TypeAnnotation>
             </Pin>
-            <Pin Id="SAyZ93wQ7fdn0f2kdVkoP7" Name="Status" Kind="OutputPin" Bounds="420,340">
+            <Pin Id="B1iC32wcykHXIJHKhDesCg" Name="Success" Kind="OutputPin" Bounds="380,340">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Boolean" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="SAyZ93wQ7fdn0f2kdVkoP7" Name="Error Message" Kind="OutputPin" Bounds="460,340">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="String" />
               </p:TypeAnnotation>
@@ -164,6 +170,7 @@
           <Link Id="HBqYl5GP6HqJ75CYV0VFgU" Ids="M3fYgmMKPQasQJA6XVKREV,MrhiJzK1Ua52z8BlEwFjls" IsHidden="true" />
           <Link Id="MjvfTfYheWr7oAOg3k7lzO" Ids="Dnrcm4n4vKHQ51mweBjafz,LHNPRnMZJXOWTYFUxMFG9u" IsHidden="true" />
           <Link Id="KWA3oYD6GtQUSuQxMTRJt7" Ids="R05ROiRhjQzx8GMAGEYZDG,SAyZ93wQ7fdn0f2kdVkoP7" IsHidden="true" />
+          <Link Id="OcqON5QEhoOs9FGvq9GT6P" Ids="ATbvsVkkP6ZBN9mxCyyxrO,B1iC32wcykHXIJHKhDesCg" IsHidden="true" />
         </Patch>
       </Node>
     </Canvas>

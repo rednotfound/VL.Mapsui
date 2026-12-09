@@ -83,7 +83,7 @@
             <Pin Id="HXEzPfA8Nw62mbQD8Nnz8U" Name="Fill Color" Kind="InputPin" />
             <Pin Id="LQjP9AYwuZ0ZCWZrIx3r78" Name="Result" Kind="OutputPin" />
             <Pin Id="EnZvpjYR6VoWmqDEmRUmCM" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="TDBl6ECoRyCEUwJ9wGN9VZ" Name="Status" Kind="OutputPin" />
+            <Pin Id="TDBl6ECoRyCEUwJ9wGN9VZ" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="OM3sTLTS4NiGcrEvWrp0Mu" Comment="Enabled" Bounds="300,260,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -110,7 +110,7 @@
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="JvwQm0HKFx18rLI5MA8MUr" Name="Result" Kind="OutputPin" />
             <Pin Id="HVXUbdP2W1lAPN6EFHBbqf" Name="Lines Built" Kind="OutputPin" />
-            <Pin Id="NEVmhLzJo4poibsfMCb8nq" Name="Status" Kind="OutputPin" />
+            <Pin Id="NEVmhLzJo4poibsfMCb8nq" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,350,39,19" Id="HqjrmGJJkoJOJ9UpDG8KGW">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -183,9 +183,9 @@
             <Pin Id="SUqfK03S16LZ1tNTtUvplX" Name="Max Zoom Level" Kind="InputPin" />
             <Pin Id="IcoO9v0hmm1jMEGkA36XaN" Name="Max Bounds" Kind="InputPin" />
             <Pin Id="PWqh36Loaio0RFoz5ezpFd" Name="Map" Kind="OutputPin" />
-            <Pin Id="CHpsyMP3pHaLF9LgrbYwLZ" Name="Status" Kind="OutputPin" />
+            <Pin Id="CHpsyMP3pHaLF9LgrbYwLZ" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="P0q1Bs1aYvFivmrS2Hsdrw" Comment="Status" Bounds="380,510,300,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="P0q1Bs1aYvFivmrS2Hsdrw" Comment="Error Message" Bounds="380,510,300,15" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="M3RFvBK1BbmgDurnI45SZX" Name="Create" />
         <Patch Id="TyagiiqfmTKpNFDWdMLYi1" Name="Update" />

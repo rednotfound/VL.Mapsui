@@ -81,12 +81,12 @@
             <Pin Id="C1P3uE1qigUcGa1CmaH5Yv" Name="Line Width" Kind="InputPin" />
             <Pin Id="HeM6YISJaZXkY1DCQqxNPs" Name="Result" Kind="OutputPin" />
             <Pin Id="O7uTxAHivlGWzra3vrsmKS" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="JchaBRHWHlbvQ3IiAYkV2N" Name="Status" Kind="OutputPin" />
+            <Pin Id="JchaBRHWHlbvQ3IiAYkV2N" Name="Error Message" Kind="OutputPin" />
             <Pin Id="DAePEI1LCseMn9GuIp5qKH" Name="Opacity" Kind="InputPin" />
             <Pin Id="GXNmmB9O7bSLwQUNZymN0f" Name="Name" Kind="InputPin" />
             <Pin Id="OG1FaSVVRO4MKaV3LtaG80" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="NrNW0R6eZbTVhshroYPpYc" Comment="Status" Bounds="182,430,67,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="NrNW0R6eZbTVhshroYPpYc" Comment="Error Message" Bounds="182,430,62,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="O2AwHLxS9H4BVoRmCRqRWT" Comment="Layers Built" Bounds="122,470,40,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="94,520,110,19" Id="Suw5t1xVAi0HFGzM0IwdHI">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
@@ -103,7 +103,7 @@
             <Pin Id="MX5IiNeOS4hNC9IESVCzZL" Name="Opacity" Kind="InputPin" />
             <Pin Id="In2NioARieGLB3xPxSt9RF" Name="Name" Kind="InputPin" />
             <Pin Id="DPPWhJHQIEfMxszmWpsbK8" Name="Enabled" Kind="InputPin" />
-            <Pin Id="TnwtCHdTlzDMOlbkyVzsaU" Name="Status" Kind="OutputPin" />
+            <Pin Id="TnwtCHdTlzDMOlbkyVzsaU" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,560,39,19" Id="MyL5Ze2RmjSjlcYzmPsYiv">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -161,7 +161,7 @@
             <Pin Id="J65IhacWcX5N0eucbijykp" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
             <Pin Id="GcGhXzkid41LPPlPQqzjXw" Name="Interactive" Kind="InputPin" />
             <Pin Id="KMUswk7SmMkLyhsMY4cU5S" Name="Enabled" Kind="InputPin" />
-            <Pin Id="MGxofILKmrrM5Q3WvPsrkH" Name="Status" Kind="OutputPin" />
+            <Pin Id="MGxofILKmrrM5Q3WvPsrkH" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="HQYo7zALehLCwzyz03SRnb" Bounds="332,190,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Any WKT. Edit it and the shape follows; the map does not move.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -208,7 +208,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Uqb5UCS5wyKBcHuBijhdw1" Bounds="332,432,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Status names any shape it cannot draw, and why.">
+          <Pad Id="Uqb5UCS5wyKBcHuBijhdw1" Bounds="332,432,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Error Message names what it cannot draw, and why.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

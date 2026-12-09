@@ -145,9 +145,9 @@
             <Pin Id="Lry1wjMzUUF04sPhWbmNPT" Name="Name" Kind="InputPin" />
             <Pin Id="Gjc7Otg9wKpIAPyVH1NZfO" Name="Result" Kind="OutputPin" />
             <Pin Id="IMSTV8A56My0UkaP4bUBio" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="BH1Lv8i1dYYqJw5tqpi04t" Name="Status" Kind="OutputPin" />
+            <Pin Id="BH1Lv8i1dYYqJw5tqpi04t" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="NajuFniX6zaChoEfWxrBb7" Comment="Status" Bounds="167,680,94,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="NajuFniX6zaChoEfWxrBb7" Comment="Error Message" Bounds="167,680,94,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="FXkEjTCWkTq4iNlXsc7Sen" Comment="Layers Built" Bounds="114,720,40,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="94,770,110,19" Id="HwjE50xl61rVxmOVDIAodb">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
@@ -247,7 +247,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="KRwpWlxYVXKiDUvbsTDT4B" Bounds="568,685,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Status counts what is drawn, or names what cannot be and what to wire. Layers Built counts rebuilds: it must never climb on its own.">
+          <Pad Id="KRwpWlxYVXKiDUvbsTDT4B" Bounds="568,685,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Error Message names what cannot be drawn, and which pin to wire. Layers Built counts rebuilds: it must never climb on its own.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

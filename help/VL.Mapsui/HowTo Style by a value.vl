@@ -310,9 +310,9 @@
             <Pin Id="ADmteiCa5qMGYoZMQOdT53" Name="Name" Kind="InputPin" />
             <Pin Id="TEHs1aevfZuY1J4tBE7yfF" Name="Result" Kind="OutputPin" />
             <Pin Id="JutGNrTwOKlscMHoLSV5Z4" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="F2ZwVK18MQUb2esNedLNuY" Name="Status" Kind="OutputPin" />
+            <Pin Id="F2ZwVK18MQUb2esNedLNuY" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="LqcWhStnobxhHPPQyqdLlz" Comment="Status" Bounds="173,770,236,39" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="LqcWhStnobxhHPPQyqdLlz" Comment="Error Message" Bounds="173,770,236,39" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="100,830,110,19" Id="Bz0Ik12YC90UstfMgjda7t">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -408,7 +408,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="AR1hevrN7yLJ7iSlrO6gZF" Bounds="786,685,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; The fifth square has no value: it is not drawn, and Status counts it. Raw Mapsui would read the missing attribute as 0 and dress it in the Min style.">
+          <Pad Id="AR1hevrN7yLJ7iSlrO6gZF" Bounds="786,685,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; The fifth square has no value: it is not drawn, and Error Message counts it. Raw Mapsui would read the missing attribute as 0 and dress it in the Min style.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -417,7 +417,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="CNJHIjHe7IMl69duCRa9S1" Bounds="786,773,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Retype Attribute to something wrong: every square vanishes and Status says whose pin to check.">
+          <Pad Id="CNJHIjHe7IMl69duCRa9S1" Bounds="786,773,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Retype Attribute to something wrong: every square vanishes and Error Message says why.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

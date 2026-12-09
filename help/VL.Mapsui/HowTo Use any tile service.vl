@@ -65,11 +65,11 @@
             <Pin Id="KLgg7OxfCmdNAc5qpA1GEN" Name="Cache" Kind="InputPin" />
             <Pin Id="UUmUZlPsSjoiIUmJGMVWBS" Name="Result" Kind="OutputPin" />
             <Pin Id="TBWtDcStuAAut63N8564jp" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="UrUc8bB9SmJiUdSBjaitGx" Name="Status" Kind="OutputPin" />
+            <Pin Id="UrUc8bB9SmJiUdSBjaitGx" Name="Error Message" Kind="OutputPin" />
             <Pin Id="OYE246zqBDhcS3ti4fBJTP" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="QG057kIqLRyR1Prg12B2cQ" Comment="Layers Built" Bounds="114,490,40,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="JVJnWy5DdIM2rV3bYDSJkH" Comment="Cache Status" Bounds="167,450,340,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="JVJnWy5DdIM2rV3bYDSJkH" Comment="Error Message" Bounds="167,450,340,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="165,550,110,19" Id="U6PJW7W2timTyUTUeH1bQS">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -85,7 +85,7 @@
             <Pin Id="G8mLEnjBUh0PXXk89Bf79y" Name="Opacity" Kind="InputPin" />
             <Pin Id="QvB0tPx8sdJQM6bTPHFzUq" Name="Name" Kind="InputPin" />
             <Pin Id="HTBrxgNBpt9NMttjx5FDWB" Name="Enabled" Kind="InputPin" />
-            <Pin Id="VDT1Xkk1h3hQWxk8UU2fns" Name="Status" Kind="OutputPin" />
+            <Pin Id="VDT1Xkk1h3hQWxk8UU2fns" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,600,110,19" Id="OhXkim7ze1k4qnGaRzvYBb">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -143,7 +143,7 @@
             <Pin Id="RJs7AFhxo67OA3xtfqxbLe" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
             <Pin Id="Sn61sp2WUUPNlC1pFW0Th6" Name="Interactive" Kind="InputPin" />
             <Pin Id="LKWxpCgPBZtPEOlgMV6Uwe" Name="Enabled" Kind="InputPin" />
-            <Pin Id="L6NvvThsphUQDvbmiK8aZp" Name="Status" Kind="OutputPin" />
+            <Pin Id="L6NvvThsphUQDvbmiK8aZp" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="TLaBZlf7yWjhxbOVPIq2nL" Bounds="640,160,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; {z} {x} {y} are replaced per tile. A template copied from a provider's documentation usually works unchanged. One without all three is refused, not guessed at.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -257,11 +257,11 @@
             <Pin Id="HiXmf5cvouSGIGopwZN6o3" Name="Cache" Kind="InputPin" />
             <Pin Id="ByptGpT8tcutR06bwIOK2v" Name="Result" Kind="OutputPin" />
             <Pin Id="TmqcnF9VexNj1VaLIj4Lfd" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="TtBZEYHNK1ynnnIgIiniY0" Name="Status" Kind="OutputPin" />
+            <Pin Id="TtBZEYHNK1ynnnIgIiniY0" Name="Error Message" Kind="OutputPin" />
             <Pin Id="RMxG5N5PUqtWspTBy8ze8X" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="UDlKhwuELnFtjhaZHS0BBZ" Comment="Layers Built" Bounds="114,1239,40,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="MB1qprnUpx6R9abhNBs89m" Comment="Status" Bounds="167,1199,340,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="MB1qprnUpx6R9abhNBs89m" Comment="Error Message" Bounds="167,1199,340,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="165,1299,110,19" Id="Q0yQ2U0RlcN84ea3gzZnHu">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -277,7 +277,7 @@
             <Pin Id="PubWjxbnHZMPlQsGg7FkEy" Name="Opacity" Kind="InputPin" />
             <Pin Id="Smi6YNNQNN6OSzWX91Jk5U" Name="Name" Kind="InputPin" />
             <Pin Id="Fqpzxin3c0MNAhQwWCMp1B" Name="Enabled" Kind="InputPin" />
-            <Pin Id="PQWWreOIXmbLh95uj3FKM4" Name="Status" Kind="OutputPin" />
+            <Pin Id="PQWWreOIXmbLh95uj3FKM4" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,1349,110,19" Id="JuJT6SjoX5WK375CJ9hoMx">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -335,7 +335,7 @@
             <Pin Id="HO23cI0AE3jPfOYgqXKQlz" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
             <Pin Id="J4GUUKjHWFDN8yxKzb2qfr" Name="Interactive" Kind="InputPin" />
             <Pin Id="Mu8rEjuN4HaNFBEFfRWHr8" Name="Enabled" Kind="InputPin" />
-            <Pin Id="NFHbis7fh30MVUc8Z0pJfe" Name="Status" Kind="OutputPin" />
+            <Pin Id="NFHbis7fh30MVUc8Z0pJfe" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="HMhO8z8sbw34nJGqlxMzGW" Bounds="640,909,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; {y} counts rows from the BOTTOM here. In XYZ the same URL would put every tile in the wrong row. {-y}, as JOSM and QGIS write it, works too.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">

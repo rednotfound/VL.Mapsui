@@ -115,7 +115,7 @@
             <Pin Id="A46o6QtrZWec74kh2Gf7Xq" Name="Enabled" Kind="InputPin" />
             <Pin Id="CLXYiSWYbOEwXNzlz7YoZT" Name="Result" Kind="OutputPin" />
             <Pin Id="Mgyd4Mr64Fzbi9Mycbyanh" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="GnciAAHt5bNd2lWNLxrAcU" Name="Status" Kind="OutputPin" />
+            <Pin Id="GnciAAHt5bNd2lWNLxrAcU" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="AaTBQer4O8K2FmKc6RNdMN" Comment="Rasterize" Bounds="400,430,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -157,7 +157,7 @@
             <Pin Id="Uy7GtXTLRAfZCTgZRBGxW0" Name="Enabled" Kind="InputPin" />
             <Pin Id="QqRN28pzSHc9PTz4keYybU" Name="Result" Kind="OutputPin" />
             <Pin Id="Nw1uJg7eQYxNlXeIw5cPGW" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="GWQ50muxxDKolnvLrE6dZZ" Name="Status" Kind="OutputPin" />
+            <Pin Id="GWQ50muxxDKolnvLrE6dZZ" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,500,300,19" Id="V9UoVBjmk6Ll6AWD3TPY58">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
@@ -170,9 +170,9 @@
             <Pin Id="Gc7DQjG1NzeJRHfMZKgnDT" Name="Name" Kind="InputPin" />
             <Pin Id="MunhhMxADdxj8ICaMcvrut" Name="Enabled" Kind="InputPin" />
             <Pin Id="NUsQMWwUcAl1KdexCvKUVH" Name="Result" Kind="OutputPin" />
-            <Pin Id="HNIJAQCbolRdrlJNXPQSBx" Name="Status" Kind="OutputPin" />
+            <Pin Id="HNIJAQCbolRdrlJNXPQSBx" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="F7emciZM4uTD9mmSVbNOFi" Comment="Status" Bounds="200,530,250,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="F7emciZM4uTD9mmSVbNOFi" Comment="Error Message" Bounds="200,530,250,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="GWi4pHyo4cYZSQJx87Elf3" Bounds="560,422,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Switch Rasterize on, then drag the map: the same points, now as tiles.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
@@ -248,7 +248,7 @@
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="BXowSPueGCURPNITnMqsvl" Name="Map" Kind="OutputPin" />
-            <Pin Id="BAu1o0ki9G3ZzyOXYqVwOq" Name="Status" Kind="OutputPin" />
+            <Pin Id="BAu1o0ki9G3ZzyOXYqVwOq" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="DhQUVf4tOYe7j8X549gRv0" Bounds="560,650,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Pick on a rasterized layer still finds the features underneath.">
             <p:TypeAnnotation>

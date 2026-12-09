@@ -53,11 +53,11 @@
             <Pin Id="QJyAl256DoQPmVfgcvNSdb" Name="Cache" Kind="InputPin" />
             <Pin Id="E5EVBoCRU2JVnGpi5t6flN" Name="Result" Kind="OutputPin" />
             <Pin Id="KMkqs4rOCF5OHSdf3YS6rN" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="JVwvo5Ebko6Nig1dNkjZDk" Name="Status" Kind="OutputPin" />
+            <Pin Id="JVwvo5Ebko6Nig1dNkjZDk" Name="Error Message" Kind="OutputPin" />
             <Pin Id="UCq2nfX8ndDgz4nHHmYjzL" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="K2urXzHUi8TvAVi84yZkkG" Comment="Layers Built" Bounds="114,370,40,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="JKSePl9En70NtUtfgLmflc" Comment="Cache Status" Bounds="167,301,204,42" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="JKSePl9En70NtUtfgLmflc" Comment="Error Message" Bounds="167,301,204,42" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="60,460,39,19" Id="CDl17bv6hin8V7ibGvoXq6">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -97,7 +97,7 @@
             <Pin Id="NYugkGppX7fMZwhVb08wsU" Name="Min Zoom Level" Kind="InputPin" IsHidden="true" />
             <Pin Id="UBozE2WmEeLNKF4pC8tQam" Name="Max Zoom Level" Kind="InputPin" IsHidden="true" />
             <Pin Id="GdOKJa3EOf6OGLB2BXXhzo" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
-            <Pin Id="GcEkedgooxvLJuPScYrKC4" Name="Status" Kind="OutputPin" />
+            <Pin Id="GcEkedgooxvLJuPScYrKC4" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,830,130,19" Id="JrlTesMElENbfQKTqWCOmd">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">

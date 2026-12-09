@@ -63,7 +63,7 @@
             <Pin Id="VhDNfsNSJbcdn5eWIIfR1K" Name="Enabled" Kind="InputPin" />
             <Pin Id="FI692OcxMAR2sDMzjdpLNn" Name="Result" Kind="OutputPin" />
             <Pin Id="U5ye9VwHGTxNdYwYhqZVFf" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="MoDtdSa5NTcMDzzfVu1pNM" Name="Status" Kind="OutputPin" />
+            <Pin Id="MoDtdSa5NTcMDzzfVu1pNM" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="HDbUPtD8hdTORMjcuo8O0f" Bounds="300,250,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; OpenStreetMap is a layer like any other. Whatever you connect is drawn, bottom first.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -109,7 +109,7 @@
             <Pin Id="Avl1bHvk5JNPgO6djzIAdk" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
             <Pin Id="LziLG5zmc5MFi8EuFZuLK8" Name="Interactive" Kind="InputPin" />
             <Pin Id="Mtc3COnIWrUPdODGGWz4yD" Name="Enabled" Kind="InputPin" />
-            <Pin Id="LckIFs1VGkIPoj8yxQf6Ss" Name="Status" Kind="OutputPin" />
+            <Pin Id="LckIFs1VGkIPoj8yxQf6Ss" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="SzJHfAxton67O40ROsmxTP" Bounds="300,330,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; The window, the map and the mouse in one node. Initial Center and Initial Zoom Level are where it opens; Interactive off makes it ignore the mouse.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">

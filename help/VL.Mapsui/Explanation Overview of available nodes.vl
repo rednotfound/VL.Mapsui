@@ -54,7 +54,7 @@
             <Pin Id="EajYfJXmHx4YwBD07KwrVC" Name="Cache" Kind="InputPin" />
             <Pin Id="UyO21nBJhf0weg2aHUny3G" Name="Result" Kind="OutputPin" />
             <Pin Id="QbJ1l9aOrRXUHmvs8MQRhE" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="MjhWb38y4BLiSN9xvOlmEx" Name="Status" Kind="OutputPin" />
+            <Pin Id="MjhWb38y4BLiSN9xvOlmEx" Name="Error Message" Kind="OutputPin" />
             <Pin Id="QnZKcMW9Ppj0g5vHNNMVbd" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="E0JIzMRBZKca12z0HnEI9X" Bounds="190,227,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The OSM basemap. Fetches once it is drawn; Enabled switches it off.">
@@ -79,7 +79,7 @@
             <Pin Id="Ve40o8rIvVtZm6OzdWGeoE" Name="Cache" Kind="InputPin" />
             <Pin Id="N8DtP29Ez71ZUzv2eHi4mh" Name="Result" Kind="OutputPin" />
             <Pin Id="JHHRYYVK2V2Y4Zcmlr6A9B" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="Gid6uOAZDv70m7NBIfXl1P" Name="Status" Kind="OutputPin" />
+            <Pin Id="Gid6uOAZDv70m7NBIfXl1P" Name="Error Message" Kind="OutputPin" />
             <Pin Id="RcvsQDWcZMc5doL23VTPX9" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="M5HFgfXcQf1vPXQ7RjQE30" Bounds="190,271,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Any slippy-map URL template. Attribution is the credit printed bottom right.">
@@ -104,7 +104,7 @@
             <Pin Id="KZeLrQug08PMs11FMSA6xm" Name="Cache" Kind="InputPin" />
             <Pin Id="C7lzD4yugQjvRipDRfYj9G" Name="Result" Kind="OutputPin" />
             <Pin Id="AP9jAQCjWFhGj8cMnQiH5M" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="HuonJSzrUyhith6UBqX4e2" Name="Status" Kind="OutputPin" />
+            <Pin Id="HuonJSzrUyhith6UBqX4e2" Name="Error Message" Kind="OutputPin" />
             <Pin Id="CY0ty6xPJp5yOWmTcm2ZGv" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="IEDQJyMhUccSzk9QcOhLQD" Bounds="190,315,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The same, for services that count tile rows from the bottom.">
@@ -133,7 +133,7 @@
             <Pin Id="QbqE44I3S2fOJFyKTFWNVp" Name="Enabled" Kind="InputPin" />
             <Pin Id="JMJHx19Q2pLNkrZWd5urCh" Name="Result" Kind="OutputPin" />
             <Pin Id="BrGbihj7HlAQEAlnCZzCHi" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="UkFe63rIg8sMdRmOC3IvI6" Name="Status" Kind="OutputPin" />
+            <Pin Id="UkFe63rIg8sMdRmOC3IvI6" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="Cs9FXWA3yha0br7FvUuNoC" Bounds="240,359,280,40" ShowValueBox="true" isIOBox="true" Value="&lt; A WMS service's map, asked for tile by tile. Layers names what to draw.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -155,7 +155,7 @@
             <Pin Id="RLBHrswcrZNnprLUvPXIIQ" Name="Tiles" Kind="OutputPin" />
             <Pin Id="Tm8rEJAVUSxS0UZXp6UmmV" Name="Size MB" Kind="OutputPin" />
             <Pin Id="AssneIpOtK6OOQjF8FYunt" Name="Enabled" Kind="InputPin" />
-            <Pin Id="Pmm2A2TZrKoXY6ViB80ErN" Name="Status" Kind="OutputPin" />
+            <Pin Id="Pmm2A2TZrKoXY6ViB80ErN" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="NnjhZZ1jQotVCSuikvcwUy" Bounds="190,403,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Where drawn tiles are kept, and how many. Reads the disk only.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -181,7 +181,7 @@
             <Pin Id="HXgsLUflQ90MYs5zC6dkUl" Name="Opacity" Kind="InputPin" />
             <Pin Id="MCRHRA0SWSfPRSnfulwpLj" Name="Name" Kind="InputPin" />
             <Pin Id="Hbu97oN74AoQPn3ELPX5xW" Name="Enabled" Kind="InputPin" />
-            <Pin Id="OZynvQPUFjlQXc3ptx4x1d" Name="Status" Kind="OutputPin" />
+            <Pin Id="OZynvQPUFjlQXc3ptx4x1d" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="J5ByVKnRSFtU1ULR7gwxXS" Bounds="190,447,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; A geometry as a layer, one colour. The shortest way to see a shape.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -204,7 +204,7 @@
             <Pin Id="CrinIq09XpmkRxg51JcErb" Name="Name" Kind="InputPin" />
             <Pin Id="TRsXPzRSm1V1HKixyhJdDo" Name="Result" Kind="OutputPin" />
             <Pin Id="SMayYvAlsVfSYUziciExjA" Name="Layers Built" Kind="OutputPin" />
-            <Pin Id="JI5RsoEgpjmOo5KbpVEZIK" Name="Status" Kind="OutputPin" />
+            <Pin Id="JI5RsoEgpjmOo5KbpVEZIK" Name="Error Message" Kind="OutputPin" />
             <Pin Id="LlZcFjXeqm8R6EehNzbky8" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="LNht4dyutz3N7pQkexvMUU" Bounds="190,491,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Features (geometry + attributes) with a style. Where NTS meets Mapsui.">
@@ -228,7 +228,7 @@
             <Pin Id="OCFhLeN184aNeISeqpJUaq" Name="Name" Kind="InputPin" />
             <Pin Id="U0Z16qMWm9bOwrtUzrADkV" Name="Enabled" Kind="InputPin" />
             <Pin Id="JlEuBBYeTVzPvvDZS4cczP" Name="Result" Kind="OutputPin" />
-            <Pin Id="HNVo6hEGCPoMs9qoK6lelX" Name="Status" Kind="OutputPin" />
+            <Pin Id="HNVo6hEGCPoMs9qoK6lelX" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="GYPa26MCem7Paysok2WjFW" Bounds="190,535,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; A picture stretched over a place: the bounding box of a geometry.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -256,7 +256,7 @@
             <Pin Id="A12hLYN5lF2PSOTYPb1VCb" Name="Name" Kind="InputPin" />
             <Pin Id="UG6xqV7scuLPwX27tAKONV" Name="Enabled" Kind="InputPin" />
             <Pin Id="CqIBEzX2YtcNF9lnVWhcsv" Name="Result" Kind="OutputPin" />
-            <Pin Id="P0TwEVeCST7LfKcvIq8WfW" Name="Status" Kind="OutputPin" />
+            <Pin Id="P0TwEVeCST7LfKcvIq8WfW" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="VLpI6o8V5CioMx6XKYDVmj" Bounds="190,579,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Points that slide to each new position, matched by a Key attribute.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -278,7 +278,7 @@
             <Pin Id="N5JtPZxMjk0N3IH8rrUOUU" Name="Name" Kind="InputPin" />
             <Pin Id="Pppb9luG5rlLcaNuRyebgo" Name="Enabled" Kind="InputPin" />
             <Pin Id="R5cLM9CLvo6M7OqDRlERq6" Name="Result" Kind="OutputPin" />
-            <Pin Id="A1647EuUDDGPndft6d5CkS" Name="Status" Kind="OutputPin" />
+            <Pin Id="A1647EuUDDGPndft6d5CkS" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="B0PA4SBWyadWxD5fXqy3rB" Bounds="190,623,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Any layer drawn once into tiles: many features, smooth.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -303,7 +303,7 @@
             <Pin Id="UZ0FgVKMCAbLlGBjkiMFu1" Name="Name" Kind="InputPin" />
             <Pin Id="GRv08UJ0YSfQdvkSVUrNgh" Name="Enabled" Kind="InputPin" />
             <Pin Id="MGl8C1x2Xj1NXOQburH4qf" Name="Result" Kind="OutputPin" />
-            <Pin Id="Ik2icow0W8GMeHFkjhwMLK" Name="Status" Kind="OutputPin" />
+            <Pin Id="Ik2icow0W8GMeHFkjhwMLK" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="Ht1jaxDudOhaES3IKF7g00" Bounds="190,667,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Tiles from a folder on disk: a map offline, a picture cut into tiles.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -329,7 +329,7 @@
             <Pin Id="OYfAQ1mS2qYNZs0H5ZjiCZ" Name="Opacity" Kind="InputPin" />
             <Pin Id="AuCp7x7VGMiODdyKJGeOBa" Name="Name" Kind="InputPin" />
             <Pin Id="FYAbSw9avbENuoJI6DF3qq" Name="Enabled" Kind="InputPin" />
-            <Pin Id="UwXlAZIwOfyMI2ijTbsS71" Name="Status" Kind="OutputPin" />
+            <Pin Id="UwXlAZIwOfyMI2ijTbsS71" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="OtRSZEKnAAW70zuL1tNc0L" Bounds="190,711,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; A lat/lon grid computed for the view. The offline basemap.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -350,7 +350,7 @@
             <Pin Id="BmkLI0Nqf7sOVAVljIdtz2" Name="From Zoom" Kind="InputPin" />
             <Pin Id="AvzEQSywbnO3kQkbX0qBwm" Name="To Zoom" Kind="InputPin" />
             <Pin Id="FrBzi1j9CSmSYxaUQSpuhx" Name="Output" Kind="OutputPin" />
-            <Pin Id="QidcbDF5QvvYD9JV0z3l8c" Name="Status" Kind="OutputPin" />
+            <Pin Id="QidcbDF5QvvYD9JV0z3l8c" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="SfPFuBzawb7MAzMtLk9LkI" Bounds="190,755,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; The zoom levels a layer is drawn at. A hard cut.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -425,7 +425,7 @@
             <Pin Id="ClYRg6v2NvwPZbOXsTt7SI" Name="Rotation" Kind="InputPin" />
             <Pin Id="RVnMRuinwQ9PkuwAHs8u8u" Name="Anchor" Kind="InputPin" />
             <Pin Id="DaLUgXECpV4NDDbgnrbIi6" Name="Result" Kind="OutputPin" />
-            <Pin Id="Hpg9YlM9AzyPKEAuFLSidN" Name="Status" Kind="OutputPin" />
+            <Pin Id="Hpg9YlM9AzyPKEAuFLSidN" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="OiT9tFQK1svnEchfQ2YJmw" Bounds="240,953,280,40" ShowValueBox="true" isIOBox="true" Value="&lt; A picture as the point marker: PNG or JPG, scaled and anchored.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -808,7 +808,7 @@
             <Pin Id="VJHs8kaBpOpNpm1KHGJ9VO" Name="Min Zoom Level" Kind="InputPin" IsHidden="true" />
             <Pin Id="AozhnJR4p6vMAHCt7zBiZF" Name="Max Zoom Level" Kind="InputPin" IsHidden="true" />
             <Pin Id="JrsXjx562KfNnvv3LQwy8G" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
-            <Pin Id="IiGUlgcegj5N3YRHtap2lb" Name="Status" Kind="OutputPin" />
+            <Pin Id="IiGUlgcegj5N3YRHtap2lb" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="KyYL5DOkad6yeipjqh7LZM" Bounds="1150,271,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Holds the layers, owns the viewport. The Initial pins say where it opens.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -1061,7 +1061,7 @@
             <Pin Id="EZN7bSQ9867OcwrSb5ndDI" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
             <Pin Id="VylF8qhYVaXNP2WZTNdDBD" Name="Interactive" Kind="InputPin" />
             <Pin Id="SA2OhFopfYcLl1qQpdpnyg" Name="Enabled" Kind="InputPin" />
-            <Pin Id="Tb87ajpMSduOKEZl6Yki0u" Name="Status" Kind="OutputPin" />
+            <Pin Id="Tb87ajpMSduOKEZl6Yki0u" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="TsludHzhplus3iFVgN5R7D" Bounds="1150,227,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; A map in one node: its window, and the mouse moves it. Start here.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
