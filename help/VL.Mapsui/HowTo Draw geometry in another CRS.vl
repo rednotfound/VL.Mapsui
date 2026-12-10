@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TxSCCrnBthEdXhMVk3A9ND" Bounds="60,90,620,64" ShowValueBox="true" isIOBox="true" Value="The SRID on a geometry says which coordinate system its numbers are in, and the layers read it. SetSRID (VL.NetTopologySuite) only labels: it moves nothing. Type another SRID into a box and watch Error Message.">
+          <Pad Id="TxSCCrnBthEdXhMVk3A9ND" Bounds="60,90,620,64" ShowValueBox="true" isIOBox="true" Value="The SRID on a geometry says which coordinate system its numbers are in, and the layers read it. SetSRID (VL.NetTopologySuite) only labels: it moves nothing. Type another SRID into a box and watch Error Message. To draw the whole map in another CRS: HowTo Draw the map in another CRS.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
