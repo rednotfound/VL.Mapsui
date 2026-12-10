@@ -258,7 +258,18 @@ decided or left unseen without them; each line says where to look.
   cannot take. Help `HowTo Draw the map in another CRS`, laid out by script - please arrange it.
   Seen in vvvv.
 
-## The maintainer's walk through the help, 2026-12-09 (stopped at 9 of 30)
+## The maintainer's walk through the help, 2026-12-09 and 12-10 (reached 13 of 30)
+
+**2026-12-10, after phase 4: #9 to #13 seen, resume at 14, `Draw many features`.** Each patch the
+maintainer saved was committed as they left it. What it changed: the two CRS patches point at each
+other (#10: "this patch is only MapWindow's SRID" - kept as a task page); `Geometry` gained an
+optional `Point Size` (#13: 50,000 points at 32 px covered Tokyo, the example did not hold); #13's
+note about Pick went - **the patch had no Pick**. Then every help patch's notes were read against
+the nodes, boxes and values it holds (the maintainer: look for notes about things that are not
+there): no other such note. Still owed: "a rasterized layer can still be picked" as a note in
+`Pick what you clicked` (#27), and #9 redone as one square written in three CRSs.
+
+### 2026-12-09 (stopped at 9 of 30)
 
 One patch at a time in Help.xml's order, opened by script (`Open-HelpPatch.ps1`, our pid only). Seen:
 1 Overview - 8 Draw a geometry without remarks; **resume at 9, `HowTo Draw geometry in another CRS`**.

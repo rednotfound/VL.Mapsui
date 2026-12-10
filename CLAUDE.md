@@ -38,8 +38,8 @@ Not yet checked: whether Normalize-HelpPatches is still needed under 8.0 (8.0 no
 **PHASE 4 (2026-12-10, merged into `main` as PR #8 and pushed, not published):** every node's `Status` output is
 `Success` + `Error Message` (empty on success, one short fact, no advice; off and nothing connected
 are no failure) - nodes, tests (650), `MapWindow` and the help done; the help pictures not retaken
-yet - the maintainer opens every help patch first (next session: one by one). PLAN-NODES "Phase 4". The help walk stopped at 9 of 30 (`Draw geometry in another CRS`, to be
-redone as one square written in three CRSs). **WHERE TO RESUME (2026-12-09):** every 0.1.0 feature item is built (ROADMAP: 52 of 64 samples, 81%);
+yet - the maintainer opens every help patch first (next session: one by one). PLAN-NODES "Phase 4". The help walk (2026-12-10) reached 13 of 30 in Help.xml's order - resume at 14,
+`Draw many features` (PLAN-NODES "The maintainer's walk"); #9 is still to be redone as one square written in three CRSs. **WHERE TO RESUME (2026-12-09):** every 0.1.0 feature item is built (ROADMAP: 52 of 64 samples, 81%);
 phase 2 (2.12-2.16) and phase 3's small version are merged into `main` and pushed, not published.
 Left: the maintainer's review (PLAN-NODES "For the maintainer's review") and their own testing, then
 the release. vvvv staying behind after a patch was a save dialog waiting (the maintainer; killing
