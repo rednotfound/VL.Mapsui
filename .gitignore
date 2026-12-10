@@ -39,3 +39,7 @@ deps/
 # still open; this stops it contaminating the repository meanwhile.
 **/[0-9]*/[0-9]*/[0-9]*.png
 test/VL.Mapsui.PatchTests/Pictures-failed/
+
+# Claude's working notes for this machine - kept locally, not in the public repository (the maintainer, 2026-12-10)
+CLAUDE.md
+CLAUDE.local.md
