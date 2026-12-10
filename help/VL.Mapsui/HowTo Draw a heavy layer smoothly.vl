@@ -91,7 +91,7 @@
             <Pin Id="AHlSLwGwYnhLCo7BcekI3C" Name="Input" Kind="InputPin" />
             <Pin Id="UVenMzhG4YIt9RttKPlLYW" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="HomZlUlzBk5kVrdnfVmcdm" Bounds="560,220,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Fifty thousand points in Tokyo. The Cache makes them once, not every frame: a new set every frame would be drawn again every frame.">
+          <Pad Id="HomZlUlzBk5kVrdnfVmcdm" Bounds="560,220,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Fifty thousand points in Tokyo. The Cache makes them once, not every frame: a new set every frame would be drawn again every frame. Point Size (an optional pin) draws each 4 pixels across.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -110,6 +110,11 @@
             <Pin Id="Kr0IfA9aKaQApBZFRdisL1" Name="Fill Color" Kind="InputPin" />
             <Pin Id="ESfqisaBZlTTZKUy5RG8f4" Name="Line Color" Kind="InputPin" />
             <Pin Id="GR2XbP81hU0xvahPGzffm0" Name="Line Width" Kind="InputPin" />
+            <Pin Id="AwHVni7XPEN5Er2Pj8Cf5O" Name="Point Size" Kind="InputPin" DefaultValue="4">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float32" />
+              </p:TypeAnnotation>
+            </Pin>
             <Pin Id="T2upUhLfWIoqCunkn3bTlU" Name="Opacity" Kind="InputPin" />
             <Pin Id="MmDmANDjEjOM4RyhnkyfkG" Name="Name" Kind="InputPin" />
             <Pin Id="A46o6QtrZWec74kh2Gf7Xq" Name="Enabled" Kind="InputPin" />
@@ -152,6 +157,11 @@
             <Pin Id="D8tITm5Mtp2JtfkkGnMtQl" Name="Fill Color" Kind="InputPin" />
             <Pin Id="CtCVqqYXky5ktXDuuEave4" Name="Line Color" Kind="InputPin" />
             <Pin Id="D6R67gtsGr6fhY7FPcpS0F" Name="Line Width" Kind="InputPin" />
+            <Pin Id="JZfbk9PCsj8jom2OJ9cGRp" Name="Point Size" Kind="InputPin" DefaultValue="4">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float32" />
+              </p:TypeAnnotation>
+            </Pin>
             <Pin Id="BAKqF5Rs6AMgNeyn8OWOz5" Name="Opacity" Kind="InputPin" />
             <Pin Id="HnOsu2Xl3zuQyxqCiJHanJ" Name="Name" Kind="InputPin" />
             <Pin Id="Uy7GtXTLRAfZCTgZRBGxW0" Name="Enabled" Kind="InputPin" />

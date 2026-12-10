@@ -218,4 +218,31 @@ public class GeometryLayerTests
         node.Dispose();
         node.Dispose();
     }
+
+    [Fact]
+    public void Point_Size_shrinks_a_point_and_leaves_lines_and_the_default_alone()
+    {
+        // 2026-12-10: 50,000 points at Mapsui's 32 px covered Tokyo in the Rasterize help.
+        var point = new Geometry[] { new global::NetTopologySuite.Geometries.Point(0, 0) };
+        int Drawn(float size) => PointRenderingFacts.PixelsDrawn(new GeometryLayerNode().Update(out _, out _, out _, point, pointSize: size)!);
+
+        var byDefault = Drawn(0);
+        var eight = Drawn(8);
+        var sixteen = Drawn(16);
+
+        Assert.InRange(byDefault, 700, 1000);          // a 32-pixel disc: pi * 16^2 = 804, plus its outline
+        Assert.InRange(eight, 30, 90);                  // pi * 4^2 = 50
+        Assert.InRange(sixteen, 150, 300);              // pi * 8^2 = 201
+        Assert.Equal(byDefault, Drawn(-3));             // 0 or less is the default
+
+        // A line is still the VectorStyle's, whatever Point Size says.
+        var line = new Geometry[] { new LineString(new[] { new Coordinate(-0.001, 0), new Coordinate(0.001, 0) }) };
+        int Line(float size) => PointRenderingFacts.PixelsDrawn(new GeometryLayerNode().Update(out _, out _, out _, line, pointSize: size)!);
+        Assert.Equal(Line(0), Line(8));
+
+        // A hundred frames with a size build one layer: the point style is cached like the rest.
+        var node = new GeometryLayerNode();
+        for (int i = 0; i < 100; i++) node.Update(out _, out _, out _, point, pointSize: 8);
+        Assert.Equal(1, node.LayersBuilt);
+    }
 }

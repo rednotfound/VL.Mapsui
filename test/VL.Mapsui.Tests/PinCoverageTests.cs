@@ -37,7 +37,8 @@ public class PinCoverageTests
     [Fact]
     public void The_scan_sees_every_pin()
     {
-        // 177 inputs on 39 C# nodes, 2026-12-09. A scan that silently found fewer would pass anything.
-        Assert.Equal(177, Pins().Count());
+        // 177 inputs on 39 C# nodes, 2026-12-09; 178 with Geometry's Point Size, 2026-12-10.
+        // A scan that silently found fewer would pass anything.
+        Assert.Equal(178, Pins().Count());
     }
 }

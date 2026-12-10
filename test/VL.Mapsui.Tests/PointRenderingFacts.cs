@@ -32,7 +32,7 @@ public class PointRenderingFacts
     readonly ITestOutputHelper _out;
     public PointRenderingFacts(ITestOutputHelper output) => _out = output;
 
-    static int PixelsDrawn(ILayer layer)
+    internal static int PixelsDrawn(ILayer layer)
     {
         using var surface = SKSurface.Create(new SKImageInfo(200, 200));
         var canvas = surface.Canvas;

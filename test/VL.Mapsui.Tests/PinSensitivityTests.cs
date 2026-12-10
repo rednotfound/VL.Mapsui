@@ -194,6 +194,7 @@ public class PinSensitivityTests
             case "Geometry.fillColor": return c => Look(new GeometryLayerNode().Update(out _, out _, out _, new Geometry[] { a }, fillColor: c ? red : null));
             case "Geometry.lineColor": return c => Look(new GeometryLayerNode().Update(out _, out _, out _, new Geometry[] { a }, lineColor: c ? red : null));
             case "Geometry.lineWidth": return c => Look(new GeometryLayerNode().Update(out _, out _, out _, new Geometry[] { a }, lineWidth: c ? 10 : 2));
+            case "Geometry.pointSize": return c => Look(new GeometryLayerNode().Update(out _, out _, out _, new Geometry[] { new global::NetTopologySuite.Geometries.Point(0, 0) }, pointSize: c ? 8 : 0));
 
             case "Graticule.degreesSpacing": return c => Look(new GraticuleNode().Update(out _, out _, out _, out _, degreesSpacing: c ? 10 : 0), World);
             case "Graticule.showLabels": return c => Look(new GraticuleNode().Update(out _, out _, out _, out _, degreesSpacing: 30, showLabels: !c), World);

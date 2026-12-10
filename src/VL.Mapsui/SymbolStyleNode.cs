@@ -93,6 +93,9 @@ public enum SymbolShape
 [ProcessNode(Name = "SymbolStyle", Category = "Mapsui.Styles")]
 public class SymbolStyleNode
 {
+    /// <summary>The marker's diameter at Scale 1, in pixels: Mapsui's SymbolStyle.DefaultWidth.</summary>
+    internal const float DefaultSize = 32f;
+
     MapsuiSymbolStyle? _style;
     SymbolShape _shape;
     float _scale = -1f;

@@ -52,6 +52,14 @@ public class GeometryLayerNode : IDisposable
     readonly VectorStyleNode _style = new();
     readonly FeatureLayerNode _layer = new();
 
+    // Point Size (2026-12-10, the maintainer's walk: 50,000 points at Mapsui's 32 px covered Tokyo
+    // and the Rasterize help showed nothing). A VectorStyle draws a point as a fixed 32-pixel marker
+    // and a SymbolStyle under 1 cannot shrink it while a VectorStyle is behind it (SymbolStyleNode's
+    // comment, measured), so with a size the points get a SymbolStyle of their own through the same
+    // theme StyleByGeometry builds, and lines and polygons keep the VectorStyle. 0 is today's look.
+    readonly SymbolStyleNode _symbol = new();
+    readonly StyleByGeometryNode _byKind = new();
+
     Geometry[] _geometries = Array.Empty<Geometry>();
     int[] _srids = Array.Empty<int>();
     NtsFeature[] _features = Array.Empty<NtsFeature>();
@@ -83,6 +91,7 @@ public class GeometryLayerNode : IDisposable
     /// <param name="fillColor">Fill for polygons and points.</param>
     /// <param name="lineColor">Colour of lines and outlines.</param>
     /// <param name="lineWidth">Line width in pixels.</param>
+    /// <param name="pointSize">Diameter of a point in pixels; 0 is Mapsui's 32.</param>
     /// <param name="opacity">0 is invisible, 1 is opaque.</param>
     /// <param name="name">The layer's name, as Pick and LayerInfo report it.</param>
     /// <param name="enabled">Hides the layer while off, without rebuilding it.</param>
@@ -95,6 +104,7 @@ public class GeometryLayerNode : IDisposable
         Color4? fillColor = null,
         Color4? lineColor = null,
         float lineWidth = 2f,
+        [Pin(Name = "Point Size", Visibility = VL.Model.PinVisibility.Optional)] float pointSize = 0f,
         float opacity = 1f,
         string name = "Geometry",
         bool enabled = true)
@@ -124,8 +134,12 @@ public class GeometryLayerNode : IDisposable
         // The outcome was swallowed here until 2026-11-15, when it had only style warnings to give and
         // this node builds its own style. A geometry in a CRS the map cannot take is a thing it can
         // now say, and an empty map with no reason is the failure this family keeps paying for.
+        var vector = _style.Update(fillColor, lineColor, lineWidth);
+        var style = pointSize > 0
+            ? _byKind.Update(_symbol.Update(SymbolShape.Ellipse, pointSize / SymbolStyleNode.DefaultSize, fillColor, lineColor), vector, vector)
+            : vector;
         return _layer.Update(out layersBuilt, out success, out errorMessage, _features,
-            _style.Update(fillColor, lineColor, lineWidth), opacity, name, enabled);
+            style, opacity, name, enabled);
     }
 
     /// <summary>
