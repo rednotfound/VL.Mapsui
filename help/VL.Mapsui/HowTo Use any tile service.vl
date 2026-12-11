@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="LcawlX763FliJEtvs0G4Gs" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="DlQhcaLlhvnIbRJ8yRcVRY" Location="VL.CoreLib" Version="2026.8.0" />
-  <NugetDependency Id="L0IkCAgYBqSodo4sTmxica" Location="VL.Skia" Version="2026.8.0" />
+  <NugetDependency Id="DlQhcaLlhvnIbRJ8yRcVRY" Location="VL.CoreLib" />
+  <NugetDependency Id="L0IkCAgYBqSodo4sTmxica" Location="VL.Skia" />
   <Patch Id="LBH89eQds0v28PBkoPqK8G">
     <Canvas Id="Ee0op6flsDTdQ6EGhSNU9H" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -426,5 +426,5 @@
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="LyantHIgL89pgLKvjGIQnm" Location="VL.Mapsui" Version="0.0.0" />
+  <NugetDependency Id="LyantHIgL89pgLKvjGIQnm" Location="VL.Mapsui" />
 </Document>
