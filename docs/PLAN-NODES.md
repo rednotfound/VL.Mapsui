@@ -1,4 +1,4 @@
-﻿# Node plan, 2026-12: fix the existing nodes, then add features
+# Node plan, 2026-12: fix the existing nodes, then add features
 
 Written 2026-12-05 after reviewing all 33 nodes against the `vvvv-node-design` skill
 (`~/.claude/skills/vvvv-node-design/SKILL.md`) and against VL.Globe, the sibling that was brought in
@@ -258,7 +258,9 @@ decided or left unseen without them; each line says where to look.
   cannot take. Help `HowTo Draw the map in another CRS`, laid out by script - please arrange it.
   Seen in vvvv.
 
-## The maintainer's walk through the help, 2026-12-09 to 12-11 (reached 16 of 30)
+## The maintainer's walk through the help, 2026-12-09 to 12-11 (reached 18 of 30)
+
+**2026-12-11, later: #18 seen, resume at 19.** #18's notes now sit beside their nodes and name the link to cut (the maintainer could not tell which). Then every note in 29 HowTos was trimmed (the maintainer: too detailed, does anyone write this much?): 123 / 209 characters p50 / p90 down to 87 / 147, none beside a node over 150 (HELP-PATCH-STYLE.md, 2026-12-11). Only text and box heights changed.
 
 **2026-12-11: #14 to #17, resume at 18, `Style mixed geometry`.** #17: MovingPoints kept for matching by ID (a Damper per slot swaps points), its help now trains on the Yamanote line (NOTES 2026-12-11). #14 lost its hand-wired mouse (Drag,
 ZoomByWheel and their feeders: a map moves by itself). #16 asked who limits the camera - a tile
