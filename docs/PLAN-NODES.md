@@ -260,7 +260,7 @@ decided or left unseen without them; each line says where to look.
 
 ## The maintainer's walk through the help, 2026-12-09 to 12-11 (reached 16 of 30)
 
-**2026-12-11: #14 to #16, resume at 17, `Move points smoothly`.** #14 lost its hand-wired mouse (Drag,
+**2026-12-11: #14 to #17, resume at 18, `Style mixed geometry`.** #17: MovingPoints kept for matching by ID (a Damper per slot swaps points), its help now trains on the Yamanote line (NOTES 2026-12-11). #14 lost its hand-wired mouse (Drag,
 ZoomByWheel and their feeders: a map moves by itself). #16 asked who limits the camera - a tile
 layer did, through Mapsui; now only Map's pins do, and the patch wires TileFolder's levels into them
 (NOTES 2026-12-11).

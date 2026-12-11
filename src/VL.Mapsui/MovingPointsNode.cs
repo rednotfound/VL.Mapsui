@@ -42,13 +42,20 @@ namespace VL.Mapsui;
 //
 // The features are GeometryFeatures holding an NTS Point of their own (never the patch's), so Pick
 // hands them back as it does FeatureLayer's.
+//
+// Why a node at all (the maintainer asked, 2026-12-11; NOTES): vvvv animates by Damper or Tweener on
+// the data, and for one point or a list that never changes that is enough - FeatureLayer takes a
+// new set every frame cheaply (1000 points 1.2 ms a frame, layer kept). What a Damper cannot do is
+// follow a point by WHO it is: its state is per slot, so a feed where trackers come and go or reorder
+// swaps them (vvvv forum, "a spread of animation slots"). Matching by Key is this node's job, and its
+// help shows exactly that: trains on a loop, one taken off the middle of the list.
 
 /// <summary>
 /// Draws points that slide to their new position each time it changes.
 /// </summary>
 /// <remarks>
-/// A point is matched from one update to the next by its Key attribute; one without it jumps.
-/// Geometry is in longitude and latitude (WGS84); only points are drawn.
+/// For feeds where points come, go and change places in the list: each is matched by its Key attribute.
+/// For one point, or a list that never changes, a Damper on the position does as well.
 /// </remarks>
 [ProcessNode(Name = "MovingPoints", Category = "Mapsui.Layers")]
 public class MovingPointsNode : IDisposable

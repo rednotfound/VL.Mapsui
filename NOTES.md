@@ -5,6 +5,23 @@ them do not belong here.
 
 ---
 
+## 2026-12-11 — does MovingPoints earn a node? Yes, for one reason (walk #17)
+
+The maintainer: in vvvv a Damper on the data animates anything; is MovingPoints needed? Surveyed:
+MapLibre/Mapbox (a frame loop calling setData - nothing built in), Leaflet (plugins: Marker.SlideTo,
+react-leaflet-drift-marker slides on every update), deck.gl (`transitions: { getPosition }` on a layer),
+CesiumJS (`SampledPositionProperty`, linear by default), Mapsui (`AnimatedPointLayer`, six defects -
+2026-12-06). vvvv's forum: a Damper on a spread swaps points when the count or order changes; the
+advice is a fixed spread of "animation slots" (vvvv.org/node/65098) or a filter keyed by ID.
+Measured (scratch test, not kept): new Features every frame into FeatureLayer cost 0.19 ms for 200
+points, 1.2 ms for 1000, 7.2 ms for 5000, the layer kept - so cost is no reason.
+- **Decided with the maintainer**: keep it, for what a Damper cannot do - follow a point by its ID while
+  the feed adds, drops or reorders points. The tooltip says so, and that for one point a Damper does.
+- **The help became the maintainer's idea, trains on the Yamanote line**: its 30 stations from Wikidata
+  (CC0; Hamamatsucho is JY28 there under an old JY23), straight between stations; a `Repeat` with `Keep`
+  spaces `Trains` (12) along the loop, `Out of Service` takes one out of the middle of the list. Seen in
+  vvvv: 12 trains sliding. `Keep` drawn only once routed through a control point (VL-PATCH-XML).
+
 ## 2026-12-11 — a layer no longer limits the camera (walk #16, the maintainer's question)
 
 The maintainer, on `HowTo Show tiles from a folder`: where is the camera limited? Nowhere in the patch.

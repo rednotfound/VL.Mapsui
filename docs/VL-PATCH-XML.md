@@ -370,7 +370,9 @@ Verified across 2,920 shipped `ForEach` regions.
 - A Bottom control point paired to a Top one by `IsFeedback="true"` becomes a **fold**; unpaired it
   collects a `Spread<T>`.
 - `Index`, `Keep`, `Break` are optional `<Pin>`s of the region's inner **Update fragment**, not of
-  the region node.
+  the region node. **Each is reached through an inner `<ControlPoint>` and a HIDDEN link** - `Index` ->
+  point, and node -> point -> `Keep` (as VL.Alembic's help does). A link straight from a node to `Keep`
+  compiles and works, but the editor draws neither the pin nor the link (2026-12-11, Move points smoothly).
 - Other regions are the same shell with a different `Name`: `Cache` (fragments `Create`/`Then`, no
   `ProcessDefinition`), `If`, `Repeat` (has an `Iteration Count` pin), `Using`, `ForEach (Max)`.
 
