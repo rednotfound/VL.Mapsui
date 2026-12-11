@@ -1,4 +1,4 @@
-﻿# What Mapsui offers, and how much of it is wrapped
+# What Mapsui offers, and how much of it is wrapped
 
 Measured 2026-08-14 by reflecting over the assemblies in `deps\` with an assembly resolver
 attached, because loading them without one silently drops every type that mentions
@@ -308,10 +308,11 @@ in `SymbolStyleTests` because antialiasing moves the exact count.
 `SymbolType.Image` is deliberately absent from our enum: it needs a `BitmapId` from Mapsui's
 `BitmapRegistry`, so loading, ownership and disposal of an image come with it, and none of that is a
 style decision. A marker made from a file is its own node when it exists - and since 2026-12-05 it
-does: `SymbolStyle (Image)` (`ImageSymbolStyleNode.cs`) takes a Path, registers each file version
-once under a key (path + write time) so Mapsui's never-evicted caches stay bounded by distinct files,
-and maps VL's `RectangleAnchor` onto a relative `SymbolOffset` (y up, measured). **SVG is refused**:
-Mapsui's `SvgHelper` needs ExCSS 4.2 and vvvv 7.4 loads its own 4.0.5 (NOTES.md 2026-12-05).
+does: `SymbolStyle (Image)` (`ImageSymbolStyleNode.cs`) takes an `SKImage` - since 2026-12-12, from Skia's
+`ImageReader`, as `DrawImage` does (NOTES.md 2026-12-12; it took a Path until then) - holds one
+`BitmapRegistry` id at a time, giving the old one back when the image changes, and maps VL's
+`RectangleAnchor` onto a relative `SymbolOffset` (y up, measured). Rotation is in cycles. Mapsui's own
+SVG reader stays unused: it needs ExCSS 4.2 and vvvv loads 4.0.5 (NOTES.md 2026-12-05).
 
 **`UnitType` is in the list above but will not be wrapped, and the reason is measured rather than
 chosen.** It offers `Pixel` and `WorldUnit`, which is exactly the marker-versus-measurement switch a

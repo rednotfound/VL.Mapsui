@@ -50,7 +50,7 @@
             <Pin Id="L4R85vAInyVanGi4pfWMdH" Name="Result" Kind="OutputPin" />
             <Pin Id="ArfQgroPrAthkUiXmUlUg1" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="UJk4BMJ6VTM4Xc3ib7HiaD" Comment="Path" Bounds="91,250,140,15" ShowValueBox="true" isIOBox="true" Value="plan.png">
+          <Pad Id="UJk4BMJ6VTM4Xc3ib7HiaD" Comment="Path" Bounds="91,235,140,15" ShowValueBox="true" isIOBox="true" Value="plan.png">
             <p:TypeAnnotation LastCategoryFullName="IO" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Path" />
             </p:TypeAnnotation>
@@ -60,13 +60,23 @@
               <Choice Kind="TypeFlag" Name="Float32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="89,291,210,19" Id="A8h20dgDg7CnFXmMF36f5u">
+          <Node Bounds="89,262,86,19" Id="IjQvFuZTRwh516ZdaQNkCv">
+          <p:NodeReference LastCategoryFullName="Graphics.Skia.IO" LastDependency="VL.Skia.vl">
+            <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+            <Choice Kind="ProcessAppFlag" Name="ImageReader" />
+          </p:NodeReference>
+          <Pin Id="N51sePyiaqTysiGsJPwza3" Name="Node Context" Kind="InputPin" IsHidden="true" />
+          <Pin Id="SPCtjuWCn62sSM4e9xu6oN" Name="Filename" Kind="InputPin" />
+          <Pin Id="SCI7m6GqXpHs9LjHbAmiYq" Name="Load" Kind="InputPin" />
+          <Pin Id="CmPBNIgLpvY8gGc1yZlwQD" Name="Output" Kind="OutputPin" />
+        </Node>
+<Node Bounds="89,291,210,19" Id="A8h20dgDg7CnFXmMF36f5u">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ImageLayer" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
-            <Pin Id="KgkmkLBWCgT5APpX5LIKWX" Name="Path" Kind="InputPin" />
+            <Pin Id="KgkmkLBWCgT5APpX5LIKWX" Name="Image" Kind="InputPin" />
             <Pin Id="EwKSpS7rWshzFGt05NV9eS" Name="Bounds" Kind="InputPin" />
             <Pin Id="Kq1jsfUwaD88NhoY2NivDZ" Name="Opacity" Kind="InputPin" />
             <Pin Id="PxXzjVJ2PsSDnNr7jzqqYx" Name="Result" Kind="OutputPin" />
@@ -167,7 +177,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="I0XIWmf0VOCd7F9MATdiLX" Bounds="640,253,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Path is relative to this patch: plan.png sits beside it. Opacity lets the map show through.">
+          <Pad Id="I0XIWmf0VOCd7F9MATdiLX" Bounds="640,253,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; ImageReader reads plan.png, beside this patch. Opacity lets the map show through.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -176,7 +186,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Cppyhx2b2tiOzhbQnkDIsl" Bounds="640,330,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Error Message says why nothing is drawn: a file not found, Bounds in another CRS.">
+          <Pad Id="Cppyhx2b2tiOzhbQnkDIsl" Bounds="640,330,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Error Message says why nothing is drawn, e.g. Bounds in another CRS.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -220,7 +230,8 @@
           <Fragment Id="MciHe5VKR7Z0nfUPkVRKnd" Patch="D7Fsn2Qsviky84IyyvnxAa" Enabled="true" />
         </ProcessDefinition>
         <Link Id="RuO1iwPnht5RPiR8i5tMTa" Ids="KxSIubutZRpBWFMCfW10di,JFJxnY0eSwieiee1i1pzCQ" />
-        <Link Id="EhBeYXrfLuRSMe75GvZovf" Ids="UJk4BMJ6VTM4Xc3ib7HiaD,KgkmkLBWCgT5APpX5LIKWX" />
+        <Link Id="EhBeYXrfLuRSMe75GvZovf" Ids="UJk4BMJ6VTM4Xc3ib7HiaD,SPCtjuWCn62sSM4e9xu6oN" />
+        <Link Id="ObS3UZTPAc0K4sQ9eviEI0" Ids="CmPBNIgLpvY8gGc1yZlwQD,KgkmkLBWCgT5APpX5LIKWX" />
         <Link Id="CM8RLGoeGqGpmmq3g3aD9E" Ids="L4R85vAInyVanGi4pfWMdH,EwKSpS7rWshzFGt05NV9eS" />
         <Link Id="Lidrrv2XhpcjAf1s4NyDm0" Ids="FncHzaGrV4xK0sd9yIDcpG,Kq1jsfUwaD88NhoY2NivDZ" />
         <Link Id="JujvgYs2m8l0qvPpkFJSId" Ids="OHcVi0grLk85eGh3RH8a1s,TcMqmy1dMUtFlwiY65Euw1" />

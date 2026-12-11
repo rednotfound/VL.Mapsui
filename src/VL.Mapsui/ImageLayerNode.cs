@@ -1,10 +1,7 @@
 using System;
-using System.Globalization;
-using System.IO;
 using SkiaSharp;
 using VL.Core.Import;
 
-using VLPath = VL.Lib.IO.Path;
 using Geometry = NetTopologySuite.Geometries.Geometry;
 using ILayer = global::Mapsui.Layers.ILayer;
 using MemoryLayer = global::Mapsui.Layers.MemoryLayer;
@@ -35,31 +32,37 @@ namespace VL.Mapsui;
 // of a large picture alive; each rebuild therefore empties the style's cache and disposes what it held.
 // Only a new file or new Bounds rebuild; moving Bounds every frame decodes the picture every frame.
 //
-// Enabled is ON by default, as on Geometry: the node reads a local file and fetches nothing.
+// THE PICTURE COMES IN AS AN SKImage (2026-12-12, the maintainer): in vvvv a Path belongs on a reader
+// node, and Skia's ImageReader is that node. Mapsui's MRaster wants encoded bytes, so a new image (a new
+// reference; ImageReader hands one out when the file changes) is encoded to PNG once, here. An image
+// changed every frame is encoded every frame.
+//
+// Enabled is ON by default, as on Geometry: the node fetches nothing.
 
 /// <summary>
 /// Shows a picture stretched over a place on the map.
 /// </summary>
 /// <remarks>
 /// The picture covers the bounding box of Bounds, read in longitude and latitude.
-/// PNG or JPG; Error Message says why nothing is drawn.
+/// Read the file with ImageReader; Error Message says why nothing is drawn.
 /// </remarks>
 [ProcessNode(Name = "ImageLayer", Category = "Mapsui.Layers")]
 public class ImageLayerNode : IDisposable
 {
     readonly MemoryLayer _layer = new() { Name = "ImageLayer", Style = new RasterStyle() };
-    string _fileKey = "";
+    SKImage? _image;
     byte[]? _bytes;
+    int _imageVersion;
     MRect? _extent;
 
-    // Not shown: it stands for "Path or Bounds not connected", which draws nothing and is no failure.
+    // Not shown: it stands for "Image or Bounds not connected", which draws nothing and is no failure.
     static readonly string NothingConnected = new('-', 1);
 
     /// <summary>How many times the picture was placed. It should settle at 1.</summary>
     internal int RastersBuilt { get; private set; }
 
-    /// <summary>How many times the file was read.</summary>
-    internal int FilesRead { get; private set; }
+    /// <summary>How many times a picture was encoded for Mapsui.</summary>
+    internal int ImagesEncoded { get; private set; }
 
     internal RasterStyle Style => (RasterStyle)_layer.Style!;
 
@@ -67,11 +70,11 @@ public class ImageLayerNode : IDisposable
     /// Configures the image layer.
     /// </summary>
     /// <remarks>
-    /// A new file or new Bounds places the picture again; build Bounds once rather than every frame.
+    /// A new image or new Bounds places the picture again; build Bounds once rather than every frame.
     /// </remarks>
     /// <param name="success">False while a connected picture cannot be drawn.</param>
-    /// <param name="errorMessage">Why the picture is not drawn; empty when it is. PNG or JPG, Bounds in SRID 4326 or 3857.</param>
-    /// <param name="path">A PNG or JPG file.</param>
+    /// <param name="errorMessage">Why the picture is not drawn; empty when it is. Bounds in SRID 4326 or 3857.</param>
+    /// <param name="image">The picture, e.g. from ImageReader.</param>
     /// <param name="bounds">A geometry whose bounding box the picture covers, in longitude and latitude.</param>
     /// <param name="opacity">0 is invisible, 1 is opaque.</param>
     /// <param name="name">The layer's name, as Pick and LayerInfo report it.</param>
@@ -80,7 +83,7 @@ public class ImageLayerNode : IDisposable
     public ILayer Update(
         out bool success,
         out string errorMessage,
-        VLPath? path = null,
+        SKImage? image = null,
         Geometry? bounds = null,
         float opacity = 1f,
         string name = "ImageLayer",
@@ -88,7 +91,7 @@ public class ImageLayerNode : IDisposable
     {
         // On a map with another SRID (MapCrs, one frame late) Bounds is read in that SRID.
         var mapSrid = MapCrs.Of(_layer);
-        var problem = ReadFile(path);
+        var problem = Encode(image);
         MRect? extent = null;
         if (problem is null)
         {
@@ -102,7 +105,7 @@ public class ImageLayerNode : IDisposable
             if (_layer.Features is not null && _extent is not null) Place(null);
             _extent = null;
         }
-        else if (_extent is null || !Same(_extent, extent!) || _placedKey != _fileKey)
+        else if (_extent is null || !Same(_extent, extent!) || _placedVersion != _imageVersion)
         {
             _extent = extent;
             Place(new RasterFeature(new MRaster(_bytes!, extent!)));
@@ -113,12 +116,12 @@ public class ImageLayerNode : IDisposable
         _layer.Enabled = enabled;
         if (_layer.Name != name) _layer.Name = name;
 
-        // A missing Path or Bounds is nothing connected, not a failure (the marker string is ours).
+        // A missing Image or Bounds is nothing connected, not a failure (the marker string is ours).
         Outcome.Set(ReferenceEquals(problem, NothingConnected) ? null : problem, out success, out errorMessage);
         return _layer;
     }
 
-    string _placedKey = "";
+    int _placedVersion = -1;
 
     void Place(RasterFeature? feature)
     {
@@ -129,39 +132,27 @@ public class ImageLayerNode : IDisposable
         Style.TileCache.Clear();
 
         _layer.Features = feature is null ? Array.Empty<global::Mapsui.IFeature>() : new global::Mapsui.IFeature[] { feature };
-        _placedKey = feature is null ? "" : _fileKey;
+        _placedVersion = feature is null ? -1 : _imageVersion;
         if (feature is not null) RastersBuilt++;
     }
 
-    /// <summary>Reads the file when it is new or changed on disk; null when there is a picture.</summary>
-    string? ReadFile(VLPath? path)
+    /// <summary>Encodes a new image for Mapsui; null when there is a picture.</summary>
+    string? Encode(SKImage? image)
     {
-        var key = ImageSymbolStyleNode.KeyFor(path, out var file, out var problem);
-        if (file is null)
+        if (image is null)
         {
-            _fileKey = "";
+            _image = null;
             _bytes = null;
-            return problem ?? NothingConnected;
+            return NothingConnected;
         }
-        if (key == _fileKey && _bytes is not null) return null;
+        if (ReferenceEquals(image, _image) && _bytes is not null) return null;
 
-        try
-        {
-            FilesRead++;
-            var bytes = File.ReadAllBytes(file);
-            using var data = SKData.CreateCopy(bytes);
-            using var codec = SKCodec.Create(data);
-            if (codec is null) throw new InvalidDataException("not a picture");
-            _bytes = bytes;
-            _fileKey = key;
-            return null;
-        }
-        catch (Exception e)
-        {
-            _fileKey = "";
-            _bytes = null;
-            return $"cannot read {Path.GetFileName(file)}: {e.Message}";
-        }
+        _image = image;
+        _imageVersion++;
+        ImagesEncoded++;
+        using var data = image.Encode(SKEncodedImageFormat.Png, 100);
+        _bytes = data?.ToArray();
+        return _bytes is null ? "the image cannot be encoded" : null;
     }
 
     /// <summary>The bounding box of a geometry in Web Mercator metres, or why there is none.</summary>

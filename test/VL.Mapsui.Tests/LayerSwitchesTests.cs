@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using NetTopologySuite.Features;
 using NetTopologySuite.Geometries;
@@ -52,7 +52,7 @@ public class LayerSwitchesTests
             }
             case "ImageLayer":
             {
-                var n = new ImageLayerNode(); var png = new VLPath(Path.Combine(Help(), "plan.png"));
+                var n = new ImageLayerNode(); var png = SkiaSharp.SKImage.FromEncodedData(File.ReadAllBytes(Path.Combine(Help(), "plan.png")));
                 var box = LonLat.ToGeometry(new Envelope(0, 10, 0, 10));
                 return ((o, s, e) => (n.Update(out _, out var st, png, box, o, s, e), st), false);
             }

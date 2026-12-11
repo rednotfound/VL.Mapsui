@@ -1,39 +1,35 @@
 using System;
-using System.IO;
 using SkiaSharp;
 using VL.Lib.Mathematics;
 using Xunit;
 using Xunit.Abstractions;
 
-using VLPath = VL.Lib.IO.Path;
 using MapsuiSymbolStyle = global::Mapsui.Styles.SymbolStyle;
+using BitmapRegistry = global::Mapsui.Styles.BitmapRegistry;
 
 namespace VL.Mapsui.Tests;
 
 /// <summary>
-/// SymbolStyle (Image): a file in, a style out, each file read once.
+/// SymbolStyle (Image): an SKImage in (as ImageReader gives it), a style out, one registry slot per node.
 /// </summary>
 public sealed class ImageSymbolStyleTests : IDisposable
 {
     readonly ITestOutputHelper _out;
-    readonly string _dir = Path.Combine(Path.GetTempPath(), "vl-mapsui-image-" + Guid.NewGuid().ToString("N"));
+    // as ImageReader hands it out: one SKImage, the same reference every frame
+    readonly SKImage _pin = SKImage.FromEncodedData(ImageSymbolFacts.Png());
 
-    public ImageSymbolStyleTests(ITestOutputHelper output)
-    {
-        _out = output;
-        Directory.CreateDirectory(_dir);
-    }
+    public ImageSymbolStyleTests(ITestOutputHelper output) => _out = output;
 
-    public void Dispose() { try { Directory.Delete(_dir, true); } catch { } }
-
-    string Write(string name, byte[] bytes) { var p = Path.Combine(_dir, name); File.WriteAllBytes(p, bytes); return p; }
-    string Write(string name, string text) { var p = Path.Combine(_dir, name); File.WriteAllText(p, text); return p; }
-
-    static RectangleAnchor BottomMiddle() => Array.Find(Enum.GetValues<RectangleAnchor>(), a => a.ToString().Contains("Bottom") && !a.ToString().Contains("Left") && !a.ToString().Contains("Right"));
+    public void Dispose() => _pin.Dispose();
 
     static bool Red(SKColor c) => c.Red > 200 && c.Green < 60 && c.Blue < 60;
     static bool Blue(SKColor c) => c.Blue > 200 && c.Red < 60 && c.Green < 60;
-    static bool Green(SKColor c) => c.Green > 200 && c.Red < 60 && c.Blue < 60;
+
+    static bool Registered(int id)
+    {
+        try { return BitmapRegistry.Instance.Get(id) is not null; }
+        catch (Exception) { return false; }
+    }
 
     [Fact]
     public void The_anchor_names_are_the_ones_the_offset_reads()
@@ -50,110 +46,91 @@ public sealed class ImageSymbolStyleTests : IDisposable
     }
 
     [Fact]
-    public void A_png_file_is_drawn_and_Bottom_puts_its_bottom_on_the_point()
+    public void A_picture_is_drawn_and_Bottom_puts_its_bottom_on_the_point()
     {
-        var file = Write("pin.png", ImageSymbolFacts.Png());
-        var node = new ImageSymbolStyleNode();
+        using var node = new ImageSymbolStyleNode();
 
-        var centred = ImageSymbolFacts.Render(node.Update(out var success, out var status, new VLPath(file)));
-        Assert.True(success);
-        Assert.Equal("", status);
+        var centred = ImageSymbolFacts.Render(node.Update(_pin));
         Assert.InRange(ImageSymbolFacts.Rows(centred, Red).top, 178, 182);
 
-        var bottom = ImageSymbolFacts.Render(node.Update(out _, out _, new VLPath(file), anchor: RectangleAnchor.BottomCenter));
+        var bottom = ImageSymbolFacts.Render(node.Update(_pin, anchor: RectangleAnchor.BottomCenter));
         Assert.InRange(ImageSymbolFacts.Rows(bottom, Blue).bottom, 197, 201);
     }
 
     [Fact]
-    public void An_svg_file_is_refused_with_the_reason()
+    public void Rotation_is_in_cycles_a_quarter_is_ninety_degrees()
     {
-        // vvvv 7.4's ExCSS breaks Mapsui's SVG reader (ImageSymbolFacts); nothing may reach it
-        var file = Write("icon.svg", ImageSymbolFacts.Svg);
-        var style = (MapsuiSymbolStyle)new ImageSymbolStyleNode().Update(out _, out var status, new VLPath(file));
-        _out.WriteLine(status);
-        Assert.False(style.Enabled);
-        Assert.Equal("icon.svg: SVG is not supported", status);
+        using var node = new ImageSymbolStyleNode();
+        var style = (MapsuiSymbolStyle)node.Update(_pin, rotation: 0.25f);
+        Assert.Equal(90, style.SymbolRotation, 3);
+
+        // and it turns the picture: red on top becomes red on the right, clockwise
+        using var turned = ImageSymbolFacts.Render(style);
+        using var upright = ImageSymbolFacts.Render(node.Update(_pin));
+        Assert.NotEqual(ImageSymbolFacts.Rows(upright, Red), ImageSymbolFacts.Rows(turned, Red));
     }
 
     [Fact]
-    public void Nothing_a_folder_or_a_missing_file_draws_nothing_and_says_why()
+    public void Nothing_connected_draws_nothing_and_holds_no_slot()
     {
-        var node = new ImageSymbolStyleNode();
-        var none = (MapsuiSymbolStyle)node.Update(out var noneOk, out var s1);
+        using var node = new ImageSymbolStyleNode();
+        var none = (MapsuiSymbolStyle)node.Update();
         Assert.False(none.Enabled);
-        Assert.True(noneOk);           // nothing connected is no failure
-        Assert.Equal("", s1);
-
-        // an EMPTY Path IOBox hands the node the patch's folder (CLAUDE.md rule 8)
-        Assert.False(((MapsuiSymbolStyle)node.Update(out _, out var s2, new VLPath(_dir))).Enabled);
-        Assert.EndsWith(" is a folder", s2);
-
-        Assert.False(((MapsuiSymbolStyle)node.Update(out _, out var s3, new VLPath(Path.Combine(_dir, "gone.png")))).Enabled);
-        Assert.Equal("file not found: gone.png", s3);
-        _out.WriteLine($"{s1}\n{s2}\n{s3}");
+        Assert.Equal(0, node.BitmapId);
+        ImageSymbolFacts.Render(none);   // and drawing it throws nothing
     }
 
     [Fact]
-    public void A_hundred_frames_read_the_file_once_and_build_one_style()
+    public void A_hundred_frames_register_once_and_build_one_style()
     {
-        var file = new VLPath(Write("pin.png", ImageSymbolFacts.Png()));
-        var node = new ImageSymbolStyleNode();
-        var first = node.Update(out _, out _, file);
-        for (int i = 0; i < 100; i++) Assert.Same(first, node.Update(out _, out _, file));
+        using var node = new ImageSymbolStyleNode();
+        var first = node.Update(_pin);
+        for (int i = 0; i < 100; i++) Assert.Same(first, node.Update(_pin));
         Assert.Equal(1, node.StylesBuilt);
-        Assert.True(node.FilesRead <= 1);
+        Assert.Equal(1, node.ImagesRegistered);
     }
 
     [Fact]
-    public void Switching_between_two_files_registers_each_once()
+    public void A_new_image_gives_the_old_slot_back()
     {
-        // the bound on Mapsui's caches: ids are per file version, not per change
-        var a = new VLPath(Write("a.png", ImageSymbolFacts.Png()));
-        var b = new VLPath(Write("b.png", ImageSymbolFacts.Png()));
+        // who frees them: the registry holds one picture per node, however often it changes
+        using var other = SKImage.FromEncodedData(ImageSymbolFacts.Png());
+        using var node = new ImageSymbolStyleNode();
+        var ids = new int[20];
+        for (int i = 0; i < ids.Length; i++)
+            ids[i] = ((MapsuiSymbolStyle)node.Update(i % 2 == 0 ? _pin : other)).BitmapId;
+
+        for (int i = 0; i < ids.Length - 1; i++) Assert.False(Registered(ids[i]), $"slot {ids[i]} kept");
+        Assert.True(Registered(ids[^1]));
+        Assert.Equal(20, node.ImagesRegistered);
+    }
+
+    [Fact]
+    public void Disconnecting_or_disposing_gives_the_slot_back()
+    {
         var node = new ImageSymbolStyleNode();
-        int idA = ((MapsuiSymbolStyle)node.Update(out _, out _, a)).BitmapId;
-        int idB = ((MapsuiSymbolStyle)node.Update(out _, out _, b)).BitmapId;
-        for (int i = 0; i < 50; i++)
-        {
-            Assert.Equal(idA, ((MapsuiSymbolStyle)node.Update(out _, out _, a)).BitmapId);
-            Assert.Equal(idB, ((MapsuiSymbolStyle)node.Update(out _, out _, b)).BitmapId);
-        }
+        int id = ((MapsuiSymbolStyle)node.Update(_pin)).BitmapId;
+        Assert.True(Registered(id));
+        Assert.False(((MapsuiSymbolStyle)node.Update()).Enabled);
+        Assert.False(Registered(id));
+
+        id = ((MapsuiSymbolStyle)node.Update(_pin)).BitmapId;
+        node.Dispose();
+        Assert.False(Registered(id));
+    }
+
+    [Fact]
+    public void Two_nodes_on_one_image_each_hold_their_own_slot()
+    {
+        using var a = new ImageSymbolStyleNode();
+        using var b = new ImageSymbolStyleNode();
+        int idA = ((MapsuiSymbolStyle)a.Update(_pin)).BitmapId;
+        int idB = ((MapsuiSymbolStyle)b.Update(_pin)).BitmapId;
         Assert.NotEqual(idA, idB);
-        Assert.Equal(2, node.FilesRead);
-    }
 
-    [Fact]
-    public void A_file_changed_on_disk_is_read_again()
-    {
-        var path = Write("live.png", ImageSymbolFacts.Png());
-        var node = new ImageSymbolStyleNode();
-        int before = ((MapsuiSymbolStyle)node.Update(out _, out _, new VLPath(path))).BitmapId;
-        File.WriteAllBytes(path, ImageSymbolFacts.Png());
-        File.SetLastWriteTimeUtc(path, DateTime.UtcNow.AddSeconds(5));
-        int after = ((MapsuiSymbolStyle)node.Update(out _, out _, new VLPath(path))).BitmapId;
-        Assert.NotEqual(before, after);
-    }
-
-    [Fact]
-    public void A_file_that_is_not_an_image_says_so()
-    {
-        var path = Write("notes.png", "this is not a picture");
-        var style = (MapsuiSymbolStyle)new ImageSymbolStyleNode().Update(out _, out var status, new VLPath(path));
-        _out.WriteLine(status);
-        Assert.False(style.Enabled);
-        Assert.Equal("cannot read notes.png: not a picture", status);
-        ImageSymbolFacts.Render(style);   // and drawing it throws nothing
-    }
-
-    [Fact]
-    public void A_second_node_on_a_registered_picture_succeeds_too()
-    {
-        var file = new VLPath(Write("pin.png", ImageSymbolFacts.Png()));
-        var first = (MapsuiSymbolStyle)new ImageSymbolStyleNode().Update(out var ok, out _, file);
-        // a second node: the registry already holds the picture, and it is not read again
-        var second = (MapsuiSymbolStyle)new ImageSymbolStyleNode().Update(out var again, out var message, file);
-        Assert.True(ok && again);
-        Assert.Equal("", message);
-        Assert.Equal(first.BitmapId, second.BitmapId);
+        // one disconnecting does not take the picture from the other
+        a.Update();
+        Assert.True(Registered(idB));
+        Assert.InRange(ImageSymbolFacts.Rows(ImageSymbolFacts.Render(b.Update(_pin)), Red).top, 178, 182);
     }
 }

@@ -5,6 +5,37 @@ them do not belong here.
 
 ---
 
+## 2026-12-12 — a picture comes in as an SKImage, an angle in cycles (walk #20)
+
+The maintainer, on `SymbolStyle (Image)`: angles in vvvv are cycles, not degrees, and a node taking a
+file path is unusual. Both measured against vvvv 8.0's own packs (VL.* 2026.8.0, decompiled):
+
+- **Angles:** about 20 node families take cycles (Rotate, TransformSRT, Skia's AddArc/ArcTo/SweepGradient,
+  Stride's SpotLight/Cone, ImGui's DragQuaternion; CoreLib's docs: "Input angles are in cycles"), two
+  raw wrappers take radians, **none takes degrees** - degrees appear only inside the packs, converted with
+  `CyclesToDegree` just before Skia's or Stride's API. Pin names never carry the unit. VL.Fuse,
+  VL.PolyTools and VL.Elementa do the same. The map libraries disagree among themselves (Mapsui,
+  MapLibre, deck.gl, Leaflet degrees; OpenLayers, Cesium radians), so vvvv's convention decides.
+- **Pictures:** every Path-typed input pin in VL.Skia, VL.Stride and VL.ImGui is on a reader
+  (`ImageReader` -> `SKImage`, `TextureReader` -> `Texture`, SVGReader, GifReader); no drawing or style
+  node takes a Path - `DrawImage` takes the `SKImage`. MapLibre (`addImage`), OpenLayers (`img`),
+  deck.gl and Cesium take a loaded image too.
+
+So `SymbolStyle (Image)` and `ImageLayer` take `Image` (an `SKImage`, from `ImageReader`), and
+`Rotation` is in cycles (x 360 inside). Mapsui 4.1.9's renderer takes an `SKImage` as it is
+(`BitmapHelper.LoadBitmap`, decompiled; also `SKPicture`); `MRaster` wants encoded bytes, so ImageLayer
+encodes a new image to PNG once. The style node holds ONE `BitmapRegistry` id and unregisters it when
+the image changes, is disconnected or the node is disposed (the renderer's `SymbolCache` still keeps
+what it drew - never evicted - so its growth is bounded by how often the picture changes). Its
+`Success`/`Error Message` went: with no file to read it has no failure, like `SymbolStyle` and
+`VectorStyle`. Missing files, folders and formats are now ImageReader's to report.
+
+Tests: 655 pass; negative - drop the x 360 and the unregister, and three of `ImageSymbolStyleTests`
+fail. Seen in vvvv 8.0: both help patches draw through ImageReader; Rotation 0.25 turns the pin a
+quarter clockwise with its tip still on the point. Breaks saved patches (Path -> Image, degrees ->
+cycles, two outputs gone); 0.1.0 is not released. Rule written into the vvvv-node-design skill.
+
+---
 ## 2026-12-11 — does MovingPoints earn a node? Yes, for one reason (walk #17)
 
 The maintainer: in vvvv a Damper on the data animates anything; is MovingPoints needed? Surveyed:

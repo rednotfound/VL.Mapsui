@@ -188,7 +188,7 @@ public class TileFolderTests : IDisposable
         var help = HelpFolder();
         var bounds = new global::NetTopologySuite.IO.WKTReader().Read(
             "POLYGON ((135.752 34.982, 135.764 34.982, 135.764 34.99, 135.752 34.99, 135.752 34.982))");
-        using var picture = Draw(new ImageLayerNode().Update(out _, out _, new VLPath(Path.Combine(help, "plan.png")), bounds));
+        using var picture = Draw(new ImageLayerNode().Update(out _, out _, SKImage.FromEncodedData(File.ReadAllBytes(Path.Combine(help, "plan.png"))), bounds));
 
         var node = new TileFolderNode();
         using var tms = Draw(node.Update(out var min, out var max, out _, out var status, new VLPath(Path.Combine(help, "plan tiles")), format: "jpg", tms: true)!);

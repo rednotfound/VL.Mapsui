@@ -88,20 +88,28 @@
               <Choice Kind="TypeFlag" Name="RectangleAnchor" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="94,430,250,19" Id="HOXXtF3uw1c65nTLI0Ikok">
+          <Node Bounds="94,395,86,19" Id="Aa8njuyOWYoxrpZKT18NvW">
+          <p:NodeReference LastCategoryFullName="Graphics.Skia.IO" LastDependency="VL.Skia.vl">
+            <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+            <Choice Kind="ProcessAppFlag" Name="ImageReader" />
+          </p:NodeReference>
+          <Pin Id="GSGHUTwxo1N7l5DRjBZlu2" Name="Node Context" Kind="InputPin" IsHidden="true" />
+          <Pin Id="SYfKfNrKfK0mWUdzcBy5J2" Name="Filename" Kind="InputPin" />
+          <Pin Id="KcdAAF0leMPvSc6B8cUUGZ" Name="Load" Kind="InputPin" />
+          <Pin Id="RauSHsoUK0FFiH7TYqcsT1" Name="Output" Kind="OutputPin" />
+        </Node>
+<Node Bounds="94,430,250,19" Id="HOXXtF3uw1c65nTLI0Ikok">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="SymbolStyle (Image)" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
-            <Pin Id="R6jUSOjHvSkxSmQE4E0t2k" Name="Path" Kind="InputPin" />
+            <Pin Id="R6jUSOjHvSkxSmQE4E0t2k" Name="Image" Kind="InputPin" />
             <Pin Id="Lf7FKEHOUxRzE0q64rG0Br" Name="Scale" Kind="InputPin" />
             <Pin Id="ETvrQuhlH4gdoSPjDU385m" Name="Rotation" Kind="InputPin" />
             <Pin Id="SfXd7gUjBqdgV666Kxo1r2" Name="Anchor" Kind="InputPin" />
             <Pin Id="OxXEqeMsjbYoPfmDBJnShp" Name="Result" Kind="OutputPin" />
-            <Pin Id="EyoUHngj5LJmlBETS6NrFg" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="Je17hZt9M6NpuratLgVyNl" Comment="Error Message" Bounds="300,470,180,15" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="60,520,110,19" Id="SrvcuRUeXioHcMQaHlfmRd">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -162,7 +170,7 @@
             </Pin>
             <Pin Id="QI2pHtj1ZGx5DKsvNgMvN1" Name="Map" Kind="OutputPin" />
           </Node>
-          <Pad Id="QLOtsCAv9y6FQgH1qcdj5H" Bounds="568,355,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Path is relative to this patch. An empty Path box would be this folder: Error Message says so.">
+          <Pad Id="QLOtsCAv9y6FQgH1qcdj5H" Bounds="568,355,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; ImageReader reads the file. Path is relative to this patch: pin.png sits beside it.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -171,7 +179,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="UUYzOzj13S9UfHLbcLW47p" Bounds="568,430,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Anchor is the point of the picture placed on the feature. Try Center: the pin floats above Kyoto Station.">
+          <Pad Id="UUYzOzj13S9UfHLbcLW47p" Bounds="568,430,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Anchor is the point of the picture placed on the feature. Try Center: the middle of the pin sits on Kyoto Station.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -180,7 +188,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="BB4KcSIVfy8YRjK5s6csR1" Bounds="568,500,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Each file is read once and kept; an edit saved to it shows on the next frame.">
+          <Pad Id="BB4KcSIVfy8YRjK5s6csR1" Bounds="568,500,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Rotation is in cycles, clockwise: 0.25 is a quarter turn.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -199,11 +207,11 @@
         <Link Id="BgURh246jnOjoNfjmFYlAZ" Ids="VeGDjJXKBDE63Dd39zIBMj,VITFBnaXNtRKJxpYGJMalj" />
         <Link Id="BDyGdLCTIqUUeS8ddhEZ51" Ids="FNEp0zs6RxzGe9MY8eFEd0,Ir8kDdKi4rv6BG6PkCgWl9" />
         <Link Id="ESGZteu9lqULt9DmTByyKi" Ids="A9KNOAK6kNSeajfJwJYCM6,KZEYhTO1GHN98hZMq4gyWk" />
-        <Link Id="AcFNK0Ukjf5etswRv4iDrz" Ids="JzUffEuLZQIUlUhUPyODVf,R6jUSOjHvSkxSmQE4E0t2k" />
+        <Link Id="AcFNK0Ukjf5etswRv4iDrz" Ids="JzUffEuLZQIUlUhUPyODVf,SYfKfNrKfK0mWUdzcBy5J2" />
+        <Link Id="KqoFXAdnRXVsTrgzLcfc9F" Ids="RauSHsoUK0FFiH7TYqcsT1,R6jUSOjHvSkxSmQE4E0t2k" />
         <Link Id="HZ3jk68K67SwgoefDv7FmY" Ids="Sm0H6zMTp3vtkCDOH9U9vv,Lf7FKEHOUxRzE0q64rG0Br" />
         <Link Id="THoBp3aJpkiLUYDlHCelEQ" Ids="BtWImolWUIldeCzP1wTnrg,ETvrQuhlH4gdoSPjDU385m" />
         <Link Id="HR0Tonkz3akq3MuiLNgf3g" Ids="NNGBskSqghXFV8uy3XQF4c,SfXd7gUjBqdgV666Kxo1r2" />
-        <Link Id="Btx44mBUqfkEWUOgVlduLJ" Ids="EyoUHngj5LJmlBETS6NrFg,Je17hZt9M6NpuratLgVyNl" />
         <Link Id="HWGa1C7Bk6zjFs6GU7Aqld" Ids="LroqVkbI88z92wim0HDkWU,Fsk7eW1bU44ZynujFzNpJ2" />
         <Link Id="J9MtXNveo2VFEyfJ4WDoXh" Ids="OxXEqeMsjbYoPfmDBJnShp,SDw7sLwRXbs0hOQrZESIHT" />
         <Link Id="KDa12Qw24NyyxDqv9UOwY1" Ids="Cbipv8dbxDu7ss1NuPt6Gq,EafVrLMzHp3wSHGN1Wu05u" />

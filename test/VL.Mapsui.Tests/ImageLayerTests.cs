@@ -5,7 +5,6 @@ using NetTopologySuite.Geometries;
 using SkiaSharp;
 using Xunit;
 
-using VLPath = VL.Lib.IO.Path;
 using RasterFeature = global::Mapsui.Layers.RasterFeature;
 using MemoryLayer = global::Mapsui.Layers.MemoryLayer;
 
@@ -16,15 +15,8 @@ namespace VL.Mapsui.Tests;
 /// </summary>
 public class ImageLayerTests : IDisposable
 {
-    readonly string _dir = Path.Combine(Path.GetTempPath(), "vl-mapsui-image-" + Guid.NewGuid().ToString("N"));
-    readonly string _png;
-
-    public ImageLayerTests()
-    {
-        Directory.CreateDirectory(_dir);
-        _png = Path.Combine(_dir, "red-over-blue.png");
-        File.WriteAllBytes(_png, RasterRenderingFacts.RedOverBlue());
-    }
+    // as ImageReader hands it out: one SKImage, the same reference every frame
+    readonly SKImage _picture = SKImage.FromEncodedData(RasterRenderingFacts.RedOverBlue());
 
     static readonly GeometryFactory LonLat = new(new PrecisionModel(), 4326);
 
@@ -34,7 +26,7 @@ public class ImageLayerTests : IDisposable
             new Coordinate(w, s), new Coordinate(e, s), new Coordinate(e, n), new Coordinate(w, n), new Coordinate(w, s),
         });
 
-    VLPath Png => new(_png);
+    SKImage Png => _picture;
 
     static RasterFeature? Raster(global::Mapsui.Layers.ILayer layer)
         => ((MemoryLayer)layer).Features.OfType<RasterFeature>().SingleOrDefault();
@@ -68,14 +60,14 @@ public class ImageLayerTests : IDisposable
     }
 
     [Fact]
-    public void A_hundred_frames_read_the_file_once_and_place_it_once()
+    public void A_hundred_frames_encode_the_image_once_and_place_it_once()
     {
         using var node = new ImageLayerNode();
         // A new but equal Bounds every frame, as a static node upstream hands out.
         for (int frame = 0; frame < 100; frame++)
             node.Update(out _, out _, Png, Box(0, 0, 10, 10));
 
-        Assert.Equal(1, node.FilesRead);
+        Assert.Equal(1, node.ImagesEncoded);
         Assert.Equal(1, node.RastersBuilt);
     }
 
@@ -95,19 +87,20 @@ public class ImageLayerTests : IDisposable
         }
 
         Assert.Equal(100, node.RastersBuilt);
-        Assert.Equal(1, node.FilesRead);
+        Assert.Equal(1, node.ImagesEncoded);
         Assert.True(node.Style.TileCache.Count <= 1, $"{node.Style.TileCache.Count} bitmaps kept");
     }
 
     [Fact]
-    public void A_changed_file_is_read_again()
+    public void A_new_image_is_placed_again()
     {
+        // ImageReader hands out a new SKImage when the file changes
         using var node = new ImageLayerNode();
+        using var other = SKImage.FromEncodedData(RasterRenderingFacts.RedOverBlue());
         node.Update(out _, out _, Png, Box(0, 0, 10, 10));
-        File.SetLastWriteTimeUtc(_png, DateTime.UtcNow.AddMinutes(1));
-        node.Update(out _, out _, Png, Box(0, 0, 10, 10));
+        node.Update(out _, out _, other, Box(0, 0, 10, 10));
 
-        Assert.Equal(2, node.FilesRead);
+        Assert.Equal(2, node.ImagesEncoded);
         Assert.Equal(2, node.RastersBuilt);
     }
 
@@ -151,15 +144,11 @@ public class ImageLayerTests : IDisposable
         node.Update(out _, out var srid, Png, Box(0, 0, 10, 10, new GeometryFactory(new PrecisionModel(), 25832)));
         Assert.Equal("not drawn: Bounds is in EPSG:25832", srid);
 
-        var notPng = Path.Combine(_dir, "x.png");
-        File.WriteAllText(notPng, "not a picture");
-        node.Update(out _, out var bad, new VLPath(notPng), Box(0, 0, 10, 10));
-        Assert.Equal("cannot read x.png: not a picture", bad);
-
-        // the file's name only: vvvv's narrow box showed only "nothing drawn: C:" for a full path
-        node.Update(out var missingOk, out var missing, new VLPath(Path.Combine(_dir, "missing.png")), Box(0, 0, 10, 10));
-        Assert.False(missingOk);
-        Assert.Equal("file not found: missing.png", missing);
+        // Image unconnected - ImageReader without a file gives none - is nothing connected too
+        layer = node.Update(out var noImageOk, out var noImage, null, Box(0, 0, 10, 10));
+        Assert.Null(Raster(layer));
+        Assert.True(noImageOk);
+        Assert.Equal("", noImage);
 
         // and back: the picture returns
         layer = node.Update(out _, out _, Png, Box(0, 0, 10, 10));
@@ -177,8 +166,5 @@ public class ImageLayerTests : IDisposable
         Assert.True(layer.Extent!.Width > 1_000_000);
     }
 
-    public void Dispose()
-    {
-        try { Directory.Delete(_dir, recursive: true); } catch (IOException) { }
-    }
+    public void Dispose() => _picture.Dispose();
 }

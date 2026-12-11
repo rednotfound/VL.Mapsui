@@ -222,7 +222,7 @@
               <Choice Kind="ProcessAppFlag" Name="ImageLayer" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
-            <Pin Id="Hyp22lfzkSjLz9lXKlvwdz" Name="Path" Kind="InputPin" />
+            <Pin Id="Hyp22lfzkSjLz9lXKlvwdz" Name="Image" Kind="InputPin" />
             <Pin Id="M2WplqDLiaeQEapHxnkefw" Name="Bounds" Kind="InputPin" />
             <Pin Id="Kl4S2mlgQMIL607aq1SMrP" Name="Opacity" Kind="InputPin" />
             <Pin Id="OCFhLeN184aNeISeqpJUaq" Name="Name" Kind="InputPin" />
@@ -420,14 +420,13 @@
               <Choice Kind="ProcessAppFlag" Name="SymbolStyle (Image)" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
-            <Pin Id="Hdjmi8XyXpeNKhJ6wPICG4" Name="Path" Kind="InputPin" />
+            <Pin Id="Hdjmi8XyXpeNKhJ6wPICG4" Name="Image" Kind="InputPin" />
             <Pin Id="JRcEC1KDwRHL1kLgD13FUp" Name="Scale" Kind="InputPin" />
             <Pin Id="ClYRg6v2NvwPZbOXsTt7SI" Name="Rotation" Kind="InputPin" />
             <Pin Id="RVnMRuinwQ9PkuwAHs8u8u" Name="Anchor" Kind="InputPin" />
             <Pin Id="DaLUgXECpV4NDDbgnrbIi6" Name="Result" Kind="OutputPin" />
-            <Pin Id="Hpg9YlM9AzyPKEAuFLSidN" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="OiT9tFQK1svnEchfQ2YJmw" Bounds="240,953,280,40" ShowValueBox="true" isIOBox="true" Value="&lt; A picture as the point marker: PNG or JPG, scaled and anchored.">
+          <Pad Id="OiT9tFQK1svnEchfQ2YJmw" Bounds="240,953,280,40" ShowValueBox="true" isIOBox="true" Value="&lt; A picture as the point marker, from ImageReader: scaled, turned and anchored.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

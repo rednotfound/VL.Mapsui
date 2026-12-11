@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -96,6 +96,9 @@ public class PinSensitivityTests
 
     static string Plan => Help("plan.png");
     static string Tile => Directory.GetFiles(Help("plan tiles"), "*.jpg", SearchOption.AllDirectories).First();
+    // as ImageReader hands it out: decoded once, one reference per file
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<string, SkiaSharp.SKImage> Pictures = new();
+    static SkiaSharp.SKImage Picture(string file) => Pictures.GetOrAdd(file, f => SkiaSharp.SKImage.FromEncodedData(File.ReadAllBytes(f)));
 
     // ---- the view -------------------------------------------------------------------------------
 
@@ -161,10 +164,10 @@ public class PinSensitivityTests
             case "SymbolStyle.fillColor": return c => LookStyle(new SymbolStyleNode().Update(fillColor: c ? red : null), Scene());
             case "SymbolStyle.outlineColor": return c => LookStyle(new SymbolStyleNode().Update(outlineColor: c ? red : null), Scene());
 
-            case "SymbolStyle (Image).path": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, out _, c ? new VLPath(Tile) : new VLPath(Plan), scale: 0.1f), Scene());
-            case "SymbolStyle (Image).scale": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, out _, new VLPath(Plan), scale: c ? 0.2f : 0.1f), Scene());
-            case "SymbolStyle (Image).rotation": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, out _, new VLPath(Plan), scale: 0.1f, rotation: c ? 45 : 0), Scene());
-            case "SymbolStyle (Image).anchor": return c => LookStyle(new ImageSymbolStyleNode().Update(out _, out _, new VLPath(Plan), scale: 0.1f, anchor: c ? RectangleAnchor.BottomCenter : RectangleAnchor.Center), Scene());
+            case "SymbolStyle (Image).image": return c => LookStyle(new ImageSymbolStyleNode().Update(c ? Picture(Tile) : Picture(Plan), scale: 0.1f), Scene());
+            case "SymbolStyle (Image).scale": return c => LookStyle(new ImageSymbolStyleNode().Update(Picture(Plan), scale: c ? 0.2f : 0.1f), Scene());
+            case "SymbolStyle (Image).rotation": return c => LookStyle(new ImageSymbolStyleNode().Update(Picture(Plan), scale: 0.1f, rotation: c ? 0.125f : 0), Scene());
+            case "SymbolStyle (Image).anchor": return c => LookStyle(new ImageSymbolStyleNode().Update(Picture(Plan), scale: 0.1f, anchor: c ? RectangleAnchor.BottomCenter : RectangleAnchor.Center), Scene());
 
             case "LabelStyle.attribute": return c => Label(l => l.Update(attribute: c ? "name" : ""));
             case "LabelStyle.color": return c => Label(l => l.Update(attribute: "name", color: c ? red : null));
@@ -201,8 +204,8 @@ public class PinSensitivityTests
             case "Graticule.lineColor": return c => Look(new GraticuleNode().Update(out _, out _, out _, out _, degreesSpacing: 30, lineColor: c ? red : null), World);
             case "Graticule.lineWidth": return c => Look(new GraticuleNode().Update(out _, out _, out _, out _, degreesSpacing: 30, lineWidth: c ? 4 : 1), World);
 
-            case "ImageLayer.path": return c => Look(new ImageLayerNode().Update(out _, out _, new VLPath(c ? Tile : Plan), a));
-            case "ImageLayer.bounds": return c => Look(new ImageLayerNode().Update(out _, out _, new VLPath(Plan), c ? b : a));
+            case "ImageLayer.image": return c => Look(new ImageLayerNode().Update(out _, out _, Picture(c ? Tile : Plan), a));
+            case "ImageLayer.bounds": return c => Look(new ImageLayerNode().Update(out _, out _, Picture(Plan), c ? b : a));
 
             case "MovingPoints.features": return c => Moved(features: c ? 0.001 : 0);
             case "MovingPoints.key": return c => Moved(key: c ? "nothing here" : "ID");
