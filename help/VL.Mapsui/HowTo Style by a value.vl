@@ -237,12 +237,12 @@
             <Pin Id="L0pebjuihbzAd5JELCsZtx" Name="Input 5" Kind="InputPin" />
             <Pin Id="NVlqODDQVpo4cWOq1AiMG0" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="VPLIJmIeVru0NXJE2xj2er" Comment="Min Fill" Bounds="295,530,120,15" ShowValueBox="true" isIOBox="true" Value="1, 0.96, 0.8, 0.9">
+          <Pad Id="VPLIJmIeVru0NXJE2xj2er" Comment="Min Fill" Bounds="205,530,120,15" ShowValueBox="true" isIOBox="true" Value="1, 0.96, 0.8, 0.9">
             <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="CoreLibBasics.vl">
               <Choice Kind="TypeFlag" Name="RGBA" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="293,550,110,19" Id="QSGUTJyyi16jq8EqyZTVCn">
+          <Node Bounds="203,550,110,19" Id="QSGUTJyyi16jq8EqyZTVCn">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="VectorStyle" />
@@ -252,13 +252,16 @@
             <Pin Id="IWiVo1V3uCZFC9F0Zr6yBu" Name="Line Color" Kind="InputPin" />
             <Pin Id="TlmqRpjmPFa8WyorLb2UPv" Name="Line Width" Kind="InputPin" />
             <Pin Id="BHdeb0Frkg66utiIrD6JLR" Name="Result" Kind="OutputPin" />
+            <Pin Id="BDbHz91EiIAOaq4GBAGg8f" Name="Line Dash" Kind="InputPin" />
+            <Pin Id="Hwt7HkIPscJOslnnlXCEmV" Name="Line Cap" Kind="InputPin" />
+            <Pin Id="Tff5mQH7LSvLRE23r6PGOY" Name="Line Join" Kind="InputPin" />
           </Node>
-          <Pad Id="QHR2DKXCdmxidzNQTzbrTs" Comment="Max Fill" Bounds="353,590,120,15" ShowValueBox="true" isIOBox="true" Value="0.6, 0, 0.05, 0.9">
+          <Pad Id="QHR2DKXCdmxidzNQTzbrTs" Comment="Max Fill" Bounds="263,590,120,15" ShowValueBox="true" isIOBox="true" Value="0.6, 0, 0.05, 0.9">
             <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="CoreLibBasics.vl">
               <Choice Kind="TypeFlag" Name="RGBA" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="351,620,110,19" Id="Ruen8wMVb103WdjFOfVpCX">
+          <Node Bounds="261,620,110,19" Id="Ruen8wMVb103WdjFOfVpCX">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="VectorStyle" />
@@ -268,23 +271,26 @@
             <Pin Id="CYtohjsSC8v9WdiwqFgzxh" Name="Line Color" Kind="InputPin" />
             <Pin Id="D1QMrnbdYylnviFayjto1t" Name="Line Width" Kind="InputPin" />
             <Pin Id="OedoqmvlBuGz8IFMoAJLps" Name="Result" Kind="OutputPin" />
+            <Pin Id="A5AvN3GK77aOfyFgROUPdr" Name="Line Dash" Kind="InputPin" />
+            <Pin Id="VlML2BGyCCSQJ2jthUmzgf" Name="Line Cap" Kind="InputPin" />
+            <Pin Id="HejjE8HrSxJNY4LQefLksY" Name="Line Join" Kind="InputPin" />
           </Node>
-          <Pad Id="FLebOwowDQ57uTyDvlDiJA" Comment="Attribute" Bounds="216,621,60,15" ShowValueBox="true" isIOBox="true" Value="value">
+          <Pad Id="FLebOwowDQ57uTyDvlDiJA" Comment="Attribute" Bounds="126,621,60,15" ShowValueBox="true" isIOBox="true" Value="value">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="PGhdXXLwTYdlXCaS40gE9U" Comment="Min" Bounds="242,651,40,15" ShowValueBox="true" isIOBox="true" Value="0">
+          <Pad Id="PGhdXXLwTYdlXCaS40gE9U" Comment="Min" Bounds="152,651,40,15" ShowValueBox="true" isIOBox="true" Value="0">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float64" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="D1g7wHOyVZdpW8OJPYn9pg" Comment="Max" Bounds="268,670,40,15" ShowValueBox="true" isIOBox="true" Value="100">
+          <Pad Id="D1g7wHOyVZdpW8OJPYn9pg" Comment="Max" Bounds="178,670,40,15" ShowValueBox="true" isIOBox="true" Value="100">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float64" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="214,690,110,19" Id="KxF03vafQTgkvu1YvLYPcG">
+          <Node Bounds="124,690,110,19" Id="KxF03vafQTgkvu1YvLYPcG">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="StyleByValue" />
@@ -306,11 +312,13 @@
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="VH1hXOi5TaKcZ8wsxey6de" Name="Features" Kind="InputPin" />
             <Pin Id="GB4kVHOKcCIJQewGzyEj9E" Name="Style" Kind="InputPin" />
-            <Pin Id="Bvaf9ix8p0xG3THsZ7w4yt" Name="Enabled" Kind="InputPin" />
+            <Pin Id="B6IeBj4TPqTLjcx2KgnRQp" Name="Opacity" Kind="InputPin" />
             <Pin Id="ADmteiCa5qMGYoZMQOdT53" Name="Name" Kind="InputPin" />
             <Pin Id="TEHs1aevfZuY1J4tBE7yfF" Name="Result" Kind="OutputPin" />
             <Pin Id="JutGNrTwOKlscMHoLSV5Z4" Name="Layers Built" Kind="OutputPin" />
+            <Pin Id="PmvlSnDRFeiLEEeuxd6GoL" Name="Success" Kind="OutputPin" />
             <Pin Id="F2ZwVK18MQUb2esNedLNuY" Name="Error Message" Kind="OutputPin" />
+            <Pin Id="Bvaf9ix8p0xG3THsZ7w4yt" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="LqcWhStnobxhHPPQyqdLlz" Comment="Error Message" Bounds="173,770,236,39" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="100,830,110,19" Id="Bz0Ik12YC90UstfMgjda7t">
@@ -325,6 +333,12 @@
             <Pin Id="FIbC7pGpWf6pt28K8j19BK" Name="Line Width" Kind="InputPin" />
             <Pin Id="KRrDLEL4IS7vHOlWF9367G" Name="Result" Kind="OutputPin" />
             <Pin Id="KJmlO0rWQeHDeWZGzR3ybl" Name="Lines Built" Kind="OutputPin" />
+            <Pin Id="CayjtPc6aUyNcrBglyn1kl" Name="Opacity" Kind="InputPin" />
+            <Pin Id="PEqLHFAAECiM755ZhM5ICB" Name="Name" Kind="InputPin" />
+            <Pin Id="GQsOcH4XFFcO2pMwyGWhP9" Name="Enabled" Kind="InputPin" />
+            <Pin Id="OPlrP127OMAMVBOQtHzaLV" Name="Spacing" Kind="OutputPin" />
+            <Pin Id="PuwZamlcihQLHolamTiPYa" Name="Success" Kind="OutputPin" />
+            <Pin Id="HtNHmc8V3cQLwlVbpeY622" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="66,860,39,19" Id="Db56uy7YzJDLrhoVcm6jrs">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -347,7 +361,20 @@
               <PinReference Kind="InputPin" Name="Initial Zoom Level" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="UFeIcm8CVc3MYlvIMvC30D" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="PfcShrvXWLvyokXwogEGLo" Name="Bounds" Kind="InputPin" DefaultValue="926, 114, 900, 560">
+              <p:TypeAnnotation LastCategoryFullName="System.Drawing" LastDependency="System.Drawing.dll">
+                <Choice Kind="TypeFlag" Name="Rectangle" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="DN2KVZ5univQBOiHwPypks" Name="Bound to Document" Kind="InputPin" DefaultValue="True">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Boolean" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="SjnNBit43DneVnUCAGGUuc" Name="Map" Kind="OutputPin" />
             <Pin Id="Bot3BXdtamP44CI27MTAyW" Name="Layers" Kind="InputPin" />
+            <Pin Id="P3cVW0DXbH5Oed0o5xml6e" Name="Title" Kind="InputPin" />
             <Pin Id="SjkEOQYTTckjkfYs1P1Iav" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="139.74">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Float64" />
@@ -363,19 +390,16 @@
                 <Choice Kind="TypeFlag" Name="Integer32" />
               </p:TypeAnnotation>
             </Pin>
-            <Pin Id="PfcShrvXWLvyokXwogEGLo" Name="Bounds" Kind="InputPin" DefaultValue="926, 114, 900, 560">
-              <p:TypeAnnotation LastCategoryFullName="System.Drawing" LastDependency="System.Drawing.dll">
-                <Choice Kind="TypeFlag" Name="Rectangle" />
-              </p:TypeAnnotation>
-            </Pin>
-            <Pin Id="DN2KVZ5univQBOiHwPypks" Name="Bound to Document" Kind="InputPin" DefaultValue="True">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Boolean" />
-              </p:TypeAnnotation>
-            </Pin>
-            <Pin Id="SjnNBit43DneVnUCAGGUuc" Name="Map" Kind="OutputPin" />
+            <Pin Id="M7xtF3hEnYOPwTPK9sHUyF" Name="SRID" Kind="InputPin" IsHidden="true" />
+            <Pin Id="DRoJARziKK4N3Qciyory6b" Name="Min Zoom Level" Kind="InputPin" IsHidden="true" />
+            <Pin Id="DNIDhaNlzN1N64e4JwxZlP" Name="Max Zoom Level" Kind="InputPin" IsHidden="true" />
+            <Pin Id="CYYqDhSTg4VP3lukj6z1dR" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
+            <Pin Id="NvC6JxHQTHyNf4xrltSsZ6" Name="Interactive" Kind="InputPin" />
+            <Pin Id="GcsonH9LiWRN3zopfvepGU" Name="Enabled" Kind="InputPin" />
+            <Pin Id="I6AOdKAuA0fOTTKYdXLDYm" Name="Success" Kind="OutputPin" />
+            <Pin Id="VPj9YJVzoCSNduJe5t4y4z" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="QRfNT9qV9oNHJ3cndEi3Hz" Comment="Colors" Bounds="560,600,20,49" ShowValueBox="true" isIOBox="true">
+          <Pad Id="QRfNT9qV9oNHJ3cndEi3Hz" Comment="Colors" Bounds="470,600,20,65" ShowValueBox="true" isIOBox="true">
             <p:TypeAnnotation LastCategoryFullName="Collections" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Spread" />
               <p:TypeArguments>
@@ -390,7 +414,7 @@
               <Item>0.6, 0, 0.05, 0.9</Item>
             </p:Value>
           </Pad>
-          <Pad Id="MBfPySLddqofNhWpPAjWq0" Bounds="786,470,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The two ends of the ramp: fill, outline and width are interpolated between them.">
+          <Pad Id="MBfPySLddqofNhWpPAjWq0" Bounds="786,545,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The two VectorStyles are the ends of the ramp: outline and width are interpolated between them.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -399,7 +423,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="K0RZooaiqeMTAfCZaK5mvn" Bounds="786,590,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Attribute names the numeric column. Try Max 33: the 66 and 100 squares clamp to full dark.">
+          <Pad Id="BH3GtL0AnnqgeF4H46qm7A" Bounds="786,605,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Colors, wired here, is the fill from Min to Max instead.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -408,7 +432,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="AR1hevrN7yLJ7iSlrO6gZF" Bounds="786,685,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The fifth square has no value: not drawn, and Error Message counts it.">
+          <Pad Id="K0RZooaiqeMTAfCZaK5mvn" Bounds="786,665,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Attribute names the numeric column. Try Max 33: the 66 and 100 squares clamp to full dark.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -417,7 +441,16 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="CNJHIjHe7IMl69duCRa9S1" Bounds="786,773,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Retype Attribute to something wrong: every square vanishes and Error Message says why.">
+          <Pad Id="AR1hevrN7yLJ7iSlrO6gZF" Bounds="786,730,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The fifth square has no value: not drawn, and Error Message counts it.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="CNJHIjHe7IMl69duCRa9S1" Bounds="786,790,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Retype Attribute to something wrong: every square vanishes and Error Message says why.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

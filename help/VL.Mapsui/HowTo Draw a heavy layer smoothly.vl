@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="Cti47GPgSEiwqcBnGPW4V5" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="QMVs0R2A43UGcJe377rq4O" Location="VL.CoreLib" />
-  <NugetDependency Id="HvjFwzEjP6wBUM2r69iaKN" Location="VL.Skia" />
-  <NugetDependency Id="Ts8JA06fFNWqRk4cpUetko" Location="VL.NetTopologySuite" />
+  <NugetDependency Id="QMVs0R2A43UGcJe377rq4O" Location="VL.CoreLib" Version="2026.8.0" />
+  <NugetDependency Id="HvjFwzEjP6wBUM2r69iaKN" Location="VL.Skia" Version="2026.8.0" />
+  <NugetDependency Id="Ts8JA06fFNWqRk4cpUetko" Location="VL.NetTopologySuite" Version="0.0.8-alpha" />
   <Patch Id="DGUHXLx0jjg7cpP7dhwFZX">
     <Canvas Id="AzFXnhfAfn2mv88Lfw8ajB" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -309,5 +309,5 @@
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="JYUnVTjCWrKsQQZuBZTLAk" Location="VL.Mapsui" />
+  <NugetDependency Id="JYUnVTjCWrKsQQZuBZTLAk" Location="VL.Mapsui" Version="0.0.0" />
 </Document>
