@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="RBxuijjoGZgFoG9nPKtzEK" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="IoERApyxCPV1WIHnPTRXId" Location="VL.CoreLib" Version="2026.8.0" />
-  <NugetDependency Id="QYGBf7UAPzgcHiyHPbCy73" Location="VL.Skia" Version="2026.8.0" />
+  <NugetDependency Id="IoERApyxCPV1WIHnPTRXId" Location="VL.CoreLib" />
+  <NugetDependency Id="QYGBf7UAPzgcHiyHPbCy73" Location="VL.Skia" />
   <Patch Id="TVXKTkbnBePFzI3zzeDidZ">
     <Canvas Id="PyCZ9tdRQqeKA1R6174fFS" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -17,7 +17,7 @@
       <Patch Id="CHZnV9Q2FpjJTfhpYUrf6V">
         <Canvas Id="EZsxo9LT73dNMU9zIr1O30" CanvasType="Group">
           <Pad Id="Qj8sDPLDjgHYMymZZH3eEr" Bounds="60,40,390,41" ShowValueBox="true" isIOBox="true" Value="Show tiles from a folder">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -26,7 +26,7 @@
             </p:ValueBoxSettings>
           </Pad>
           <Pad Id="IuiWmVjs8KwtkIgmW4nmwX" Bounds="60,80,480,64" ShowValueBox="true" isIOBox="true" Value="Tiles on disk instead of from a server: a map offline, or a big picture cut into tiles. TileFolder reads {z}/{x}/{y} files from a folder and fetches nothing.">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -68,11 +68,12 @@
             <Pin Id="FuuMvnm9SfbJwLG27HNTfw" Name="Result" Kind="OutputPin" />
             <Pin Id="UtqEaqokyVWRAwiMfgnng0" Name="Min Zoom Level" Kind="OutputPin" />
             <Pin Id="B3zfpBdCXaSO37tT0DBbvW" Name="Max Zoom Level" Kind="OutputPin" />
+            <Pin Id="BDBkIlN7HcQPDI58znNALr" Name="Success" Kind="OutputPin" />
             <Pin Id="K8LYLaalydzBun9uqJCnHj" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="KOoJICHyGojtXHThtnds87" Comment="Max Zoom Level" Bounds="200,280,200,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="KOoJICHyGojtXHThtnds87" Comment="Max Zoom Level" Bounds="254,310,31,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="MRiwN2mn6882LIx6OiDMN7" Bounds="560,165,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; plan tiles sits next to this patch: plan.png from HowTo Lay a picture over the map, cut into zooms 14 to 16.">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -81,7 +82,7 @@
             </p:ValueBoxSettings>
           </Pad>
           <Pad Id="DKqeMsNjMUOnmFbx3HVMR3" Bounds="560,235,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; gdal2tiles counts rows from the bottom, so TMS is on. Switch it off and the plan is gone: its rows are read from the top.">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -89,8 +90,8 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="JcdudSrdqhkV7jL3LQXOuR" Bounds="560,305,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Min and Max Zoom Level are the levels found, wired into MapWindow's own (optional pins): the view stays where there are tiles. Unwired, the map zooms freely and the layer draws nothing outside 14 to 16.">
-            <p:TypeAnnotation>
+          <Pad Id="JcdudSrdqhkV7jL3LQXOuR" Bounds="560,305,330,78" ShowValueBox="true" isIOBox="true" Value="&lt; Min and Max Zoom Level are the levels found, wired into MapWindow's own (optional pins): the view stays where there are tiles. Unwired, the map zooms freely and the layer draws nothing outside 14 to 16.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -105,6 +106,17 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="Lr5nirq9mHnEw38CckB6Bm" Name="Result" Kind="OutputPin" />
+            <Pin Id="HFij0N24olyLCWyZJ4ONxU" Name="Degrees Spacing" Kind="InputPin" />
+            <Pin Id="HR5P1sQRSBHLXxNrnvRqW1" Name="Show Labels" Kind="InputPin" />
+            <Pin Id="A5UaILnqgc8QMeCFnXA1hx" Name="Line Color" Kind="InputPin" />
+            <Pin Id="VkjRnkd0KdjOH6wwS3Ppyc" Name="Line Width" Kind="InputPin" />
+            <Pin Id="J2NuWCE0IJSM5xF5VhyRT1" Name="Opacity" Kind="InputPin" />
+            <Pin Id="J5KLBkdYXKzOIc6ul7I6h6" Name="Name" Kind="InputPin" />
+            <Pin Id="LNjQ4CpvfD3OmuLZLHiUVR" Name="Enabled" Kind="InputPin" />
+            <Pin Id="Fr2Tq47JP0SMelr9nHtaeV" Name="Lines Built" Kind="OutputPin" />
+            <Pin Id="PTHXCJDiwjJNIOHy5loaqJ" Name="Spacing" Kind="OutputPin" />
+            <Pin Id="AXKF9sLEoYBM0lOfzogXM6" Name="Success" Kind="OutputPin" />
+            <Pin Id="MqZU0jkzpqwPXEfxRFAM0Q" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,370,60,19" Id="UT7SEc88sp70yBlAl9MpuU">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -127,6 +139,7 @@
               <PinReference Kind="InputPin" Name="Initial Zoom Level" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="AItQtn3VsnCPuKSDuAPEyk" Name="Node Context" Kind="InputPin" IsHidden="true" />
             <Pin Id="PXlsIUXQqxKrHGwdt1SyUy" Name="Bounds" Kind="InputPin" DefaultValue="926, 114, 900, 560">
               <p:TypeAnnotation LastCategoryFullName="System.Drawing" LastDependency="System.Drawing.dll">
                 <Choice Kind="TypeFlag" Name="Rectangle" />
@@ -138,6 +151,7 @@
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="Fb05bbQFI8sVzzFu7aRNn9" Name="Layers" Kind="InputPin" />
+            <Pin Id="LcJ6oUUScCyLtf6mWbveOB" Name="Title" Kind="InputPin" />
             <Pin Id="BdKWFOvvHyeP7LZ8ELuPC6" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="135.758">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Float64" />
@@ -153,13 +167,18 @@
                 <Choice Kind="TypeFlag" Name="Integer32" />
               </p:TypeAnnotation>
             </Pin>
+            <Pin Id="EydnsscQbKvO0usSLycNMs" Name="SRID" Kind="InputPin" IsHidden="true" />
             <Pin Id="EHxbwFYfKDgqExQ2kuTeY2" Name="Min Zoom Level" Kind="InputPin" />
             <Pin Id="PG3mKdLMAXh7XZuU4Lk8fz" Name="Max Zoom Level" Kind="InputPin" />
             <Pin Id="U8zncFZNSp0DUit3dckCdd" Name="Map" Kind="OutputPin" />
+            <Pin Id="FdoA0DlAdL1L8w8E4YdBMN" Name="Success" Kind="OutputPin" />
             <Pin Id="UOUlYYycOl9guYivSuTjzv" Name="Error Message" Kind="OutputPin" />
+            <Pin Id="VQ227EGsjzjP61cHekcy02" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
+            <Pin Id="M2jAmc8GbFcQExR4p76Woy" Name="Interactive" Kind="InputPin" />
+            <Pin Id="TDxFqgatkKSM3Ux5Y79qvS" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="HCvOZ2ZYmbKwF1SqynGtrd" Bounds="560,375,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; A graticule underneath, so the window shows something offline wherever you drag.">
-            <p:TypeAnnotation>
+          <Pad Id="HCvOZ2ZYmbKwF1SqynGtrd" Bounds="560,379,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; A graticule underneath, so the window shows something offline wherever you drag.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -168,7 +187,7 @@
             </p:ValueBoxSettings>
           </Pad>
           <Pad Id="Tp1J1XcwBkpdy4nPOZFHVQ" Bounds="560,427,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Do not fill a folder by downloading OpenStreetMap tiles in bulk: its tile policy forbids it. Cut your own pictures, or render tiles from data you may use.">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -195,5 +214,5 @@
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="K2qAf4R8HsOoQJoG5Y8nt5" Location="VL.Mapsui" Version="0.0.0" />
+  <NugetDependency Id="K2qAf4R8HsOoQJoG5Y8nt5" Location="VL.Mapsui" />
 </Document>
