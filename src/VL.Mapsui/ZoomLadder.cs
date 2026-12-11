@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Mapsui;
 
 using GlobalSphericalMercator = BruTile.Predefined.GlobalSphericalMercator;
@@ -33,6 +35,23 @@ internal static class ZoomLadder
     /// table does (19): a data layer has no reason to stop there.
     /// </summary>
     internal static double Resolution(int zoomLevel) => TopResolution / Math.Pow(2, Math.Max(0, zoomLevel));
+
+    /// <summary>
+    /// The deepest level a map goes to when its Max Zoom Level is unset: about a centimetre per pixel.
+    /// </summary>
+    // MapLibre's default maxZoom is 22, Leaflet's 18; 24 leaves room past every tile service's last level
+    // (overzoom) without letting a wheel run into floating-point nonsense.
+    internal const int DeepestLevel = 24;
+
+    /// <summary>
+    /// Levels 0 to DeepestLevel as resolutions: the steps every map zooms through, whatever its layers.
+    /// </summary>
+    // Set as the navigator's OverrideResolutions by Map (2026-12-11, the maintainer: a layer must not
+    // limit the camera). Mapsui's default list is the union of the ENABLED tile layers' schemas, so a
+    // folder of tiles 14-16 locked the zoom to 14-17 and switching a layer off changed the range
+    // (LayerZoomRangeFacts).
+    internal static readonly IReadOnlyList<double> Levels =
+        Enumerable.Range(0, DeepestLevel + 1).Select(Resolution).ToArray();
 
     /// <summary>
     /// Zoom to a level: through the navigator's own list when it has that level, otherwise to the

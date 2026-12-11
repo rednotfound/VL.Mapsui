@@ -5,6 +5,24 @@ them do not belong here.
 
 ---
 
+## 2026-12-11 — a layer no longer limits the camera (walk #16, the maintainer's question)
+
+The maintainer, on `HowTo Show tiles from a folder`: where is the camera limited? Nowhere in the patch.
+`LayerZoomRangeFacts`: Mapsui 4.1.9 with no `OverrideZoomBounds` takes the zoom range from the ENABLED
+tile layers' schemas (`Map.LayersChanged`: `DefaultZoomBounds` = largest resolution .. smallest x 0.5)
+and steps the wheel, ZoomIn and ZoomOut through their resolutions. TileFolder's schema began at the
+lowest level found, so the plan tiles (14-16) held the map at levels 14-17; every URL tile layer
+(0-19) held it at 0-20; switching a layer off changed the range. The maintainer: a node does one job;
+the library already has the way to limit the camera (Map's Min/Max Zoom Level, Max Bounds).
+
+- `Map` sets `OverrideResolutions` to `ZoomLadder.Levels` (0-24) and always sets `OverrideZoomBounds`:
+  an unset Min/Max is level 0 / level 24, never "as far as the layers go".
+- `TileFolder`'s schema starts at 0 (a schema from 14 would ask for level-14 tiles across a world view
+  once the camera is free); its Min/Max Zoom Level outputs stay, and the help wires them into
+  `MapWindow`'s own pins, read in the generated C#.
+- Tests 656: four new or changed (`LimitTests`, `TileFolderTests`) fail, five in all, with the old
+  behaviour put back; Test-Patches 61 + 3. Not yet seen in vvvv.
+
 ## 2026-12-10 — phase 4: `Success` + `Error Message` instead of `Status` (branch `feature/phase4`)
 
 Why and the shape: docs/PLAN-NODES.md "Phase 4". What was measured while doing it:

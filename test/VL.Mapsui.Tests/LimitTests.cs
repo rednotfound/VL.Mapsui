@@ -39,12 +39,13 @@ public class LimitTests
     static double Level(int level) => ZoomLadder.Resolution(level);
 
     [Fact]
-    public void Unconnected_limits_change_nothing()
+    public void Unconnected_limits_are_the_whole_world_out_and_level_24_in()
     {
         using var node = new MapNode();
         var map = Drawn(node);
 
-        Assert.Null(map.Navigator.OverrideZoomBounds);
+        Assert.Equal(Level(ZoomLadder.DeepestLevel), map.Navigator.OverrideZoomBounds!.Min);
+        Assert.Equal(Level(0), map.Navigator.OverrideZoomBounds.Max);
         Assert.IsType<ViewportLimiter>(map.Navigator.Limiter);
         Assert.Equal(-20037508.342789244, map.Navigator.OverridePanBounds!.MinX);
         node.Update(out var success, out var status);
@@ -226,7 +227,33 @@ public class LimitTests
     {
         using var node = new MapNode();
         var map = node.Update(out _, out _, minZoomLevel: 12, maxZoomLevel: 8);
-        Assert.Null(map.Navigator.OverrideZoomBounds);
+        Assert.Equal(Level(ZoomLadder.DeepestLevel), map.Navigator.OverrideZoomBounds!.Min);
+        Assert.Equal(Level(0), map.Navigator.OverrideZoomBounds.Max);
+    }
+
+    // Walk #16 (2026-12-11, the maintainer): a layer draws, only the map's pins limit the camera. Mapsui's
+    // default range is the ENABLED tile layers' schemas (LayerZoomRangeFacts), so a layer of levels 14-16
+    // held the zoom at 14-17, and switching it off released it.
+    [Fact]
+    public void A_tile_layer_neither_limits_the_zoom_nor_changes_its_steps_on_or_off()
+    {
+        using var node = new MapNode();
+        var schema = new BruTile.Predefined.GlobalSphericalMercator("png", BruTile.YAxis.OSM, 14, 16);
+        var tiles = new global::Mapsui.Tiling.Layers.TileLayer(new BruTile.Web.HttpTileSource(schema, "http://localhost/{z}/{x}/{y}.png"));
+        var map = node.Update(out _, out _, new[] { tiles });
+        map.Navigator.SetSize(800, 600);
+        Nav.Drawn(map);
+
+        foreach (var enabled in new[] { true, false, true })
+        {
+            tiles.Enabled = enabled;
+            node.Update(out _, out _, new[] { tiles });
+            Assert.Equal(ZoomLadder.Levels, map.Navigator.Resolutions);
+            map.Navigator.ZoomTo(1e9);
+            Assert.Equal(Level(0), map.Navigator.Viewport.Resolution, 6);
+            map.Navigator.ZoomTo(1e-9);
+            Assert.Equal(Level(ZoomLadder.DeepestLevel), map.Navigator.Viewport.Resolution, 9);
+        }
     }
 
     [Fact]

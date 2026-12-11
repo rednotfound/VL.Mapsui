@@ -66,7 +66,8 @@
             <Pin Id="BYPlgfMFpBLcaAPjDGbZc3" Name="Name" Kind="InputPin" />
             <Pin Id="JSzS2fiDtongN6u0zeEqmv" Name="Enabled" Kind="InputPin" />
             <Pin Id="FuuMvnm9SfbJwLG27HNTfw" Name="Result" Kind="OutputPin" />
-              <Pin Id="B3zfpBdCXaSO37tT0DBbvW" Name="Max Zoom Level" Kind="OutputPin" />
+            <Pin Id="UtqEaqokyVWRAwiMfgnng0" Name="Min Zoom Level" Kind="OutputPin" />
+            <Pin Id="B3zfpBdCXaSO37tT0DBbvW" Name="Max Zoom Level" Kind="OutputPin" />
             <Pin Id="K8LYLaalydzBun9uqJCnHj" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="KOoJICHyGojtXHThtnds87" Comment="Max Zoom Level" Bounds="200,280,200,15" ShowValueBox="true" isIOBox="true" />
@@ -88,7 +89,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="JcdudSrdqhkV7jL3LQXOuR" Bounds="560,305,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Max Zoom Level is the deepest level found. Past it the tiles are drawn larger.">
+          <Pad Id="JcdudSrdqhkV7jL3LQXOuR" Bounds="560,305,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Min and Max Zoom Level are the levels found, wired into MapWindow's own (optional pins): the view stays where there are tiles. Unwired, the map zooms freely and the layer draws nothing outside 14 to 16.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -152,10 +153,12 @@
                 <Choice Kind="TypeFlag" Name="Integer32" />
               </p:TypeAnnotation>
             </Pin>
+            <Pin Id="EHxbwFYfKDgqExQ2kuTeY2" Name="Min Zoom Level" Kind="InputPin" />
+            <Pin Id="PG3mKdLMAXh7XZuU4Lk8fz" Name="Max Zoom Level" Kind="InputPin" />
             <Pin Id="U8zncFZNSp0DUit3dckCdd" Name="Map" Kind="OutputPin" />
             <Pin Id="UOUlYYycOl9guYivSuTjzv" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="HCvOZ2ZYmbKwF1SqynGtrd" Bounds="560,357,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; A graticule underneath, so the window shows something offline wherever you drag.">
+          <Pad Id="HCvOZ2ZYmbKwF1SqynGtrd" Bounds="560,375,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; A graticule underneath, so the window shows something offline wherever you drag.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -164,7 +167,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Tp1J1XcwBkpdy4nPOZFHVQ" Bounds="560,409,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Do not fill a folder by downloading OpenStreetMap tiles in bulk: its tile policy forbids it. Cut your own pictures, or render tiles from data you may use.">
+          <Pad Id="Tp1J1XcwBkpdy4nPOZFHVQ" Bounds="560,427,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Do not fill a folder by downloading OpenStreetMap tiles in bulk: its tile policy forbids it. Cut your own pictures, or render tiles from data you may use.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -184,6 +187,8 @@
         <Link Id="MfHYDxVH91eSJSbmPu05cl" Ids="PWj63o9zpTfRi17KHSO7Kb,TeZEqoqAxPVKYtnzKlPAmu" />
         <Link Id="NKaoxd45UnWKaGQj5BwbiX" Ids="SDl53i9XdmjQqF6lU7xkpu,BPs77bY3uQs1O99n0xbwHF" />
         <Link Id="PV8rpnD83oRAoj1bmJB1sq" Ids="B3zfpBdCXaSO37tT0DBbvW,KOoJICHyGojtXHThtnds87" />
+        <Link Id="Hj69t2cM4uTppoUfLGxwW7" Ids="UtqEaqokyVWRAwiMfgnng0,EHxbwFYfKDgqExQ2kuTeY2" />
+        <Link Id="HufwAxNCZqXHzivfjCfdsn" Ids="B3zfpBdCXaSO37tT0DBbvW,PG3mKdLMAXh7XZuU4Lk8fz" />
         <Link Id="Rvozgmn4OUmYFPbV8fusJ1" Ids="Lr5nirq9mHnEw38CckB6Bm,D4AhQKPbiH9SItFd2jRKdV" />
         <Link Id="QlRHJ1rxHVSaJQdaV7CHV7" Ids="FuuMvnm9SfbJwLG27HNTfw,TdBUIC1X3DNZqZzwDZkfWQ" />
         <Link Id="Hyux21cbGSyeP6Yo26Vbwt" Ids="RPNEhSJkp2gxbgF1cskr7x,Fb05bbQFI8sVzzFu7aRNn9" />

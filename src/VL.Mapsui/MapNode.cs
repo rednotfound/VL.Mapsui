@@ -33,8 +33,10 @@ namespace VL.Mapsui;
 // maxBounds, Leaflet's and OpenLayers' View options, and VL.Globe's GlobeCamera Min/Max Height are.
 // Optional pins (shown from the node's menu), so the node a patch first meets keeps its four. Max
 // Bounds keeps the WHOLE view inside (the maintainer's choice; Mapsui's ViewportLimiterKeepWithinExtent,
-// MapLibre's and Leaflet's maxBounds), not only its centre. 0 on a zoom limit means "as far as the
-// layers go", which is Mapsui's own default; unconnected Max Bounds is the whole Web Mercator world, the
+// MapLibre's and Leaflet's maxBounds), not only its centre. 0 on a zoom limit means level 0 out and
+// level 24 in - NOT "as far as the layers go", Mapsui's own default, which until 2026-12-11 let a tile
+// layer limit the camera unseen (TileFolder's 14-16 held the zoom at 14-17; the maintainer: a layer
+// node draws, the map's pins limit, LayerZoomRangeFacts); unconnected Max Bounds is the whole Web Mercator world, the
 // pan bounds Home has always set. Rotation was not added: a 2D map has no use for it yet (the
 // maintainer, 2026-12-05), and Mapsui's keep-within limiter does not support it.
 // "Max Bounds", not "Bounds": in vvvv Bounds is a window's rectangle (Skia's Renderer, MapWindow), and
@@ -73,7 +75,7 @@ public class MapNode : IDisposable
     bool _framePending;
     double _centerX, _centerY;
     int _initialZoomLevel;
-    (int min, int max, int layerLevels) _zoom = (0, 0, -1);
+    (int min, int max) _zoom = (-1, -1);
     static readonly MRect World = new(
         -20037508.342789244, -20037508.342789244,
          20037508.342789244,  20037508.342789244);
@@ -88,8 +90,8 @@ public class MapNode : IDisposable
     /// <param name="initialCenterLongitude">Longitude of the centre when the map first appears.</param>
     /// <param name="initialCenterLatitude">Latitude of the centre when the map first appears.</param>
     /// <param name="initialZoomLevel">Zoom level when the map first appears.</param>
-    /// <param name="minZoomLevel">The map never zooms out further than this level. 0: as far as the layers go.</param>
-    /// <param name="maxZoomLevel">The map never zooms in further than this level. 0: as far as the layers go.</param>
+    /// <param name="minZoomLevel">The map never zooms out further than this level. 0: the whole world.</param>
+    /// <param name="maxZoomLevel">The map never zooms in further than this level. 0: level 24.</param>
     /// <param name="srid">The CRS the map draws in, an EPSG code in metres. 3857 is Web Mercator, the tiles' CRS.</param>
     /// <param name="maxBounds">The view stays inside this geometry's bounding box, in longitude/latitude or Web Mercator. Unconnected: the whole world.</param>
     /// <param name="success">False while the SRID or a limit is refused.</param>
@@ -116,6 +118,9 @@ public class MapNode : IDisposable
             // default resolution that shows nothing at all - no error, just an empty window.
             (_centerX, _centerY) = SphericalMercator.FromLonLat(initialCenterLongitude, initialCenterLatitude);
             _initialZoomLevel = initialZoomLevel;
+            // The wheel, ZoomIn, ZoomOut and ZoomToLevel step through these levels on every map, not
+            // through whatever the enabled tile layers declare (ZoomLadder.Levels).
+            _map.Navigator.OverrideResolutions = ZoomLadder.Levels;
             ApplySrid(srid);
             _map.Home = navigator =>
             {
@@ -293,26 +298,21 @@ public class MapNode : IDisposable
             }
         }
 
-        // The layers' own levels set the defaults a 0 stands for; they change with the layers.
-        int layerLevels = navigator.Resolutions.Count;
+        // Only these pins limit the zoom, never the layers (2026-12-11, the maintainer): 0 is level 0 out
+        // and ZoomLadder.DeepestLevel in, whatever is on the map. Mapsui's own default is the range of
+        // the enabled tile layers' schemas (LayerZoomRangeFacts), which made a layer a camera limit.
         var zoomProblem = ZoomProblem(minZoomLevel, maxZoomLevel);
-        if ((minZoomLevel, maxZoomLevel, layerLevels) != _zoom)
+        if ((minZoomLevel, maxZoomLevel) != _zoom)
         {
-            _zoom = (minZoomLevel, maxZoomLevel, layerLevels);
-            MMinMax? zoomBounds = null;
-            if (zoomProblem is null && (minZoomLevel > 0 || maxZoomLevel > 0))
-            {
-                // Mapsui's MMinMax is in resolutions: Min is the deepest zoom, Max the furthest out.
-                double deepest = maxZoomLevel > 0 ? ZoomLadder.Resolution(maxZoomLevel)
-                    : layerLevels > 0 ? navigator.Resolutions.Min() : 0;
-                double furthest = minZoomLevel > 0 ? ZoomLadder.Resolution(minZoomLevel)
-                    : layerLevels > 0 ? navigator.Resolutions.Max() : double.MaxValue;
-                zoomBounds = new MMinMax(deepest, furthest);
-            }
-            // Only a different range re-limits the view: SetViewport ends a running wheel animation,
-            // and the layers' level count changes with every layer added, limits or not.
+            _zoom = (minZoomLevel, maxZoomLevel);
+            bool use = zoomProblem is null;
+            // Mapsui's MMinMax is in resolutions: Min is the deepest zoom, Max the furthest out.
+            var zoomBounds = new MMinMax(
+                ZoomLadder.Resolution(use && maxZoomLevel > 0 ? maxZoomLevel : ZoomLadder.DeepestLevel),
+                ZoomLadder.Resolution(use && minZoomLevel > 0 ? minZoomLevel : 0));
+            // Only a different range re-limits the view: SetViewport ends a running wheel animation.
             var old = navigator.OverrideZoomBounds;
-            if (!(old is null ? zoomBounds is null : zoomBounds is not null && old.Min == zoomBounds.Min && old.Max == zoomBounds.Max))
+            if (!(old is not null && old.Min == zoomBounds.Min && old.Max == zoomBounds.Max))
             {
                 navigator.OverrideZoomBounds = zoomBounds;
                 changed = true;

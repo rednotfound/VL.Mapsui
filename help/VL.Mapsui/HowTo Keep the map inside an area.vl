@@ -133,7 +133,7 @@
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="MEbRm1ttEirZm1UEHGBsw0" Bounds="560,390,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Zoom stops at these levels. 0: as far as the layers go.">
+          <Pad Id="MEbRm1ttEirZm1UEHGBsw0" Bounds="560,390,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Zoom stops at these levels. 0: no limit - a layer never limits the view.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

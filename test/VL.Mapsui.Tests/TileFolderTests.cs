@@ -103,6 +103,38 @@ public class TileFolderTests : IDisposable
         Assert.Equal(1, node.LayersBuilt);
     }
 
+    // Walk #16 (2026-12-11): the schema started at the lowest level found, and Mapsui made that a camera
+    // limit. The levels found still come out, for a patch to wire to Map's limits in the open.
+    [Fact]
+    public void The_help_tiles_14_to_16_report_their_levels_but_the_schema_starts_at_0()
+    {
+        var node = new TileFolderNode();
+        var layer = (global::Mapsui.Tiling.Layers.TileLayer)node.Update(out var min, out var max, out _, out var status,
+            new VLPath(Path.Combine(HelpFolder(), "plan tiles")), format: "jpg", tms: true)!;
+
+        Assert.Equal("", status);
+        Assert.Equal((14, 16), (min, max));
+        var levels = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.OrderBy(layer.TileSource.Schema.Resolutions.Keys, k => k));
+        Assert.Equal(0, levels[0]);
+        Assert.Equal(16, levels[^1]);
+    }
+
+    [Fact]
+    public void On_a_map_the_help_tiles_no_longer_limit_the_zoom()
+    {
+        using var map = new MapNode();
+        var node = new TileFolderNode();
+        var layer = node.Update(out _, out _, out _, out _, new VLPath(Path.Combine(HelpFolder(), "plan tiles")), format: "jpg", tms: true)!;
+        var m = map.Update(out _, out _, new[] { layer }, initialZoomLevel: 15);
+        m.Navigator.SetSize(800, 600);
+        Nav.Drawn(m);
+
+        m.Navigator.ZoomTo(1e9);
+        Assert.Equal(ZoomLadder.Resolution(0), m.Navigator.Viewport.Resolution, 6);
+        m.Navigator.ZoomTo(1e-9);
+        Assert.Equal(ZoomLadder.Resolution(ZoomLadder.DeepestLevel), m.Navigator.Viewport.Resolution, 9);
+    }
+
     static string HelpFolder()
     {
         var dir = AppContext.BaseDirectory;

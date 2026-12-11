@@ -258,7 +258,12 @@ decided or left unseen without them; each line says where to look.
   cannot take. Help `HowTo Draw the map in another CRS`, laid out by script - please arrange it.
   Seen in vvvv.
 
-## The maintainer's walk through the help, 2026-12-09 and 12-10 (reached 13 of 30)
+## The maintainer's walk through the help, 2026-12-09 to 12-11 (reached 16 of 30)
+
+**2026-12-11: #14 to #16, resume at 17, `Move points smoothly`.** #14 lost its hand-wired mouse (Drag,
+ZoomByWheel and their feeders: a map moves by itself). #16 asked who limits the camera - a tile
+layer did, through Mapsui; now only Map's pins do, and the patch wires TileFolder's levels into them
+(NOTES 2026-12-11).
 
 **2026-12-10, after phase 4: #9 to #13 seen, resume at 14, `Draw many features`.** Each patch the
 maintainer saved was committed as they left it. What it changed: the two CRS patches point at each

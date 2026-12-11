@@ -61,7 +61,7 @@ public class TileFolderNode : IDisposable
     /// <summary>
     /// Configures the tile folder layer.
     /// </summary>
-    /// <param name="minZoomLevel">The lowest zoom level folder found; 0 while none is.</param>
+    /// <param name="minZoomLevel">The lowest zoom level folder found, e.g. for Map's Min Zoom Level; 0 while none is.</param>
     /// <param name="maxZoomLevel">The highest zoom level folder found, e.g. for Map's Max Zoom Level; 0 while none is.</param>
     /// <param name="success">False while a connected folder cannot be drawn.</param>
     /// <param name="errorMessage">Why the folder is not drawn; empty otherwise. A whole path to {z}/{x}/{y} tiles.</param>
@@ -158,7 +158,11 @@ public class TileFolderNode : IDisposable
         }
 
         // The folder exists (Check), so FileCache does not create one.
-        var schema = new GlobalSphericalMercator(extension, tms ? YAxis.TMS : YAxis.OSM, min, max);
+        // From level 0, not from the lowest level found: until 2026-12-11 the schema started at `min`,
+        // and Mapsui made that a camera limit (14-16 held the map at 14-17; LayerZoomRangeFacts). Now Map
+        // alone limits the camera; above the folder's levels this layer finds no files and draws nothing,
+        // and a schema starting at 14 would have it ask for level-14 tiles across a whole-world view.
+        var schema = new GlobalSphericalMercator(extension, tms ? YAxis.TMS : YAxis.OSM, 0, max);
         var source = new TileSource(new FolderTiles(new FileCache(path, extension)), schema)
         {
             Name = "TileFolder",
