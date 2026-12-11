@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="PysNTWjurgMeeFHCfjzj3C" Bounds="60,90,600,64" ShowValueBox="true" isIOBox="true" Value="A map is a Skia layer, so other things can share its window: Group it with ImGui, shapes or text. One wire keeps the map still while the mouse is on a control - without it, dragging the slider pans the map too.">
+          <Pad Id="PysNTWjurgMeeFHCfjzj3C" Bounds="60,90,600,44" ShowValueBox="true" isIOBox="true" Value="A map is a Skia layer, so it can share a window: Group it with ImGui, shapes or text. One wire keeps the map still while the mouse is on a control.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -163,7 +163,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="MWFKfVC59M6Nz8t5iLPQ31" Bounds="600,290,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; IsAnyItemHovered: is the mouse on a control? ImGui does not keep its events to itself, so the patch has to ask.">
+          <Pad Id="MWFKfVC59M6Nz8t5iLPQ31" Bounds="600,290,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; IsAnyItemHovered: is the mouse on a control? ImGui does not hold its events back, so ask.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -172,7 +172,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Q7gE4jSQWEshbXoryo1zf0" Bounds="600,390,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; NOT into Interactive: the map lets go of the mouse while it is on a control. Unplug this wire and the slider drags the map with it.">
+          <Pad Id="Q7gE4jSQWEshbXoryo1zf0" Bounds="600,390,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; NOT into Interactive: the map lets go while the mouse is on a control. Unplug it and the slider drags the map.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -181,7 +181,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="SNBN2CdbxHlRhEscRERZO6" Bounds="600,500,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Group draws Input first and Input 2 over it. This is what Map and ToSkiaLayer are for - MapWindow keeps its window to itself.">
+          <Pad Id="SNBN2CdbxHlRhEscRERZO6" Bounds="600,500,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Group draws Input first, Input 2 over it. MapWindow keeps its window to itself; Map and ToSkiaLayer share one.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

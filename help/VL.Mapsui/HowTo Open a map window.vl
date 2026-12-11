@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Nb7gwZRj59pK2AWurF7dwF" Bounds="60,90,560,64" ShowValueBox="true" isIOBox="true" Value="A map in one node. Connect layers and the window answers the mouse: left drag pans, the wheel zooms. This patch ships with Enabled off - switch it on to fetch OpenStreetMap.">
+          <Pad Id="Nb7gwZRj59pK2AWurF7dwF" Bounds="60,90,560,44" ShowValueBox="true" isIOBox="true" Value="A map in one node: connect layers and the window answers the mouse. Enabled ships off - switch it on to fetch OpenStreetMap.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -42,7 +42,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OvIhyVNYemrPgzEU05CfHz" Bounds="300,180,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Switch on to fetch tiles. In your own patch a tile layer is on from the start; help patches ship switched off.">
+          <Pad Id="OvIhyVNYemrPgzEU05CfHz" Bounds="300,180,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Switch on to fetch tiles. Help patches ship switched off.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -111,7 +111,7 @@
             <Pin Id="Mtc3COnIWrUPdODGGWz4yD" Name="Enabled" Kind="InputPin" />
             <Pin Id="LckIFs1VGkIPoj8yxQf6Ss" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="SzJHfAxton67O40ROsmxTP" Bounds="300,330,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; The window, the map and the mouse in one node. Initial Center and Initial Zoom Level are where it opens; Interactive off makes it ignore the mouse.">
+          <Pad Id="SzJHfAxton67O40ROsmxTP" Bounds="300,330,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Window, map and mouse in one node. Initial Center and Zoom Level are where it opens.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -135,7 +135,7 @@
           </Node>
           <Pad Id="UZZl2B2VqcJOEP87hXhtED" Comment="Center Longitude" Bounds="62,451,70,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="KSgw8FnKjG5Y2XdRnY4Y0W" Comment="Center Latitude" Bounds="88,490,70,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="VRFTttj39jBmOw2plnpwKI" Bounds="300,418,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The Map output is the map itself: for ViewportInfo, Pick and the Navigate nodes. Drag the map and watch the centre.">
+          <Pad Id="VRFTttj39jBmOw2plnpwKI" Bounds="300,418,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The Map output is for ViewportInfo, Pick and the Navigate nodes. Drag the map and watch the centre.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

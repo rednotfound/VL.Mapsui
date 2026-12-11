@@ -28,7 +28,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Ild2tR4nwZm5qRi2zto5HS" Bounds="60,95,600,82" ShowValueBox="true" isIOBox="true" Value="Define the type once; every place is an instance. Landmark is a Record (right-click the canvas: Record) with an ID, a Type and a Geometry. One ForEach makes Count of them; a second Splits each into a Feature: Geometry the shape, ID and Type its attributes.">
+          <Pad Id="Ild2tR4nwZm5qRi2zto5HS" Bounds="60,95,600,44" ShowValueBox="true" isIOBox="true" Value="Define the type once: Landmark is a Record (right-click the canvas: Record) with an ID, a Type and a Geometry. One ForEach makes Count of them; a second makes each a Feature.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -46,7 +46,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="CPGmXC2LjtCeX6Qpg7jSlz" Bounds="624,828,320,132" ShowValueBox="true" isIOBox="true" Value="&lt; The records are built once, in Create, and kept in the Landmarks pad. The Features are not: the second ForEach makes 200 new ones every frame. FeatureLayer compares them by value and keeps its layer, so Layers Built stays 1. Cheap for points; 1000 polygons of 500 vertices cost 43 ms a frame - build those in Create too.">
+          <Pad Id="CPGmXC2LjtCeX6Qpg7jSlz" Bounds="624,828,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; The records are built once, in Create. The Features are made every frame; FeatureLayer compares them by value, so Layers Built stays 1.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -55,7 +55,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="LB1DWoXpmlmXHsA2WMbnnk" Bounds="624,1263,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; SymbolStyle sizes points in PIXELS at every zoom (Scale 1 = 32). When size means something, buffer the point into a polygon and use VectorStyle.">
+          <Pad Id="LB1DWoXpmlmXHsA2WMbnnk" Bounds="624,1263,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; SymbolStyle sizes points in pixels at every zoom (Scale 1 = 32). For a size in metres, buffer the point and use VectorStyle.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -64,7 +64,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="HF4Jf32Oi3gdXwMhuZ3DQM" Bounds="624,965,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Two hundred labels are noise. Each steps aside from its own marker, not from the others; the answer is not to draw them all - see VisibleRange.">
+          <Pad Id="HF4Jf32Oi3gdXwMhuZ3DQM" Bounds="624,965,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Two hundred labels are noise: draw them only when zoomed in - see HowTo Show a layer only at some zooms.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="JTtBgs9CexKFaWgBp7Mcct" Bounds="60,80,480,64" ShowValueBox="true" isIOBox="true" Value="Ten thousand points are drawn again on every frame, and a drag stutters. Rasterize draws a layer once into tiles; after that a frame only lays the tiles down.">
+          <Pad Id="JTtBgs9CexKFaWgBp7Mcct" Bounds="60,80,480,44" ShowValueBox="true" isIOBox="true" Value="Ten thousand points drawn on every frame make a drag stutter. Rasterize draws a layer once into tiles; a frame then only lays the tiles down.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -91,7 +91,7 @@
             <Pin Id="AHlSLwGwYnhLCo7BcekI3C" Name="Input" Kind="InputPin" />
             <Pin Id="UVenMzhG4YIt9RttKPlLYW" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="HomZlUlzBk5kVrdnfVmcdm" Bounds="560,220,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Ten thousand points in Tokyo. The Cache makes them once, not every frame: a new set every frame would be drawn again every frame. Point Size (an optional pin) draws each 4 pixels across.">
+          <Pad Id="HomZlUlzBk5kVrdnfVmcdm" Bounds="560,220,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Ten thousand points in Tokyo, made once in the Cache. Point Size (an optional pin) draws each 4 pixels across.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -195,7 +195,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="BQxfCadzrAcuvsOuOtHknX" Bounds="560,500,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Rasterize draws the layer into tiles once, in the background, and again only when its data or style changes.">
+          <Pad Id="BQxfCadzrAcuvsOuOtHknX" Bounds="560,500,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Drawn into tiles in the background, again only when data or style changes.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

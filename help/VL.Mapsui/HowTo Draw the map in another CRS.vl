@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="HIP01EQAN6tthdHDN47W1X" Bounds="60,80,480,82" ShowValueBox="true" isIOBox="true" Value="A map is drawn in Web Mercator (EPSG:3857), the CRS map tiles are cut in. SRID draws it in another projected CRS - a national grid or a UTM zone, where a metre on the map is a metre on the ground. For geometry in another CRS on a usual map: HowTo Draw geometry in another CRS.">
+          <Pad Id="HIP01EQAN6tthdHDN47W1X" Bounds="60,80,480,62" ShowValueBox="true" isIOBox="true" Value="Tiles are cut in Web Mercator (EPSG:3857). SRID draws the map in another projected CRS, a national grid or a UTM zone. Geometry in another CRS on a usual map: HowTo Draw geometry in another CRS.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -97,7 +97,7 @@
             <Pin Id="Bgiek8gQA23QKejp05aE89" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="PE3hBHlPqLIFz3SEjxdzqS" Comment="Error Message" Bounds="182,370,150,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="EOOvakzl1fPi84mejcYMIY" Bounds="560,170,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Metres in JGD2011 / Japan Plane Rectangular CS IX (EPSG:6677): a square kilometre around Tokyo station. The map is in the same SRID, so it is drawn as it is.">
+          <Pad Id="EOOvakzl1fPi84mejcYMIY" Bounds="560,170,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; A square kilometre around Tokyo station, in metres of EPSG:6677 - the map&apos;s own SRID, so drawn as it is.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -168,7 +168,7 @@
             <Pin Id="D0Ud46wMt8kPcy9XHiDXzD" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="J0hc1inwkKgJmlY6GzbLeS" Comment="Error Message" Bounds="237,620,282,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="NpwxaVETwSoBvTu9QjgMhm" Bounds="560,420,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Tokyo station in longitude and latitude. Not drawn here, and Error Message says so: degrees reach EPSG:6677 only through Reproject (VL.PROJ).">
+          <Pad Id="NpwxaVETwSoBvTu9QjgMhm" Bounds="560,420,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Tokyo station in degrees: not drawn here, and Error Message says so. Reproject (VL.PROJ) brings it to 6677.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -227,7 +227,7 @@
             <Pin Id="Nf9H4NhN0USMRv8JhPpk2Y" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="PuoePmfMsvylZueQ91fkS6" Comment="Error Message" Bounds="357,770,73,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="DAYqSIH5QjxIVbFRfVHBPw" Bounds="560,669,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; SRID is an optional pin (right-click the node, Configure). Degrees cannot be placed in 6677 here, so Initial Center is not used: the map frames its layers.">
+          <Pad Id="DAYqSIH5QjxIVbFRfVHBPw" Bounds="560,669,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; SRID is an optional pin (right-click, Configure). Initial Center is in degrees, so unused here: the map frames its layers.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -236,7 +236,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="S4mVSEFC1KoQlcMNQNHIM8" Bounds="560,758,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Tile layers (OpenStreetMap, XYZ, TMS, TileFolder) are cut in Web Mercator and draw nothing on this map. WMS asks its server for the map's CRS.">
+          <Pad Id="S4mVSEFC1KoQlcMNQNHIM8" Bounds="560,758,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Tile layers are cut in Web Mercator and draw nothing on this map. WMS asks its server for the map&apos;s CRS.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -257,7 +257,7 @@
             <Pin Id="EVsLOh7CZ7UN29A4Ujv8nr" Name="Corner" Kind="InputPin" />
             <Pin Id="Ap6feqROj7UNl3lTi0IYYk" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="EU4eq96JOrEIMAnrVKspXw" Bounds="560,829,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; On this map a metre on screen is a metre on the ground, and the scale bar says so. In Web Mercator it stretches with the latitude.">
+          <Pad Id="EU4eq96JOrEIMAnrVKspXw" Bounds="560,829,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; A metre on screen is a metre on the ground here, and the scale bar says so.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

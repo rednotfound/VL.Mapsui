@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="KWo6A1itLwd0CMG7FJS4M4" Bounds="60,90,520,64" ShowValueBox="true" isIOBox="true" Value="Tiles that were drawn are kept on disk for 7 days, so the next session over the same place asks the server for nothing. One node owns the cache; a tile layer only consumes it.">
+          <Pad Id="KWo6A1itLwd0CMG7FJS4M4" Bounds="60,90,520,62" ShowValueBox="true" isIOBox="true" Value="Tiles that were drawn are kept on disk for 7 days, so the next session over the same place fetches nothing. TileCache owns the cache; a tile layer uses it.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -157,7 +157,7 @@
             <Pin Id="VUqXBi54gvXPvLakoDjln5" Name="Enabled" Kind="InputPin" />
             <Pin Id="CT4CSuIdDxKLBokhENFzAp" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="DSoq5GDNdbNHHO1ieJvHV3" Bounds="879,174,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Enabled defaults ON: a cache touches nobody's network, and keeping drawn tiles is what OSM's policy asks for. Off means every restart refetches the same view.">
+          <Pad Id="DSoq5GDNdbNHHO1ieJvHV3" Bounds="879,174,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Enabled is ON by default: a cache uses no network. Off, every restart fetches the same tiles again.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -166,7 +166,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="LmQKdC76lZdS5x8b8Re199" Bounds="879,267,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Folder unconnected = %LOCALAPPDATA%\VL.Mapsui\tiles. To move it, connect a Path IOBox with an ABSOLUTE path, never an empty one: VL reads &quot;&quot; as this document's folder.">
+          <Pad Id="LmQKdC76lZdS5x8b8Re199" Bounds="879,267,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Folder unconnected = %LOCALAPPDATA%\VL.Mapsui\tiles. To move it, connect an ABSOLUTE path - never an empty Path box: that is this patch&apos;s folder.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -175,7 +175,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="LL1DzB1k9ap96PoWjjsxO5" Bounds="879,363,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Reads the disk, never the network: Tiles and Size MB are true with the layer switched off. Delete the folder to start over.">
+          <Pad Id="LL1DzB1k9ap96PoWjjsxO5" Bounds="879,363,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Reads the disk only: Tiles and Size MB are right even with the layer off. Delete the folder to start over.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -184,7 +184,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="T1G4lEBdP5jAi8zG9ohfsg" Bounds="879,444,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Switch the layer on: Tiles rises by exactly what was drawn, and nothing is fetched ahead. That is the policy.">
+          <Pad Id="T1G4lEBdP5jAi8zG9ohfsg" Bounds="879,444,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Switch the layer on: Tiles rises by exactly what was drawn. Nothing is fetched ahead.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -193,7 +193,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="IBSciNasmGhH9NMr59RkLy" Bounds="879,560,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Folder In Use is where tiles go. An unusable or relative folder is not replaced by the default: Error Message names it.">
+          <Pad Id="IBSciNasmGhH9NMr59RkLy" Bounds="879,560,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Folder In Use is where tiles go. A folder that cannot be used is named in Error Message.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

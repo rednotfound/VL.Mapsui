@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="ErGnACRQ924CGWM8eKO5Qi" Bounds="60,90,520,82" ShowValueBox="true" isIOBox="true" Value="Where the map looks, set from the patch. Every Navigate node takes the map and hands it on, so they chain. CenterOn and ZoomToLevel act when their Trigger is pressed, so the mouse is free to move the map in between.">
+          <Pad Id="ErGnACRQ924CGWM8eKO5Qi" Bounds="60,90,520,44" ShowValueBox="true" isIOBox="true" Value="Where the map looks, set from the patch. Navigate nodes chain; CenterOn and ZoomToLevel act on their Trigger, so the mouse is free in between.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -188,7 +188,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Q3d7HBRj6EoTknOpnFBFWQ" Bounds="456,369,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Longitude first, then latitude - x before y, as everywhere here. Edit either and the view moves; the graticule labels say where you are.">
+          <Pad Id="Q3d7HBRj6EoTknOpnFBFWQ" Bounds="456,369,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Longitude first, then latitude. Edit either and the view moves.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -206,7 +206,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="DKO7k32mO0bGqz8liMVqIN" Bounds="456,300,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Map, then the Navigate nodes, then ToSkiaLayer: the map goes in at the top and comes out moved.">
+          <Pad Id="DKO7k32mO0bGqz8liMVqIN" Bounds="456,300,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Map, then the Navigate nodes, then ToSkiaLayer.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -224,7 +224,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="E242CIOPEaucNduPrazqX8" Bounds="20,789,480,82" ShowValueBox="true" isIOBox="true" Value="CenterOn and ZoomToLevel jump by default. Give them a Duration in seconds and the view glides there instead; FlyTo rises, crosses and comes down. A drag or the wheel on the way stops any of them where it is.">
+          <Pad Id="E242CIOPEaucNduPrazqX8" Bounds="20,789,480,62" ShowValueBox="true" isIOBox="true" Value="CenterOn and ZoomToLevel jump by default; give them a Duration in seconds and the view glides. FlyTo rises, crosses and comes down. A drag or the wheel stops any of them.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -304,7 +304,7 @@
             </Pin>
             <Pin Id="C7htsTX7b2ihkBo2iAqvOu" Name="Input" Kind="InputPin" />
           </Node>
-          <Pad Id="AuSzGICKDG6S46sHw27e5m" Bounds="520,959,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Map, then the Navigate nodes, then ToSkiaLayer: the map goes in at the top and comes out moved.">
+          <Pad Id="AuSzGICKDG6S46sHw27e5m" Bounds="520,959,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Map, then the Navigate nodes, then ToSkiaLayer.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -370,7 +370,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="My6xTD8bPcdxKc5ctyDcOQ" Bounds="520,1081,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Transition and Mode shape the glide, as on a Tweener. Optional pins: right-click the node, Configure. Sine InOut when unset.">
+          <Pad Id="My6xTD8bPcdxKc5ctyDcOQ" Bounds="520,1081,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Transition and Mode shape the glide (optional pins: right-click, Configure). Sine InOut when unset.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -401,7 +401,7 @@
             <Pin Id="VgPjrhz9lJHpuuQ4yDExhG" Name="Trigger" Kind="InputPin" />
             <Pin Id="EjowMdO60Izm1oWKUIylMs" Name="Output" Kind="OutputPin" />
           </Node>
-          <Pad Id="B8VgWLnHbkzP2PWQr8TgPx" Bounds="520,1189,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; One Go into both: centre and zoom glide together. The zoom moves level by level at a steady pace.">
+          <Pad Id="B8VgWLnHbkzP2PWQr8TgPx" Bounds="520,1189,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; One Go into both: centre and zoom glide together.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -472,7 +472,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="D6uu494CPRSpOpzJ5OgJEZ" Bounds="520,1374,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Duration 0 picks the time by the distance, as MapLibre does. Transition and Mode are optional pins here too.">
+          <Pad Id="D6uu494CPRSpOpzJ5OgJEZ" Bounds="520,1374,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Duration 0 picks the time by the distance. Transition and Mode are optional pins here too.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

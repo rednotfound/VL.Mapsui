@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="PZO3rFXb36tlEtrn1w8LR4" Bounds="60,90,560,64" ShowValueBox="true" isIOBox="true" Value="A label is not text you place. LabelStyle names an ATTRIBUTE, and the map writes that attribute beside every feature that has it: one style, a thousand different labels. It rides on another style, so the shape is still drawn.">
+          <Pad Id="PZO3rFXb36tlEtrn1w8LR4" Bounds="60,90,560,44" ShowValueBox="true" isIOBox="true" Value="LabelStyle names an ATTRIBUTE, and the map writes it beside every feature that has it: one style, many labels. It rides on another style, so the shape is still drawn.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -290,7 +290,7 @@
             <Pin Id="MtbdUvWRyxxPtydxi9WHr8" Name="Success" Kind="OutputPin" />
             <Pin Id="DLOcIWdZ0A0Mp2Fv8IGCZ4" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="NzvUMVcRzNye1HYxZqQneE" Bounds="940,190,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Two squares, each with a Name attribute. The label is whatever the attribute holds - change a Value and the map rewrites it.">
+          <Pad Id="NzvUMVcRzNye1HYxZqQneE" Bounds="940,190,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Two squares, each with a Name. Change a Value and the label follows.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -308,7 +308,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TPgMtag2WEOG2M8re3wvUf" Bounds="940,440,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The style underneath still draws the shape. LabelStyle wraps it rather than replacing it.">
+          <Pad Id="TPgMtag2WEOG2M8re3wvUf" Bounds="940,440,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; The style underneath still draws the shape.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -317,7 +317,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TKKOg3NMtWDhpxqcVmxhAY" Bounds="940,510,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Attribute names the column; Color and Size are the text. Halo Width 0 drops the halo, a Background Color with alpha draws a box, Offset moves it in pixels, y down.">
+          <Pad Id="TKKOg3NMtWDhpxqcVmxhAY" Bounds="940,510,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Attribute names the column. Halo Width 0 drops the halo, Background Color draws a box, Offset moves it (y down).">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -335,7 +335,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="PKktUdQXfflOser4bgunJ8" Bounds="940,668,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Labels do not rise above later layers - a layer above covers them. When it matters, put a label-only layer last.">
+          <Pad Id="PKktUdQXfflOser4bgunJ8" Bounds="940,668,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; A later layer covers the labels. Put a label-only layer last when it matters.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

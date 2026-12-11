@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OTWxioyM2LU1riWuyxOK9l" Bounds="60,90,560,82" ShowValueBox="true" isIOBox="true" Value="The same square as HowTo Draw a geometry, one rung up: a Feature is a geometry plus attributes, and a FeatureLayer draws features with a style. Labels, picking and styling by a value all read attributes, so this is the shape they build on.">
+          <Pad Id="OTWxioyM2LU1riWuyxOK9l" Bounds="60,90,560,62" ShowValueBox="true" isIOBox="true" Value="The same square as HowTo Draw a geometry, one rung up: a Feature is a geometry plus attributes, drawn by a FeatureLayer with a style. Labels, picking and styling by a value read attributes.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -229,7 +229,7 @@
             <Pin Id="DDxSm0kXBwXNntDVZIceXl" Name="Success" Kind="OutputPin" />
             <Pin Id="IIOhxTT2EWBMSdChCJHhGY" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="FAYQcfqT91Su8GTi2g8JDN" Bounds="568,190,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Same WKT as HowTo Draw a geometry. VL.NetTopologySuite makes the geometry; this package draws it.">
+          <Pad Id="FAYQcfqT91Su8GTi2g8JDN" Bounds="568,190,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Same WKT as HowTo Draw a geometry.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -238,7 +238,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="QJiafF58ofX7EBWE37jyoU" Bounds="568,260,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Attributes are a Dictionary of string to object. Add with its Input unconnected starts an empty one; chain Adds for more columns.">
+          <Pad Id="QJiafF58ofX7EBWE37jyoU" Bounds="568,260,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Attributes: Add with its Input unconnected starts a table; chain Adds for more columns.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -247,7 +247,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="PJqR1mcVmoYlcfK8nUb6Kq" Bounds="568,326,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Feature = geometry + attributes, VL.NetTopologySuite's type. Mapsui converts it at the layer boundary; you never hold a Mapsui feature.">
+          <Pad Id="PJqR1mcVmoYlcfK8nUb6Kq" Bounds="568,326,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Feature = geometry + attributes, from VL.NetTopologySuite.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -256,7 +256,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="GZVuQoDbH20P2RzqsmvpXU" Bounds="568,458,320,110" ShowValueBox="true" isIOBox="true" Value="&lt; VectorStyle draws lines and polygons: fill, outline, width. A point wants SymbolStyle - see HowTo Style mixed geometry. Line Dash is in line widths: 3, 2 draws dashes three widths long with gaps of two. Line Cap shapes the ends of open lines, Line Join the corners.">
+          <Pad Id="GZVuQoDbH20P2RzqsmvpXU" Bounds="568,458,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; VectorStyle draws lines and polygons; a point wants SymbolStyle. Line Dash is in line widths: 3, 2 = dash 3, gap 2.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -265,7 +265,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="KRwpWlxYVXKiDUvbsTDT4B" Bounds="568,685,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Error Message names what cannot be drawn, and which pin to wire. Layers Built counts rebuilds: it must never climb on its own.">
+          <Pad Id="KRwpWlxYVXKiDUvbsTDT4B" Bounds="568,685,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Error Message names what cannot be drawn. Layers Built must never climb on its own.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="DNhBWfDa6jcPRsMJ6rWztl" Bounds="60,90,520,82" ShowValueBox="true" isIOBox="true" Value="A map with no tiles is a blank window, and blank has no direction. The graticule is the coordinate system itself, drawn: meridians and parallels at a spacing that follows the zoom. No network anywhere in this patch.">
+          <Pad Id="DNhBWfDa6jcPRsMJ6rWztl" Bounds="60,90,520,62" ShowValueBox="true" isIOBox="true" Value="A map with no tiles is a blank window. The graticule draws the coordinate system: meridians and parallels at a spacing that follows the zoom. No network.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -184,7 +184,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="LJyYA4aL0f8cOoLDu6iBKL" Bounds="401,171,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Degrees Spacing 0 = automatic: a 1/2/5 value giving about six lines across, following the zoom. 10 is the school atlas, 1 is a mesh, negative is no grid.">
+          <Pad Id="LJyYA4aL0f8cOoLDu6iBKL" Bounds="401,171,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Degrees Spacing 0 = automatic, about six lines across. 10 is the school atlas, 1 a mesh, negative no grid.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -193,7 +193,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="ErSiGS0L9MNqFT83u3XaLt" Bounds="405,479,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Lines Built counts what the spacing produced. Every line is two vertices: in WebMercator meridians and parallels are straight.">
+          <Pad Id="ErSiGS0L9MNqFT83u3XaLt" Bounds="405,479,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Lines Built counts the lines the spacing produced.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -211,7 +211,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="UsrTFefIW0gkeiXQwu12J4" Bounds="405,691,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Change Zoom Level and watch the automatic spacing follow. The parallels stop at 85.05 degrees - WebMercator's own limit, not ours.">
+          <Pad Id="UsrTFefIW0gkeiXQwu12J4" Bounds="405,691,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Change Zoom Level and watch the spacing follow. Parallels stop at 85.05 degrees, Web Mercator&apos;s limit.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

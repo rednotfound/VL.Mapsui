@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="I50Bc5yRfMryqOq88MTe8q" Bounds="60,90,560,64" ShowValueBox="true" isIOBox="true" Value="Several layers on one map. Two things decide what you see: ORDER, which is spread order with index 0 at the bottom, and whether a layer is on. To thin a busy map by zoom instead, see HowTo Show a layer only at some zooms.">
+          <Pad Id="I50Bc5yRfMryqOq88MTe8q" Bounds="60,90,560,44" ShowValueBox="true" isIOBox="true" Value="Several layers on one map: ORDER (spread order, index 0 at the bottom) and whether a layer is on decide what you see.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -240,7 +240,7 @@
             </Pin>
             <Pin Id="PKKU23XtVZKokXnquWwbZu" Name="Map" Kind="OutputPin" />
           </Node>
-          <Pad Id="BDsr1b4MzRwJpqKXMSJrQ3" Bounds="940,190,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Two squares over Kyoto. The small red one is wired LAST into the Cons, so it draws on top of the big blue one.">
+          <Pad Id="BDsr1b4MzRwJpqKXMSJrQ3" Bounds="940,190,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The small red square is wired LAST into the Cons, so it draws on top.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -249,7 +249,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="KQTftzLo005z5m17YTjdcU" Bounds="940,330,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; One style per layer. A layer treats a new style object as a change and rebuilds, so the style nodes hand out a stable one.">
+          <Pad Id="KQTftzLo005z5m17YTjdcU" Bounds="940,330,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; One style per layer.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -258,7 +258,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="CxYRngb7EMfgQ3IJy5KkGS" Bounds="940,400,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Switch a layer off: it draws nothing and costs nothing, and keeps what it holds - a tile layer keeps its tiles. Taking it out of the Cons throws that away.">
+          <Pad Id="CxYRngb7EMfgQ3IJy5KkGS" Bounds="940,400,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Switch a layer off: it draws nothing and keeps what it holds. Taking it out of the Cons throws that away.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -267,7 +267,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="FYfq8mXf1nFdfMynYHktG2" Bounds="940,510,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Order is spread order: index 0 is the bottom, the graticule here. Swap the two feature links and the small square vanishes under the big one. There is no z-index.">
+          <Pad Id="FYfq8mXf1nFdfMynYHktG2" Bounds="940,510,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Swap the two feature links and the small square vanishes under the big one. There is no z-index.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

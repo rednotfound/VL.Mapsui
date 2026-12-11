@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="JE82mbNhfawRsTL2HxTtnP" Bounds="60,90,520,82" ShowValueBox="true" isIOBox="true" Value="The shortest way from a shape to a map: one WKT, one layer, one colour. It has no attributes - the moment you want to label it, colour it by a value or pick it, you want a Feature instead (HowTo Draw your own shapes).">
+          <Pad Id="JE82mbNhfawRsTL2HxTtnP" Bounds="60,90,520,62" ShowValueBox="true" isIOBox="true" Value="The shortest way from a shape to a map: one WKT, one layer, one colour. To label it, colour it by a value or pick it, use a Feature: HowTo Draw your own shapes.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -181,7 +181,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Lr8Lz2GcLYYViuJKh0RB8P" Bounds="332,385,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; One layer, one colour, no attributes. Unconnected colours get sensible defaults.">
+          <Pad Id="Lr8Lz2GcLYYViuJKh0RB8P" Bounds="332,385,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; One layer, one colour. Unconnected colours get defaults.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -190,7 +190,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="IPSYPWrzXxo2iMbcHXXLtm" Bounds="332,533,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; No tiles on purpose: the graticule is the offline basemap. Put OpenStreetMap in the Cons instead when you want the world under it.">
+          <Pad Id="IPSYPWrzXxo2iMbcHXXLtm" Bounds="332,533,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; No tiles: the graticule is the offline basemap. Add OpenStreetMap to the Cons for the world under it.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -199,7 +199,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="QsQa96RgFVDLQnNxlQRHW7" Bounds="332,617,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Initial Center and Zoom Level are pin defaults, so the window opens over the shape.">
+          <Pad Id="QsQa96RgFVDLQnNxlQRHW7" Bounds="332,617,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Initial Center and Zoom Level open the window over the shape.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

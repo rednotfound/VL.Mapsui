@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="R7JcNO7OslXx42huBA4Ale" Bounds="60,90,520,64" ShowValueBox="true" isIOBox="true" Value="OpenStreetMap is one tile source. XYZ takes any slippy-map URL template - terrain, satellite, an authority's own service, your own server. Nothing is fetched until you switch it on.">
+          <Pad Id="R7JcNO7OslXx42huBA4Ale" Bounds="60,90,520,44" ShowValueBox="true" isIOBox="true" Value="XYZ takes any slippy-map URL template: terrain, satellite, an authority&apos;s service, your own server. Nothing is fetched until you switch it on.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -145,7 +145,7 @@
             <Pin Id="LKWxpCgPBZtPEOlgMV6Uwe" Name="Enabled" Kind="InputPin" />
             <Pin Id="L6NvvThsphUQDvbmiK8aZp" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="TLaBZlf7yWjhxbOVPIq2nL" Bounds="640,160,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; {z} {x} {y} are replaced per tile. A template copied from a provider's documentation usually works unchanged. One without all three is refused, not guessed at.">
+          <Pad Id="TLaBZlf7yWjhxbOVPIq2nL" Bounds="640,160,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; {z} {x} {y} are replaced per tile. A template without all three is refused.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -154,7 +154,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TzdkxJVUFVY1pkvhh1OZGg" Bounds="640,251,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Attribution is the credit Mapsui prints bottom right for this layer. Nearly every service requires it; an empty pin credits nobody.">
+          <Pad Id="TzdkxJVUFVY1pkvhh1OZGg" Bounds="640,251,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Attribution is the credit printed bottom right. Nearly every service requires one.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -163,7 +163,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Kez3yYOL1JG2oGUZ2VW0wF" Bounds="640,325,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Enabled starts OFF. Every service has a usage policy - read it before you switch on. OpenTopoMap is CC-BY-SA and asks for this credit.">
+          <Pad Id="Kez3yYOL1JG2oGUZ2VW0wF" Bounds="640,325,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Enabled starts OFF. Read a service&apos;s usage policy first; OpenTopoMap is CC-BY-SA and asks for this credit.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -172,7 +172,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TS4ikwMuyONyu3dFOgKa3i" Bounds="640,491,320,42" ShowValueBox="true" isIOBox="true" Value="&lt; Layers Built counts rebuilds: a new URL or a flip of Enabled is one each. It must never climb on its own.">
+          <Pad Id="TS4ikwMuyONyu3dFOgKa3i" Bounds="640,491,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Layers Built must never climb on its own.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -181,7 +181,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="J3oQgSvooXzSSL6MJqkGDR" Bounds="640,405,325,42" ShowValueBox="true" isIOBox="true" Value="&lt; Cache unconnected = the default disk cache. HowTo Cache tiles has the node that owns it.">
+          <Pad Id="J3oQgSvooXzSSL6MJqkGDR" Bounds="640,405,325,44" ShowValueBox="true" isIOBox="true" Value="&lt; Cache unconnected = the default disk cache (HowTo Cache tiles).">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -190,7 +190,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="DpDlXK3uS16gq7HJo1bI6K" Bounds="640,553,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The graticule is only here so the window is not blank while the tiles are off. It draws over them once they arrive.">
+          <Pad Id="DpDlXK3uS16gq7HJo1bI6K" Bounds="640,553,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The graticule keeps the window from being blank while the tiles are off.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -217,7 +217,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="QXmS1eM8UP9rkgY4nNdUWy" Bounds="60,839,520,64" ShowValueBox="true" isIOBox="true" Value="Some services number their tile rows from the bottom of the world (TMS) instead of the top (XYZ). TMS is XYZ with that one difference. Nothing is fetched until you switch it on.">
+          <Pad Id="QXmS1eM8UP9rkgY4nNdUWy" Bounds="60,839,520,44" ShowValueBox="true" isIOBox="true" Value="Some services count tile rows from the bottom (TMS) instead of the top (XYZ); that is the only difference. Nothing is fetched until you switch it on.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -337,7 +337,7 @@
             <Pin Id="Mu8rEjuN4HaNFBEFfRWHr8" Name="Enabled" Kind="InputPin" />
             <Pin Id="NFHbis7fh30MVUc8Z0pJfe" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="HMhO8z8sbw34nJGqlxMzGW" Bounds="640,909,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; {y} counts rows from the BOTTOM here. In XYZ the same URL would put every tile in the wrong row. {-y}, as JOSM and QGIS write it, works too.">
+          <Pad Id="HMhO8z8sbw34nJGqlxMzGW" Bounds="640,909,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; {y} counts rows from the BOTTOM here; in XYZ every tile would land in the wrong row. {-y} works too.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -346,7 +346,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Hzyj64Wq992ltk3Cu5kmpw" Bounds="640,1000,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Attribution is the credit Mapsui prints bottom right for this layer. Nearly every service requires it; an empty pin credits nobody.">
+          <Pad Id="Hzyj64Wq992ltk3Cu5kmpw" Bounds="640,1000,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Attribution is the credit printed bottom right. Nearly every service requires one.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -355,7 +355,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="NXSHqYf9kukK66jIig4QGp" Bounds="640,1074,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Enabled starts OFF. IGN Argentina's map of Argentina is public; read the institute's terms at ign.gob.ar before you use it in a project.">
+          <Pad Id="NXSHqYf9kukK66jIig4QGp" Bounds="640,1074,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Enabled starts OFF. Read IGN Argentina&apos;s terms at ign.gob.ar before using this map in a project.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -364,7 +364,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="HoXDs66jdU4o9DVYVbr3Mt" Bounds="640,1240,320,42" ShowValueBox="true" isIOBox="true" Value="&lt; Layers Built counts rebuilds: a new URL or a flip of Enabled is one each. It must never climb on its own.">
+          <Pad Id="HoXDs66jdU4o9DVYVbr3Mt" Bounds="640,1240,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Layers Built must never climb on its own.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -373,7 +373,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="KcsPVR4iavLWIiUSO41wFn" Bounds="640,1154,325,42" ShowValueBox="true" isIOBox="true" Value="&lt; Cache unconnected = the default disk cache. HowTo Cache tiles has the node that owns it.">
+          <Pad Id="KcsPVR4iavLWIiUSO41wFn" Bounds="640,1154,325,44" ShowValueBox="true" isIOBox="true" Value="&lt; Cache unconnected = the default disk cache (HowTo Cache tiles).">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -382,7 +382,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="HHMLiJyJkg6pbfnC75Pkmo" Bounds="640,1302,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The graticule is only here so the window is not blank while the tiles are off. It draws over them once they arrive.">
+          <Pad Id="HHMLiJyJkg6pbfnC75Pkmo" Bounds="640,1302,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The graticule keeps the window from being blank while the tiles are off.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Li1fAJnpzV4IhWn5H2jSLq" Bounds="60,90,560,64" ShowValueBox="true" isIOBox="true" Value="Three shapes, one layer, one style input. SymbolStyle draws points and NOTHING else; VectorStyle draws lines and polygons. Any real file mixes them, so StyleByGeometry picks a style per feature by its geometry type.">
+          <Pad Id="Li1fAJnpzV4IhWn5H2jSLq" Bounds="60,90,560,44" ShowValueBox="true" isIOBox="true" Value="Three shapes, one layer. SymbolStyle draws points only, VectorStyle lines and polygons; StyleByGeometry picks a style per feature by its geometry type.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -244,7 +244,7 @@
             </Pin>
             <Pin Id="VJ5BqTzbDyH19Qxa9A2d9V" Name="Map" Kind="OutputPin" />
           </Node>
-          <Pad Id="UXrvokjPpZIhuP4034Aazm" Bounds="700,380,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Shape is Ellipse, Rectangle or Triangle; Scale 1 is 32 pixels. For POINTS: a polygon under a SymbolStyle draws 0 pixels.">
+          <Pad Id="UXrvokjPpZIhuP4034Aazm" Bounds="700,380,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Shape: Ellipse, Rectangle or Triangle; Scale 1 is 32 pixels.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -271,7 +271,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="PqViQbP3SqvFw5ujB3A4Nd" Bounds="700,585,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; One style per geometry type, chosen per feature as it is drawn. An unwired pin draws nothing, and Error Message names it.">
+          <Pad Id="PqViQbP3SqvFw5ujB3A4Nd" Bounds="700,585,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; One style per geometry type. An unwired pin draws nothing, and Error Message names it.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -280,7 +280,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="N7oETLx8N1iYBI8u37gBWb" Bounds="700,655,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Try it: delete the link from the green VectorStyle into StyleByGeometry's Polygon pin. The square vanishes and Error Message says &quot;1 of 3 not drawn: StyleByGeometry's Polygon pin is not wired&quot;.">
+          <Pad Id="N7oETLx8N1iYBI8u37gBWb" Bounds="700,655,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Try it: delete the link from the green VectorStyle into the Polygon pin. The square vanishes; Error Message names the pin.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

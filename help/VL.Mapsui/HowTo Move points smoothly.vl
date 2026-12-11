@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TfnGHzvFGRJTSDEsXLdTnI" Bounds="60,80,480,64" ShowValueBox="true" isIOBox="true" Value="Trains on Tokyo's Yamanote line, reported once a second: each report jumps. MovingPoints slides every train to its new place and tells them apart by an ID. For one point, or a list that never changes, a Damper does as well.">
+          <Pad Id="TfnGHzvFGRJTSDEsXLdTnI" Bounds="60,80,480,62" ShowValueBox="true" isIOBox="true" Value="Trains on Tokyo&apos;s Yamanote line, reported once a second: each report jumps. MovingPoints slides each train to its new place, matched by ID. For one point, a Damper does as well.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -233,7 +233,7 @@
               <ControlPoint Id="S25snj7446PPAKQGBvIm1g" Bounds="251,399" />
             </Patch>
           </Node>
-          <Pad Id="Rdytn3GznqoOWwY9FVU8hH" Bounds="560,230,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The feed: S+H holds the lap at each tick, as a tracker reports. Repeat spaces Trains evenly along the loop, each with its number as ID.">
+          <Pad Id="Rdytn3GznqoOWwY9FVU8hH" Bounds="560,230,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The feed: S+H holds the lap at each tick. Repeat spaces Trains along the loop, each numbered as its ID.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -294,7 +294,7 @@
             <Pin Id="Fq25FBG3zJEN7nMSapzjvK" Name="Name" Kind="InputPin" />
             <Pin Id="Ly2BWthBvAfOrnk8WAfqJy" Name="Enabled" Kind="InputPin" DefaultValue="True" />
           </Node>
-          <Pad Id="QhSwv32x8Le8W1mq6XLIye" Bounds="560,675,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; FeatureLayer draws each report where it is: the grey rings jump once a second.">
+          <Pad Id="QhSwv32x8Le8W1mq6XLIye" Bounds="560,675,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; FeatureLayer draws the reports: the grey rings jump once a second.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -346,7 +346,7 @@
               <p:selectionmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.SelectionModeEnum">VerticalList</p:selectionmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="ElORDquspCP1e5nUqpz9ep" Bounds="560,593,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Transition and Mode shape each move, as on a Tweener. Optional pins: right-click MovingPoints, Configure.">
+          <Pad Id="ElORDquspCP1e5nUqpz9ep" Bounds="560,593,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Transition and Mode shape each move, as on a Tweener (optional pins: right-click, Configure).">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -376,7 +376,7 @@
             <Pin Id="VlfQ4KRZcX7LQvGDkz5314" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="MIcXtMBQuMQgSMxMa05Gbj" Comment="Error Message" Bounds="386,830,33,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="To1XmhHeHnFQDqFGDoRWu7" Bounds="560,742,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; MovingPoints slides each red dot from where it is to its new report, over Duration seconds.">
+          <Pad Id="To1XmhHeHnFQDqFGDoRWu7" Bounds="560,742,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; MovingPoints slides each red dot to its new report over Duration seconds.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -432,7 +432,7 @@
             <Pin Id="IoS1QmeADDMa52ujzUtzxZ" Name="Input" Kind="InputPin" />
             <Pin Id="EwKmODmunhui30RfMx6A67" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Tq4MchDgwHZWoMWnA4gS9I" Bounds="560,900,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The Yamanote line through its 30 stations (Wikidata), straight between them, so there is something to see with the streets off.">
+          <Pad Id="Tq4MchDgwHZWoMWnA4gS9I" Bounds="560,900,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The Yamanote line through its 30 stations (Wikidata), straight between them.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -534,7 +534,7 @@
             <Pin Id="UQEAXwG82uHO2IlF38Aern" Name="Success" Kind="OutputPin" />
             <Pin Id="GtHQY4sV4NmLbtzgLL1ltt" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="P6n1vr7YC9ru8FLUIV0jHt" Bounds="560,1045,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Cons draws bottom first: streets, route, reports, then the moving dots on top.">
+          <Pad Id="P6n1vr7YC9ru8FLUIV0jHt" Bounds="560,1045,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Cons draws bottom first: streets, route, reports, moving dots.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

@@ -22,6 +22,10 @@ reproducible with the PowerShell in the appendix.
 Across the 1480 annotation boxes in the three core packs: median box **210 × 32 px**, median text
 **34 characters**, and only **21 boxes exceed 400 characters**. Our first drafts had fifteen boxes over
 400 characters in fifteen patches.
+**Measured again 2026-12-11, and trimmed:** our 29 HowTos had grown to notes of 123 / 209 characters (p50 / p90),
+49 of them over 150 - longer than every pack above, because notes carried the reasons and the measurements.
+Trimmed the same day to 87 / 147, none beside a node over 150: a note says what a pin is or what to try; the why
+goes to NOTES.md or docs. `Measure-Notes` is the appendix's PowerShell restricted to 9pt boxes.
 
 ## The shape of a HowTo
 

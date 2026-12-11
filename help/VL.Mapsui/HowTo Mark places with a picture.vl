@@ -162,7 +162,7 @@
             </Pin>
             <Pin Id="QI2pHtj1ZGx5DKsvNgMvN1" Name="Map" Kind="OutputPin" />
           </Node>
-          <Pad Id="QLOtsCAv9y6FQgH1qcdj5H" Bounds="568,355,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Path is relative to this patch. An empty Path box would be this folder: Error Message says so instead of drawing.">
+          <Pad Id="QLOtsCAv9y6FQgH1qcdj5H" Bounds="568,355,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Path is relative to this patch. An empty Path box would be this folder: Error Message says so.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

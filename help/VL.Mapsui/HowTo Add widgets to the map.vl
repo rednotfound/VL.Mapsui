@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="R1D1kS6CQ5RzqqwWOtYaHW" Bounds="60,90,560,82" ShowValueBox="true" isIOBox="true" Value="Mapsui's own furniture. Each node takes the map, puts one widget on it once, and hands the map on. Map.Widgets is append-only, so Enabled is how a widget goes away. The buttons work by themselves; Click and the gated Drag here are for a patch that owns the mouse.">
+          <Pad Id="R1D1kS6CQ5RzqqwWOtYaHW" Bounds="60,90,560,44" ShowValueBox="true" isIOBox="true" Value="Mapsui&apos;s own furniture: each node puts one widget on the map. The buttons work by themselves; Click and the gated Drag are for a patch that owns the mouse.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -268,7 +268,7 @@
             <Pin Id="EHZMjhMThOycxf39WcBlDx" Name="Corner" Kind="InputPin" />
             <Pin Id="M7ZQNzX5lM8acQeKVtCbV5" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="HiD7eSBvsW3FYJ9W54nAC8" Bounds="640,190,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The mouse belongs to this window: MouseState is fed from Console, which is grouped with the map layer.">
+          <Pad Id="HiD7eSBvsW3FYJ9W54nAC8" Bounds="640,190,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; MouseState reads this window&apos;s mouse through Console, grouped with the map layer.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -277,7 +277,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Gf6rSQagAN4OzfLCSmxCFg" Bounds="640,260,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Tiles are off; the graticule gives the window its bearings. Switch OpenStreetMap on and its credit appears bottom right.">
+          <Pad Id="Gf6rSQagAN4OzfLCSmxCFg" Bounds="640,260,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Tiles are off; the graticule gives the bearings. Switch OpenStreetMap on to see its credit bottom right.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -286,7 +286,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="EWHl2hdcAMHFTjOGHHSi0p" Bounds="640,400,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; A map presses its own widgets. This is the wiring for a patch that owns the mouse: Click hands the press over, and Drag is gated with Left Pressed AND NOT Handled, so + does not also pan.">
+          <Pad Id="EWHl2hdcAMHFTjOGHHSi0p" Bounds="640,400,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Click hands a press to the widgets; Drag is gated with Left Pressed AND NOT Handled, so + does not also pan.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -295,7 +295,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OUQSIIsSaCAyL9smI2DIT7" Bounds="640,600,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; ScaleBar: metric by default; Units and Corner are pins. Switch Widgets off and both go away - the only way, since Widgets is append-only.">
+          <Pad Id="OUQSIIsSaCAyL9smI2DIT7" Bounds="640,600,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; ScaleBar: metric by default; Units and Corner are pins. Switch Widgets off and both go away.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -304,7 +304,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="MtY0CJY44TxUZWcb3hGAPH" Bounds="640,738,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The credit bottom right is not a widget: Mapsui prints every layer's attribution by itself, so nothing here can hide it - as tile policies require.">
+          <Pad Id="MtY0CJY44TxUZWcb3hGAPH" Bounds="640,738,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The credit bottom right is not a widget: Mapsui prints every layer&apos;s attribution, and nothing here hides it.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -313,7 +313,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="FSS9VCr9vQh5hJJYzOA2Jr" Bounds="640,677,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; ZoomButtons: + and -. A map presses them itself; here Click does, because this patch owns the mouse. Drawn last, over everything.">
+          <Pad Id="FSS9VCr9vQh5hJJYzOA2Jr" Bounds="640,677,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; ZoomButtons: + and -, drawn last, over everything. Here Click presses them.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

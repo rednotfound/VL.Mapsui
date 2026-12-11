@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="IlJBA63s03be4ARNIxwHe0" Bounds="60,90,480,64" ShowValueBox="true" isIOBox="true" Value="Min Zoom Level, Max Zoom Level and Max Bounds are optional pins of MapWindow and Map: right-click the node, Configure. Switch Enabled on to fetch the tiles.">
+          <Pad Id="IlJBA63s03be4ARNIxwHe0" Bounds="60,90,480,62" ShowValueBox="true" isIOBox="true" Value="Min Zoom Level, Max Zoom Level and Max Bounds are optional pins of MapWindow and Map (right-click, Configure). Switch Enabled on to fetch tiles.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -133,7 +133,7 @@
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="MEbRm1ttEirZm1UEHGBsw0" Bounds="560,390,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Zoom stops at these levels. 0: no limit - a layer never limits the view.">
+          <Pad Id="MEbRm1ttEirZm1UEHGBsw0" Bounds="560,390,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Zoom stops at these levels. 0: no limit.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Ooy2FKEifAAAKW5VSdAqXg" Bounds="60,90,559,63" ShowValueBox="true" isIOBox="true" Value="What a choropleth is made of: a numeric attribute in [Min, Max] mapped onto the range between two styles. Five squares; four carry a value (0, 33, 66, 100) and one does not - and that one is NOT drawn, rather than quietly styled as 0.">
+          <Pad Id="Ooy2FKEifAAAKW5VSdAqXg" Bounds="60,90,559,62" ShowValueBox="true" isIOBox="true" Value="A choropleth: a numeric attribute between Min and Max mapped onto the range between two styles. Four squares carry a value (0 to 100); the fifth has none and is not drawn.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -390,7 +390,7 @@
               <Item>0.6, 0, 0.05, 0.9</Item>
             </p:Value>
           </Pad>
-          <Pad Id="MBfPySLddqofNhWpPAjWq0" Bounds="786,470,320,90" ShowValueBox="true" isIOBox="true" Value="&lt; Two VectorStyles are the ends of the ramp; everything between is interpolated - fill, outline and width. Between two SymbolStyles the scale interpolates instead. Colors, with two or more, is the fill from Min to Max instead.">
+          <Pad Id="MBfPySLddqofNhWpPAjWq0" Bounds="786,470,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The two ends of the ramp: fill, outline and width are interpolated between them.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -399,7 +399,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="K0RZooaiqeMTAfCZaK5mvn" Bounds="786,590,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Attribute names the numeric column; Min and Max are the ends. Try Max 33: the 66 and 100 squares clamp to full dark rather than extrapolate.">
+          <Pad Id="K0RZooaiqeMTAfCZaK5mvn" Bounds="786,590,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Attribute names the numeric column. Try Max 33: the 66 and 100 squares clamp to full dark.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -408,7 +408,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="AR1hevrN7yLJ7iSlrO6gZF" Bounds="786,685,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; The fifth square has no value: it is not drawn, and Error Message counts it. Raw Mapsui would read the missing attribute as 0 and dress it in the Min style.">
+          <Pad Id="AR1hevrN7yLJ7iSlrO6gZF" Bounds="786,685,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The fifth square has no value: not drawn, and Error Message counts it.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

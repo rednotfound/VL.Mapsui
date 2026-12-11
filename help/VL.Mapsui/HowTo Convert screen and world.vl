@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="T1T1UVI94AwXtdM6kpAxKv" Bounds="60,90,520,64" ShowValueBox="true" isIOBox="true" Value="Two directions between the window's pixels and the world's degrees. Pixels count from the top-left of the view, the same ones ToSkiaLayer draws in. Nothing needs to be drawn there: the sea has coordinates too.">
+          <Pad Id="T1T1UVI94AwXtdM6kpAxKv" Bounds="60,90,520,44" ShowValueBox="true" isIOBox="true" Value="Between the window&apos;s pixels and the world&apos;s degrees, both ways. Pixels count from the view&apos;s top-left; the sea has coordinates too.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -210,7 +210,7 @@
             <Pin Id="IZEi6CBzOq9nVJrtVFnY9f" Name="Position" Kind="OutputPin" />
           </Node>
           <Pad Id="Ftcj2dYsshNqDCQO4J44kb" Comment="Position" Bounds="332,750,105,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="B9MEJGmySRliukwdyxL4Pc" Bounds="810,420,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; MouseState reads the map window's mouse through Console, which is grouped with the map layer into the Renderer.">
+          <Pad Id="B9MEJGmySRliukwdyxL4Pc" Bounds="810,420,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; MouseState reads the map window&apos;s mouse through Console, grouped with the map layer.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -219,7 +219,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TxDLPdlvsHwSGSXvDp0MrX" Bounds="810,530,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Pixel in, degrees out, whether or not anything is drawn there. Move over the window and compare with the grid labels. Both read 0 until the map has been drawn once.">
+          <Pad Id="TxDLPdlvsHwSGSXvDp0MrX" Bounds="810,530,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Pixel in, degrees out. Move over the window and compare with the grid labels; both read 0 until the map is drawn once.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -228,7 +228,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="K4Zz698lgBJNXnq8IqbAHf" Bounds="810,657,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Degrees in, pixel out: where a place lands in the window, for putting something of your own on top of the map.">
+          <Pad Id="K4Zz698lgBJNXnq8IqbAHf" Bounds="810,657,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Degrees in, pixel out: where a place lands in the window.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

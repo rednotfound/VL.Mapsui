@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="I852SrfbtntKcSeAZpG9jB" Bounds="60,90,560,82" ShowValueBox="true" isIOBox="true" Value="Give the map a pixel and it hands back the feature under it, attributes and all. It answers about a POSITION, continuously; what counts as a click is yours to decide. Only FeatureLayers are hit-tested - a tile has nothing under it to find.">
+          <Pad Id="I852SrfbtntKcSeAZpG9jB" Bounds="60,90,560,44" ShowValueBox="true" isIOBox="true" Value="Give the map a pixel and it hands back the feature under it, attributes and all - continuously; what counts as a click is yours. Only FeatureLayers are hit-tested.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -344,7 +344,7 @@
             <Pin Id="CpAeU9KsZQMWHe5zXkR7us" Name="Value" Kind="OutputPin" />
           </Node>
           <Pad Id="OAjDFPv76Hwgo4h2dGRODU" Comment="Name" Bounds="687,791,145,25" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="EluKIrA9CP5i65wxoW5I9v" Bounds="974,480,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; MouseState reads this window's mouse through Console, which is grouped with the map layer into the Renderer.">
+          <Pad Id="EluKIrA9CP5i65wxoW5I9v" Bounds="974,480,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; MouseState reads this window&apos;s mouse through Console, grouped with the map layer.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -362,7 +362,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="A6F3kB6bZGjg1XhzSubxsz" Bounds="974,670,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Split takes the feature apart again - geometry and attributes, both VL.NetTopologySuite types, in WGS84.">
+          <Pad Id="A6F3kB6bZGjg1XhzSubxsz" Bounds="974,670,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Split takes the feature apart: geometry and attributes, in WGS84.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -371,7 +371,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TK5ZOSSjRFpJIcbLcyDfGb" Bounds="974,740,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; TryGetValue reads one column. Put a Sample and Hold after Pick, gated on Left Pressed, and it reports on click instead of continuously.">
+          <Pad Id="TK5ZOSSjRFpJIcbLcyDfGb" Bounds="974,740,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; TryGetValue reads one column. For clicks only, sample Pick with S+H on Left Pressed.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

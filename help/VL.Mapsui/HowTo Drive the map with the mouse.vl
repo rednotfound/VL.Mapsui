@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="DJ8pJkXZNgMFlAk0kMVpul" Bounds="60,90,520,82" ShowValueBox="true" isIOBox="true" Value="A map answers the mouse by itself. Wire these nodes to decide what the mouse means: a Drag or ZoomByWheel on the map takes that gesture over. Here left-drag pans, the wheel zooms, two bangs step a level - an LFO or OSC could drive them instead.">
+          <Pad Id="DJ8pJkXZNgMFlAk0kMVpul" Bounds="60,90,520,62" ShowValueBox="true" isIOBox="true" Value="A map answers the mouse by itself. A Drag or ZoomByWheel wired on the map takes that gesture over. Here left-drag pans, the wheel zooms, two bangs step a level.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -243,7 +243,7 @@
             <Pin Id="CNPLoR1fBo00VvrTPLNW9K" Name="Trigger" Kind="InputPin" />
             <Pin Id="L67HKdSNuZbjbjOwlbH3FI" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="C03OGKNZORCSrSfQX7cl2u" Bounds="640,190,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; MouseState is fed from Console, which is grouped with the map layer into the Renderer: this mouse belongs to this window.">
+          <Pad Id="C03OGKNZORCSrSfQX7cl2u" Bounds="640,190,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; MouseState reads this window&apos;s mouse through Console, grouped with the map layer.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -252,7 +252,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="GTGpJhFKgUZcPzNhtbjB87" Bounds="640,300,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Wheel State accumulates. FrameDifference turns it into the change per frame, which is what ZoomByWheel wants. Mapsui reads only its sign.">
+          <Pad Id="GTGpJhFKgUZcPzNhtbjB87" Bounds="640,300,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Wheel State accumulates; FrameDifference gives the change per frame, which ZoomByWheel wants.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -261,7 +261,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="BnsroGbfGpePuClcSCsdqe" Bounds="640,388,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Drag pans while Dragging is true and remembers the previous frame for you. Left Pressed is the choice made here.">
+          <Pad Id="BnsroGbfGpePuClcSCsdqe" Bounds="640,388,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Drag pans while Dragging is true. Here Dragging is Left Pressed.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -270,7 +270,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="G4UT3OlL4qvIl0iA6Yqtis" Bounds="640,458,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Zoom around the pixel under the cursor. Notch Size is 1 because that is what VL reports per notch; a MIDI or native source may send 120.">
+          <Pad Id="G4UT3OlL4qvIl0iA6Yqtis" Bounds="640,458,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Zooms around the pixel under the cursor. Notch Size 1 is what VL reports per notch.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -279,7 +279,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="C1udmhYrTbjVeTUreNjRBj" Bounds="640,546,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; ZoomIn and ZoomOut step one level on a trigger - a bang, a key, whatever should mean it.">
+          <Pad Id="C1udmhYrTbjVeTUreNjRBj" Bounds="640,546,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; ZoomIn and ZoomOut step one level on a trigger.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -288,7 +288,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="SvYTdVY3bMtZI8GPM85Tw0" Bounds="640,616,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Map goes in at the top of the chain and comes out moved. Drag, ZoomByWheel, ZoomIn, ZoomOut, then ToSkiaLayer.">
+          <Pad Id="SvYTdVY3bMtZI8GPM85Tw0" Bounds="640,616,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The map goes through the chain and comes out moved: Drag, ZoomByWheel, ZoomIn, ZoomOut, ToSkiaLayer.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
