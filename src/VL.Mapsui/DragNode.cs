@@ -26,6 +26,7 @@ namespace VL.Mapsui;
 /// <remarks>
 /// Wire it to a mouse, a touch point, or anything else that moves and can be gated.
 /// Gate Dragging with whatever should count as a drag, for example MouseState's Left Pressed.
+/// Switch the map's Interactive off first, or the map also answers the mouse by itself.
 /// </remarks>
 [ProcessNode(Name = "Drag", Category = "Mapsui.Navigate")]
 public class DragNode
@@ -45,10 +46,6 @@ public class DragNode
     public Map Update(Map map, Vector2 position = default, bool dragging = false)
     {
         if (map is null) return map!;
-
-        // Every frame, dragging or not: a Drag node on the map means the patch owns the drag, and
-        // the built-in one steps aside rather than moving the map a second time.
-        MapInteraction.DrivenByPatch(map, MapInteraction.Gesture.Drag);
 
         if (!dragging)
         {

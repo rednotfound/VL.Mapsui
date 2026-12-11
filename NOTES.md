@@ -5,6 +5,44 @@ them do not belong here.
 
 ---
 
+## 2026-12-12 — one position is one value; the mouse has one switch; a tile format is read, not asked
+
+After walk #20 the maintainer asked whether other nodes had the same kind of problem (a unit or a
+type not in vvvv's shape). A pin dump (every input with type, default and tooltip) found four, and
+they said to do all of them now (VL.Globe gets an issue instead).
+
+**1. Longitude and latitude were two loose doubles** on `Map`/`MapWindow` (Initial Center),
+`CenterOn`, `FlyTo`, `WorldToScreen`, and the outputs of `ScreenToWorld` and `ViewportInfo`. The
+maintainer chose NTS `Coordinate` (X = longitude, Y = latitude, double) over Vector2 (float, about
+2 m coarse in degrees) and over keeping two doubles. New pins: `Map.Initial Center`,
+`CenterOn.Center`, `FlyTo.Center`, `WorldToScreen.Coordinate`, `ScreenToWorld.Coordinate`,
+`ViewportInfo.Center`. The cost, measured: a Coordinate pin cannot hold a typed-in value in vvvv (no
+serializer, VL.NetTopologySuite's own help feeds it from a `Coordinate` node every time), so a patch
+needs a `Coordinate` node. Unconnected `Initial Center` is Tokyo, as the two pins' defaults were, so
+the 11 Map/MapWindow nodes (10 patches) that sat on Tokyo or had no value lost the pins; 23 (21
+patches) got a `Coordinate` node holding their old values, the linked pins got a `Coordinate` or
+`Split` in between (Set the view, Convert screen and world, Open a map window, Show a map, Draw many
+features), and 8 patches gained the VL.NetTopologySuite dependency. The MapWindow definition in VL.Mapsui.vl now has one
+`Initial Center` pin of type Coordinate. 177 -> 173 input pins.
+Checked: tests with X and Y swapped inside CenterOn fail 11 times; the generated C# of Set the view
+shows `GeometryNodes.Coordinate(x: pad, y: pad)` into `CenterOn.Update(center: ...)`; in vvvv,
+Draw a geometry opens on Kyoto through the definition's link, and Convert screen and world reads
+135.74 / 35.00 through Split and places 135.76 / 34.99 at pixel 442, 260.
+
+**2. Wiring Drag, DragBetween, ZoomByWheel or Click made the built-in mouse step aside** for that
+gesture (stamps, 250 ms of wall clock; decided 2026-11-15 so 0.0.2-alpha patches would not pan
+twice). By the skill's rule 1a it was a hidden effect: one node changing what another does, unseen.
+Removed; `Interactive` (ToSkiaLayer, MapWindow) is the one switch, as SceneWindow's default camera
+is. Those four nodes' tooltips say to switch it off. The two patches that wire their own mouse
+(Drive the map with the mouse, Add widgets to the map) now have an `Interactive` toggle, off, with
+a note. Seen in vvvv: Drive the map, a 100 px drag moves the graticule 229 -> 329, once.
+`A_wired_Drag_with_Interactive_on_moves_it_twice_and_that_shows` pins down the new behaviour.
+
+**3. `TileFolder.Format`** was a string "png", and a mismatch with the files drew nothing. Rather
+than an enum it is gone: the extension of the first tile found is the format (`no tiles in <folder>`
+when the level folders are empty).
+
+**4. `LabelStyle.Size`** says "Text size in pixels." Mapsui hands it to Skia's TextSize.
 ## 2026-12-12 — a picture comes in as an SKImage, an angle in cycles (walk #20)
 
 The maintainer, on `SymbolStyle (Image)`: angles in vvvv are cycles, not degrees, and a node taking a

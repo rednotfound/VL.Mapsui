@@ -71,7 +71,7 @@ sealed class MapsuiLayer : ILayer, IDisposable
     readonly MapInteraction _interaction = new();
 
     // The map answers the mouse unless told not to - see MapInteraction for the decision, its date
-    // and the two ways out (the Interactive switch, and wiring a Navigate node, which makes the
+    // and the way out (the Interactive switch; until 2026-12-12 also wiring a Navigate node, which made the
     // default step aside for that gesture).
     //
     // HISTORY, because this method has now been written three ways. The first version handled drag

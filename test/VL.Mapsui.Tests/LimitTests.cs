@@ -28,7 +28,7 @@ public class LimitTests
     static Map Drawn(MapNode node, int min = 0, int max = 0, Geometry? maxBounds = null, int initialZoom = 12,
         double lon = 139.7, double lat = 35.68)
     {
-        var map = node.Update(out _, out _, initialCenterLongitude: lon, initialCenterLatitude: lat, initialZoomLevel: initialZoom,
+        var map = node.Update(out _, out _, initialCenter: new global::NetTopologySuite.Geometries.Coordinate(lon, lat), initialZoomLevel: initialZoom,
             minZoomLevel: min, maxZoomLevel: max, maxBounds: maxBounds);
         map.Navigator.SetSize(800, 600);
         map.Navigator.MouseWheelAnimation.Duration = 0;

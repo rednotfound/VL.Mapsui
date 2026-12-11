@@ -149,8 +149,6 @@
               <PinReference Kind="InputPin" Name="Bounds" />
               <PinReference Kind="InputPin" Name="Initial Zoom Level" />
               <PinReference Kind="InputPin" Name="Bound to Document" />
-              <PinReference Kind="InputPin" Name="Initial Center Latitude" />
-              <PinReference Kind="InputPin" Name="Initial Center Longitude" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="TqfAlSMolC26d01TcRgZbB" Name="Bounds" Kind="InputPin" DefaultValue="926, 114, 900, 560">
@@ -164,16 +162,7 @@
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="UUxeQnD5uTiq3VNQ98lzrT" Name="Layers" Kind="InputPin" />
-            <Pin Id="LUhKMqVUg6mUDi1A7O0vvH" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="139.7">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
-            <Pin Id="LKwHMSnoefJtKW7othQwEV" Name="Initial Center Latitude" Kind="InputPin" DefaultValue="35.68">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
+            <Pin Id="RqsvMfMdtLNZbaQ30u8wUg" Name="Initial Center" Kind="InputPin" />
             <Pin Id="Qev7ZGqSBpwLzgNVjo78l5" Name="Initial Zoom Level" Kind="InputPin" DefaultValue="11">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Integer32" />

@@ -69,7 +69,7 @@ public class LayerSwitchesTests
             case "TileFolder":
             {
                 var n = new TileFolderNode(); var folder = new VLPath(Path.Combine(Help(), "plan tiles"));
-                return ((o, s, e) => (n.Update(out _, out _, out _, out var st, folder, "jpg", opacity: o, name: s, enabled: e), st), false);
+                return ((o, s, e) => (n.Update(out _, out _, out _, out var st, folder, opacity: o, name: s, enabled: e), st), false);
             }
             case "OpenStreetMap":
             {

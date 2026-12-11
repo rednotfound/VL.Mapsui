@@ -12,7 +12,7 @@ using ILayer = global::Mapsui.Layers.ILayer;
 namespace VL.Mapsui.Tests;
 
 /// <summary>
-/// A map that answers the mouse by itself, and steps aside when a patch wires its own.
+/// A map that answers the mouse by itself, unless its Interactive pin is off.
 /// </summary>
 /// <remarks>
 /// Decided 2026-11-15: until then a patch needed fourteen nodes before a map would move. The
@@ -193,17 +193,18 @@ public class InteractionTests
 
     // ── The second way out: wire the node ────────────────────────────────────
 
+    // Until 2026-12-12 a running Drag/ZoomByWheel/Click node made the built-in mouse step aside for
+    // that gesture. Removed (vvvv-node-design 1a: no hidden effects); Interactive is the one switch.
+
     [Fact]
-    public void A_wired_Drag_node_takes_the_drag_over_and_the_map_moves_once()
+    public void A_wired_Drag_with_Interactive_off_moves_the_map_once()
     {
-        // What every patch written against 0.0.2-alpha looks like: MouseState into Drag. If the
-        // default did not step aside, one drag would pan twice.
         using var mapNode = new MapNode();
-        var (map, layer, _) = Scene(mapNode);
+        var (map, layer, _) = Scene(mapNode, interactive: false);
         var drag = new DragNode();
         var before = map.Navigator.Viewport;
 
-        drag.Update(map, new Vector2(400, 300), dragging: false);            // the node has been running
+        drag.Update(map, new Vector2(400, 300), dragging: false);
         Send(layer, Down(400, 300));
         drag.Update(map, new Vector2(400, 300), dragging: true);
         Send(layer, Move(500, 300));
@@ -215,13 +216,31 @@ public class InteractionTests
     }
 
     [Fact]
-    public void A_wired_ZoomByWheel_takes_the_wheel_over_and_the_map_zooms_once()
+    public void A_wired_Drag_with_Interactive_on_moves_it_twice_and_that_shows()
     {
+        // No node quietly switches another off any more: forgetting Interactive is visible.
         using var mapNode = new MapNode();
         var (map, layer, _) = Scene(mapNode);
+        var drag = new DragNode();
+        var before = map.Navigator.Viewport;
+
+        drag.Update(map, new Vector2(400, 300), dragging: false);
+        Send(layer, Down(400, 300));
+        drag.Update(map, new Vector2(400, 300), dragging: true);
+        Send(layer, Move(500, 300));
+        drag.Update(map, new Vector2(500, 300), dragging: true);
+        Send(layer, Up(500, 300));
+
+        Assert.Equal(before.CenterX - 200 * before.Resolution, map.Navigator.Viewport.CenterX, 3);
+    }
+
+    [Fact]
+    public void A_wired_ZoomByWheel_with_Interactive_off_zooms_once()
+    {
+        using var mapNode = new MapNode();
+        var (map, layer, _) = Scene(mapNode, interactive: false);
         var before = map.Navigator.Viewport.Resolution;
 
-        NavigateNodes.ZoomByWheel(map, new Vector2(400, 300), wheelDelta: 0f);   // the node has been running
         Send(layer, Wheel(400, 300, 120));
         NavigateNodes.ZoomByWheel(map, new Vector2(400, 300), wheelDelta: 1f);
         mapNode.Update(out _, out _, NoLayers);
@@ -230,55 +249,16 @@ public class InteractionTests
     }
 
     [Fact]
-    public void Taking_one_gesture_over_leaves_the_others_to_the_map()
+    public void A_running_Drag_node_no_longer_silences_the_built_in_mouse()
     {
         using var mapNode = new MapNode();
         var (map, layer, _) = Scene(mapNode);
         var before = map.Navigator.Viewport;
 
-        NavigateNodes.ZoomByWheel(map, new Vector2(400, 300), wheelDelta: 0f);   // the patch owns the wheel only
+        new DragNode().Update(map, new Vector2(400, 300), dragging: false);   // wired, not dragging
         Send(layer, Down(400, 300), Move(500, 300), Up(500, 300));
 
         Assert.Equal(before.CenterX - 100 * before.Resolution, map.Navigator.Viewport.CenterX, 3);
-    }
-
-    [Fact]
-    public void A_node_on_one_map_does_not_silence_another()
-    {
-        using var mapNodeA = new MapNode();
-        using var mapNodeB = new MapNode();
-        var (mapA, _, _) = Scene(mapNodeA);
-        var (mapB, layerB, _) = Scene(mapNodeB);
-        var before = mapB.Navigator.Viewport.CenterX;
-
-        new DragNode().Update(mapA, Vector2.Zero, dragging: false);
-        Send(layerB, Down(400, 300), Move(500, 300), Up(500, 300));
-
-        Assert.NotEqual(before, mapB.Navigator.Viewport.CenterX);
-    }
-
-    [Fact]
-    public void When_the_node_is_gone_the_map_answers_the_mouse_again()
-    {
-        // Delete the Drag node from a running patch and the stamp stops being renewed.
-        using var mapNode = new MapNode();
-        var map = mapNode.Update(out _, out _, NoLayers);
-        map.Navigator.SetSize(Client.X, Client.Y);
-        map.Navigator.OverridePanBounds = new MRect(-20037508, -20037508, 20037508, 20037508);
-        var interaction = new MapInteraction();
-        var before = map.Navigator.Viewport.CenterX;
-
-        new DragNode().Update(map, new Vector2(0, 0), dragging: false);
-        interaction.Handle(map, Down(400, 300), Client.X, Client.Y);
-        interaction.Handle(map, Move(500, 300), Client.X, Client.Y);
-        interaction.Handle(map, Up(500, 300), Client.X, Client.Y);
-        Assert.Equal(before, map.Navigator.Viewport.CenterX);
-
-        interaction.Clock = () => Environment.TickCount64 + MapInteraction.StepAsideMs + 1;
-        interaction.Handle(map, Down(400, 300), Client.X, Client.Y);
-        interaction.Handle(map, Move(500, 300), Client.X, Client.Y);
-        interaction.Handle(map, Up(500, 300), Client.X, Client.Y);
-        Assert.NotEqual(before, map.Navigator.Viewport.CenterX);
     }
 
     // ── Rule 4, still ────────────────────────────────────────────────────────

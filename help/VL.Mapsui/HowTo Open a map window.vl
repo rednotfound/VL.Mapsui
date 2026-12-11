@@ -100,8 +100,7 @@
             <Pin Id="KP0bfXFgDgo7rRkP56gXDO" Name="Map" Kind="OutputPin" />
             <Pin Id="VbAfixkKJU9N0OIE4ElShf" Name="Layers" Kind="InputPin" />
             <Pin Id="UTKZXgtkvbVNg9kU1jpGIm" Name="Title" Kind="InputPin" />
-            <Pin Id="JCKzX7HwYJYF5SEEuq5z59" Name="Initial Center Longitude" Kind="InputPin" />
-            <Pin Id="Jczb4qMQYtxJNHyhugLJpo" Name="Initial Center Latitude" Kind="InputPin" />
+            <Pin Id="Dl6NSxt9CEhRlVogqC6E7e" Name="Initial Center" Kind="InputPin" />
             <Pin Id="PPdRU6ze60szP5azTye6WM" Name="Initial Zoom Level" Kind="InputPin" />
             <Pin Id="RAf5r7yERlyM6M6iGjFnXr" Name="SRID" Kind="InputPin" IsHidden="true" />
             <Pin Id="GQXXecJw3P7NnNUj9ZBdIn" Name="Min Zoom Level" Kind="InputPin" IsHidden="true" />
@@ -120,6 +119,17 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
+          <Node Bounds="60,436,65,19" Id="LiGXYBpIbm9H1RGlnuSQ8L">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Split" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="E48dT4gcm1jFAFjKKCRYLb" Name="Coordinate" Kind="InputPin" />
+            <Pin Id="UO0UXqImtXXl55CXi16Gim" Name="X" Kind="OutputPin" />
+            <Pin Id="GWv2MjVn48LdR6qH0hxdmh" Name="Y" Kind="OutputPin" />
+            <Pin Id="O3zp3LiWiOITHzSE0aa5IY" Name="Z" Kind="OutputPin" />
+          </Node>
           <Node Bounds="60,410,110,19" Id="L90TzlB5khFcc1wGIlljUr">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -127,14 +137,13 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="JF8nqHe9qNYOJ8Nsn3VOry" Name="Map" Kind="InputPin" />
-            <Pin Id="I7P4QqAim9YFt0TJroh8bZ" Name="Center Longitude" Kind="OutputPin" />
-            <Pin Id="EfDWU2YyUI63HGVxy1QPob" Name="Center Latitude" Kind="OutputPin" />
+            <Pin Id="HPVZ40g0ulCRM4322N5iXs" Name="Center" Kind="OutputPin" />
             <Pin Id="FErD6mXrOmmuMFfwvesKf0" Name="Resolution" Kind="OutputPin" />
             <Pin Id="NTNFqUyIR4SLNXbSaX9dof" Name="Width" Kind="OutputPin" />
             <Pin Id="F3ZuGJMBSQBPybHepzYXsx" Name="Height" Kind="OutputPin" />
           </Node>
-          <Pad Id="UZZl2B2VqcJOEP87hXhtED" Comment="Center Longitude" Bounds="62,451,70,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="KSgw8FnKjG5Y2XdRnY4Y0W" Comment="Center Latitude" Bounds="88,490,70,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="UZZl2B2VqcJOEP87hXhtED" Comment="Center Longitude" Bounds="62,466,70,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="KSgw8FnKjG5Y2XdRnY4Y0W" Comment="Center Latitude" Bounds="84,496,70,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="VRFTttj39jBmOw2plnpwKI" Bounds="300,418,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The Map output is for ViewportInfo, Pick and the Navigate nodes. Drag the map and watch the centre.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
@@ -160,14 +169,16 @@
           <Fragment Id="Hi1FRRl76m2NF7uAeiYu6p" Patch="DFh6QswCJjgbiBVWjvQoad" Enabled="true" />
           <Fragment Id="KmJrA70ZCYpRUtY1PJLmi1" Patch="EpoufaSi21fD3agLsrrhkJ" Enabled="true" />
         </ProcessDefinition>
+        <Link Id="Trw1CuXLnmZOmbddlcFWdc" Ids="HPVZ40g0ulCRM4322N5iXs,E48dT4gcm1jFAFjKKCRYLb" />
         <Link Id="JKzlR8dVHMzpeQ7ujoVVv7" Ids="LSZhWC2nOoaiMUrWiWzzsf,VhDNfsNSJbcdn5eWIIfR1K" />
         <Link Id="IotDdi04qpn3Eel4k2j1vN" Ids="FI692OcxMAR2sDMzjdpLNn,NJpSaFpiOopEc5anSGgNlS" />
         <Link Id="OElH0EefN2kQXkCgZ9MEcS" Ids="OMKgdzhnJk9PiyecsRgVrK,VbAfixkKJU9N0OIE4ElShf" />
         <Link Id="VzbnwGAewGWFnLKiHeDjj5" Ids="KP0bfXFgDgo7rRkP56gXDO,JF8nqHe9qNYOJ8Nsn3VOry" />
-        <Link Id="AmYykJjK6nnAL1dTqQE5Z5" Ids="I7P4QqAim9YFt0TJroh8bZ,UZZl2B2VqcJOEP87hXhtED" />
-        <Link Id="TQrcYwH3Zyt7AwI3vItbFy" Ids="EfDWU2YyUI63HGVxy1QPob,KSgw8FnKjG5Y2XdRnY4Y0W" />
+        <Link Id="AmYykJjK6nnAL1dTqQE5Z5" Ids="UO0UXqImtXXl55CXi16Gim,UZZl2B2VqcJOEP87hXhtED" />
+        <Link Id="TQrcYwH3Zyt7AwI3vItbFy" Ids="GWv2MjVn48LdR6qH0hxdmh,KSgw8FnKjG5Y2XdRnY4Y0W" />
       </Patch>
     </Node>
   </Patch>
   <NugetDependency Id="M43SmcifmULRmqF7zJv0Zx" Location="VL.Mapsui" />
+  <NugetDependency Id="Lb7R8q4SrQhpevAlPmHdeR" Location="VL.NetTopologySuite" />
 </Document>

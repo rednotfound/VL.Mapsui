@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Fg0HGyra5AuGSOVLWtFEte" Bounds="60,90,558,80" ShowValueBox="true" isIOBox="true" Value="Mapsui is a map engine: it owns its tiles, styles, labels and viewport, and draws itself. Wire layers into a MapWindow and it is on screen, moved by the mouse. Or take the parts: a Map, the Navigate nodes, ToSkiaLayer into any Renderer. The mouse works by itself; wire a Navigate node to take over.">
+          <Pad Id="Fg0HGyra5AuGSOVLWtFEte" Bounds="60,90,558,80" ShowValueBox="true" isIOBox="true" Value="Mapsui is a map engine: it owns its tiles, styles, labels and viewport, and draws itself. Wire layers into a MapWindow and it is on screen, moved by the mouse. Or take the parts: a Map, the Navigate nodes, ToSkiaLayer into any Renderer. The mouse works by itself; switch Interactive off to drive it with the Navigate nodes.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -296,7 +296,6 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="ROMZWAxKqcSMfGOcZ3lJGf" Name="Folder" Kind="InputPin" />
-            <Pin Id="R3cpF0hMb1TMWgpB9sclGB" Name="Format" Kind="InputPin" />
             <Pin Id="QKWUPBD9QhhN0v7uXPk4D8" Name="TMS" Kind="InputPin" />
             <Pin Id="CxbDgPYggG6M4ZGh1TTFI8" Name="Attribution" Kind="InputPin" />
             <Pin Id="DwZGgJkxoAOLbBYwS0Q8fC" Name="Opacity" Kind="InputPin" />
@@ -520,8 +519,7 @@
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="P7pgRniihutM0GAIHl3NqR" Name="Node Context" Kind="InputPin" IsHidden="true" />
             <Pin Id="JbqUUqiy4USqIpCJMYBYGN" Name="Map" Kind="InputPin" />
-            <Pin Id="UaahfaRgoq7shNNHD5eqMI" Name="Longitude" Kind="InputPin" />
-            <Pin Id="OilgsTeuWWEfLGHuZ8Thax" Name="Latitude" Kind="InputPin" />
+            <Pin Id="AZHwukK1BOxZscR1faN4Bg" Name="Center" Kind="InputPin" />
             <Pin Id="RkABHGGHlIjLc7Qqz5G1F8" Name="Duration" Kind="InputPin" />
             <Pin Id="HiLy8XGqYkHPLTKFFOxfna" Name="Transition" Kind="InputPin" IsHidden="true" />
             <Pin Id="SUiWNvLsHjBPMnkWLDuUcd" Name="Mode" Kind="InputPin" IsHidden="true" />
@@ -569,8 +567,7 @@
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="BC2NgaIpE9ANLxu9ceKp67" Name="Node Context" Kind="InputPin" IsHidden="true" />
             <Pin Id="H3pNTuNU9O7MKwkBcfMkGm" Name="Map" Kind="InputPin" />
-            <Pin Id="CxcG1FwFGPaNGJFQ8FL03P" Name="Longitude" Kind="InputPin" />
-            <Pin Id="JiO3PN9kjanMOamd84vcNF" Name="Latitude" Kind="InputPin" />
+            <Pin Id="MeU0QC8a1PEniYmuhEuxNj" Name="Center" Kind="InputPin" />
             <Pin Id="H5rwgblFESbPGgQDIuG0Ur" Name="Zoom Level" Kind="InputPin" />
             <Pin Id="IzgpdhCo9PuOl3dkVUkLQA" Name="Duration" Kind="InputPin" />
             <Pin Id="SXx0od8UDoEPY9m06DJQBH" Name="Transition" Kind="InputPin" IsHidden="true" />
@@ -799,8 +796,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="IuKkJBioJcMoxC7VtknrpK" Name="Layers" Kind="InputPin" />
-            <Pin Id="MWFrCEQlHZuQRv1Sfk4Znw" Name="Initial Center Longitude" Kind="InputPin" />
-            <Pin Id="TK8q4jsoLu6ymgNQ2UAeSI" Name="Initial Center Latitude" Kind="InputPin" />
+            <Pin Id="HUfVfAHBrFCDXRGAEY6B8H" Name="Initial Center" Kind="InputPin" />
             <Pin Id="Rb6pVmwJVWx10KkCMd8UwB" Name="Initial Zoom Level" Kind="InputPin" />
             <Pin Id="H7ykZSKPdgK6p33hWL4Osa" Name="Result" Kind="OutputPin" />
             <Pin Id="UbN5GEArfPGLafKi0gDxmd" Name="SRID" Kind="InputPin" IsHidden="true" />
@@ -825,8 +821,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="VwHpguVMzStcUiAGug0esj" Name="Map" Kind="InputPin" />
-            <Pin Id="LfJi3bwSgdLtHoCUfZExEy" Name="Center Longitude" Kind="OutputPin" />
-            <Pin Id="DSsHPFurqGBg1tW0rqAaz2" Name="Center Latitude" Kind="OutputPin" />
+            <Pin Id="DXYsZvLPN1E0Ie20ektQV7" Name="Center" Kind="OutputPin" />
             <Pin Id="KBxIaF2joRy2Inw4PVjER9" Name="Resolution" Kind="OutputPin" />
             <Pin Id="PGT2jV7Wc3qHV83PkWoiXo" Name="Width" Kind="OutputPin" />
             <Pin Id="SuUYHPmMph9SDTt2qrBSIJ" Name="Height" Kind="OutputPin" />
@@ -900,8 +895,7 @@
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="KaoJTA8WTuKWOk5D6V5NkV" Name="Map" Kind="InputPin" />
             <Pin Id="Jloy2rlO4jqvJukWfM6YBu" Name="Position" Kind="InputPin" />
-            <Pin Id="IIlPju6Gwj4k6lMpsV74qr" Name="Longitude" Kind="OutputPin" />
-            <Pin Id="Tgkjejk72RpHIsbGnA3VJx" Name="Latitude" Kind="OutputPin" />
+            <Pin Id="FgFBn5cHfeko4757MEduvp" Name="Coordinate" Kind="OutputPin" />
           </Node>
           <Pad Id="ORRp1i1mXUZeeVGRhG90M0" Bounds="1150,513,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Pixel to longitude/latitude, drawn there or not.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -919,8 +913,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="VCXH3ycqmC6iYYpY5XxyZB" Name="Map" Kind="InputPin" />
-            <Pin Id="DnzUFe8jHRqjjFh2Z3pJ8C" Name="Longitude" Kind="InputPin" />
-            <Pin Id="OX0QlnlSWxv9defyUFRAjT" Name="Latitude" Kind="InputPin" />
+            <Pin Id="LK0xMyyEMdgEO4HBXCS8te" Name="Coordinate" Kind="InputPin" />
             <Pin Id="IRzJuOQ0JOnTAnR06laCOS" Name="Position" Kind="OutputPin" />
           </Node>
           <Pad Id="NIaspER8701urX97mv3XTt" Bounds="1150,557,300,40" ShowValueBox="true" isIOBox="true" Value="&lt; Longitude/latitude to pixel.">
@@ -1051,8 +1044,7 @@
             <Pin Id="T5y72kRMhWzqpJxBZc0OQX" Name="Layers" Kind="InputPin" />
             <Pin Id="KXWEJ6TGA1NLWvGcdPS0cu" Name="Map" Kind="OutputPin" />
             <Pin Id="Kxsh7UeR8NaMucz0Fv9Z3c" Name="Title" Kind="InputPin" />
-            <Pin Id="FiC3UPnQodXLeKzz6Uh08m" Name="Initial Center Longitude" Kind="InputPin" />
-            <Pin Id="TTqlELdq2gOOMsLenrX3Xb" Name="Initial Center Latitude" Kind="InputPin" />
+            <Pin Id="PPmW6jIRySsadKWDul6ZFG" Name="Initial Center" Kind="InputPin" />
             <Pin Id="HwdTcRQPwXGNS5hmGAjOBr" Name="Initial Zoom Level" Kind="InputPin" />
             <Pin Id="Efr5OXJHMnxMntljLeFWFs" Name="SRID" Kind="InputPin" IsHidden="true" />
             <Pin Id="Pf7lNmfyyx8PQFyjaPAj7a" Name="Min Zoom Level" Kind="InputPin" IsHidden="true" />

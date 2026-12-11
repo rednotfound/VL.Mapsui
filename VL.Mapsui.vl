@@ -22,8 +22,7 @@
                 <Choice Kind="ProcessAppFlag" Name="Map" />
               </p:NodeReference>
               <Pin Id="JQmXSa0afIizSnqcQAoYA6" Name="Layers" Kind="InputPin" />
-              <Pin Id="IQiRfFrZkiFoTXDHWDn8j8" Name="Initial Center Longitude" Kind="InputPin" />
-              <Pin Id="PRznP5HgZy7BEYOd0ORLIM" Name="Initial Center Latitude" Kind="InputPin" />
+              <Pin Id="IQiRfFrZkiFoTXDHWDn8j8" Name="Initial Center" Kind="InputPin" />
               <Pin Id="DwBDhCd1z1Pz2XyJooRUDu" Name="Initial Zoom Level" Kind="InputPin" />
               <Pin Id="LHNPRnMZJXOWTYFUxMFG9u" Name="SRID" Kind="InputPin" />
               <Pin Id="RHLBAqI18hc6um02PDd0pa" Name="Min Zoom Level" Kind="InputPin" />
@@ -88,14 +87,9 @@
                 <Choice Kind="TypeFlag" Name="String" />
               </p:TypeAnnotation>
             </Pin>
-            <Pin Id="MQwoLEekibLvzWzut8sukG" Name="Initial Center Longitude" Kind="InputPin" Bounds="180,80" DefaultValue="139.7">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
-            <Pin Id="CeecyAYX9DNDlnliGkdLqi" Name="Initial Center Latitude" Kind="InputPin" Bounds="260,80" DefaultValue="35.68">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
+            <Pin Id="MQwoLEekibLvzWzut8sukG" Name="Initial Center" Kind="InputPin" Bounds="180,80">
+              <p:TypeAnnotation LastCategoryFullName="NetTopologySuite.Geometries" LastDependency="NetTopologySuite.dll">
+                <Choice Kind="TypeFlag" Name="Coordinate" />
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="HlNx7V0140ChIU88mPHsfq" Name="Initial Zoom Level" Kind="InputPin" Bounds="340,80" DefaultValue="12">
@@ -155,7 +149,6 @@
           </ProcessDefinition>
           <Link Id="PwXlv0cwByupruA1qFNaAq" Ids="LJyYxviIYMqcb12bCE7QZ1,JQmXSa0afIizSnqcQAoYA6" IsHidden="true" />
           <Link Id="BNaAs5wxAbn5PpnSn82kzs" Ids="MQwoLEekibLvzWzut8sukG,IQiRfFrZkiFoTXDHWDn8j8" IsHidden="true" />
-          <Link Id="DqIClqlosaJiWEm52vRP5A" Ids="CeecyAYX9DNDlnliGkdLqi,PRznP5HgZy7BEYOd0ORLIM" IsHidden="true" />
           <Link Id="POusCjO7ezFJSi1KJCrnC8" Ids="HlNx7V0140ChIU88mPHsfq,DwBDhCd1z1Pz2XyJooRUDu" IsHidden="true" />
           <Link Id="O7yPjO7wafRNCMZHM78tgq" Ids="Ns1sPymuSoC1Rb62AvyjMU,CP3POJEhe5sTTtYwAjYzoW" IsHidden="true" />
           <Link Id="DfxeGDqFGfb3KsThbHz7p9" Ids="NqmZ6Krn614jfV40wMEaHX,UMoc25yAXUw4unHKh4fWmd" />

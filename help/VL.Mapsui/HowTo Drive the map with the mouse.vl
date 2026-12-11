@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="DJ8pJkXZNgMFlAk0kMVpul" Bounds="60,90,520,62" ShowValueBox="true" isIOBox="true" Value="A map answers the mouse by itself. A Drag or ZoomByWheel wired on the map takes that gesture over. Here left-drag pans, the wheel zooms, two bangs step a level.">
+          <Pad Id="DJ8pJkXZNgMFlAk0kMVpul" Bounds="60,90,520,62" ShowValueBox="true" isIOBox="true" Value="A map answers the mouse by itself. Switch Interactive off and drive it with your own nodes. Here left-drag pans, the wheel zooms, two bangs step a level.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -61,21 +61,10 @@
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Map" />
               <PinReference Kind="InputPin" Name="Initial Zoom Level" />
-              <PinReference Kind="InputPin" Name="Initial Center Latitude" />
-              <PinReference Kind="InputPin" Name="Initial Center Longitude" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="KD4am46dE8fBQZT09hlWK7" Name="Layers" Kind="InputPin" />
-            <Pin Id="QDwazqEQUImLdssArSFQJ1" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="139.7">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
-            <Pin Id="HH23whzj9fAATtbw9G0vK1" Name="Initial Center Latitude" Kind="InputPin" DefaultValue="35.68">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
+            <Pin Id="TDuochwQPSZfu32XS1qk69" Name="Initial Center" Kind="InputPin" />
             <Pin Id="OnyR8xYAj3lzWMY7epD7mc" Name="Initial Zoom Level" Kind="InputPin" DefaultValue="5">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Integer32" />
@@ -83,6 +72,23 @@
             </Pin>
             <Pin Id="LZqdiLv5m2niwTisIpumX3" Name="Result" Kind="OutputPin" />
           </Node>
+          <Pad Id="LFgWjuQcUVCPFMeVitvkiZ" Comment="Interactive" Bounds="200,572,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+              </p:TypeAnnotation>
+              <p:ValueBoxSettings>
+                <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
+              </p:ValueBoxSettings>
+            </Pad>
+            <Pad Id="JaLSd7uMy7ldtmaBcjryRF" Bounds="310,577,300,44" ShowValueBox="true" isIOBox="true" Value="&lt; Interactive off: this patch drives the map itself. Left on, a drag would pan twice.">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="String" />
+              </p:TypeAnnotation>
+              <p:ValueBoxSettings>
+                <p:fontsize p:Type="Int32">9</p:fontsize>
+                <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+              </p:ValueBoxSettings>
+            </Pad>
           <Node Bounds="60,610,130,19" Id="OSnX7UWuRR2WM5aOrnHztz">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -90,6 +96,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="FDcCBoDeZtI8Dedx67wusU" Name="Map" Kind="InputPin" />
+            <Pin Id="JbayRutVHC5OVQksVaVdmF" Name="Interactive" Kind="InputPin" />
             <Pin Id="GmaAXb1qcgYwkbb9jOClPn" Name="Diagnostics" Kind="InputPin" />
             <Pin Id="Dm1pl2HPl9A40xFiIHBQ1h" Name="Result" Kind="OutputPin" />
           </Node>
@@ -322,6 +329,7 @@
         <Link Id="QOvlT4DzOemLKrKB8fqQj4" Ids="Aa9DLRikF6qCUV1H9WvCCX,P2KCEanqXE9FHxh4N88Ak0" />
         <Link Id="SNv2ZmqcDfKEVkNrIjgY4a" Ids="CTDySJqe0bZZs126QJu16w,CNPLoR1fBo00VvrTPLNW9K" />
         <Link Id="GSQ7oNpjWEy0YG6PTDfea3" Ids="L67HKdSNuZbjbjOwlbH3FI,FDcCBoDeZtI8Dedx67wusU" />
+        <Link Id="Mjv43NKH3EiRrqHYSGozMF" Ids="LFgWjuQcUVCPFMeVitvkiZ,JbayRutVHC5OVQksVaVdmF" />
       </Patch>
     </Node>
   </Patch>

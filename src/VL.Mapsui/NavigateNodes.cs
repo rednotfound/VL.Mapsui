@@ -40,6 +40,7 @@ public static class NavigateNodes
     /// </summary>
     /// <remarks>
     /// The Drag node is usually what you want: it remembers the previous position for you.
+    /// Switch the map's Interactive off first, or the map also answers the mouse by itself.
     /// </remarks>
     /// <param name="map">The map to move.</param>
     /// <param name="position">The current position, pixels from the top-left of the view.</param>
@@ -47,8 +48,6 @@ public static class NavigateNodes
     /// <returns>The same map.</returns>
     public static Map DragBetween(Map map, Vector2 position, Vector2 previousPosition)
     {
-        // Wired means the patch drags this map itself, so the built-in drag steps aside.
-        MapInteraction.DrivenByPatch(map, MapInteraction.Gesture.Drag);
         return Pan(map, position.X, position.Y, previousPosition.X, previousPosition.Y);
     }
 
@@ -114,6 +113,7 @@ public static class NavigateNodes
     /// </summary>
     /// <remarks>
     /// Feed it the change in the wheel, not the wheel itself: put MouseState's Wheel State through FrameDifference first.
+    /// Switch the map's Interactive off first, or the map also answers the mouse by itself.
     /// </remarks>
     /// <param name="map">The map to zoom.</param>
     /// <param name="position">The zoom centre, pixels from the top-left of the view.</param>
@@ -123,7 +123,6 @@ public static class NavigateNodes
     public static Map ZoomByWheel(Map map, Vector2 position, float wheelDelta = 0f, float notchSize = 1f)
     {
         // Stamped on every frame, wheel turning or not: the node being there is the claim.
-        MapInteraction.DrivenByPatch(map, MapInteraction.Gesture.Wheel);
         var steps = WheelSteps(wheelDelta, notchSize);
         return steps == 0 ? map : ZoomAt(map, position.X, position.Y, steps);
     }

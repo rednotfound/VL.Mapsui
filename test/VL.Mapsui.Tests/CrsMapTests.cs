@@ -203,15 +203,15 @@ public class CrsMapTests
         var features = new[] { Feature(Block()) };
         for (int frame = 0; frame < 3; frame++) p.Frame(features, Zone9);
 
-        ProjectNodes.ScreenToWorld(p.Map, out var lon, out var lat, new Vector2(200, 200));
-        ProjectNodes.WorldToScreen(p.Map, out var at, 139.7, 35.7);
-        MapInfoNodes.ViewportInfo(p.Map, out var clon, out _, out _, out _, out _);
-        Assert.True(double.IsNaN(lon) && double.IsNaN(lat) && double.IsNaN(clon));
+        ProjectNodes.ScreenToWorld(p.Map, out var world, new Vector2(200, 200));
+        ProjectNodes.WorldToScreen(p.Map, out var at, new Coordinate(139.7, 35.7));
+        MapInfoNodes.ViewportInfo(p.Map, out var center, out _, out _, out _);
+        Assert.True(double.IsNaN(world.X) && double.IsNaN(world.Y) && double.IsNaN(center.X));
         Assert.True(float.IsNaN(at.X));
 
         var before = p.Map.Navigator.Viewport.CenterX;
-        new CenterOnNode(() => 0).Update(p.Map, 139.7, 35.7, trigger: true);
-        new FlyToNode(() => 0).Update(p.Map, out _, 139.7, 35.7, trigger: true);
+        new CenterOnNode(() => 0).Update(p.Map, new Coordinate(139.7, 35.7), trigger: true);
+        new FlyToNode(() => 0).Update(p.Map, out _, new Coordinate(139.7, 35.7), trigger: true);
         Assert.Equal(before, p.Map.Navigator.Viewport.CenterX);
     }
 

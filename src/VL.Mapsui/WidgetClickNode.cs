@@ -40,6 +40,7 @@ namespace VL.Mapsui;
 /// <remarks>
 /// Gate dragging with Handled (Pressed AND NOT Handled), so a click on a button does not also pan.
 /// Only the moment of pressing counts, not holding.
+/// Switch the map's Interactive off first, or the map also answers the mouse by itself.
 /// </remarks>
 [ProcessNode(Name = "Click", Category = "Mapsui.Widgets")]
 public class WidgetClickNode
@@ -62,9 +63,6 @@ public class WidgetClickNode
     {
         handled = false;
         if (map is null) return null;
-
-        // A Click node on the map owns widget presses; the built-in press steps aside.
-        MapInteraction.DrivenByPatch(map, MapInteraction.Gesture.Click);
 
         if (pressed && !_wasPressed)
             handled = WidgetInput.Route(map, new global::Mapsui.MPoint(position.X, position.Y));

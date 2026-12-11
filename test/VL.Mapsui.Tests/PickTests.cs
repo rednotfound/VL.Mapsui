@@ -195,7 +195,8 @@ public class PickTests
         var layer = layerNode.Update(out _, out _, out _, new[] { Square("probe") })!;
         var (_, map) = MapOver(layer);
 
-        ProjectNodes.ScreenToWorld(map, out var longitude, out var latitude, new Vector2(5, 5));
+        ProjectNodes.ScreenToWorld(map, out var corner, new Vector2(5, 5));
+        var (longitude, latitude) = (corner.X, corner.Y);
 
         // Nothing is drawn in the corner, but it still has coordinates - and they are north-west
         // of the centre, because screen y counts down and latitude counts up.
@@ -210,8 +211,8 @@ public class PickTests
         var layer = layerNode.Update(out _, out _, out _, new[] { Square("probe") })!;
         var (_, map) = MapOver(layer);
 
-        ProjectNodes.ScreenToWorld(map, out var longitude, out var latitude, new Vector2(137, 251));
-        ProjectNodes.WorldToScreen(map, out var position, longitude, latitude);
+        ProjectNodes.ScreenToWorld(map, out var world, new Vector2(137, 251));
+        ProjectNodes.WorldToScreen(map, out var position, world);
         var (x, y) = (position.X, position.Y);
 
         Assert.Equal(137f, x, precision: 2);

@@ -35,11 +35,16 @@ namespace VL.Mapsui;
 // - The schema ends at the deepest level found in the folder: past it, Mapsui draws those tiles larger
 //   (overzoom) instead of asking for tiles that are not there.
 //
-// Only a change to what the folder IS (path, format, axis, credit) rebuilds; the folder is read for its
+// The tiles' format is read from the folder, not asked for (2026-12-12, the maintainer: a fixed choice
+// typed as a string is not vvvv's way, and an enum would still be a second place to say what the files
+// already say). The extension of the first tile found is the format; until then a Format pin had to
+// match it, and a mismatch drew nothing.
+//
+// Only a change to what the folder IS (path, axis, credit) rebuilds; the folder is read for its
 // levels then, not per frame. A tile source here owns no connection, so a rebuild leaks nothing.
 
 /// <summary>
-/// Shows tiles from a folder on disk, as {z}/{x}/{y}.png, as a map layer.
+/// Shows tiles from a folder on disk, as {z}/{x}/{y}.png or .jpg, as a map layer.
 /// </summary>
 /// <remarks>
 /// For maps offline or a big picture cut into tiles (gdal2tiles: switch TMS on).
@@ -66,7 +71,6 @@ public class TileFolderNode : IDisposable
     /// <param name="success">False while a connected folder cannot be drawn.</param>
     /// <param name="errorMessage">Why the folder is not drawn; empty otherwise. A whole path to {z}/{x}/{y} tiles.</param>
     /// <param name="folder">The folder holding the zoom level folders 0, 1, 2 ...</param>
-    /// <param name="format">The tiles' file extension: png, jpg or webp.</param>
     /// <param name="tms">On for rows counted from the bottom, as gdal2tiles writes them.</param>
     /// <param name="attribution">The credit the tiles' source requires. It is printed bottom right on the map.</param>
     /// <param name="opacity">0 is invisible, 1 is opaque.</param>
@@ -79,14 +83,13 @@ public class TileFolderNode : IDisposable
         out bool success,
         out string errorMessage,
         VLPath? folder = null,
-        string format = "png",
         [Pin(Name = "TMS")] bool tms = false,
         string attribution = "",
         float opacity = 1f,
         string name = "TileFolder",
         bool enabled = true)
     {
-        var problem = Check(folder, format, out var path, out var extension);
+        var problem = Check(folder, out var path);
         if (problem is not null)
         {
             Release();
@@ -96,11 +99,11 @@ public class TileFolderNode : IDisposable
             return null;
         }
 
-        var key = string.Join("\n", path!.ToLowerInvariant(), extension, tms ? "tms" : "xyz", attribution ?? "");
+        var key = string.Join("\n", path!.ToLowerInvariant(), tms ? "tms" : "xyz", attribution ?? "");
         if (_layer is null || key != _key)
         {
             Release();
-            _layer = Build(path!, extension!, tms, attribution ?? "", out _error, out _levels);
+            _layer = Build(path!, tms, attribution ?? "", out _error, out _levels);
             _key = key;
             if (_layer is not null) LayersBuilt++;
         }
@@ -116,22 +119,20 @@ public class TileFolderNode : IDisposable
     }
 
     // Every frame, so a folder deleted or renamed under a running patch is reported. Cheap: two stats.
-    static string? Check(VLPath? folder, string? format, out string? path, out string? extension)
+    static string? Check(VLPath? folder, out string? path)
     {
         path = null;
-        extension = (format ?? "").Trim().TrimStart('.').ToLowerInvariant();
         var p = folder?.ToString();
         // The folder's name only, not its path: an Error Message IOBox is narrow (ImageSymbolStyleNode.KeyFor).
         if (string.IsNullOrWhiteSpace(p)) return "";
         if (!Path.IsPathRooted(p)) return $"{p} is a relative path";
         if (File.Exists(p)) return $"{Path.GetFileName(p)} is a file, not a folder";
         if (!Directory.Exists(p)) return $"folder not found: {Path.GetFileName(p.TrimEnd('\\', '/'))}";
-        if (extension.Length == 0) return "Format is empty";
         path = Path.GetFullPath(p).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
         return null;
     }
 
-    static TileLayer? Build(string path, string extension, bool tms, string attribution, out string? error, out (int min, int max) levelsFound)
+    static TileLayer? Build(string path, bool tms, string attribution, out string? error, out (int min, int max) levelsFound)
     {
         var levels = Directory.EnumerateDirectories(path)
             .Select(d => int.TryParse(Path.GetFileName(d), NumberStyles.None, CultureInfo.InvariantCulture, out var z) ? z : -1)
@@ -148,14 +149,17 @@ public class TileFolderNode : IDisposable
         int min = levels[0], max = levels[^1];
         levelsFound = (min, max);
 
-        // A folder of .jpg read as png draws nothing and says nothing; say it here, from one column.
-        var column = Directory.EnumerateDirectories(Path.Combine(path, max.ToString(CultureInfo.InvariantCulture))).FirstOrDefault();
-        var sample = column is null ? null : Directory.EnumerateFiles(column).FirstOrDefault();
-        if (sample is not null && !string.Equals(Path.GetExtension(sample).TrimStart('.'), extension, StringComparison.OrdinalIgnoreCase))
+        // The format is the first tile's extension (FileCache reads {z}/{x}/{y}.<extension>).
+        var sample = levels
+            .SelectMany(z => Directory.EnumerateDirectories(Path.Combine(path, z.ToString(CultureInfo.InvariantCulture))))
+            .SelectMany(Directory.EnumerateFiles)
+            .FirstOrDefault(file => Path.GetExtension(file).Length > 1);
+        if (sample is null)
         {
-            error = $"the tiles are .{Path.GetExtension(sample).TrimStart('.')}, Format is {extension}";
+            error = $"no tiles in {Path.GetFileName(path)}";
             return null;
         }
+        var extension = Path.GetExtension(sample).TrimStart('.').ToLowerInvariant();
 
         // The folder exists (Check), so FileCache does not create one.
         // From level 0, not from the lowest level found: until 2026-12-11 the schema started at `min`,

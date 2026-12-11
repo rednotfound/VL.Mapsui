@@ -128,9 +128,9 @@ Measured across the 45 packs shipped with vvvv 7.4 and 17 community packages.
   2026-11-15 by the maintainer: the map reads the host's mouse itself, by default, the way
   `Camera [Skia]` and `SceneWindow`'s default camera do** - "nobody wants to build the floor; add
   data, and override when you need to", which is also how MapLibre, OpenLayers, Leaflet and deck.gl
-  ship. So "what the mouse means" comes off the never-bundle list **as a default with two ways
-  out**: `ToSkiaLayer`'s `Interactive` pin, and wiring the Navigate node, which takes that gesture
-  over. What stays on the list is the thing the incident was actually about: **nothing a mouse does
+  ship. So "what the mouse means" comes off the never-bundle list **as a default with one way
+  out**: `ToSkiaLayer`'s (and `MapWindow`'s) `Interactive` pin. (Until 2026-12-12 wiring a Navigate
+  node also took its gesture over, unseen; removed as a hidden effect, vvvv-node-design 1a.) What stays on the list is the thing the incident was actually about: **nothing a mouse does
   may rebuild the map.** A default without a way out is still forbidden. (A default basemap was
   built with it and withdrawn the same day: OpenStreetMap stays a layer the patch adds, and this
   package does not separate basemap from data - half the field does, half does not; NOTES.md.)

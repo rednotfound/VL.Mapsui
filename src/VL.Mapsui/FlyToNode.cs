@@ -1,6 +1,7 @@
 using System;
 using Mapsui;
 using Mapsui.Projections;
+using Coordinate = NetTopologySuite.Geometries.Coordinate;
 using VL.Core;
 using VL.Core.Import;
 using VL.Lib.Mathematics;
@@ -58,8 +59,7 @@ public class FlyToNode
 
     /// <param name="map">The map to move.</param>
     /// <param name="flying">True while on the way.</param>
-    /// <param name="longitude">Degrees east to arrive at.</param>
-    /// <param name="latitude">Degrees north to arrive at.</param>
+    /// <param name="center">Longitude (X) and latitude (Y) to arrive at, WGS84. Unconnected: Trigger does nothing.</param>
     /// <param name="zoomLevel">The zoom level to arrive at, as ZoomToLevel's.</param>
     /// <param name="duration">Seconds the flight takes. 0 chooses by the distance, as MapLibre.</param>
     /// <param name="transition">The curve of the flight's time, as on a Tweener.</param>
@@ -70,8 +70,7 @@ public class FlyToNode
     public Map Update(
         Map map,
         out bool flying,
-        double longitude = 0,
-        double latitude = 0,
+        Coordinate? center = null,
         int zoomLevel = 12,
         float duration = 0f,
         [Pin(Visibility = VL.Model.PinVisibility.Optional)] TweenerTransition transition = TweenerTransition.Sine,
@@ -84,9 +83,9 @@ public class FlyToNode
         var v = navigator.Viewport;
 
         // On a map with another SRID (phase 3's small version) degrees have nowhere to go.
-        if (_trigger.Fire(map, trigger) && MapCrs.IsWebMercator(MapCrs.Of(map)))
+        if (_trigger.Fire(map, trigger) && center is not null && MapCrs.IsWebMercator(MapCrs.Of(map)))
         {
-            var (x, y) = SphericalMercator.FromLonLat(longitude, latitude);
+            var (x, y) = SphericalMercator.FromLonLat(center.X, center.Y);
             var res = ZoomLadder.ResolutionOf(navigator, Math.Clamp(zoomLevel, 0, 22));
             _flight = new Flight(v.CenterX, v.CenterY, v.Resolution, x, y, res, Math.Max(1, v.Width), duration);
             _map = map;

@@ -37,8 +37,8 @@ public class PinCoverageTests
     [Fact]
     public void The_scan_sees_every_pin()
     {
-        // 177 inputs on 39 C# nodes, 2026-12-09; 178 with Geometry's Point Size, 2026-12-10.
+        // 177 inputs on 39 C# nodes, 2026-12-09; 178 with Geometry's Point Size, 2026-12-10; 177 without TileFolder's Format, 2026-12-12 (read from the folder); 173 with longitude/latitude as one Coordinate (Map, CenterOn, FlyTo, WorldToScreen).
         // A scan that silently found fewer would pass anything.
-        Assert.Equal(178, Pins().Count());
+        Assert.Equal(173, Pins().Count());
     }
 }

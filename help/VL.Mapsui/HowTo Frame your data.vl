@@ -119,26 +119,35 @@
             <Pin Id="UlbwJcm4DG32S9Y0XhLNup" Name="Input 2" Kind="InputPin" />
             <Pin Id="Gdp0sgBEZJB21q2XKoPaiA" Name="Result" Kind="OutputPin" />
           </Node>
+          <Node Bounds="140,410,80,19" Id="NYGdmefl4I2ovJNO3be0fC">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Coordinate" />
+              <PinReference Kind="InputPin" Name="X" />
+              <PinReference Kind="InputPin" Name="Y" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="PTnmHLL5Eel7vLFAu9x0sd" Name="X" Kind="InputPin" DefaultValue="135.7581">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="NEyCGccILrWITh2TZeKxXD" Name="Y" Kind="InputPin" DefaultValue="34.9859">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="BcIGtt0B5odgDelVRpNqoT" Name="Result" Kind="OutputPin" />
+          </Node>
           <Node Bounds="60,440,110,19" Id="NspsaQYaHqRvvQKzS8BFBs">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Map" />
               <PinReference Kind="InputPin" Name="Initial Zoom Level" />
-              <PinReference Kind="InputPin" Name="Initial Center Latitude" />
-              <PinReference Kind="InputPin" Name="Initial Center Longitude" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="O1gN7SStOJ8fGKnBpQ527V" Name="Layers" Kind="InputPin" />
-            <Pin Id="J2jtEhbQtDSp3fnxqWLINk" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="135.7581">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
-            <Pin Id="MpVJKictEL7UoHXBMvNWNt" Name="Initial Center Latitude" Kind="InputPin" DefaultValue="34.9859">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
+            <Pin Id="Irw12UgEPJQ0XY4JdnccRw" Name="Initial Center" Kind="InputPin" />
             <Pin Id="ErHRCSGE3In1qfxpOB4PkP" Name="Initial Zoom Level" Kind="InputPin" DefaultValue="13">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Integer32" />
@@ -281,6 +290,7 @@
           <Fragment Id="V94lGoAOH0dY6VMH9VqkXR" Patch="LzH6pmubg9O35smxqVIBeD" Enabled="true" />
           <Fragment Id="EWeoHuSGU2CCTnng2jmImk" Patch="Ao5iAD8fsO3KYeA7QU9aFC" Enabled="true" />
         </ProcessDefinition>
+        <Link Id="M9569HQSbBxBePqWSb8rwu" Ids="BcIGtt0B5odgDelVRpNqoT,Irw12UgEPJQ0XY4JdnccRw" />
         <Link Id="QHiheKWRNPQvsV0xOCx0SH" Ids="VPu0ky4RWMVCaSQtIHDs3l,NgCieiVvlWmSYocZPQQ3U4" />
         <Link Id="TtrB2NZukgGqNNbhOLhNbV" Ids="VzX39cU7YacnKhnOypAXOl,BioNz8exuxnTiJG37WQmJJ" />
         <Link Id="JArZljGtoWBTShPpdZPMEc" Ids="OKjSY8duzfQitHZ5P7TsTY,LwJeFPlRvEvCFOs82ab61k" />

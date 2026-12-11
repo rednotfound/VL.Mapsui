@@ -29,21 +29,21 @@ public class NodeSwitchesTests
         var map = SizedMap();
         var node = new CenterOnNode(() => 0);
 
-        node.Update(map, 10, 50, trigger: false);
+        node.Update(map, new Coordinate(10, 50), trigger: false);
         var untouched = map.Navigator.Viewport.CenterX;
         Assert.NotEqual(SphericalMercator.FromLonLat(10, 50).x, untouched, precision: 0);
 
-        node.Update(map, 10, 50, trigger: true);
+        node.Update(map, new Coordinate(10, 50), trigger: true);
         Assert.Equal(SphericalMercator.FromLonLat(10, 50).x, map.Navigator.Viewport.CenterX, precision: 0);
 
         // Held on, as a Toggle would: the view is the user's again, so a drag is not undone.
         map.Navigator.CenterOn(0, 0);
-        for (int frame = 0; frame < 10; frame++) node.Update(map, 10, 50, trigger: true);
+        for (int frame = 0; frame < 10; frame++) node.Update(map, new Coordinate(10, 50), trigger: true);
         Assert.Equal(0, map.Navigator.Viewport.CenterX, precision: 0);
 
         // Off and on again is a second edge.
-        node.Update(map, 10, 50, trigger: false);
-        node.Update(map, 10, 50, trigger: true);
+        node.Update(map, new Coordinate(10, 50), trigger: false);
+        node.Update(map, new Coordinate(10, 50), trigger: true);
         Assert.Equal(SphericalMercator.FromLonLat(10, 50).x, map.Navigator.Viewport.CenterX, precision: 0);
     }
 
@@ -56,15 +56,15 @@ public class NodeSwitchesTests
         map.Navigator.SetSize(800, 600);
         var node = new CenterOnNode(() => 0);
 
-        node.Update(map, 10, 50, trigger: true);       // frame 1: not drawn yet
+        node.Update(map, new Coordinate(10, 50), trigger: true);       // frame 1: not drawn yet
         Nav.Drawn(map);                                 // the renderer's first draw runs Home
-        node.Update(map, 10, 50, trigger: false);       // frame 2: the Bang has gone back to off
+        node.Update(map, new Coordinate(10, 50), trigger: false);       // frame 2: the Bang has gone back to off
 
         Assert.Equal(SphericalMercator.FromLonLat(10, 50).x, map.Navigator.Viewport.CenterX, precision: 0);
 
         // And it was one edge: later frames leave the view to the mouse.
         map.Navigator.CenterOn(0, 0);
-        node.Update(map, 10, 50, trigger: false);
+        node.Update(map, new Coordinate(10, 50), trigger: false);
         Assert.Equal(0, map.Navigator.Viewport.CenterX, precision: 0);
     }
 

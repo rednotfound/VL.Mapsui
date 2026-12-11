@@ -82,11 +82,14 @@ public class TileFolderTests : IDisposable
         Assert.Null(node.Update(out _, out _, out _, out var empty, new VLPath(_root)));
         Assert.Equal($"no zoom level folders in {Path.GetFileName(_root)}", empty);
 
-        TileFolderFacts.Level1(_root);
-        Assert.Null(node.Update(out _, out _, out _, out var wrong, new VLPath(_root), format: "jpg"));
-        Assert.Equal("the tiles are .png, Format is jpg", wrong);
+        // level folders without a tile in them
+        Directory.CreateDirectory(Path.Combine(_root, "3", "1"));
+        Assert.Null(node.Update(out _, out _, out _, out var wrong, new VLPath(_root)));
+        Assert.Equal($"no tiles in {Path.GetFileName(_root)}", wrong);
+        Directory.Delete(Path.Combine(_root, "3"), true);
 
-        Assert.NotNull(node.Update(out _, out _, out _, out var ok, new VLPath(_root), format: ".PNG"));
+        TileFolderFacts.Level1(_root);
+        Assert.NotNull(node.Update(out _, out _, out _, out var ok, new VLPath(_root)));
         Assert.Equal("", ok);
         _out.WriteLine($"{none} | {isFile} | {empty} | {wrong} | {ok}");
     }
@@ -110,7 +113,7 @@ public class TileFolderTests : IDisposable
     {
         var node = new TileFolderNode();
         var layer = (global::Mapsui.Tiling.Layers.TileLayer)node.Update(out var min, out var max, out _, out var status,
-            new VLPath(Path.Combine(HelpFolder(), "plan tiles")), format: "jpg", tms: true)!;
+            new VLPath(Path.Combine(HelpFolder(), "plan tiles")), tms: true)!;
 
         Assert.Equal("", status);
         Assert.Equal((14, 16), (min, max));
@@ -124,7 +127,7 @@ public class TileFolderTests : IDisposable
     {
         using var map = new MapNode();
         var node = new TileFolderNode();
-        var layer = node.Update(out _, out _, out _, out _, new VLPath(Path.Combine(HelpFolder(), "plan tiles")), format: "jpg", tms: true)!;
+        var layer = node.Update(out _, out _, out _, out _, new VLPath(Path.Combine(HelpFolder(), "plan tiles")), tms: true)!;
         var m = map.Update(out _, out _, new[] { layer }, initialZoomLevel: 15);
         m.Navigator.SetSize(800, 600);
         Nav.Drawn(m);
@@ -191,8 +194,8 @@ public class TileFolderTests : IDisposable
         using var picture = Draw(new ImageLayerNode().Update(out _, out _, SKImage.FromEncodedData(File.ReadAllBytes(Path.Combine(help, "plan.png"))), bounds));
 
         var node = new TileFolderNode();
-        using var tms = Draw(node.Update(out var min, out var max, out _, out var status, new VLPath(Path.Combine(help, "plan tiles")), format: "jpg", tms: true)!);
-        using var xyz = Draw(new TileFolderNode().Update(out _, out _, out _, out _, new VLPath(Path.Combine(help, "plan tiles")), format: "jpg")!);
+        using var tms = Draw(node.Update(out var min, out var max, out _, out var status, new VLPath(Path.Combine(help, "plan tiles")), tms: true)!);
+        using var xyz = Draw(new TileFolderNode().Update(out _, out _, out _, out _, new VLPath(Path.Combine(help, "plan tiles")))!);
 
         double right = MeanDifference(picture, tms), wrong = MeanDifference(picture, xyz);
         _out.WriteLine($"{status}; mean difference with TMS {right:0.0}, without {wrong:0.0}");

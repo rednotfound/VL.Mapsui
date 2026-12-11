@@ -82,7 +82,7 @@ public class LabelStyleNode
     /// <param name="style">An optional style to draw under the labels, for example a VectorStyle.</param>
     /// <param name="attribute">The name of the attribute to write. Empty passes Style through unchanged.</param>
     /// <param name="color">Text colour. Unconnected gives black.</param>
-    /// <param name="size">Text size.</param>
+    /// <param name="size">Text size in pixels.</param>
     /// <param name="haloColor">The outline around the text. Unconnected gives white.</param>
     /// <param name="haloWidth">Halo width in pixels; 0 draws none.</param>
     /// <param name="backgroundColor">A box behind the text. Unconnected or transparent draws none.</param>

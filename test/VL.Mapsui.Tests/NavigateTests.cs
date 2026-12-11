@@ -125,8 +125,7 @@ public class NavigateTests
 
         using var node = new MapNode();
         var map = node.Update(out _, out _, layers: new[] { layer! },
-                              initialCenterLongitude: Lon,
-                              initialCenterLatitude: Lat,
+                              initialCenter: new global::NetTopologySuite.Geometries.Coordinate(Lon, Lat),
                               initialZoomLevel: 2);
 
         map.Navigator.SetSize(896, 752);
@@ -467,10 +466,10 @@ public class NavigateTests
         var map = node.Update(out _, out _);
 
         Nav.CenterOn(map, Lon, Lat);
-        MapInfoNodes.ViewportInfo(map, out var lon, out var lat, out _, out _, out _);
+        MapInfoNodes.ViewportInfo(map, out var center, out _, out _, out _);
 
-        Assert.Equal(Lon, lon, 6);
-        Assert.Equal(Lat, lat, 6);
+        Assert.Equal(Lon, center.X, 6);
+        Assert.Equal(Lat, center.Y, 6);
     }
 
     [Fact]
@@ -482,7 +481,8 @@ public class NavigateTests
         var map = node.Update(out _, out _);
 
         Nav.CenterOn(map, Lon, Lat);
-        MapInfoNodes.ViewportInfo(map, out var lon, out var lat, out _, out _, out _);
+        MapInfoNodes.ViewportInfo(map, out var center, out _, out _, out _);
+        var (lon, lat) = (center.X, center.Y);
 
         Assert.True(lon > 100, $"longitude came back as {lon}, which looks like the latitude");
         Assert.True(lat < 90, $"latitude came back as {lat}, which is off the planet");

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mapsui;
@@ -62,6 +62,8 @@ namespace VL.Mapsui;
 [ProcessNode(Name = "Map", Category = "Mapsui")]
 public class MapNode : IDisposable
 {
+    internal const double DefaultLongitude = 139.7, DefaultLatitude = 35.68;
+
     readonly Map _map = new();
     ILayer[] _current = Array.Empty<ILayer>();
 
@@ -87,8 +89,7 @@ public class MapNode : IDisposable
     /// Configures the map with its layers.
     /// </summary>
     /// <param name="layers">The layers, bottom first.</param>
-    /// <param name="initialCenterLongitude">Longitude of the centre when the map first appears.</param>
-    /// <param name="initialCenterLatitude">Latitude of the centre when the map first appears.</param>
+    /// <param name="initialCenter">Longitude (X) and latitude (Y) of the centre when the map first appears. Unconnected: Tokyo.</param>
     /// <param name="initialZoomLevel">Zoom level when the map first appears.</param>
     /// <param name="minZoomLevel">The map never zooms out further than this level. 0: the whole world.</param>
     /// <param name="maxZoomLevel">The map never zooms in further than this level. 0: level 24.</param>
@@ -101,8 +102,7 @@ public class MapNode : IDisposable
         out bool success,
         out string errorMessage,
         IEnumerable<ILayer>? layers = null,
-        double initialCenterLongitude = 139.7,
-        double initialCenterLatitude = 35.68,
+        Coordinate? initialCenter = null,
         int initialZoomLevel = 12,
         [Pin(Name = "SRID", Visibility = VL.Model.PinVisibility.Optional)] int srid = MapCrs.WebMercator,
         [Pin(Visibility = VL.Model.PinVisibility.Optional)] int minZoomLevel = 0,
@@ -116,7 +116,10 @@ public class MapNode : IDisposable
             // Home runs once the viewport has a size, which the renderer sets. Calling the
             // navigator here would be a no-op, and skipping Home altogether leaves the map at a
             // default resolution that shows nothing at all - no error, just an empty window.
-            (_centerX, _centerY) = SphericalMercator.FromLonLat(initialCenterLongitude, initialCenterLatitude);
+            // A position is one value, an NTS Coordinate (X = longitude, Y = latitude, double), since
+            // 2026-12-12 (the maintainer): two loose doubles were two pins for one thing. A Coordinate
+            // cannot be a compile-time default, so unconnected means Tokyo, as the two pins said before.
+            (_centerX, _centerY) = SphericalMercator.FromLonLat(initialCenter?.X ?? DefaultLongitude, initialCenter?.Y ?? DefaultLatitude);
             _initialZoomLevel = initialZoomLevel;
             // The wheel, ZoomIn, ZoomOut and ZoomToLevel step through these levels on every map, not
             // through whatever the enabled tile layers declare (ZoomLadder.Levels).

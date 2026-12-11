@@ -105,15 +105,33 @@
             <Pin Id="BM3ECtdexkYzqunv3hLh1Q" Name="Input 2" Kind="InputPin" />
             <Pin Id="QM5zmt5O6SWto812Gevbco" Name="Result" Kind="OutputPin" />
           </Node>
+          <Node Bounds="180,620,80,19" Id="FCzXzN8L0VPq2t2BsB5YoU">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Coordinate" />
+              <PinReference Kind="InputPin" Name="X" />
+              <PinReference Kind="InputPin" Name="Y" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="RGjvff82leIYJ4L4XTQz0F" Name="X" Kind="InputPin" DefaultValue="139.76">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="NaarxVIIH3Uecz2hWMlJU0" Name="Y" Kind="InputPin" DefaultValue="35.68">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="JgvhrmTm9bs2ivYR8U5g3b" Name="Result" Kind="OutputPin" />
+          </Node>
           <Node Bounds="60,650,110,19" Id="U0rlcR1wZfzAxX7YJUb8Ms">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MapWindow" />
               <PinReference Kind="InputPin" Name="Bound to Document" />
               <PinReference Kind="InputPin" Name="Bounds" />
-              <PinReference Kind="InputPin" Name="Initial Center Longitude" />
               <PinReference Kind="InputPin" Name="Initial Zoom Level" />
-              <PinReference Kind="InputPin" Name="Initial Center Latitude" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="FSQzglrdhAgPAzwkXZ1OQa" Name="Node Context" Kind="InputPin" IsHidden="true" />
@@ -130,16 +148,7 @@
             <Pin Id="KbZgKYKdFn83FmGL7SpVsa" Name="Map" Kind="OutputPin" />
             <Pin Id="TPh64WlJZYHt36hJEzwr5s" Name="Layers" Kind="InputPin" />
             <Pin Id="RWepsfwhkElK99wQ1cEtol" Name="Title" Kind="InputPin" />
-            <Pin Id="PqpeduPFuNOTgrsHYEfROy" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="139.76">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
-            <Pin Id="PVYOBbwGBAASTqFanlcKp4" Name="Initial Center Latitude" Kind="InputPin" DefaultValue="35.68">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
+            <Pin Id="FLY4cv2hBZxSkTDhOMMYKO" Name="Initial Center" Kind="InputPin" />
             <Pin Id="AeKO5GFBtlaeT3wdy8gUDA" Name="Initial Zoom Level" Kind="InputPin" DefaultValue="12">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Integer32" />
@@ -223,6 +232,7 @@
           <Fragment Id="LUb39bobp6YnvvWrj3IoJT" Patch="TXj4MGrqAZL9Knid5hfpzS" Enabled="true" />
           <Fragment Id="JmZQZbtCcSqPcj9XdIDgMQ" Patch="AAqhxPdVsDqWUkiIGKgU3w" Enabled="true" />
         </ProcessDefinition>
+        <Link Id="CsNUiKuYwKqPZ1jpS9WnVo" Ids="JgvhrmTm9bs2ivYR8U5g3b,FLY4cv2hBZxSkTDhOMMYKO" />
         <Link Id="HK4nDA2YuylwYmi28PPue9" Ids="J4YHU7tfiVTa5eaqNX1TC4,CYu3N7Mb9e69uzgH1mqGzy" />
         <Link Id="QJEGsDbGHwTkfw63WAvg4e" Ids="EiL990US7WW7M1FTgBjwtN,UdItBsBxY6KAcyqGmsBv1V" />
         <Link Id="RevrGgpWZuqDhMMzivXpG8" Ids="FMfEpBHuIqTezmxxp8vsCJ,CR1o95Q85cGoSmVSqC1HW1" />
@@ -236,4 +246,5 @@
     </Node>
   </Patch>
   <NugetDependency Id="Os18BrktwfzYvX4nMM6JXM" Location="VL.Mapsui" />
+  <NugetDependency Id="PcROR6RxSWHDesg6AxlxaN" Location="VL.NetTopologySuite" />
 </Document>

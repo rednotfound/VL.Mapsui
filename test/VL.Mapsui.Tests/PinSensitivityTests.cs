@@ -32,6 +32,8 @@ namespace VL.Mapsui.Tests;
 // cannot leak into the next. No network: tile layers are read back by the URL they would ask for.
 public class PinSensitivityTests
 {
+    static global::NetTopologySuite.Geometries.Coordinate At(double lon, double lat) => new(lon, lat);
+
     // ---- what a user can see -------------------------------------------------------------------
 
     static string Hash(SKBitmap b) => Convert.ToHexString(SHA1.HashData(b.Bytes))[..12];
@@ -106,7 +108,7 @@ public class PinSensitivityTests
 
     static Map NewMap(double lon = 0, double lat = 0)
     {
-        var map = new MapNode().Update(out _, out _, initialCenterLongitude: lon, initialCenterLatitude: lat);
+        var map = new MapNode().Update(out _, out _, initialCenter: new global::NetTopologySuite.Geometries.Coordinate(lon, lat));
         map.Navigator.SetSize(400, 400);
         return Nav.Drawn(map);
     }
@@ -220,10 +222,9 @@ public class PinSensitivityTests
                 return ((new RasterizeNode().Update(out _, out _, source) as RasterizingTileLayer)?.SourceLayer.Extent)?.ToString() ?? "no layer";
             };
 
-            case "TileFolder.folder": return c => { new TileFolderNode().Update(out _, out _, out _, out var s, new VLPath(c ? Help() : Help("plan tiles")), "jpg"); return s; };
-            case "TileFolder.format": return c => { new TileFolderNode().Update(out _, out _, out _, out var s, new VLPath(Help("plan tiles")), c ? "png" : "jpg"); return s; };
-            case "TileFolder.tms": return c => ((new TileFolderNode().Update(out _, out _, out _, out _, new VLPath(Help("plan tiles")), "jpg", tms: c) as TileLayer)?.TileSource.Schema.YAxis.ToString()) ?? "no layer";
-            case "TileFolder.attribution": return c => Credit(new TileFolderNode().Update(out _, out _, out _, out _, new VLPath(Help("plan tiles")), "jpg", attribution: c ? "the plan's author" : ""));
+            case "TileFolder.folder": return c => { new TileFolderNode().Update(out _, out _, out _, out var s, new VLPath(c ? Help() : Help("plan tiles"))); return s; };
+            case "TileFolder.tms": return c => ((new TileFolderNode().Update(out _, out _, out _, out _, new VLPath(Help("plan tiles")), tms: c) as TileLayer)?.TileSource.Schema.YAxis.ToString()) ?? "no layer";
+            case "TileFolder.attribution": return c => Credit(new TileFolderNode().Update(out _, out _, out _, out _, new VLPath(Help("plan tiles")), attribution: c ? "the plan's author" : ""));
 
             case "OpenStreetMap.cache": return c => CacheOf(cache => new OpenStreetMapLayerNode().Update(out _, out _, out _, cache: cache, enabled: true), c);
 
@@ -244,23 +245,21 @@ public class PinSensitivityTests
 
             // The map.
             case "Map.layers": return c => { var m = new MapNode().Update(out _, out var s, layers: c ? new[] { new MemoryLayer("one") } : null); return $"{m.Layers.Count} {s}"; };
-            case "Map.initialCenterLongitude": return c => View(Sized(new MapNode().Update(out _, out _, initialCenterLongitude: c ? 10 : 0)));
-            case "Map.initialCenterLatitude": return c => View(Sized(new MapNode().Update(out _, out _, initialCenterLatitude: c ? 10 : 0)));
+            case "Map.initialCenter": return c => View(Sized(new MapNode().Update(out _, out _, initialCenter: c ? At(10, 10) : At(0, 0))));
             case "Map.initialZoomLevel": return c => View(Sized(new MapNode().Update(out _, out _, initialZoomLevel: c ? 5 : 12)));
             case "Map.srid": return c => { var m = new MapNode().Update(out _, out var s, srid: c ? 6677 : 3857); return $"{m.CRS} {s}"; };
             case "Map.minZoomLevel": return c => View(Sized(new MapNode().Update(out _, out _, minZoomLevel: c ? 14 : 0)));
             case "Map.maxZoomLevel": return c => View(Sized(new MapNode().Update(out _, out _, maxZoomLevel: c ? 10 : 0)));
-            case "Map.maxBounds": return c => View(Sized(new MapNode().Update(out _, out _, initialCenterLongitude: 0, maxBounds: c ? Box(100, 10, 101, 11) : null)));
+            case "Map.maxBounds": return c => View(Sized(new MapNode().Update(out _, out _, initialCenter: At(0, 35.68), maxBounds: c ? Box(100, 10, 101, 11) : null)));
 
             // The Navigate nodes: the view after the action. A `map` case hands the node another map
             // and looks at the first: the node moves the map it is given and no other.
-            case "CenterOn.map": return c => Acted(c, m => new CenterOnNode(() => 0).Update(m, 10, 10, trigger: true));
-            case "CenterOn.longitude": return c => Glide(clk => { var n = new CenterOnNode(() => clk.T); return (m, t) => n.Update(m, c ? 20 : 10, 10, 2, trigger: t); });
-            case "CenterOn.latitude": return c => Glide(clk => { var n = new CenterOnNode(() => clk.T); return (m, t) => n.Update(m, 10, c ? 20 : 10, 2, trigger: t); });
-            case "CenterOn.duration": return c => Glide(clk => { var n = new CenterOnNode(() => clk.T); return (m, t) => n.Update(m, 10, 10, c ? 0 : 2, trigger: t); });
-            case "CenterOn.transition": return c => Glide(clk => { var n = new CenterOnNode(() => clk.T); return (m, t) => n.Update(m, 10, 10, 2, c ? TweenerTransition.Linear : TweenerTransition.Sine, trigger: t); });
-            case "CenterOn.mode": return c => Glide(clk => { var n = new CenterOnNode(() => clk.T); return (m, t) => n.Update(m, 10, 10, 2, TweenerTransition.Cubic, c ? TweenerMode.Out : TweenerMode.In, trigger: t); });
-            case "CenterOn.trigger": return c => { var m = NewMap(); new CenterOnNode(() => 0).Update(m, 10, 10, trigger: c); return View(m); };
+            case "CenterOn.map": return c => Acted(c, m => new CenterOnNode(() => 0).Update(m, At(10, 10), trigger: true));
+            case "CenterOn.center": return c => Glide(clk => { var n = new CenterOnNode(() => clk.T); return (m, t) => n.Update(m, c ? At(20, 10) : At(10, 10), 2, trigger: t); });
+            case "CenterOn.duration": return c => Glide(clk => { var n = new CenterOnNode(() => clk.T); return (m, t) => n.Update(m, At(10, 10), c ? 0 : 2, trigger: t); });
+            case "CenterOn.transition": return c => Glide(clk => { var n = new CenterOnNode(() => clk.T); return (m, t) => n.Update(m, At(10, 10), 2, c ? TweenerTransition.Linear : TweenerTransition.Sine, trigger: t); });
+            case "CenterOn.mode": return c => Glide(clk => { var n = new CenterOnNode(() => clk.T); return (m, t) => n.Update(m, At(10, 10), 2, TweenerTransition.Cubic, c ? TweenerMode.Out : TweenerMode.In, trigger: t); });
+            case "CenterOn.trigger": return c => { var m = NewMap(); new CenterOnNode(() => 0).Update(m, At(10, 10), trigger: c); return View(m); };
 
             case "ZoomToLevel.map": return c => Acted(c, m => new ZoomToLevelNode(() => 0).Update(m, 5, trigger: true));
             case "ZoomToLevel.zoomLevel": return c => Glide(clk => { var n = new ZoomToLevelNode(() => clk.T); return (m, t) => n.Update(m, c ? 3 : 6, 2, trigger: t); });
@@ -269,14 +268,13 @@ public class PinSensitivityTests
             case "ZoomToLevel.mode": return c => Glide(clk => { var n = new ZoomToLevelNode(() => clk.T); return (m, t) => n.Update(m, 5, 2, TweenerTransition.Cubic, c ? TweenerMode.Out : TweenerMode.In, trigger: t); });
             case "ZoomToLevel.trigger": return c => { var m = NewMap(); new ZoomToLevelNode(() => 0).Update(m, 5, trigger: c); return View(m); };
 
-            case "FlyTo.map": return c => Acted(c, m => { var clk = new Clock(); var n = new FlyToNode(() => clk.T); n.Update(m, out _, 10, 10, 5, trigger: true); clk.T = 60; return n.Update(m, out _, 10, 10, 5); });
-            case "FlyTo.longitude": return c => Glide(clk => { var n = new FlyToNode(() => clk.T); return (m, t) => n.Update(m, out _, c ? 20 : 10, 10, 5, 2, trigger: t); });
-            case "FlyTo.latitude": return c => Glide(clk => { var n = new FlyToNode(() => clk.T); return (m, t) => n.Update(m, out _, 10, c ? 20 : 10, 5, 2, trigger: t); });
-            case "FlyTo.zoomLevel": return c => Glide(clk => { var n = new FlyToNode(() => clk.T); return (m, t) => n.Update(m, out _, 10, 10, c ? 8 : 5, 2, trigger: t); });
-            case "FlyTo.duration": return c => Glide(clk => { var n = new FlyToNode(() => clk.T); return (m, t) => n.Update(m, out _, 10, 10, 5, c ? 4 : 2, trigger: t); });
-            case "FlyTo.transition": return c => Glide(clk => { var n = new FlyToNode(() => clk.T); return (m, t) => n.Update(m, out _, 10, 10, 5, 2, c ? TweenerTransition.Linear : TweenerTransition.Sine, trigger: t); });
-            case "FlyTo.mode": return c => Glide(clk => { var n = new FlyToNode(() => clk.T); return (m, t) => n.Update(m, out _, 10, 10, 5, 2, TweenerTransition.Cubic, c ? TweenerMode.Out : TweenerMode.In, trigger: t); });
-            case "FlyTo.trigger": return c => { var m = NewMap(); var clk = new Clock(); var n = new FlyToNode(() => clk.T); n.Update(m, out _, 10, 10, 5, trigger: c); clk.T = 60; n.Update(m, out _, 10, 10, 5); return View(m); };
+            case "FlyTo.map": return c => Acted(c, m => { var clk = new Clock(); var n = new FlyToNode(() => clk.T); n.Update(m, out _, At(10, 10), 5, trigger: true); clk.T = 60; return n.Update(m, out _, At(10, 10), 5); });
+            case "FlyTo.center": return c => Glide(clk => { var n = new FlyToNode(() => clk.T); return (m, t) => n.Update(m, out _, c ? At(20, 10) : At(10, 10), 5, 2, trigger: t); });
+            case "FlyTo.zoomLevel": return c => Glide(clk => { var n = new FlyToNode(() => clk.T); return (m, t) => n.Update(m, out _, At(10, 10), c ? 8 : 5, 2, trigger: t); });
+            case "FlyTo.duration": return c => Glide(clk => { var n = new FlyToNode(() => clk.T); return (m, t) => n.Update(m, out _, At(10, 10), 5, c ? 4 : 2, trigger: t); });
+            case "FlyTo.transition": return c => Glide(clk => { var n = new FlyToNode(() => clk.T); return (m, t) => n.Update(m, out _, At(10, 10), 5, 2, c ? TweenerTransition.Linear : TweenerTransition.Sine, trigger: t); });
+            case "FlyTo.mode": return c => Glide(clk => { var n = new FlyToNode(() => clk.T); return (m, t) => n.Update(m, out _, At(10, 10), 5, 2, TweenerTransition.Cubic, c ? TweenerMode.Out : TweenerMode.In, trigger: t); });
+            case "FlyTo.trigger": return c => { var m = NewMap(); var clk = new Clock(); var n = new FlyToNode(() => clk.T); n.Update(m, out _, At(10, 10), 5, trigger: c); clk.T = 60; n.Update(m, out _, At(10, 10), 5); return View(m); };
 
             case "ZoomIn.map": return c => Acted(c, m => new ZoomInNode().Update(m, true));
             case "ZoomIn.trigger": return c => { var m = NewMap(); new ZoomInNode().Update(m, c); return Settled(m); };
@@ -312,12 +310,11 @@ public class PinSensitivityTests
             // Reading the map.
             case "Pick.map": return c => Picked(c ? NewMap() : WithData(a), new Vector2(200, 200));
             case "Pick.position": return c => Picked(WithData(a), c ? new Vector2(5, 5) : new Vector2(200, 200));
-            case "ScreenToWorld.map": return c => { ProjectNodes.ScreenToWorld(NewMap(c ? 10 : 0), out var lon, out var lat, new Vector2(100, 100)); return $"{lon:F6} {lat:F6}"; };
-            case "ScreenToWorld.position": return c => { ProjectNodes.ScreenToWorld(NewMap(), out var lon, out var lat, new Vector2(c ? 300 : 100, 100)); return $"{lon:F6} {lat:F6}"; };
-            case "WorldToScreen.map": return c => { ProjectNodes.WorldToScreen(NewMap(c ? 0.001 : 0), out var p, 0, 0); return p.ToString(); };
-            case "WorldToScreen.longitude": return c => { ProjectNodes.WorldToScreen(NewMap(), out var p, c ? 0.001 : 0, 0); return p.ToString(); };
-            case "WorldToScreen.latitude": return c => { ProjectNodes.WorldToScreen(NewMap(), out var p, 0, c ? 0.001 : 0); return p.ToString(); };
-            case "ViewportInfo.map": return c => { MapInfoNodes.ViewportInfo(NewMap(c ? 10 : 0), out var lon, out var lat, out var res, out var w, out var h); return $"{lon:F4} {lat:F4} {res:G6} {w} {h}"; };
+            case "ScreenToWorld.map": return c => { ProjectNodes.ScreenToWorld(NewMap(c ? 10 : 0), out var w, new Vector2(100, 100)); return $"{w.X:F6} {w.Y:F6}"; };
+            case "ScreenToWorld.position": return c => { ProjectNodes.ScreenToWorld(NewMap(), out var w, new Vector2(c ? 300 : 100, 100)); return $"{w.X:F6} {w.Y:F6}"; };
+            case "WorldToScreen.map": return c => { ProjectNodes.WorldToScreen(NewMap(c ? 0.001 : 0), out var p, At(0, 0)); return p.ToString(); };
+            case "WorldToScreen.coordinate": return c => { ProjectNodes.WorldToScreen(NewMap(), out var p, c ? At(0.001, 0.001) : At(0, 0)); return p.ToString(); };
+            case "ViewportInfo.map": return c => { MapInfoNodes.ViewportInfo(NewMap(c ? 10 : 0), out var center, out var res, out var w, out var h); return $"{center.X:F4} {center.Y:F4} {res:G6} {w} {h}"; };
             case "LayerInfo.map": return c => { MapInfoNodes.LayerInfo(c ? WithData(a) : NewMap(), out var n, out _, out var names); return $"{n} {names}"; };
 
             // Widgets.

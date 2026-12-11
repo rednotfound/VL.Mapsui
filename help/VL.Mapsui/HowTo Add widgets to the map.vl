@@ -81,22 +81,11 @@
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Map" />
-              <PinReference Kind="InputPin" Name="Initial Center Latitude" />
-              <PinReference Kind="InputPin" Name="Initial Center Longitude" />
               <PinReference Kind="InputPin" Name="Initial Zoom Level" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="DMuQfmV0TpxXykd3H2Jdsu" Name="Layers" Kind="InputPin" />
-            <Pin Id="Qq6niSNgej9Zh1w39FF3hb" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="139.7">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
-            <Pin Id="N0hfW0LYQZ6XjM1qNkbvNB" Name="Initial Center Latitude" Kind="InputPin" DefaultValue="35.68">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
+            <Pin Id="InSJ6ZrALccA91OtcOMDip" Name="Initial Center" Kind="InputPin" />
             <Pin Id="NBnY8z3YUxjFtgoWqTyz2o" Name="Initial Zoom Level" Kind="InputPin" DefaultValue="12">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Integer32" />
@@ -104,6 +93,23 @@
             </Pin>
             <Pin Id="VXUbAWYcHVeBy74BBrY3bi" Name="Result" Kind="OutputPin" />
           </Node>
+          <Pad Id="S6yeEYNV2vLBzrtbTNCjOL" Comment="Interactive" Bounds="200,690,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+              </p:TypeAnnotation>
+              <p:ValueBoxSettings>
+                <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
+              </p:ValueBoxSettings>
+            </Pad>
+            <Pad Id="S7CJ9OaJXKdfXmxs8NwQ3x" Bounds="310,695,300,44" ShowValueBox="true" isIOBox="true" Value="&lt; Interactive off: Drag and Click drive the map here. Left on, a drag would pan twice.">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="String" />
+              </p:TypeAnnotation>
+              <p:ValueBoxSettings>
+                <p:fontsize p:Type="Int32">9</p:fontsize>
+                <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+              </p:ValueBoxSettings>
+            </Pad>
           <Node Bounds="60,730,130,19" Id="Qk86AtDhPKPuvKyv75qjo0">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -111,6 +117,7 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="P64lciD1teKsWMY3T23cRn" Name="Map" Kind="InputPin" />
+            <Pin Id="PB60SuLQDGV7CIXLU6GeVM" Name="Interactive" Kind="InputPin" />
             <Pin Id="Tg2iYVgxcYRghBEhHexPLe" Name="Diagnostics" Kind="InputPin" />
             <Pin Id="G2VhJVcvxEcpOlgIKkwnPu" Name="Result" Kind="OutputPin" />
           </Node>
@@ -352,6 +359,7 @@
         <Link Id="Ldc7cOdyuFIaY9yUvwIJhJ" Ids="Q6Ten1OIwD3ax7YbeEWI6K,JjI4ruGosfNMDOOrnexSoG" />
         <Link Id="HoTL9wmSajK4zmTcTfA3Iy" Ids="VUZOujDLey3rKataMLrLvH,JAtl80bu28JD7cVDbf08Bz" />
         <Link Id="H6CZSoopmFXROpZMnWCYPz" Ids="M7ZQNzX5lM8acQeKVtCbV5,P64lciD1teKsWMY3T23cRn" />
+        <Link Id="HyLNDn0lLJnlUC32PAQMEw" Ids="S6yeEYNV2vLBzrtbTNCjOL,PB60SuLQDGV7CIXLU6GeVM" />
       </Patch>
     </Node>
   </Patch>

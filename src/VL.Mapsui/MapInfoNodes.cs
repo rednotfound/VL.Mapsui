@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mapsui;
 using Mapsui.Layers;
 using Mapsui.Projections;
+using NetTopologySuite.Geometries;
 using VL.Core.Import;
 
 namespace VL.Mapsui;
@@ -30,15 +31,13 @@ public static class MapInfoNodes
     /// Returns where the map is looking and how big its viewport is.
     /// </summary>
     /// <param name="map">The map to read.</param>
-    /// <param name="centerLongitude">Longitude of the view centre, WGS84; NaN on a map with another SRID.</param>
-    /// <param name="centerLatitude">Latitude of the view centre, WGS84.</param>
+    /// <param name="center">Longitude (X) and latitude (Y) of the view centre, WGS84; NaN on a map with another SRID.</param>
     /// <param name="resolution">Ground metres per pixel.</param>
     /// <param name="width">Viewport width in pixels.</param>
     /// <param name="height">Viewport height in pixels.</param>
     public static void ViewportInfo(
         Map map,
-        out double centerLongitude,
-        out double centerLatitude,
+        out Coordinate center,
         out double resolution,
         out float width,
         out float height)
@@ -48,7 +47,8 @@ public static class MapInfoNodes
         // (seen 2026-12-05).
         if (map is null)
         {
-            centerLongitude = centerLatitude = resolution = 0;
+            center = new Coordinate(0, 0);
+            resolution = 0;
             width = height = 0;
             return;
         }
@@ -59,8 +59,7 @@ public static class MapInfoNodes
             ? SphericalMercator.ToLonLat(v.CenterX, v.CenterY)
             : (double.NaN, double.NaN);
 
-        centerLongitude = lon;
-        centerLatitude  = lat;
+        center          = new Coordinate(lon, lat);
         resolution      = v.Resolution;
         width           = (float)v.Width;
         height          = (float)v.Height;

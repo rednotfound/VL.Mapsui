@@ -241,6 +241,26 @@
             <Pin Id="MLYfGJj6d1JldCCCoDzFqQ" Name="Input 2" Kind="InputPin" />
             <Pin Id="AV3cFqWOEXLlfmkhciSAE5" Name="Result" Kind="OutputPin" />
           </Node>
+          <Node Bounds="140,790,80,19" Id="PchQcyzWCL5IvYAOcykL66">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Coordinate" />
+              <PinReference Kind="InputPin" Name="X" />
+              <PinReference Kind="InputPin" Name="Y" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="Mb9UvingHNMWQysKaVDHzO" Name="X" Kind="InputPin" DefaultValue="135.753">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="H2K2lIxSW0564LC4hE2bX7" Name="Y" Kind="InputPin" DefaultValue="34.983">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="IZZGdvCfYzrc3DoVhbef9p" Name="Result" Kind="OutputPin" />
+          </Node>
           <Node Bounds="60,820,165,19" Id="I4yGTCkkDjHx4bA96FTV8b">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -248,8 +268,6 @@
               <PinReference Kind="InputPin" Name="Bound to Document" />
               <PinReference Kind="InputPin" Name="Bounds" />
               <PinReference Kind="InputPin" Name="Initial Zoom Level" />
-              <PinReference Kind="InputPin" Name="Initial Center Longitude" />
-              <PinReference Kind="InputPin" Name="Initial Center Latitude" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="NwMW7YpyfEMQT7rJMpZkmv" Name="Node Context" Kind="InputPin" IsHidden="true" />
@@ -266,16 +284,7 @@
             <Pin Id="Le5iZaPHTRgN2KTYI4E6Sx" Name="Map" Kind="OutputPin" />
             <Pin Id="Ms2qayjMBqmzIYfOHZ0fn0" Name="Layers" Kind="InputPin" />
             <Pin Id="FETPpJkFN3PLO8J0qx7jl6" Name="Title" Kind="InputPin" />
-            <Pin Id="RcsukRCRJR6hYfQIvsgRSU" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="135.753">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
-            <Pin Id="B8RGIhGZmd703mdQ97SYH5" Name="Initial Center Latitude" Kind="InputPin" DefaultValue="34.983">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
+            <Pin Id="DoqRiEN4IVb87PS427ZYkg" Name="Initial Center" Kind="InputPin" />
             <Pin Id="NqflkqAQh3H78RuupTT5pq" Name="Initial Zoom Level" Kind="InputPin" DefaultValue="15">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="TypeFlag" Name="Integer32" />
@@ -351,6 +360,7 @@
           <Fragment Id="UvZ0zxOyZxEkKE9g7rBZZF" Patch="EmStJ3P96vEsy8xMwQLTu9" Enabled="true" />
           <Fragment Id="FD5UJoNwyekqhgm0JikjAG" Patch="PS0gvcmM9rHPR3NwDUogDr" Enabled="true" />
         </ProcessDefinition>
+        <Link Id="S9g15Wo9mCGmwl7rUe7GMr" Ids="IZZGdvCfYzrc3DoVhbef9p,DoqRiEN4IVb87PS427ZYkg" />
         <Link Id="NCNwiBoWmouiTwnwzKNeFZ" Ids="GysXNxcBTgQswvOOHp1Nlv,B0ItvR70K4jTAKapJw1uSC" />
         <Link Id="MDj7AmToNXbKD2qhUJzbdt" Ids="NoXiKzUnPBIlyKygdDLNFZ,O8ez73idzGDXeoxwJ8n5cK" />
         <Link Id="GrxjGy4L0ComYPBkFTGHff" Ids="NKGSZNZMctweQ5e1e2jnPa,ACqzYgWZajG4WWwur6OpJP" />

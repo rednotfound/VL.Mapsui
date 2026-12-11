@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using Mapsui;
 using VL.Lib.IO;
 using VL.Lib.IO.Notifications;
@@ -19,14 +18,15 @@ namespace VL.Mapsui;
 // that interpreted the mouse. That rule stands; this goes through the same Navigator calls the
 // Navigate nodes use and rebuilds nothing.
 //
-// TWO WAYS OUT, because a default that cannot be overridden is the old mistake:
+// ONE WAY OUT, and it is a pin: ToSkiaLayer's (and MapWindow's) Interactive, off - the map ignores
+// the mouse altogether, for a map driven by Drag, ZoomByWheel, Click, an LFO, OSC, or a patch's own
+// idea of what a drag is. As SceneWindow's default camera, which a patch switches off itself.
 //
-//   1. ToSkiaLayer's Interactive pin, off: the map ignores the mouse altogether - for a map driven
-//      by an LFO, OSC, or a patch's own idea of what a drag is.
-//   2. Wire the node and the default steps aside. A Drag, DragBetween, ZoomByWheel or Click node
-//      that is running on this map takes that one gesture over, so a patch written against
-//      0.0.2-alpha, where these nodes were the only way, does not pan twice per drag. Each node
-//      stamps the map every frame; a stamp older than StepAsideMs is a node that has gone.
+// Until 2026-12-12 there was a second way: a running Drag, DragBetween, ZoomByWheel or Click node
+// stamped the map every frame and the built-in mouse stepped aside for that gesture (stamps older than
+// 250 ms of wall clock meant the node had gone). Removed at the maintainer's word, by the rule of one
+// job and no hidden effects (vvvv-node-design 1a): wiring one node changed what another did, unseen.
+// A patch that wires its own Drag and leaves Interactive on now pans twice - visibly, not silently.
 //
 // Nothing here marks a notification handled. A Console in the same Group still hears everything,
 // so Pick and ScreenToWorld keep working off the same mouse.
@@ -45,52 +45,11 @@ namespace VL.Mapsui;
 
 sealed class MapInteraction
 {
-    internal enum Gesture { Drag, Wheel, Click }
-
-    sealed class Stamps
-    {
-        public long Drag = long.MinValue, Wheel = long.MinValue, Click = long.MinValue;
-    }
-
-    // Weak, so a stamp never keeps a map alive.
-    static readonly ConditionalWeakTable<Map, Stamps> PatchDriven = new();
-
-    // A patch runs at tens of frames a second; a quarter of a second without a stamp means the
-    // node is no longer being evaluated.
-    internal const long StepAsideMs = 250;
-
-    // Replaceable so a test can let a stamp go stale without sleeping.
-    internal Func<long> Clock = static () => Environment.TickCount64;
-
     bool _dragging;
     float _lastX;
     float _lastY;
 
-    /// <summary>Called by a Navigate or Widgets node every frame it runs: this gesture is the patch's now.</summary>
-    internal static void DrivenByPatch(Map? map, Gesture gesture)
-    {
-        if (map is null) return;
-        var stamps = PatchDriven.GetOrCreateValue(map);
-        var now = Environment.TickCount64;
-        switch (gesture)
-        {
-            case Gesture.Drag: stamps.Drag = now; break;
-            case Gesture.Wheel: stamps.Wheel = now; break;
-            default: stamps.Click = now; break;
-        }
-    }
 
-    bool PatchHas(Map map, Gesture gesture)
-    {
-        if (!PatchDriven.TryGetValue(map, out var stamps)) return false;
-        var stamp = gesture switch
-        {
-            Gesture.Drag => stamps.Drag,
-            Gesture.Wheel => stamps.Wheel,
-            _ => stamps.Click,
-        };
-        return stamp != long.MinValue && Clock() - stamp <= StepAsideMs;
-    }
 
     /// <summary>Forget a drag in progress, for when interaction is switched off mid-gesture.</summary>
     internal void Cancel() => _dragging = false;
@@ -120,15 +79,13 @@ sealed class MapInteraction
 
             case MouseDownNotification down when (down.Buttons & MouseButtons.Left) != 0 && !notification.Handled:
                 // A widget gets the press first, and a press it took is not the start of a drag.
-                if (!PatchHas(map, Gesture.Click) && WidgetInput.Route(map, new MPoint(x, y))) break;
-                if (PatchHas(map, Gesture.Drag)) break;
+                if (WidgetInput.Route(map, new MPoint(x, y))) break;
                 _dragging = true;
                 _lastX = x;
                 _lastY = y;
                 break;
 
             case MouseMoveNotification when _dragging:
-                if (PatchHas(map, Gesture.Drag)) { _dragging = false; break; }
                 NavigateNodes.Pan(map, x, y, _lastX, _lastY);
                 _lastX = x;
                 _lastY = y;
@@ -136,7 +93,7 @@ sealed class MapInteraction
 
             // One step per notification, whatever the magnitude: Windows sends 120 a notch, a
             // precision touchpad sends less and more often, and vvvv's own patches take the sign.
-            case MouseWheelNotification wheel when !notification.Handled && !PatchHas(map, Gesture.Wheel):
+            case MouseWheelNotification wheel when !notification.Handled:
                 NavigateNodes.ZoomAt(map, x, y, Math.Sign(wheel.WheelDelta));
                 break;
         }

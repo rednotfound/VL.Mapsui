@@ -209,8 +209,7 @@
             </Pin>
             <Pin Id="N74LK2VKAuFVIOJyKvqwqy" Name="Layers" Kind="InputPin" />
             <Pin Id="VnXaRshqDC5NByT2t52K0i" Name="Title" Kind="InputPin" />
-            <Pin Id="VaWJ8TfhjTVPCLKJWtKhRj" Name="Initial Center Longitude" Kind="InputPin" />
-            <Pin Id="PUmdJWKQb8tPdE2R8Wiwuy" Name="Initial Center Latitude" Kind="InputPin" />
+            <Pin Id="CuHV3JFxb9H6wvh6r3Id3i" Name="Initial Center" Kind="InputPin" />
             <Pin Id="Ati3wEOFklIMr2pueLYmbF" Name="Initial Zoom Level" Kind="InputPin" />
             <Pin Id="FpP40p2qxNMc9HgZgfP9oU" Name="SRID" Kind="InputPin" DefaultValue="6677">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">

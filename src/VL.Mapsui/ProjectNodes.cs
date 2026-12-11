@@ -4,6 +4,7 @@ using System.Linq;
 using Mapsui;
 using Mapsui.Extensions;
 using Mapsui.Projections;
+using NetTopologySuite.Geometries;
 using VL.Core.Import;
 
 using MapRenderer = global::Mapsui.Rendering.Skia.MapRenderer;
@@ -31,24 +32,22 @@ namespace VL.Mapsui;
 [Name("Project")]
 public static class ProjectNodes
 {
-    // Longitude first, as everywhere else here. Both are 0 until the map has been drawn once, because a
+    // One Coordinate, X = longitude, Y = latitude (2026-12-12). (0, 0) until the map has been drawn once, because a
     // viewport with no size has no coordinates to convert into - the same reason Home cannot run
     // before the first frame.
 
     /// <summary>
-    /// Returns the longitude and latitude under a view pixel.
+    /// Returns the longitude/latitude under a view pixel.
     /// </summary>
     /// <remarks>
-    /// Both are 0 until the map has been drawn once, and NaN on a map with another SRID.
+    /// (0, 0) until the map has been drawn once, and NaN on a map with another SRID.
     /// </remarks>
     /// <param name="map">The map whose view is used.</param>
-    /// <param name="longitude">Degrees east, WGS84.</param>
-    /// <param name="latitude">Degrees north, WGS84.</param>
+    /// <param name="coordinate">Longitude (X) and latitude (Y) in degrees, WGS84.</param>
     /// <param name="position">Pixels from the top-left of the view, as Mouse gives them.</param>
-    public static void ScreenToWorld(Map? map, out double longitude, out double latitude, Vector2 position = default)
+    public static void ScreenToWorld(Map? map, out Coordinate coordinate, Vector2 position = default)
     {
-        longitude = 0;
-        latitude = 0;
+        coordinate = new Coordinate(0, 0);
 
         if (map is null) return;
 
@@ -56,10 +55,11 @@ public static class ProjectNodes
         if (!viewport.HasSize()) return;
 
         // Degrees from another CRS need PROJ (phase 3's small version): NaN, not a wrong number.
-        if (!MapCrs.IsWebMercator(MapCrs.Of(map))) { longitude = latitude = double.NaN; return; }
+        if (!MapCrs.IsWebMercator(MapCrs.Of(map))) { coordinate = new Coordinate(double.NaN, double.NaN); return; }
 
         var world = viewport.ScreenToWorld(position.X, position.Y);
-        (longitude, latitude) = SphericalMercator.ToLonLat(world.X, world.Y);
+        var (longitude, latitude) = SphericalMercator.ToLonLat(world.X, world.Y);
+        coordinate = new Coordinate(longitude, latitude);
     }
 
     // The inverse of ScreenToWorld, for putting something of your own on top of the map.
@@ -73,20 +73,19 @@ public static class ProjectNodes
     /// </remarks>
     /// <param name="map">The map whose view is used.</param>
     /// <param name="position">Pixels from the top-left of the view.</param>
-    /// <param name="longitude">Degrees east, WGS84.</param>
-    /// <param name="latitude">Degrees north, WGS84.</param>
-    public static void WorldToScreen(Map? map, out Vector2 position, double longitude = 0, double latitude = 0)
+    /// <param name="coordinate">Longitude (X) and latitude (Y) in degrees, WGS84.</param>
+    public static void WorldToScreen(Map? map, out Vector2 position, Coordinate? coordinate = null)
     {
         position = default;
 
-        if (map is null) return;
+        if (map is null || coordinate is null) return;
 
         var viewport = map.Navigator.Viewport;
         if (!viewport.HasSize()) return;
 
         if (!MapCrs.IsWebMercator(MapCrs.Of(map))) { position = new Vector2(float.NaN, float.NaN); return; }
 
-        var (mercatorX, mercatorY) = SphericalMercator.FromLonLat(longitude, latitude);
+        var (mercatorX, mercatorY) = SphericalMercator.FromLonLat(coordinate.X, coordinate.Y);
         var screen = viewport.WorldToScreen(mercatorX, mercatorY);
         position = new Vector2((float)screen.X, (float)screen.Y);
     }

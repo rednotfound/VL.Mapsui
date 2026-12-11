@@ -1,4 +1,5 @@
 using Mapsui;
+using Coordinate = global::NetTopologySuite.Geometries.Coordinate;
 
 namespace VL.Mapsui.Tests;
 
@@ -13,7 +14,7 @@ namespace VL.Mapsui.Tests;
 static class Nav
 {
     public static Map CenterOn(Map map, double longitude, double latitude)
-        => new CenterOnNode(() => 0).Update(Drawn(map), longitude, latitude, trigger: true);
+        => new CenterOnNode(() => 0).Update(Drawn(map), new Coordinate(longitude, latitude), trigger: true);
 
     public static Map ZoomToLevel(Map map, int zoomLevel)
         => new ZoomToLevelNode(() => 0).Update(Drawn(map), zoomLevel, trigger: true);

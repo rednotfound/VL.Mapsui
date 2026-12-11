@@ -1,6 +1,7 @@
 using System;
 using Mapsui;
 using Mapsui.Projections;
+using Coordinate = NetTopologySuite.Geometries.Coordinate;
 using VL.Core;
 using VL.Core.Import;
 using VL.Lib.Mathematics;
@@ -25,7 +26,7 @@ namespace VL.Mapsui;
 // own Navigator animation.
 
 /// <summary>
-/// Puts a longitude and latitude at the centre of the view each time Trigger turns on.
+/// Puts a longitude/latitude at the centre of the view each time Trigger turns on.
 /// </summary>
 /// <remarks>
 /// With a Duration the view glides there; a drag or the wheel on the way stops it where it is.
@@ -51,8 +52,7 @@ public class CenterOnNode
     internal bool Moving => _move.Running;
 
     /// <param name="map">The map to move.</param>
-    /// <param name="longitude">Degrees east, WGS84.</param>
-    /// <param name="latitude">Degrees north, WGS84.</param>
+    /// <param name="center">Longitude (X) and latitude (Y) in degrees, WGS84. Unconnected: Trigger does nothing.</param>
     /// <param name="duration">Seconds the move takes. 0 jumps.</param>
     /// <param name="transition">The curve of the move, as on a Tweener.</param>
     /// <param name="mode">Where the curve eases: at the start (In), the end (Out) or both.</param>
@@ -61,8 +61,7 @@ public class CenterOnNode
     [return: Pin(Name = "Output")]
     public Map Update(
         Map map,
-        double longitude = 0,
-        double latitude = 0,
+        Coordinate? center = null,
         float duration = 0f,
         [Pin(Visibility = VL.Model.PinVisibility.Optional)] TweenerTransition transition = TweenerTransition.Sine,
         [Pin(Visibility = VL.Model.PinVisibility.Optional)] TweenerMode mode = TweenerMode.InOut,
@@ -72,9 +71,9 @@ public class CenterOnNode
         var navigator = map.Navigator;
 
         // On a map with another SRID (phase 3's small version) degrees have nowhere to go.
-        if (_trigger.Fire(map, trigger) && MapCrs.IsWebMercator(MapCrs.Of(map)))
+        if (_trigger.Fire(map, trigger) && center is not null && MapCrs.IsWebMercator(MapCrs.Of(map)))
         {
-            var (x, y) = SphericalMercator.FromLonLat(longitude, latitude);
+            var (x, y) = SphericalMercator.FromLonLat(center.X, center.Y);
             if (duration <= 0)
             {
                 _move.Stop();
