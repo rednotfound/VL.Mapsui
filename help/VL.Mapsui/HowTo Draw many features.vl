@@ -330,83 +330,7 @@
             <Pin Id="JXjk0f1EzodWnmeV9gOzZp" Name="Initial Zoom Level" Kind="InputPin" />
             <Pin Id="SHAzWUqXFUmNiPpi2L0l9h" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="628,1563,90,19" Id="FCFHOaQxJF6hICTzgc0kV2">
-            <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="ProcessAppFlag" Name="Console" />
-            </p:NodeReference>
-            <Pin Id="DN6rlq2bPtbOi4HY1oCc5L" Name="State Output" Kind="OutputPin" IsHidden="true" />
-            <Pin Id="EkFs6mHHZIMujfdgEOqlk2" Name="Output" Kind="OutputPin" />
-            <Pin Id="RO8aBSYCJdhlqHJCEIyLAA" Name="Mouse" Kind="OutputPin" />
-            <Pin Id="MwdWPjIgy6Udsm4trupS2X" Name="Keyboard" Kind="OutputPin" />
-            <Pin Id="Kmr5NxjQ6x4OPtbi8vx3Ul" Name="Touch Device" Kind="OutputPin" />
-            <Pin Id="BXefzE2nNAcdukZNFHUU3Y" Name="Notifications" Kind="OutputPin" />
-            <Pin Id="QcEWQNFmmh5PPixBVHFw6R" Name="Node Context" Kind="InputPin" IsHidden="true" />
-          </Node>
-          <Node Bounds="649,1630,185,19" Id="SNTO2Jhhli4U4wWW3wUbhZ">
-            <p:NodeReference LastCategoryFullName="IO.Mouse" LastDependency="CoreLibBasics.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="ProcessAppFlag" Name="MouseState" />
-            </p:NodeReference>
-            <Pin Id="LkRmwDV7zF1LQM651BWPdk" Name="Node Context" Kind="InputPin" IsHidden="true" />
-            <Pin Id="CYRfJkATXB3MULFJurXl7J" Name="Mouse Device" Kind="InputPin" />
-            <Pin Id="M8lhuv9ZT07Pl5E18ZwCiH" Name="Position In World" Kind="OutputPin" />
-            <Pin Id="BFfODJ577tbQYwrW3sRI03" Name="Position In Projection" Kind="OutputPin" />
-            <Pin Id="PzHgZmzlnFRzQmgZ5zVIXX" Name="Position" Kind="OutputPin" />
-            <Pin Id="VaHlWDCnWB4hR4qvgBc3TJ" Name="Left Pressed" Kind="OutputPin" />
-            <Pin Id="AUzwNiE4xUoOj6vZ8oZ4PA" Name="Middle Pressed" Kind="OutputPin" />
-            <Pin Id="AmuQb3EO98VO1TZDbTYeC6" Name="Right Pressed" Kind="OutputPin" />
-            <Pin Id="JW51EpaiBJpPDZhasBzaoM" Name="Normalized Position" Kind="OutputPin" />
-            <Pin Id="J0gfkk0GswK2eKFcxk8pcp" Name="Wheel State" Kind="OutputPin" />
-            <Pin Id="ML4E70ylLxGPthi50Ktnhq" Name="Client Area" Kind="OutputPin" />
-            <Pin Id="AwhBkQMiMDnN9L7M8vpOWK" Name="Sender" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="789,1690,91,19" Id="A8qFsyFNdhgTauPVcsAyQS">
-            <p:NodeReference LastCategoryFullName="Animation.FrameBased" LastDependency="CoreLibBasics.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="ProcessAppFlag" Name="FrameDifference" />
-            </p:NodeReference>
-            <Pin Id="TU2L6IHuaoxQRpSbGULI44" Name="Node Context" Kind="InputPin" IsHidden="true" />
-            <Pin Id="BOEcqqbX9zI4aeoBawrpYz" Name="Value" Kind="InputPin" />
-            <Pin Id="Pq6PXhDc30Y73OLApgMjM0" Name="Result" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="190,1703,110,19" Id="CNgVHFYfkEkPUuBiYN3M8T">
-            <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="ProcessAppFlag" Name="Drag" />
-            </p:NodeReference>
-            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
-            <Pin Id="ORtzkXwQGw7OVYDzpI5bZ9" Name="Map" Kind="InputPin" />
-            <Pin Id="Cc6xgbnGsU368CM3MrUcbN" Name="Position" Kind="InputPin" />
-            <Pin Id="G88um6CokkWEKxBIVZBAaM" Name="Dragging" Kind="InputPin" />
-            <Pin Id="GqniStYYxec691wpuoGqOX" Name="Result" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="190,1763,150,19" Id="PNvSFuqfxYH1W7SRfNzqsD">
-            <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="ZoomByWheel" />
-            </p:NodeReference>
-            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
-            <Pin Id="O44OyRhtxJ6Z4CIvpXlQh1" Name="Map" Kind="InputPin" />
-            <Pin Id="VuvytF8oSOM1ZXfvpw62Rm" Name="Position" Kind="InputPin" />
-            <Pin Id="NWUw1wkpZWuyw2DccxwAOd" Name="Wheel Delta" Kind="InputPin" />
-            <Pin Id="T2SknmUw1M4vcmqQsQPFoK" Name="Notch Size" Kind="InputPin" />
-            <Pin Id="OKMRQq7ARgCNQ0DguHEGvA" Name="Output" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="190,1860,105,19" Id="RtnmcH4UMTsIMECMtAlloC">
-            <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="ProcessAppFlag" Name="Group" />
-              <CategoryReference Kind="Category" Name="Skia" NeedsToBeDirectParent="true" />
-            </p:NodeReference>
-            <Pin Id="D55Fkrp1qfWMIYyHJIpOyt" Name="Node Context" Kind="InputPin" IsHidden="true" />
-            <Pin Id="SLeoSJ0mtJwpIBrN3Lo82U" Name="Input" Kind="InputPin" />
-            <Pin Id="UYCvpRMOoaQciC5U2bKDca" Name="Input 2" Kind="InputPin" />
-            <Pin Id="PTFy7CVaB74mEbW20etmS8" Name="Output" Kind="OutputPin" />
-            <Pin Id="QIIlEDCY7YFPIiNmgZDqRu" Name="Debug" Kind="InputPin" />
-            <Pin Id="FIfLIDzkIUhNzNFunAIw12" Name="Enabled" Kind="InputPin" />
-          </Node>
-          <Pad Id="JXt620dcIwTNKf5ghwhaGp" Comment="Diagnostics" Bounds="359,1793,35,15" ShowValueBox="true" isIOBox="true" Value="True">
+          <Pad Id="JXt620dcIwTNKf5ghwhaGp" Comment="Diagnostics" Bounds="359,1650,35,15" ShowValueBox="true" isIOBox="true" Value="True">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -414,7 +338,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="190,1823,172,19" Id="BVYQzg89VCAIpTtlnx3tws">
+          <Node Bounds="190,1680,172,19" Id="BVYQzg89VCAIpTtlnx3tws">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ToSkiaLayer" />
@@ -424,7 +348,7 @@
             <Pin Id="MNVbxnjPDHRRznJSzJnEPX" Name="Diagnostics" Kind="InputPin" />
             <Pin Id="U5emzVQ6EofWagaekCXGH2" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="141,1903,227,19" Id="DietAlM1nEjoBZVmG0FHgE">
+          <Node Bounds="141,1760,227,19" Id="DietAlM1nEjoBZVmG0FHgE">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Renderer" />
@@ -460,7 +384,6 @@
             <Pin Id="TF7Alj4tttAAVkY9lW5nHi" Name="ClientBounds" Kind="OutputPin" />
             <Pin Id="QIcTPHhbeLC2apLEctN44C" Name="Render Time" Kind="OutputPin" />
           </Node>
-          <ControlPoint Id="BT7QYyWdb4POq1lfB8oDte" Bounds="629,1837" />
           <Node Bounds="164,824,218,292" Id="NlL9EzOmrX2NJQWJt21KJj">
             <p:NodeReference LastCategoryFullName="Primitive" LastDependency="Builtin">
               <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
@@ -552,18 +475,8 @@
         <Link Id="A8smptVfsCuuj3w1qPOuv3" Ids="I8MAlGEJKxag8SUuQTLx71,LpWIQOKhRMT4Jt3tKQLG58" />
         <Link Id="I1BIG0Uj3rcncCROrgGQfL" Ids="MU5GcscWwFrk45xrCPm07u,JXjk0f1EzodWnmeV9gOzZp" />
         <Link Id="LBF4zZQyXrarkPAldO2API" Ids="JXt620dcIwTNKf5ghwhaGp,MNVbxnjPDHRRznJSzJnEPX" />
-        <Link Id="EC4EEDHPTaRQnGAQEVWjbK" Ids="U5emzVQ6EofWagaekCXGH2,SLeoSJ0mtJwpIBrN3Lo82U" />
-        <Link Id="IrHtYs9a44S8uM588h6Trg" Ids="EkFs6mHHZIMujfdgEOqlk2,BT7QYyWdb4POq1lfB8oDte,UYCvpRMOoaQciC5U2bKDca" />
-        <Link Id="Abenbrk69WBMxtGtcfkJ26" Ids="PTFy7CVaB74mEbW20etmS8,D8REAWAkQaAbVGkxlquS0L" />
-        <Link Id="PDcZPUTzHkiOBO68bBuBb7" Ids="OKMRQq7ARgCNQ0DguHEGvA,DQROUBK64s5ONRgS27ZRF9" />
-        <Link Id="N816ccdxMED1kPJyrIDNBP" Ids="SHAzWUqXFUmNiPpi2L0l9h,ORtzkXwQGw7OVYDzpI5bZ9" />
-        <Link Id="JbPqeKlMdgwB5oJRJK9eKF" Ids="GqniStYYxec691wpuoGqOX,O44OyRhtxJ6Z4CIvpXlQh1" />
-        <Link Id="RNnxLmBfW2OMg4RuO8W2CA" Ids="RO8aBSYCJdhlqHJCEIyLAA,CYRfJkATXB3MULFJurXl7J" />
-        <Link Id="GmAddHy1EAw0UoNkcmrrMI" Ids="PzHgZmzlnFRzQmgZ5zVIXX,Cc6xgbnGsU368CM3MrUcbN" />
-        <Link Id="DFJUOgooKmvkgufX72TuGp" Ids="VaHlWDCnWB4hR4qvgBc3TJ,G88um6CokkWEKxBIVZBAaM" />
-        <Link Id="Eg0LdBJBMmmtGbRLahe06N" Ids="PzHgZmzlnFRzQmgZ5zVIXX,VuvytF8oSOM1ZXfvpw62Rm" />
-        <Link Id="MJPxOqaVZ7UTft18l5TfHN" Ids="J0gfkk0GswK2eKFcxk8pcp,BOEcqqbX9zI4aeoBawrpYz" />
-        <Link Id="LXHbj8zMvZhJkwh5Fy5oh6" Ids="Pq6PXhDc30Y73OLApgMjM0,NWUw1wkpZWuyw2DccxwAOd" />
+        <Link Id="EC4EEDHPTaRQnGAQEVWjbK" Ids="U5emzVQ6EofWagaekCXGH2,D8REAWAkQaAbVGkxlquS0L" />
+        <Link Id="N816ccdxMED1kPJyrIDNBP" Ids="SHAzWUqXFUmNiPpi2L0l9h,DQROUBK64s5ONRgS27ZRF9" />
         <Link Id="HP6tjLsgFQVMTwxcjYZR08" Ids="D5yQwnSl1RsXaPGRjJvip5,TKlMWlp4NMGpF95VUsojMR" />
         <Link Id="AQRe18HUIq0LHCFif0nEn2" Ids="FS4AuQsy1yhpQm29QMxTOW,C5fDhFs0AeGhEzStRM7z44" />
         <Link Id="MLzcziLBV6YwlekPTppjlR" Ids="FS4AuQsy1yhpQm29QMxTOW,CJ00WE6fttBHGvd1Zsrkls" />
