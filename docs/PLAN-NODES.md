@@ -258,7 +258,7 @@ decided or left unseen without them; each line says where to look.
   cannot take. Help `HowTo Draw the map in another CRS`, laid out by script - please arrange it.
   Seen in vvvv.
 
-## The maintainer's walk through the help, 2026-12-09 to 12-11 (reached 18 of 30)
+## The maintainer's walk through the help, 2026-12-09 to 12-14 (reached 21 of 30; #21 Stack several layers removed 12-14, 29 patches now)
 
 **2026-12-11, later: #18 seen, resume at 19.** #18's notes now sit beside their nodes and name the link to cut (the maintainer could not tell which). Then every note in 29 HowTos was trimmed (the maintainer: too detailed, does anyone write this much?): 123 / 209 characters p50 / p90 down to 87 / 147, none beside a node over 150 (HELP-PATCH-STYLE.md, 2026-12-11). Only text and box heights changed.
 

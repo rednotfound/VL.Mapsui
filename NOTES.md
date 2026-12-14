@@ -5,6 +5,22 @@ them do not belong here.
 
 ---
 
+## 2026-12-14 — HowTo Stack several layers removed (walk #21)
+
+The maintainer, seeing it: the example is dull, and "the last in the Cons draws on top" is how every
+vvvv renderer composes (Skia's Group, Stride's scene), so it needs no patch of its own. No node's F1
+led there (no High flag). Two candidate facts were checked before moving them elsewhere:
+
+- **Labels follow layer order; they do not float on top.** `LayerOrderFacts` renders a label layer
+  under and over an opaque square: 318 dark pixels when it is last, 0 when it is first. Label your
+  data already says it ("A later layer covers the labels. Put a label-only layer last").
+- **"Taking a layer out of the Cons throws it away" was WRONG** (the removed patch's note said it, and
+  I nearly repeated it for tile layers). Map does not dispose layers it drops (MapNode: "those belong
+  to the nodes that made them"); the layer node keeps returning the same layer, so plugging it back
+  rebuilds nothing. Enabled and unplugging differ only in where the switch sits. Not written anywhere.
+
+The maintainer's saved re-arrangement of the patch was dropped with it. 30 -> 29 HowTos (Test-VLPatch: 32
+documents), Test-Patches 59 + 3, 650 tests.
 ## 2026-12-12 — one position is one value; the mouse has one switch; a tile format is read, not asked
 
 After walk #20 the maintainer asked whether other nodes had the same kind of problem (a unit or a

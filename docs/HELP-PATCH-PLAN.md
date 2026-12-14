@@ -129,7 +129,7 @@ Topics are `Help.xml` topics. **bold** = the node's `High` flag lives here. ★ 
 | | HowTo Draw many features | **SymbolStyle** (ToFeatures until its removal, 2026-09-25) | yes |
 | Styling | HowTo Style mixed geometry | **StyleByGeometry** | yes |
 | | HowTo Style by a value | **StyleByValue** | yes |
-| Layers | HowTo Stack several layers | order = spread order, `Enabled` as the switch (no High of its own) | yes |
+| Layers | ~~HowTo Stack several layers~~ - removed 2026-12-14 (the maintainer: draw order = Cons order is vvvv common knowledge; the one Mapsui fact, labels covered by a later layer, is a note in Label your data) | order = spread order, `Enabled` as the switch (no High of its own) | removed |
 | | ★ HowTo Show a layer only at some zooms | **VisibleRange** | yes |
 | | ★ HowTo Frame your data | **ZoomToLayer, ZoomToLayers** | yes |
 | Where the map looks | ★ HowTo Set the view | **CenterOn, ZoomToLevel** (ZoomAt, Refresh until their removal, 2026-09-25) | yes |
