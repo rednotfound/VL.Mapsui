@@ -27,8 +27,9 @@ namespace VL.Mapsui;
 // a picture spanning many degrees of latitude is not a true projection of itself.
 //
 // Mapsui draws a RasterFeature with a RasterStyle (RasterRenderingFacts). The style keeps the decoded
-// bitmaps it has drawn, up to 32 of them, keyed by raster (Mapsui's RasterStyle.RemovedUnusedBitmapsFromCache).
-// Every rebuild makes a new raster, so a node that kept one style would keep up to 32 decoded copies
+// bitmaps it has drawn, at least 32 of them (Math.Max(used * 3, 32)), keyed by raster (Mapsui's
+// RasterStyle.RemovedUnusedBitmapsFromCache). Every rebuild makes a new raster, so a node that kept one
+// style would keep 32 or more decoded copies
 // of a large picture alive; each rebuild therefore empties the style's cache and disposes what it held.
 // Only a new file or new Bounds rebuild; moving Bounds every frame decodes the picture every frame.
 //

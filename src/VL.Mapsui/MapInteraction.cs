@@ -11,8 +11,8 @@ namespace VL.Mapsui;
 // DECIDED 2026-11-15, reversing 2026-08: until then the layer ignored every notification and a
 // patch had to wire Console, MouseState, Drag and ZoomByWheel before a map would move - 14 nodes
 // against 6 for a map that stands still. The maintainer's point: nobody wants to build the floor.
-// MapLibre, OpenLayers, Leaflet and deck.gl all answer the mouse out of the box and let you switch
-// handlers off; vvvv's own SceneWindow has Enable Default Camera, and Skia's Camera reads the
+// MapLibre, OpenLayers and Leaflet all answer the mouse out of the box and let you switch handlers
+// off (deck.gl does not: its controller is null until set - @deck.gl/core 9.1.14 deck.ts); vvvv's own SceneWindow has Enable Default Camera, and Skia's Camera reads the
 // mouse itself. docs/RULES.md had recorded the tension as undecided, noting that the incident
 // behind "never bundle what the mouse means" was a node that REBUILT the map on movement, not one
 // that interpreted the mouse. That rule stands; this goes through the same Navigator calls the

@@ -48,8 +48,8 @@ static class TileCache
     /// </summary>
     /// <remarks>
     /// The host is kept so that looking in the cache folder tells you who the tiles came from. The
-    /// hash is what actually separates them, because one host serves many styles — CyclOSM and
-    /// osmfr differ only in a path segment.
+    /// hash is what actually separates them, because one host can serve several styles that differ
+    /// only in a path segment.
     ///
     /// **SHA-256 rather than <c>string.GetHashCode</c>, and that is not fussiness.** .NET randomises
     /// string hash codes per process, so `GetHashCode` would name a different folder on every

@@ -7,7 +7,7 @@ using ILayer = global::Mapsui.Layers.ILayer;
 using TileLayer = global::Mapsui.Tiling.Layers.TileLayer;
 using OpenStreetMap = global::Mapsui.Tiling.OpenStreetMap;
 
-// A path in VL is its own type, not a string: 54 members of VL.CoreLib take VL.Lib.IO.Path, and a
+// A path in VL is its own type, not a string: VL.CoreLib's file nodes take VL.Lib.IO.Path, and a
 // Path IOBox opens a directory chooser on SHIFT+rightclick. A string pin would make the author type
 // it out.
 using VLPath = VL.Lib.IO.Path;

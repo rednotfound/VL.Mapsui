@@ -16,8 +16,9 @@ namespace VL.Mapsui;
 ///
 /// Rather than requiring the patch to set the Renderer's Space pin - a value whose wrong
 /// setting is indistinguishable from a broken patch, because vvvv replaces an unrecognised one
-/// with the default without a word - we reset the matrix ourselves. VL.ImGui does the same
-/// thing for the same reason in ToSkiaLayer.
+/// with the default without a word - we reset the matrix ourselves. VL.ImGui's ToSkiaLayer
+/// likewise sets its own space rather than rely on that pin, though it scales the caller's
+/// transformation instead of resetting it.
 /// </remarks>
 static class PixelSpace
 {

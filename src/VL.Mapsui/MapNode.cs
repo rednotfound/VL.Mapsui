@@ -30,7 +30,7 @@ namespace VL.Mapsui;
 // patch, and basemap and data are not two kinds of thing here. NOTES.md has what was measured.
 //
 // The limits (PLAN-NODES 2.10, 2026-12-05) are pins of the map, as MapLibre's minZoom / maxZoom /
-// maxBounds, Leaflet's and OpenLayers' View options, and VL.Globe's GlobeCamera Min/Max Height are.
+// maxBounds, Leaflet's Map options, OpenLayers' View options, and VL.Globe's GlobeCamera Min/Max Height are.
 // Optional pins (shown from the node's menu), so the node a patch first meets keeps its four. Max
 // Bounds keeps the WHOLE view inside (the maintainer's choice; Mapsui's ViewportLimiterKeepWithinExtent,
 // MapLibre's and Leaflet's maxBounds), not only its centre. 0 on a zoom limit means level 0 out and

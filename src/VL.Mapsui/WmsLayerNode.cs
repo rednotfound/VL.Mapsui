@@ -16,9 +16,12 @@ namespace VL.Mapsui;
 // tileLayer.wms and OpenLayers' TileWMS (the maintainer's choice, 2026-12-05, docs/PLAN-NODES.md
 // 2.6), so a WMS layer is cached, attributed and fetched like XYZ: only drawn tiles, one source per
 // identity, the same UrlTileLayer. Not Mapsui's WmsProvider: that reads GetCapabilities first and
-// asks for one image per view, re-requested on every pan, with no disk cache.
+// asks for one image per view, re-requested on every pan; its disk cache (IUrlPersistentCache) is off
+// unless one is handed in, and keyed by whole-view URLs (Mapsui 4.1.9 WmsProvider.cs).
 //
-// Fixed inside, as Leaflet's defaults: WMS 1.1.1 (SRS=EPSG:3857), PNG, 256 px. A server that does
+// Fixed inside: WMS 1.1.1 with SRS=EPSG:3857 and 256 px tiles, as Leaflet's defaults (leaflet 1.9.4
+// TileLayer.WMS.js: version '1.1.1', the map's CRS), and PNG - our choice, for transparency; Leaflet's
+// default is 'image/jpeg'. A server that does
 // not offer EPSG:3857 answers with an error image or nothing: Error Message cannot know which, the map shows it.
 // On a map with another SRID (phase 3) the SRS is the map's: the server draws in that CRS.
 //

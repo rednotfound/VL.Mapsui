@@ -16,8 +16,8 @@ namespace VL.Mapsui;
 // writing to and reading from the same disk folder as the OpenStreetMap layer (TileCache's default,
 // "https://tile.openstreetmap.org/standard"), so a place seen on a map is there in the editor
 // offline and the other way round. OSM's tile usage policy is kept the same way: a named
-// User-Agent, at most two downloads at a time, nothing fetched that is not on screen, a week on
-// disk. A tile that failed is not asked for again for half a minute, so an editor open without a
+// User-Agent, nothing fetched that is not on screen, a week on disk (operations.osmfoundation.org/
+// policies/tiles, read 2026-12-14). At most two downloads at a time is our own limit, not the policy's. A tile that failed is not asked for again for half a minute, so an editor open without a
 // network does not ask every frame.
 //
 // TryGetTile is called every frame by the window and never waits: a tile in memory is returned, any

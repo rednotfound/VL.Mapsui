@@ -39,7 +39,8 @@ internal static class ZoomLadder
     /// <summary>
     /// The deepest level a map goes to when its Max Zoom Level is unset: about a centimetre per pixel.
     /// </summary>
-    // MapLibre's default maxZoom is 22, Leaflet's 18; 24 leaves room past every tile service's last level
+    // MapLibre's default maxZoom is 22 (map.ts defaultMaxZoom); Leaflet's map has none, its TileLayer's is 18.
+    // 24 leaves room past every tile service's last level
     // (overzoom) without letting a wheel run into floating-point nonsense.
     internal const int DeepestLevel = 24;
 
