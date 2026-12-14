@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="HIP01EQAN6tthdHDN47W1X" Bounds="60,80,480,62" ShowValueBox="true" isIOBox="true" Value="Tiles are cut in Web Mercator (EPSG:3857). SRID draws the map in another projected CRS, a national grid or a UTM zone. Geometry in another CRS on a usual map: HowTo Draw geometry in another CRS.">
+          <Pad Id="HIP01EQAN6tthdHDN47W1X" Bounds="60,80,480,244" ShowValueBox="true" isIOBox="true" Value="Tiles are cut in Web Mercator (EPSG:3857). SRID draws the map in another projected CRS, a national grid or a UTM zone. Geometry in another CRS on a usual map: HowTo Draw geometry in another CRS.&#xD;&#xA;&#xD;&#xA;Here the map's SRID is 6677. A square kilometre around Tokyo station, in metres of EPSG:6677, is drawn as it is. Tokyo station in degrees is not drawn, and Error Message says so; Reproject (VL.PROJ) brings it to 6677.&#xD;&#xA;&#xD;&#xA;SRID is an optional pin (right-click, Configure). Initial Center is in degrees, so it is unused here: the map frames its layers. Tile layers are cut in Web Mercator and draw nothing on this map; WMS asks its server for the map's CRS. A metre on screen is a metre on the ground here, and the scale bar says so.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -35,12 +35,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="IbAvAfQH8UXLGgj3DkdnK9" Comment="WKT" Bounds="60,170,300,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((-6400 -35800, -5400 -35800, -5400 -34800, -6400 -34800, -6400 -35800))">
+          <Pad Id="IbAvAfQH8UXLGgj3DkdnK9" Comment="WKT" Bounds="60,352,300,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((-6400 -35800, -5400 -35800, -5400 -34800, -6400 -34800, -6400 -35800))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,200,90,19" Id="CRhplprA3XOg0MHjGma27l">
+          <Node Bounds="60,382,90,19" Id="CRhplprA3XOg0MHjGma27l">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -50,12 +50,12 @@
             <Pin Id="JpVhTITlLQnTLHF2F5iMzy" Name="Success" Kind="OutputPin" />
             <Pin Id="Kz5o8s2Bk5VLzPTleedyfZ" Name="Factory" Kind="InputPin" />
           </Node>
-          <Pad Id="BAPdLvqH85vzrXtEsIHqQm" Comment="SRID" Bounds="127,225,45,15" ShowValueBox="true" isIOBox="true" Value="6677">
+          <Pad Id="BAPdLvqH85vzrXtEsIHqQm" Comment="SRID" Bounds="127,407,45,15" ShowValueBox="true" isIOBox="true" Value="6677">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,250,70,19" Id="AlzxbaRjK53xE2O6859OfL">
+          <Node Bounds="60,432,70,19" Id="AlzxbaRjK53xE2O6859OfL">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SetSRID" />
@@ -64,7 +64,7 @@
             <Pin Id="RiXnKfWVCHNnaDXpDDkZin" Name="SRID" Kind="InputPin" />
             <Pin Id="HrzwrkNkq3UHkVf9ciTw6b" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,290,39,19" Id="CJGF64MMHkWE9rFz8lq7Cc">
+          <Node Bounds="60,472,39,19" Id="CJGF64MMHkWE9rFz8lq7Cc">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -73,7 +73,7 @@
             <Pin Id="IrP9iZlTHtJ45YpzMKWfr1" Name="Input" Kind="InputPin" />
             <Pin Id="PTa9fbcV2eMEkWW4qylrzh" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,330,125,19" Id="P5jiNBpjNHr9nmVVc4V3Gi">
+          <Node Bounds="60,512,125,19" Id="P5jiNBpjNHr9nmVVc4V3Gi">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Geometry" />
@@ -96,22 +96,13 @@
             <Pin Id="VkEdIdlMj9jLUSyjeZvUlt" Name="Name" Kind="InputPin" />
             <Pin Id="Bgiek8gQA23QKejp05aE89" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="PE3hBHlPqLIFz3SEjxdzqS" Comment="Error Message" Bounds="182,370,150,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="EOOvakzl1fPi84mejcYMIY" Bounds="560,170,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; A square kilometre around Tokyo station, in metres of EPSG:6677 - the map&apos;s own SRID, so drawn as it is.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="KEiGQbQGorg1X7hNKTk2Br" Comment="WKT" Bounds="115,420,200,15" ShowValueBox="true" isIOBox="true" Value="POINT (139.767 35.681)">
+          <Pad Id="PE3hBHlPqLIFz3SEjxdzqS" Comment="Error Message" Bounds="182,552,150,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="KEiGQbQGorg1X7hNKTk2Br" Comment="WKT" Bounds="115,602,200,15" ShowValueBox="true" isIOBox="true" Value="POINT (139.767 35.681)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="115,450,90,19" Id="G8zMUuazUykiBepY17FqtP">
+          <Node Bounds="115,632,90,19" Id="G8zMUuazUykiBepY17FqtP">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -121,12 +112,12 @@
             <Pin Id="FfqELmEYv6wvH39I1IaUHG" Name="Success" Kind="OutputPin" />
             <Pin Id="QWrDVnEk1SZLkjgBxnBgXs" Name="Factory" Kind="InputPin" />
           </Node>
-          <Pad Id="AhRBM0w3jL3bMYj4hZWlAi" Comment="SRID" Bounds="226,461,45,15" ShowValueBox="true" isIOBox="true" Value="4326">
+          <Pad Id="AhRBM0w3jL3bMYj4hZWlAi" Comment="SRID" Bounds="226,643,45,15" ShowValueBox="true" isIOBox="true" Value="4326">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="115,500,70,19" Id="E0AGH82QFuDE0AtViCGLvA">
+          <Node Bounds="115,682,70,19" Id="E0AGH82QFuDE0AtViCGLvA">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SetSRID" />
@@ -135,7 +126,7 @@
             <Pin Id="ASa4RDRRqk4Sm9rOb45NRK" Name="SRID" Kind="InputPin" />
             <Pin Id="O0MSsE9aznxq9o8BkUNgB0" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="115,540,39,19" Id="OQtN60zAjll5rK9CcDEeST">
+          <Node Bounds="115,722,39,19" Id="OQtN60zAjll5rK9CcDEeST">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -144,7 +135,7 @@
             <Pin Id="TcCzKxBeptOTVCM020m4QN" Name="Input" Kind="InputPin" />
             <Pin Id="RnAD4cR280rMJAiuhYjsTu" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="115,580,125,19" Id="EmKHtTbpNK87ICiIHjrujN">
+          <Node Bounds="115,762,125,19" Id="EmKHtTbpNK87ICiIHjrujN">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Geometry" />
@@ -167,17 +158,8 @@
             <Pin Id="DtfKzNumvTlNnKUzrMZ6gM" Name="Name" Kind="InputPin" />
             <Pin Id="D0Ud46wMt8kPcy9XHiDXzD" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="J0hc1inwkKgJmlY6GzbLeS" Comment="Error Message" Bounds="237,620,282,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="NpwxaVETwSoBvTu9QjgMhm" Bounds="560,420,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Tokyo station in degrees: not drawn here, and Error Message says so. Reproject (VL.PROJ) brings it to 6677.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,670,60,19" Id="AEPr50wGE5Ndj0jU2qccYr">
+          <Pad Id="J0hc1inwkKgJmlY6GzbLeS" Comment="Error Message" Bounds="237,802,282,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,852,60,19" Id="AEPr50wGE5Ndj0jU2qccYr">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -187,7 +169,7 @@
             <Pin Id="MzdB6dWoQi64ssPwYokO6y" Name="Input 2" Kind="InputPin" />
             <Pin Id="DOhKzWitb4fVtdGis9nnws" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,720,300,19" Id="Tuq489GfvXa0J2KkiaJgmv">
+          <Node Bounds="60,902,300,19" Id="Tuq489GfvXa0J2KkiaJgmv">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MapWindow" />
@@ -225,26 +207,8 @@
             <Pin Id="Q7T6Sn02UgNMM25vsoMRWn" Name="Interactive" Kind="InputPin" />
             <Pin Id="Nf9H4NhN0USMRv8JhPpk2Y" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="PuoePmfMsvylZueQ91fkS6" Comment="Error Message" Bounds="357,770,73,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="DAYqSIH5QjxIVbFRfVHBPw" Bounds="560,669,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; SRID is an optional pin (right-click, Configure). Initial Center is in degrees, so unused here: the map frames its layers.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="S4mVSEFC1KoQlcMNQNHIM8" Bounds="560,758,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Tile layers are cut in Web Mercator and draw nothing on this map. WMS asks its server for the map&apos;s CRS.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,800,110,19" Id="RJnQBJIoYWMHoocjboBOUv">
+          <Pad Id="PuoePmfMsvylZueQ91fkS6" Comment="Error Message" Bounds="357,952,73,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,982,110,19" Id="RJnQBJIoYWMHoocjboBOUv">
             <p:NodeReference LastCategoryFullName="Mapsui.Widgets" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ScaleBar" />
@@ -256,16 +220,7 @@
             <Pin Id="EVsLOh7CZ7UN29A4Ujv8nr" Name="Corner" Kind="InputPin" />
             <Pin Id="Ap6feqROj7UNl3lTi0IYYk" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="EU4eq96JOrEIMAnrVKspXw" Bounds="560,829,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; A metre on screen is a metre on the ground here, and the scale bar says so.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="QiRzZwrh4pMLB9uDJOZkvD" Comment="SRID" Bounds="291,671,35,15" ShowValueBox="true" isIOBox="true" Value="6677">
+          <Pad Id="QiRzZwrh4pMLB9uDJOZkvD" Comment="SRID" Bounds="291,853,35,15" ShowValueBox="true" isIOBox="true" Value="6677">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>

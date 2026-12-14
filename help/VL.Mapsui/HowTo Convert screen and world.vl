@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="T1T1UVI94AwXtdM6kpAxKv" Bounds="60,90,520,44" ShowValueBox="true" isIOBox="true" Value="Between the window&apos;s pixels and the world&apos;s degrees, both ways. Pixels count from the view&apos;s top-left; the sea has coordinates too.">
+          <Pad Id="T1T1UVI94AwXtdM6kpAxKv" Bounds="60,90,520,136" ShowValueBox="true" isIOBox="true" Value="Between the window's pixels and the world's degrees, both ways. Pixels count from the view's top-left; the sea has coordinates too.&#xD;&#xA;&#xD;&#xA;MouseState reads the map window's mouse through Console, grouped with the map layer. ScreenToWorld: pixel in, degrees out - move over the window and compare with the grid labels; both read 0 until the map is drawn once. WorldToScreen: degrees in, pixel out - where a place lands in the window.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -34,7 +34,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,190,110,19" Id="UBHUKtEvPpBFBKX4V83SAL">
+          <Node Bounds="60,282,110,19" Id="UBHUKtEvPpBFBKX4V83SAL">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Graticule" />
@@ -47,7 +47,7 @@
             <Pin Id="IVezceVixiEVIk5HUgvI5B" Name="Result" Kind="OutputPin" />
             <Pin Id="VKRqtlLdeUTig14ha2Rg7c" Name="Lines Built" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,240,39,19" Id="JiPzABU6wiNH7Ng0Hab0Dg">
+          <Node Bounds="60,332,39,19" Id="JiPzABU6wiNH7Ng0Hab0Dg">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -56,7 +56,7 @@
             <Pin Id="LoLgDaHmjlFfaC3cUjBbel" Name="Input" Kind="InputPin" />
             <Pin Id="Gqt1w57NtQkGBJuuqZyuhO" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="140,260,80,19" Id="LisIGjrcQFohXmTALO3I8H">
+          <Node Bounds="140,352,80,19" Id="LisIGjrcQFohXmTALO3I8H">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Coordinate" />
@@ -76,7 +76,7 @@
             </Pin>
             <Pin Id="LiFLK067oWaz4Eif1A8mc1" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,290,110,19" Id="K5RmxlODzHKnKGOeI7fGYI">
+          <Node Bounds="60,382,110,19" Id="K5RmxlODzHKnKGOeI7fGYI">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Map" />
@@ -92,7 +92,7 @@
             </Pin>
             <Pin Id="Igpfr3kYOuo1xGJ1X3W8lJ" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,480,130,19" Id="J5UlHbDWfLsRTtj4BHY9TN">
+          <Node Bounds="60,572,130,19" Id="J5UlHbDWfLsRTtj4BHY9TN">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ToSkiaLayer" />
@@ -102,7 +102,7 @@
             <Pin Id="Deg0pZ9jlMnhN2F984BDIa" Name="Diagnostics" Kind="InputPin" />
             <Pin Id="VKh0bLu6LU2WQJREmdNOYo" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="322,350,85,19" Id="KyPHIrEdwaI5KRayf1rBmV">
+          <Node Bounds="322,442,85,19" Id="KyPHIrEdwaI5KRayf1rBmV">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Console" />
@@ -115,7 +115,7 @@
             <Pin Id="LQx3J2X15R069IUAYno4OU" Name="Notifications" Kind="OutputPin" />
             <Pin Id="HO4feljeb2gOF35mlUViNz" Name="Node Context" Kind="InputPin" IsHidden="true" />
           </Node>
-          <Node Bounds="60,530,65,19" Id="PxKJBdNQmA1DSdtyuaIUOR">
+          <Node Bounds="60,622,65,19" Id="PxKJBdNQmA1DSdtyuaIUOR">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Group" />
@@ -128,7 +128,7 @@
             <Pin Id="NKHQ0EmS4U9MAhQwMOeOri" Name="Debug" Kind="InputPin" />
             <Pin Id="UFn9BQy9V1nPTFl3SJgded" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Node Bounds="20,580,185,19" Id="Ain9nGVQvaMNB1jUBPt2iA">
+          <Node Bounds="20,672,185,19" Id="Ain9nGVQvaMNB1jUBPt2iA">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Renderer" />
@@ -166,7 +166,7 @@
             <Pin Id="KKrueXzaKhpNukGEV4LSw2" Name="ClientBounds" Kind="OutputPin" />
             <Pin Id="Awk9nM4A3yWMFJ4XpHC2r8" Name="Render Time" Kind="OutputPin" />
           </Node>
-          <Node Bounds="342,420,185,19" Id="SZ5UPynRawTUVzUVFinUHH">
+          <Node Bounds="342,512,185,19" Id="SZ5UPynRawTUVzUVFinUHH">
             <p:NodeReference LastCategoryFullName="IO.Mouse" LastDependency="CoreLibBasics.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MouseState" />
@@ -184,7 +184,7 @@
             <Pin Id="O2hwz5ov5TePYGDVmU3DVj" Name="Client Area" Kind="OutputPin" />
             <Pin Id="PNEyouXycC5NA2DvBJ5ZEH" Name="Sender" Kind="OutputPin" />
           </Node>
-          <Node Bounds="330,565,65,19" Id="EcqILNT1UUJImioDoRs7q5">
+          <Node Bounds="330,657,65,19" Id="EcqILNT1UUJImioDoRs7q5">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Split" />
@@ -195,7 +195,7 @@
             <Pin Id="K2ytu1WNj8U5pkjTom8f7P" Name="Y" Kind="OutputPin" />
             <Pin Id="SdaCc5nh6UoZpwEbloCMoN" Name="Z" Kind="OutputPin" />
           </Node>
-          <Node Bounds="330,530,110,19" Id="SupIpvItoHYWmEpMIqudAG">
+          <Node Bounds="330,622,110,19" Id="SupIpvItoHYWmEpMIqudAG">
             <p:NodeReference LastCategoryFullName="Mapsui.Project" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ScreenToWorld" />
@@ -205,19 +205,19 @@
             <Pin Id="NZV6WWvUHfVXHFdDrQUcJS" Name="Position" Kind="InputPin" />
             <Pin Id="BGlOfOpMlxDndqb2rFpdJP" Name="Coordinate" Kind="OutputPin" />
           </Node>
-          <Pad Id="DheGJLDTw5chJLdjldXcQO" Comment="Longitude" Bounds="332,600,80,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="NLgD6uUCKIc3pw3yR2Oj9t" Comment="Latitude" Bounds="501,600,80,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="RBRbE86ol7iQZGUx6NKNmm" Comment="Longitude" Bounds="332,650,80,15" ShowValueBox="true" isIOBox="true" Value="135.7581">
+          <Pad Id="DheGJLDTw5chJLdjldXcQO" Comment="Longitude" Bounds="332,692,80,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="NLgD6uUCKIc3pw3yR2Oj9t" Comment="Latitude" Bounds="501,692,80,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="RBRbE86ol7iQZGUx6NKNmm" Comment="Longitude" Bounds="332,742,80,15" ShowValueBox="true" isIOBox="true" Value="135.7581">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float64" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="G2EQZ8O1RmvE0rTcgC3k0V" Comment="Latitude" Bounds="501,650,80,15" ShowValueBox="true" isIOBox="true" Value="34.9859">
+          <Pad Id="G2EQZ8O1RmvE0rTcgC3k0V" Comment="Latitude" Bounds="501,742,80,15" ShowValueBox="true" isIOBox="true" Value="34.9859">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float64" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="330,680,80,19" Id="FyySOrLhaReeML2oSR1tBg">
+          <Node Bounds="330,772,80,19" Id="FyySOrLhaReeML2oSR1tBg">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Coordinate" />
@@ -227,7 +227,7 @@
             <Pin Id="UE4b9xK779hQDLwqFgqNRS" Name="Y" Kind="InputPin" />
             <Pin Id="OGNNKl1kIbxCBC6OfWBpko" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="330,715,110,19" Id="LXQGZm0jHjYX4RXWZoJCw3">
+          <Node Bounds="330,807,110,19" Id="LXQGZm0jHjYX4RXWZoJCw3">
             <p:NodeReference LastCategoryFullName="Mapsui.Project" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="WorldToScreen" />
@@ -237,34 +237,7 @@
             <Pin Id="TKlJQj0EcR4skeZK8IMH0Y" Name="Coordinate" Kind="InputPin" />
             <Pin Id="IZEi6CBzOq9nVJrtVFnY9f" Name="Position" Kind="OutputPin" />
           </Node>
-          <Pad Id="Ftcj2dYsshNqDCQO4J44kb" Comment="Position" Bounds="332,760,105,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="B9MEJGmySRliukwdyxL4Pc" Bounds="810,420,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; MouseState reads the map window&apos;s mouse through Console, grouped with the map layer.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="TxDLPdlvsHwSGSXvDp0MrX" Bounds="810,530,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Pixel in, degrees out. Move over the window and compare with the grid labels; both read 0 until the map is drawn once.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="K4Zz698lgBJNXnq8IqbAHf" Bounds="810,680,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Degrees in, pixel out: where a place lands in the window.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
+          <Pad Id="Ftcj2dYsshNqDCQO4J44kb" Comment="Position" Bounds="332,852,105,15" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="I6tosCd94aiFlrdx7MRyvF" Name="Create" />
         <Patch Id="Oz3JGHfRJ7twTxLXfKCV8m" Name="Update" />

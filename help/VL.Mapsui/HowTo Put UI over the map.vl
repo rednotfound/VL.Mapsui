@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="PysNTWjurgMeeFHCfjzj3C" Bounds="60,90,600,44" ShowValueBox="true" isIOBox="true" Value="A map is a Skia layer, so it can share a window: Group it with ImGui, shapes or text. One wire keeps the map still while the mouse is on a control.">
+          <Pad Id="PysNTWjurgMeeFHCfjzj3C" Bounds="60,90,600,172" ShowValueBox="true" isIOBox="true" Value="A map is a Skia layer, so it can share a window: Group it with ImGui, shapes or text. One wire keeps the map still while the mouse is on a control.&#xD;&#xA;&#xD;&#xA;Drag the slider, then drag the map beside it. IsAnyItemHovered says whether the mouse is on a control - ImGui does not hold its events back, so ask. NOT into Interactive makes the map let go while the mouse is on a control; unplug it and the slider drags the map.&#xD;&#xA;&#xD;&#xA;Group draws Input first, Input 2 over it. MapWindow keeps its window to itself; Map and ToSkiaLayer share one.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -35,7 +35,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,200,110,19" Id="VZSM1wUsXqakUupyHhUEcY">
+          <Node Bounds="60,328,110,19" Id="VZSM1wUsXqakUupyHhUEcY">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Graticule" />
@@ -44,7 +44,7 @@
             <Pin Id="JeFCFV1DnaF8nWDRlzO1dL" Name="Result" Kind="OutputPin" />
             <Pin Id="LcE691mEbXSlMICfckUKgy" Name="Lines Built" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,250,39,19" Id="G5E9GoPo7SWYieogtty870">
+          <Node Bounds="60,378,39,19" Id="G5E9GoPo7SWYieogtty870">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -53,7 +53,7 @@
             <Pin Id="PZQry6lj8IhUNdGCZeHF7p" Name="Input" Kind="InputPin" />
             <Pin Id="Nqfi2S3YPXDAAHMsLFNCSS" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,300,110,19" Id="U8CX5TYEX2LhrkkBbBZUsZ">
+          <Node Bounds="60,428,110,19" Id="U8CX5TYEX2LhrkkBbBZUsZ">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Map" />
@@ -69,7 +69,7 @@
             </Pin>
             <Pin Id="RzZn3VWvT2vQzheXMsqQV6" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,440,130,19" Id="GT1VxernOVDhIxznRymt4u">
+          <Node Bounds="60,568,130,19" Id="GT1VxernOVDhIxznRymt4u">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ToSkiaLayer" />
@@ -79,7 +79,7 @@
             <Pin Id="UYZCEs8o1KnJfjn94g3wlH" Name="Interactive" Kind="InputPin" />
             <Pin Id="VytThOK6Olfe8VqiGhF9aA" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="300,200,250,150" Id="MOiOoHGc4lC6KZgxqypLOj">
+          <Node Bounds="300,328,250,150" Id="MOiOoHGc4lC6KZgxqypLOj">
             <p:NodeReference LastCategoryFullName="Graphics.Skia.Layer" LastDependency="VL.ImGui.Skia.vl">
               <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ImGui" />
@@ -87,14 +87,14 @@
             <Patch Id="JFa99lTZBKkeuBqEHdbkf3" ManuallySortedPins="true">
               <Patch Id="Jp00lrXWkvoQTQPsaBLj8y" Name="Create" ManuallySortedPins="true" />
               <Patch Id="QryzMLCzYhCb9jPPZsGWTa" Name="Update" ManuallySortedPins="true" />
-              <Node Bounds="320,235,145,19" Id="DPTnhqPLZQlZGRTX1OKp53">
+              <Node Bounds="320,363,145,19" Id="DPTnhqPLZQlZGRTX1OKp53">
                 <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGUI.Nodes">
                   <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
                   <Choice Kind="ProcessNode" Name="Slider (Float)" />
                   <CategoryReference Kind="Category" Name="Widgets" NeedsToBeDirectParent="true" />
                 </p:NodeReference>
               </Node>
-              <Node Bounds="320,295,110,19" Id="SCYprVFdiiMsvej8nOukWY">
+              <Node Bounds="320,423,110,19" Id="SCYprVFdiiMsvej8nOukWY">
                 <p:NodeReference LastCategoryFullName="ImGui.Queries" LastDependency="VL.ImGui.Skia.vl">
                   <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
                   <Choice Kind="ProcessNode" Name="IsAnyItemHovered" />
@@ -103,10 +103,10 @@
               </Node>
               <Patch Id="SgcJ2RCt5Wf9ULjctigGLS" Name="Dispose" />
             </Patch>
-            <ControlPoint Id="SsWW3cF2OC6ejqKtoLOKsw" Bounds="425,343" Alignment="Bottom" />
+            <ControlPoint Id="SsWW3cF2OC6ejqKtoLOKsw" Bounds="425,471" Alignment="Bottom" />
             <Pin Id="IYhZLNhooqbyJP2YxrXj87" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="185,395,37,19" Id="VDLKotnRnxh3kdA1MnMWTN">
+          <Node Bounds="185,523,37,19" Id="VDLKotnRnxh3kdA1MnMWTN">
             <p:NodeReference LastCategoryFullName="Primitive.Boolean" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="NOT" />
@@ -114,7 +114,7 @@
             <Pin Id="NzvQS8h7ecTHFAH8eIR16q" Name="Input" Kind="StateInputPin" />
             <Pin Id="N0P3Flm3jeLZ7RNeqZJsnh" Name="Output" Kind="StateOutputPin" />
           </Node>
-          <Node Bounds="60,500,60,19" Id="Jlvb3LorliMs0fFp1SU1N0">
+          <Node Bounds="60,628,60,19" Id="Jlvb3LorliMs0fFp1SU1N0">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Group" />
@@ -124,7 +124,7 @@
             <Pin Id="LXlzLDExmIvy4M8bqgnzLq" Name="Input 2" Kind="InputPin" />
             <Pin Id="Edy2ZCMjrJIwCwHTbGtzWo" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="20,560,185,19" Id="CINh4HfSTHeBKdZp1aF1gR">
+          <Node Bounds="20,688,185,19" Id="CINh4HfSTHeBKdZp1aF1gR">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Renderer" />
@@ -143,42 +143,6 @@
             </Pin>
             <Pin Id="ArzAvOnlKaVxqb4teuFhUz" Name="Input" Kind="InputPin" />
           </Node>
-          <Pad Id="IWLicTQyUHbasywVQgDBBz" Bounds="600,200,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Any ImGui widgets. Drag the slider, then drag the map beside it.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="MWFKfVC59M6Nz8t5iLPQ31" Bounds="600,290,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; IsAnyItemHovered: is the mouse on a control? ImGui does not hold its events back, so ask.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="Q7gE4jSQWEshbXoryo1zf0" Bounds="600,390,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; NOT into Interactive: the map lets go while the mouse is on a control. Unplug it and the slider drags the map.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="SNBN2CdbxHlRhEscRERZO6" Bounds="600,500,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Group draws Input first, Input 2 over it. MapWindow keeps its window to itself; Map and ToSkiaLayer share one.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
         </Canvas>
         <Patch Id="JGq5rPjUmVkyxR1kqnGA92" Name="Create" />
         <Patch Id="KgeKcSYvuiO7BwffHEbJpS" Name="Update" />

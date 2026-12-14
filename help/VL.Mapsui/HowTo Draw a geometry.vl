@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="JE82mbNhfawRsTL2HxTtnP" Bounds="60,90,520,62" ShowValueBox="true" isIOBox="true" Value="The shortest way from a shape to a map: one WKT, one layer, one colour. To label it, colour it by a value or pick it, use a Feature: HowTo Draw your own shapes.">
+          <Pad Id="JE82mbNhfawRsTL2HxTtnP" Bounds="60,90,520,208" ShowValueBox="true" isIOBox="true" Value="The shortest way from a shape to a map: one WKT, one layer, one colour. To label it, colour it by a value or pick it, use a Feature: HowTo Draw your own shapes.&#xD;&#xA;&#xD;&#xA;Any WKT works: edit it and the shape follows; the map does not move. FromWKT is VL.NetTopologySuite's - VL.Mapsui draws geometry, it never makes it. Unconnected colours get defaults. Error Message names what cannot be drawn, and why; Layers Built stays at 1 - if it climbs frame after frame, close vvvv.&#xD;&#xA;&#xD;&#xA;No tiles here: the graticule is the offline basemap. Add OpenStreetMap to the Cons for the world under it. Initial Center and Initial Zoom Level open the window over the shape.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -35,12 +35,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Av2nqP4XokzwAn3E6mTCPZ" Comment="WKT" Bounds="62,200,214,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((135.7551 34.9834, 135.7611 34.9834, 135.7611 34.9884, 135.7551 34.9884, 135.7551 34.9834))">
+          <Pad Id="Av2nqP4XokzwAn3E6mTCPZ" Comment="WKT" Bounds="62,346,214,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((135.7551 34.9834, 135.7611 34.9834, 135.7611 34.9884, 135.7551 34.9884, 135.7551 34.9834))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,230,90,19" Id="H7BAwBLvUtDyV06urryeIn">
+          <Node Bounds="60,376,90,19" Id="H7BAwBLvUtDyV06urryeIn">
             <p:NodeReference LastCategoryFullName="NTS.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -50,7 +50,7 @@
             <Pin Id="RlCwIN9afRvX7YBwmEPs6k" Name="Result" Kind="OutputPin" />
             <Pin Id="Ska17ZzreT08b3xW1IE4G8" Name="Success" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,280,39,19" Id="K5UVq0co7DGaPtA3hVecQ8">
+          <Node Bounds="60,426,39,19" Id="K5UVq0co7DGaPtA3hVecQ8">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -59,17 +59,17 @@
             <Pin Id="GRopI1pWQ6x2Xl1sWOSuSR" Name="Input" Kind="InputPin" />
             <Pin Id="JHsar59s3slzvcdZo25MtN" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Cix264TMmD2MKemTp2af3X" Comment="Fill Color" Bounds="82,321,34,15" ShowValueBox="true" isIOBox="true" Value="0.2, 0.5, 0.9, 0.4">
+          <Pad Id="Cix264TMmD2MKemTp2af3X" Comment="Fill Color" Bounds="82,467,34,15" ShowValueBox="true" isIOBox="true" Value="0.2, 0.5, 0.9, 0.4">
             <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="CoreLibBasics.vl">
               <Choice Kind="TypeFlag" Name="RGBA" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="OE6xBSjl6c1CiwB1motI0X" Comment="Line Width" Bounds="122,351,40,15" ShowValueBox="true" isIOBox="true" Value="3">
+          <Pad Id="OE6xBSjl6c1CiwB1motI0X" Comment="Line Width" Bounds="122,497,40,15" ShowValueBox="true" isIOBox="true" Value="3">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,380,110,19" Id="FJexBxwMwP1rmY6mDFD2tu">
+          <Node Bounds="60,526,110,19" Id="FJexBxwMwP1rmY6mDFD2tu">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Geometry" />
@@ -86,9 +86,9 @@
             <Pin Id="GXNmmB9O7bSLwQUNZymN0f" Name="Name" Kind="InputPin" />
             <Pin Id="OG1FaSVVRO4MKaV3LtaG80" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="NrNW0R6eZbTVhshroYPpYc" Comment="Error Message" Bounds="182,430,62,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="O2AwHLxS9H4BVoRmCRqRWT" Comment="Layers Built" Bounds="122,470,40,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="94,520,110,19" Id="Suw5t1xVAi0HFGzM0IwdHI">
+          <Pad Id="NrNW0R6eZbTVhshroYPpYc" Comment="Error Message" Bounds="182,576,62,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="O2AwHLxS9H4BVoRmCRqRWT" Comment="Layers Built" Bounds="122,616,40,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="94,666,110,19" Id="Suw5t1xVAi0HFGzM0IwdHI">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Graticule" />
@@ -105,7 +105,7 @@
             <Pin Id="DPPWhJHQIEfMxszmWpsbK8" Name="Enabled" Kind="InputPin" />
             <Pin Id="TnwtCHdTlzDMOlbkyVzsaU" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,560,39,19" Id="MyL5Ze2RmjSjlcYzmPsYiv">
+          <Node Bounds="60,706,39,19" Id="MyL5Ze2RmjSjlcYzmPsYiv">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -115,7 +115,7 @@
             <Pin Id="HLmDUIkydHGcZXbMUa1HLU" Name="Input 2" Kind="InputPin" />
             <Pin Id="Mcval7rMmC0KvrLF7c5rPF" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="140,580,80,19" Id="Jz3tWrNnVq28pEEMn58ayh">
+          <Node Bounds="140,726,80,19" Id="Jz3tWrNnVq28pEEMn58ayh">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Coordinate" />
@@ -135,7 +135,7 @@
             </Pin>
             <Pin Id="Shnz8fSIuuPLpf9N9MwOtp" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,610,110,19" Id="EeDy06SdhdyLNX4LW2a4aS">
+          <Node Bounds="60,756,110,19" Id="EeDy06SdhdyLNX4LW2a4aS">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MapWindow" />
@@ -172,69 +172,6 @@
             <Pin Id="KMUswk7SmMkLyhsMY4cU5S" Name="Enabled" Kind="InputPin" />
             <Pin Id="MGxofILKmrrM5Q3WvPsrkH" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="HQYo7zALehLCwzyz03SRnb" Bounds="332,190,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Any WKT. Edit it and the shape follows; the map does not move.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="OJ1dIYlNgL5cN96AerkJPe" Bounds="332,234,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; From VL.NetTopologySuite. VL.Mapsui draws geometry; it never makes it.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="Lr8Lz2GcLYYViuJKh0RB8P" Bounds="332,385,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; One layer, one colour. Unconnected colours get defaults.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="IPSYPWrzXxo2iMbcHXXLtm" Bounds="332,533,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; No tiles: the graticule is the offline basemap. Add OpenStreetMap to the Cons for the world under it.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="QsQa96RgFVDLQnNxlQRHW7" Bounds="332,617,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Initial Center and Zoom Level open the window over the shape.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="Uqb5UCS5wyKBcHuBijhdw1" Bounds="332,432,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Error Message names what it cannot draw, and why.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="UZ4fiSk96wnZ56rs3bMgh8" Bounds="332,464,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Layers Built stays at 1. If it climbs frame after frame, close vvvv.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
         </Canvas>
         <Patch Id="FJzhzlLj27hBno49XiPmAJ" Name="Create" />
         <Patch Id="HyLnuhvmjQqMpz6sMJfrlk" Name="Update" />

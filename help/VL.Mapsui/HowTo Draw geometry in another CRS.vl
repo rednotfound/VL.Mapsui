@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TxSCCrnBthEdXhMVk3A9ND" Bounds="60,90,620,62" ShowValueBox="true" isIOBox="true" Value="The SRID says which coordinate system a geometry&apos;s numbers are in; the layers read it. SetSRID only labels, it moves nothing. The whole map in another CRS: HowTo Draw the map in another CRS.">
+          <Pad Id="TxSCCrnBthEdXhMVk3A9ND" Bounds="60,90,620,172" ShowValueBox="true" isIOBox="true" Value="The SRID says which coordinate system a geometry's numbers are in; the layers read it. SetSRID only labels, it moves nothing. The whole map in another CRS: HowTo Draw the map in another CRS.&#xD;&#xA;&#xD;&#xA;Left, 4326: longitude and latitude in degrees, which the layer projects. Middle, 3857: Web Mercator metres, the map's own system, drawn as it is. The two squares are the same place in two coordinate systems. Right: a square in the Netherlands on the Dutch grid - not drawn, and Error Message says so; Reproject (VL.PROJ) moves it to 4326.&#xD;&#xA;&#xD;&#xA;No tiles: the graticule gives the map its bearings.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -36,21 +36,12 @@
             </p:ValueBoxSettings>
           </Pad>
           <Overlay Id="Pbiej7msqt2B8lgVITtdJl" Name="SRID 4326 (or 0)" Bounds="40,160,320,445" />
-          <Pad Id="PYq0ZF4d0sRXLkDnGhN2vX" Bounds="60,212,280,44" ShowValueBox="true" isIOBox="true" Value="Longitude and latitude, in degrees. The layer projects it.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="G6e01XK9UmStDUIF6VY9wP" Comment="WKT" Bounds="62,270,214,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((135.7551 34.9834, 135.7611 34.9834, 135.7611 34.9884, 135.7551 34.9884, 135.7551 34.9834))">
+          <Pad Id="G6e01XK9UmStDUIF6VY9wP" Comment="WKT" Bounds="62,380,214,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((135.7551 34.9834, 135.7611 34.9834, 135.7611 34.9884, 135.7551 34.9884, 135.7551 34.9834))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,300,90,19" Id="MJ1HVGMR1dZLDtAJWagGkM">
+          <Node Bounds="60,410,90,19" Id="MJ1HVGMR1dZLDtAJWagGkM">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -60,12 +51,12 @@
             <Pin Id="FFBthmlesBvmOMy42y5iw8" Name="Success" Kind="OutputPin" />
             <Pin Id="OamvK7IumQmPj6fVsstvU3" Name="Factory" Kind="InputPin" />
           </Node>
-          <Pad Id="B6DhiOY1TgVymRtUB3RobF" Comment="SRID" Bounds="127,333,45,15" ShowValueBox="true" isIOBox="true" Value="4326">
+          <Pad Id="B6DhiOY1TgVymRtUB3RobF" Comment="SRID" Bounds="127,443,45,15" ShowValueBox="true" isIOBox="true" Value="4326">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,360,70,19" Id="OoZFaahWFSsTNKu2plt0CL">
+          <Node Bounds="60,470,70,19" Id="OoZFaahWFSsTNKu2plt0CL">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SetSRID" />
@@ -74,7 +65,7 @@
             <Pin Id="AQdgn9QrVuzrHr82KTfFyU" Name="SRID" Kind="InputPin" />
             <Pin Id="CeJNzZRNOj6krYckSWjeP3" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,405,39,19" Id="Q3wRLLFYtYxlgPZshYBHpM">
+          <Node Bounds="60,515,39,19" Id="Q3wRLLFYtYxlgPZshYBHpM">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -83,7 +74,7 @@
             <Pin Id="KcfpM3fPDkFCL6cVMbVEQy" Name="Input" Kind="InputPin" />
             <Pin Id="EfJyrP6k8En6GE1tcebxEy" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,455,125,19" Id="AyiVrjFjOVWLzK64b2WboJ">
+          <Node Bounds="60,565,125,19" Id="AyiVrjFjOVWLzK64b2WboJ">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Geometry" />
@@ -106,23 +97,14 @@
             <Pin Id="RTZOQXHULuFMBZ1nXKtMin" Name="Name" Kind="InputPin" />
             <Pin Id="D3kpbabnSSvQPnOcEoJmHq" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="DRiKKSNVruBP4M6qVyE26U" Comment="Error Message" Bounds="182,550,94,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="DRiKKSNVruBP4M6qVyE26U" Comment="Error Message" Bounds="182,660,94,15" ShowValueBox="true" isIOBox="true" />
           <Overlay Id="OCuSUZDWHot4QyJwYTjbo6" Name="SRID 3857" Bounds="360,160,320,445" />
-          <Pad Id="QVAZdNSC9zrJK5gUnQckUi" Bounds="380,212,280,44" ShowValueBox="true" isIOBox="true" Value="Web Mercator metres, the map's own system. Drawn as it is.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="FtWPyw3w8zppZEKNMQSqTq" Comment="WKT" Bounds="382,270,214,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((15113079 4161626, 15113747 4161626, 15113747 4162305, 15113079 4162305, 15113079 4161626))">
+          <Pad Id="FtWPyw3w8zppZEKNMQSqTq" Comment="WKT" Bounds="382,380,214,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((15113079 4161626, 15113747 4161626, 15113747 4162305, 15113079 4162305, 15113079 4161626))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="380,300,90,19" Id="OSSeoxSdUTVuQyjxkNi50b">
+          <Node Bounds="380,410,90,19" Id="OSSeoxSdUTVuQyjxkNi50b">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -132,12 +114,12 @@
             <Pin Id="RJMAuSCuTaczT15Ey5aXqg" Name="Success" Kind="OutputPin" />
             <Pin Id="V515wNtiKSnMhrEYp9T0n4" Name="Factory" Kind="InputPin" />
           </Node>
-          <Pad Id="RpESkN4yctNsIkUvqHNySt" Comment="SRID" Bounds="447,333,45,15" ShowValueBox="true" isIOBox="true" Value="3857">
+          <Pad Id="RpESkN4yctNsIkUvqHNySt" Comment="SRID" Bounds="447,443,45,15" ShowValueBox="true" isIOBox="true" Value="3857">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="380,360,70,19" Id="SzsGHZCxdiXdRUYDka84eT">
+          <Node Bounds="380,470,70,19" Id="SzsGHZCxdiXdRUYDka84eT">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SetSRID" />
@@ -146,7 +128,7 @@
             <Pin Id="IAkcuO7Jceh63Ky9YxJv1N" Name="SRID" Kind="InputPin" />
             <Pin Id="URWZcMXQjMCmJk4R7UmaY7" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="380,405,39,19" Id="CJJK1CtV5FNWpmrXzNRd6E">
+          <Node Bounds="380,515,39,19" Id="CJJK1CtV5FNWpmrXzNRd6E">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -155,7 +137,7 @@
             <Pin Id="TNPNMWE9jge9wQDzAQAFx8" Name="Input" Kind="InputPin" />
             <Pin Id="EIlCZ2sLnojiRmDrW6jW2b" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="380,455,125,19" Id="HN48sHx0ue9Y8x7LZTNhQN">
+          <Node Bounds="380,565,125,19" Id="HN48sHx0ue9Y8x7LZTNhQN">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Geometry" />
@@ -178,23 +160,14 @@
             <Pin Id="IcqEcgrMoibNakQrGca9dD" Name="Name" Kind="InputPin" />
             <Pin Id="Qxp3pgRGCGzNZWWXFJfjWF" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="AozgxyDO2ZgNXjnuh8rxs8" Comment="Error Message" Bounds="502,550,94,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="AozgxyDO2ZgNXjnuh8rxs8" Comment="Error Message" Bounds="502,660,94,15" ShowValueBox="true" isIOBox="true" />
           <Overlay Id="K7ox9STP5gOSfru6w2YTIk" Name="Any other SRID" Bounds="680,160,320,445" />
-          <Pad Id="CzPCeYeJ7UZWsNl93XD6Ek" Bounds="700,212,280,44" ShowValueBox="true" isIOBox="true" Value="Not drawn, and Error Message says so. Reproject (VL.PROJ) moves it to 4326.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="FD2uYLkIzPG2HqqhmHv1jw" Comment="WKT" Bounds="702,270,214,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((85000 446300, 85130 446300, 85130 446450, 85000 446450, 85000 446300))">
+          <Pad Id="FD2uYLkIzPG2HqqhmHv1jw" Comment="WKT" Bounds="702,380,214,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((85000 446300, 85130 446300, 85130 446450, 85000 446450, 85000 446300))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="700,300,90,19" Id="Gyfb9XizrWQXihf3Tfufsd">
+          <Node Bounds="700,410,90,19" Id="Gyfb9XizrWQXihf3Tfufsd">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -204,12 +177,12 @@
             <Pin Id="SxgsXeny8gpRo79uGIfhue" Name="Success" Kind="OutputPin" />
             <Pin Id="A9AtYhvXDjoOfrNQZHgCDD" Name="Factory" Kind="InputPin" />
           </Node>
-          <Pad Id="HlZ2vw2EVl6K4gMOIo7MQs" Comment="SRID" Bounds="767,333,45,15" ShowValueBox="true" isIOBox="true" Value="28992">
+          <Pad Id="HlZ2vw2EVl6K4gMOIo7MQs" Comment="SRID" Bounds="767,443,45,15" ShowValueBox="true" isIOBox="true" Value="28992">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="700,360,70,19" Id="CquGwuofZIo4tjWcff3vzV">
+          <Node Bounds="700,470,70,19" Id="CquGwuofZIo4tjWcff3vzV">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SetSRID" />
@@ -218,7 +191,7 @@
             <Pin Id="KJD16xe34Dqmbvk1buKTJJ" Name="SRID" Kind="InputPin" />
             <Pin Id="S65QKVFOjsS3YKSYsuaN6y" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="700,405,39,19" Id="KZJQ6OcRst9p0uPWSNVQ4S">
+          <Node Bounds="700,515,39,19" Id="KZJQ6OcRst9p0uPWSNVQ4S">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -227,7 +200,7 @@
             <Pin Id="O2P1IZRgjAp9tK8SJ3OleH" Name="Input" Kind="InputPin" />
             <Pin Id="N6UzOek4dWem5fz98xva1l" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="700,455,125,19" Id="KC0OYZM8VUW5YnY5s7jyrQ">
+          <Node Bounds="700,565,125,19" Id="KC0OYZM8VUW5YnY5s7jyrQ">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Geometry" />
@@ -250,7 +223,7 @@
             <Pin Id="MpEg4HT7n2hMfl8OcPcVol" Name="Name" Kind="InputPin" />
             <Pin Id="H8kX7Fvyb1NO9AJNvnuCHT" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Node Bounds="480,625,125,19" Id="ULJVOguC5F4kYgxhsoSroN">
+          <Node Bounds="480,735,125,19" Id="ULJVOguC5F4kYgxhsoSroN">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Graticule" />
@@ -269,7 +242,7 @@
             <Pin Id="CkgXEyGK6hKMwVutDUtMga" Name="Success" Kind="OutputPin" />
             <Pin Id="DEGOoWU66fqN5gt5dkaNqd" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="350,665,100,19" Id="MZYqf6paqLMxAivVL0WTWM">
+          <Node Bounds="350,775,100,19" Id="MZYqf6paqLMxAivVL0WTWM">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -281,7 +254,7 @@
             <Pin Id="M5q2vkTmKTck7AzLCejz5W" Name="Input 4" Kind="InputPin" />
             <Pin Id="Cs3lavMNHM1LkIXIyz22i2" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="470,685,80,19" Id="JSWZSQmfJIBSfgQc3osbhn">
+          <Node Bounds="470,795,80,19" Id="JSWZSQmfJIBSfgQc3osbhn">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Coordinate" />
@@ -301,7 +274,7 @@
             </Pin>
             <Pin Id="LfGKvvagRUjKakDwAmNA3r" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="350,715,165,19" Id="TJBHBY5JPpGz9yJhUJZT8U">
+          <Node Bounds="350,825,165,19" Id="TJBHBY5JPpGz9yJhUJZT8U">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MapWindow" />
@@ -339,28 +312,10 @@
             <Pin Id="RiIviMnztJMMtEzi2bG6RG" Name="Success" Kind="OutputPin" />
             <Pin Id="E3POuSRs0a3PmdP4xBlVAp" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="U3BV0DD3MqqVhxqN99zcXO" Bounds="620,622,300,44" ShowValueBox="true" isIOBox="true" Value="&lt; No tiles: the graticule gives the map its bearings.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="SXoykjAdqJwuOQ2WT5oWb4" Bounds="520,715,400,44" ShowValueBox="true" isIOBox="true" Value="&lt; Two squares: the same place in two coordinate systems. The third is in the Netherlands, on the Dutch grid.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="Q8E7E8pJlvOMQ4SJkFPX1A" Comment="Success" Bounds="762,520,35,35" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="EVBky22EubLOt5YKyoBrBI" Comment="Error Message" Bounds="822,541,115,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="McxopBqwl3cQVSDhqJ3Q51" Comment="Success" Bounds="462,490,35,35" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="VQD9mgXuMQyLTegsjmW8hU" Comment="Success" Bounds="142,500,35,35" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="Q8E7E8pJlvOMQ4SJkFPX1A" Comment="Success" Bounds="762,630,35,35" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="EVBky22EubLOt5YKyoBrBI" Comment="Error Message" Bounds="822,651,115,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="McxopBqwl3cQVSDhqJ3Q51" Comment="Success" Bounds="462,600,35,35" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="VQD9mgXuMQyLTegsjmW8hU" Comment="Success" Bounds="142,610,35,35" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="QKkFrFqg3Q2Vo1mGfd4jWZ" Name="Create" />
         <Patch Id="HeuS79ziVfao90rC4x6sjM" Name="Update" />

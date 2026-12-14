@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="JTtBgs9CexKFaWgBp7Mcct" Bounds="60,80,480,44" ShowValueBox="true" isIOBox="true" Value="Ten thousand points drawn on every frame make a drag stutter. Rasterize draws a layer once into tiles; a frame then only lays the tiles down.">
+          <Pad Id="JTtBgs9CexKFaWgBp7Mcct" Bounds="60,80,480,208" ShowValueBox="true" isIOBox="true" Value="Ten thousand points drawn on every frame make a drag stutter. Rasterize draws a layer once into tiles; a frame then only lays the tiles down.&#xD;&#xA;&#xD;&#xA;The points are made once, in the Cache; Point Size (an optional pin) draws each 4 pixels across. While Rasterize is off they are drawn directly, every point, every frame. Switch Rasterize on and drag the map: the same points, now as tiles, drawn in the background and again only when data or style changes.&#xD;&#xA;&#xD;&#xA;It is for data that stays still: a layer that changes every frame gains nothing.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -35,17 +35,17 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="P0f3jHZ2OpHfCq0du4kgCd" Comment="Area" Bounds="60,170,420,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((139.55 35.55, 139.95 35.55, 139.95 35.82, 139.55 35.82, 139.55 35.55))">
+          <Pad Id="P0f3jHZ2OpHfCq0du4kgCd" Comment="Area" Bounds="60,334,420,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((139.55 35.55, 139.95 35.55, 139.95 35.82, 139.55 35.82, 139.55 35.55))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="CsUtZudle2KFU8wlMdhYXk" Comment="Count" Bounds="252,191,50,15" ShowValueBox="true" isIOBox="true" Value="10000">
+          <Pad Id="CsUtZudle2KFU8wlMdhYXk" Comment="Count" Bounds="252,355,50,15" ShowValueBox="true" isIOBox="true" Value="10000">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="48,214,302,112" Id="KdkqTciPTd2YJcGep2qf2e">
+          <Node Bounds="48,378,302,112" Id="KdkqTciPTd2YJcGep2qf2e">
             <p:NodeReference LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
               <Choice Kind="ProcessStatefulRegion" Name="Cache" />
@@ -54,13 +54,13 @@
             <Pin Id="GRP87Sa3c9s68YEcjQXJjr" Name="Force" Kind="InputPin" />
             <Pin Id="Ss8L7Xicv3v5k0DBA7uBep" Name="Dispose Cached Outputs" Kind="InputPin" />
             <Pin Id="KphnmPQpZZLqtBHJa4p2rn" Name="Has Changed" Kind="OutputPin" />
-            <ControlPoint Id="J1fpLAwEFw4HDZH5as77d5" Bounds="62,220" Alignment="Top" />
-            <ControlPoint Id="KHbC0NsbBLr4HPuA5DRvXP" Bounds="252,220" Alignment="Top" />
-            <ControlPoint Id="RohGA32bI0UDIvPyTXKFzy" Bounds="62,320" Alignment="Bottom" />
+            <ControlPoint Id="J1fpLAwEFw4HDZH5as77d5" Bounds="62,384" Alignment="Top" />
+            <ControlPoint Id="KHbC0NsbBLr4HPuA5DRvXP" Bounds="252,384" Alignment="Top" />
+            <ControlPoint Id="RohGA32bI0UDIvPyTXKFzy" Bounds="62,484" Alignment="Bottom" />
             <Patch Id="KJrRIsFZEUeJcQqwimoHLB" ManuallySortedPins="true">
               <Patch Id="RV08FQeTnWLJd5TbsMKw3P" Name="Create" ManuallySortedPins="true" />
               <Patch Id="EpwVnLaBM3HnU941ZzoQ5B" Name="Then" ManuallySortedPins="true" />
-              <Node Bounds="60,240,65,19" Id="Md038QuMASm5LQEYvnBpnu">
+              <Node Bounds="60,404,65,19" Id="Md038QuMASm5LQEYvnBpnu">
                 <p:NodeReference LastCategoryFullName="NTS.IO" LastDependency="VL.NetTopologySuite.vl">
                   <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
                   <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -70,7 +70,7 @@
                 <Pin Id="VjG4JsZLAYDUEcsQGdqHmC" Name="Result" Kind="OutputPin" />
                 <Pin Id="TR5x3Q0yu8FlB1C7uekJpK" Name="Success" Kind="OutputPin" />
               </Node>
-              <Node Bounds="60,285,200,19" Id="BDNtCngrPo43Jsb7FCxThr">
+              <Node Bounds="60,449,200,19" Id="BDNtCngrPo43Jsb7FCxThr">
                 <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
                   <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
                   <Choice Kind="OperationCallFlag" Name="RandomPoints" />
@@ -82,7 +82,7 @@
               </Node>
             </Patch>
           </Node>
-          <Node Bounds="60,330,39,19" Id="DoiYWTnmZNTHx0XuJO8KT2">
+          <Node Bounds="60,494,39,19" Id="DoiYWTnmZNTHx0XuJO8KT2">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -91,16 +91,7 @@
             <Pin Id="AHlSLwGwYnhLCo7BcekI3C" Name="Input" Kind="InputPin" />
             <Pin Id="UVenMzhG4YIt9RttKPlLYW" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="HomZlUlzBk5kVrdnfVmcdm" Bounds="560,220,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Ten thousand points in Tokyo, made once in the Cache. Point Size (an optional pin) draws each 4 pixels across.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,380,300,19" Id="RebAIn16YAzNn1nKSJrvPt">
+          <Node Bounds="60,544,300,19" Id="RebAIn16YAzNn1nKSJrvPt">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Geometry" />
@@ -123,7 +114,7 @@
             <Pin Id="N6W8r05ZvrSNUudb97M8ms" Name="Success" Kind="OutputPin" />
             <Pin Id="GnciAAHt5bNd2lWNLxrAcU" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="AaTBQer4O8K2FmKc6RNdMN" Comment="Rasterize" Bounds="409,291,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="AaTBQer4O8K2FmKc6RNdMN" Comment="Rasterize" Bounds="409,455,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -131,7 +122,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="355,340,40,19" Id="QDvESOoMG6LVs8WeQumsSz">
+          <Node Bounds="355,504,40,19" Id="QDvESOoMG6LVs8WeQumsSz">
             <p:NodeReference LastCategoryFullName="Primitive.Boolean" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="NOT" />
@@ -139,16 +130,7 @@
             <Pin Id="BOqq2G8N8V2DNN2AviKUgM" Name="Input" Kind="StateInputPin" />
             <Pin Id="Hs06U7x36sfaT8MMREpFYS" Name="Output" Kind="StateOutputPin" />
           </Node>
-          <Pad Id="Ql9qvJ4jcoivbKmK2ufSKi" Bounds="560,370,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Drawn directly: every point, every frame. On while Rasterize is off.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="112,450,300,19" Id="TsHoFK5w371GSVeJl5Dghw">
+          <Node Bounds="112,614,300,19" Id="TsHoFK5w371GSVeJl5Dghw">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Geometry" />
@@ -171,7 +153,7 @@
             <Pin Id="P9iX3LP3zWROiNP8knmxQP" Name="Success" Kind="OutputPin" />
             <Pin Id="GWQ50muxxDKolnvLrE6dZZ" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="112,500,300,19" Id="V9UoVBjmk6Ll6AWD3TPY58">
+          <Node Bounds="112,664,300,19" Id="V9UoVBjmk6Ll6AWD3TPY58">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Rasterize" />
@@ -185,35 +167,8 @@
             <Pin Id="PDjpU5d1SSdPAPnRc6qk01" Name="Success" Kind="OutputPin" />
             <Pin Id="HNIJAQCbolRdrlJNXPQSBx" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="F7emciZM4uTD9mmSVbNOFi" Comment="Error Message" Bounds="409,560,43,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="GWi4pHyo4cYZSQJx87Elf3" Bounds="560,422,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Switch Rasterize on, then drag the map: the same points, now as tiles.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="BQxfCadzrAcuvsOuOtHknX" Bounds="560,500,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Drawn into tiles in the background, again only when data or style changes.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="NPlj4NpMJn1whSM8qcNDon" Bounds="560,570,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; For data that stays still. A layer that changes every frame gains nothing.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,600,60,19" Id="ABYgNm7Itu78VCA5lJMwQW">
+          <Pad Id="F7emciZM4uTD9mmSVbNOFi" Comment="Error Message" Bounds="409,724,43,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,764,60,19" Id="ABYgNm7Itu78VCA5lJMwQW">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -223,7 +178,7 @@
             <Pin Id="ISLFRvWX0Vr64YFGPS7r9w" Name="Input 2" Kind="InputPin" />
             <Pin Id="E5YM2poW3dF8RWJyWvudDw" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="140,620,80,19" Id="Abrckf8ASJ0VYiColpHkqF">
+          <Node Bounds="140,784,80,19" Id="Abrckf8ASJ0VYiColpHkqF">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Coordinate" />
@@ -243,7 +198,7 @@
             </Pin>
             <Pin Id="DZPjgB0E3F5KQGnfOKcuk4" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,650,300,19" Id="PP6PUhjDIXn7vv3v0Ub8bM">
+          <Node Bounds="60,814,300,19" Id="PP6PUhjDIXn7vv3v0Ub8bM">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MapWindow" />
@@ -281,8 +236,8 @@
             <Pin Id="FrKFQm6LeLXQBxUmTYCqQq" Name="Interactive" Kind="InputPin" />
             <Pin Id="Lymxc7DpVxGPM2yqOgxFff" Name="Enabled" Kind="InputPin" />
           </Node>
-          <ControlPoint Id="BzwyDkJuwdkMqR7zsUHpfI" Bounds="409,445" />
-          <Pad Id="SpOtuAVjoGDLuL2SSqSAPl" Comment="Fill Color" Bounds="156,350,136,15" ShowValueBox="true" isIOBox="true" Value="0, 0.64000034, 1, 0.72999996">
+          <ControlPoint Id="BzwyDkJuwdkMqR7zsUHpfI" Bounds="409,609" />
+          <Pad Id="SpOtuAVjoGDLuL2SSqSAPl" Comment="Fill Color" Bounds="156,514,136,15" ShowValueBox="true" isIOBox="true" Value="0, 0.64000034, 1, 0.72999996">
             <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="RGBA" />
             </p:TypeAnnotation>

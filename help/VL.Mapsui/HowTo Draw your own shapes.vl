@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OTWxioyM2LU1riWuyxOK9l" Bounds="60,90,560,62" ShowValueBox="true" isIOBox="true" Value="The same square as HowTo Draw a geometry, one rung up: a Feature is a geometry plus attributes, drawn by a FeatureLayer with a style. Labels, picking and styling by a value read attributes.">
+          <Pad Id="OTWxioyM2LU1riWuyxOK9l" Bounds="60,90,560,172" ShowValueBox="true" isIOBox="true" Value="The same square as HowTo Draw a geometry, one rung up: a Feature is a geometry plus attributes, drawn by a FeatureLayer with a style. Labels, picking and styling by a value read attributes.&#xD;&#xA;&#xD;&#xA;Add with its Input unconnected starts the attribute table; chain Adds for more columns. Feature comes from VL.NetTopologySuite. VectorStyle draws lines and polygons - a point wants SymbolStyle. Line Dash is in line widths: 3, 2 is a dash of 3 and a gap of 2.&#xD;&#xA;&#xD;&#xA;Error Message names what cannot be drawn. Layers Built must never climb on its own.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -35,12 +35,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="NmkzT8N1D4nCUAdNYb5VFs" Comment="WKT" Bounds="62,181,440,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((135.7551 34.9834, 135.7611 34.9834, 135.7611 34.9884, 135.7551 34.9884, 135.7551 34.9834))">
+          <Pad Id="NmkzT8N1D4nCUAdNYb5VFs" Comment="WKT" Bounds="62,291,440,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((135.7551 34.9834, 135.7611 34.9834, 135.7611 34.9884, 135.7551 34.9884, 135.7551 34.9834))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,230,90,19" Id="FnRY7DEYZHwj8yDwJGhn3u">
+          <Node Bounds="60,340,90,19" Id="FnRY7DEYZHwj8yDwJGhn3u">
             <p:NodeReference LastCategoryFullName="NTS.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -50,17 +50,17 @@
             <Pin Id="JX7pqDc4PqdUlAhrDIhiL2" Name="Result" Kind="OutputPin" />
             <Pin Id="OCjHJCMe1kYvQ9iUT6KT9W" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="H55vYaGPe5qK585nbx0IVN" Comment="Key" Bounds="165,240,60,15" ShowValueBox="true" isIOBox="true" Value="Name">
+          <Pad Id="H55vYaGPe5qK585nbx0IVN" Comment="Key" Bounds="165,350,60,15" ShowValueBox="true" isIOBox="true" Value="Name">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="Dkj4h29owhqR0c0wlyckE5" Comment="Value" Bounds="265,240,110,15" ShowValueBox="true" isIOBox="true" Value="Kyoto Station">
+          <Pad Id="Dkj4h29owhqR0c0wlyckE5" Comment="Value" Bounds="265,350,110,15" ShowValueBox="true" isIOBox="true" Value="Kyoto Station">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="165,280,53,26" Id="DB63aWftxjIYP8mk1oEZgS">
+          <Node Bounds="165,390,53,26" Id="DB63aWftxjIYP8mk1oEZgS">
             <p:NodeReference LastCategoryFullName="Collections.Dictionary" LastDependency="VL.Collections.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Add" />
@@ -71,7 +71,7 @@
             <Pin Id="DTI1juPjymsaec4ElH4dbI" Name="Value" Kind="InputPin" />
             <Pin Id="Q0zxIX8m2g37D78oeyyhll" Name="Output" Kind="StateOutputPin" />
           </Node>
-          <Node Bounds="60,320,110,19" Id="U0iPssNBZRkf0rblilm8TA">
+          <Node Bounds="60,430,110,19" Id="U0iPssNBZRkf0rblilm8TA">
             <p:NodeReference LastCategoryFullName="NTS.Feature" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Feature" />
@@ -80,7 +80,7 @@
             <Pin Id="SM04mshqUUrwPlUGx3OBk9" Name="Attributes" Kind="InputPin" />
             <Pin Id="McjteEjnmsnCQyXqQfNzhL" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,370,39,19" Id="HK1feB47mn5Pr1arnxMebi">
+          <Node Bounds="60,480,39,19" Id="HK1feB47mn5Pr1arnxMebi">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -89,12 +89,12 @@
             <Pin Id="K8JhPJMBkoPsQqKzXst15b" Name="Input" Kind="InputPin" />
             <Pin Id="Ssv6jabJVF661G2fFRouDa" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="DnzrtBVHH9rluZiLKus3PD" Comment="Fill Color" Bounds="96,430,44,15" ShowValueBox="true" isIOBox="true" Value="0.2, 0.5, 0.9, 0.4">
+          <Pad Id="DnzrtBVHH9rluZiLKus3PD" Comment="Fill Color" Bounds="96,540,44,15" ShowValueBox="true" isIOBox="true" Value="0.2, 0.5, 0.9, 0.4">
             <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="CoreLibBasics.vl">
               <Choice Kind="TypeFlag" Name="RGBA" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="GOJ2mTs3LKwObE1h9v0sP5" Comment="Line Dash" Bounds="207,391,35,49" ShowValueBox="true" isIOBox="true" Value="3, 2">
+          <Pad Id="GOJ2mTs3LKwObE1h9v0sP5" Comment="Line Dash" Bounds="207,501,35,49" ShowValueBox="true" isIOBox="true" Value="3, 2">
             <p:TypeAnnotation LastCategoryFullName="Collections" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Spread" />
               <p:TypeArguments>
@@ -104,22 +104,22 @@
               </p:TypeArguments>
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="QufPnTAm6wOWa2SfWRBLQ0" Comment="Line Cap" Bounds="302,401,59,15" ShowValueBox="true" isIOBox="true" Value="Butt">
+          <Pad Id="QufPnTAm6wOWa2SfWRBLQ0" Comment="Line Cap" Bounds="302,511,59,15" ShowValueBox="true" isIOBox="true" Value="Butt">
             <p:TypeAnnotation LastCategoryFullName="Graphics.Skia.Unwrapped.Enums" LastDependency="VL.Skia.vl">
               <Choice Kind="TypeFlag" Name="SKStrokeCap" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="SuuwtislR3T01OVfpN8NlH" Comment="Line Join" Bounds="304,430,59,15" ShowValueBox="true" isIOBox="true" Value="Round">
+          <Pad Id="SuuwtislR3T01OVfpN8NlH" Comment="Line Join" Bounds="304,540,59,15" ShowValueBox="true" isIOBox="true" Value="Round">
             <p:TypeAnnotation LastCategoryFullName="Graphics.Skia.Unwrapped.Enums" LastDependency="VL.Skia.vl">
               <Choice Kind="TypeFlag" Name="SKStrokeJoin" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="RgxruYtuWYuLZMmYisvSYE" Comment="Line Width" Bounds="170,361,40,15" ShowValueBox="true" isIOBox="true" Value="3">
+          <Pad Id="RgxruYtuWYuLZMmYisvSYE" Comment="Line Width" Bounds="170,471,40,15" ShowValueBox="true" isIOBox="true" Value="3">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="94,460,190,19" Id="UMuDUfS0qZ17arnhuwLbaX">
+          <Node Bounds="94,570,190,19" Id="UMuDUfS0qZ17arnhuwLbaX">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="VectorStyle" />
@@ -133,7 +133,7 @@
             <Pin Id="BHs9CnMFtPTVC8QQSnMplj" Name="Line Join" Kind="InputPin" />
             <Pin Id="PWm86r791FiBtpvStxFtDz" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,630,110,19" Id="OMJFtXLy4scYJcUSKKFuPd">
+          <Node Bounds="60,740,110,19" Id="OMJFtXLy4scYJcUSKKFuPd">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="FeatureLayer" />
@@ -149,9 +149,9 @@
             <Pin Id="BH1Lv8i1dYYqJw5tqpi04t" Name="Error Message" Kind="OutputPin" />
             <Pin Id="HEV37l2wYLMsuTF7BiyxxO" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="NajuFniX6zaChoEfWxrBb7" Comment="Error Message" Bounds="167,671,94,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="FXkEjTCWkTq4iNlXsc7Sen" Comment="Layers Built" Bounds="97,701,40,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="94,770,110,19" Id="HwjE50xl61rVxmOVDIAodb">
+          <Pad Id="NajuFniX6zaChoEfWxrBb7" Comment="Error Message" Bounds="167,781,94,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="FXkEjTCWkTq4iNlXsc7Sen" Comment="Layers Built" Bounds="97,811,40,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="94,880,110,19" Id="HwjE50xl61rVxmOVDIAodb">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Graticule" />
@@ -170,7 +170,7 @@
             <Pin Id="DJJxioypjosPkkKzcBvbeW" Name="Success" Kind="OutputPin" />
             <Pin Id="FeWDEkQdZ9MOW7yg3cw3md" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,810,39,19" Id="VKuI5s6ywEY5xHD6nx4wrE">
+          <Node Bounds="60,920,39,19" Id="VKuI5s6ywEY5xHD6nx4wrE">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -180,7 +180,7 @@
             <Pin Id="I4zWrzP1Hr5p2SGgcfvres" Name="Input 2" Kind="InputPin" />
             <Pin Id="LQynofHCZ9okPrMzVuC2ZO" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="140,830,80,19" Id="UdmMIMQ98ovzzo4Ju4bGas">
+          <Node Bounds="140,940,80,19" Id="UdmMIMQ98ovzzo4Ju4bGas">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Coordinate" />
@@ -200,7 +200,7 @@
             </Pin>
             <Pin Id="HpXqyLoaulz5Qe69f1SQ3R" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,860,110,19" Id="GRMKxWZ46KT4QP0d7x87la">
+          <Node Bounds="60,970,110,19" Id="GRMKxWZ46KT4QP0d7x87la">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MapWindow" />
@@ -238,52 +238,7 @@
             <Pin Id="DDxSm0kXBwXNntDVZIceXl" Name="Success" Kind="OutputPin" />
             <Pin Id="IIOhxTT2EWBMSdChCJHhGY" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="FAYQcfqT91Su8GTi2g8JDN" Bounds="568,190,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Same WKT as HowTo Draw a geometry.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="QJiafF58ofX7EBWE37jyoU" Bounds="568,260,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Attributes: Add with its Input unconnected starts a table; chain Adds for more columns.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="PJqR1mcVmoYlcfK8nUb6Kq" Bounds="568,326,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Feature = geometry + attributes, from VL.NetTopologySuite.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="GZVuQoDbH20P2RzqsmvpXU" Bounds="568,458,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; VectorStyle draws lines and polygons; a point wants SymbolStyle. Line Dash is in line widths: 3, 2 = dash 3, gap 2.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="KRwpWlxYVXKiDUvbsTDT4B" Bounds="568,685,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Error Message names what cannot be drawn. Layers Built must never climb on its own.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="95,580,65,19" Id="Gg9KvTyGWTAQVGGWSv9fFF">
+          <Node Bounds="95,690,65,19" Id="Gg9KvTyGWTAQVGGWSv9fFF">
             <p:NodeReference LastCategoryFullName="Mapsui.Styles" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <CategoryReference Kind="Category" Name="Mapsui" />
@@ -300,12 +255,12 @@
             <Pin Id="N3Tj0G5VeVQQBX6F0X93w4" Name="Background Color" Kind="InputPin" />
             <Pin Id="HpLNEO3NRmGP27Hm4wUbjZ" Name="Offset" Kind="InputPin" />
           </Node>
-          <Pad Id="PCfapX4zB5qPNgSAXdKaef" Comment="Attribute" Bounds="116,530,35,15" ShowValueBox="true" isIOBox="true" Value="Name">
+          <Pad Id="PCfapX4zB5qPNgSAXdKaef" Comment="Attribute" Bounds="116,640,35,15" ShowValueBox="true" isIOBox="true" Value="Name">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="VM5stnKy5QbPHUMyC21wgt" Comment="Size" Bounds="225,531,35,15" ShowValueBox="true" isIOBox="true" Value="18">
+          <Pad Id="VM5stnKy5QbPHUMyC21wgt" Comment="Size" Bounds="225,641,35,15" ShowValueBox="true" isIOBox="true" Value="18">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float32" />
             </p:TypeAnnotation>

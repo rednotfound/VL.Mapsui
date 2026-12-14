@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="DJ8pJkXZNgMFlAk0kMVpul" Bounds="60,90,520,62" ShowValueBox="true" isIOBox="true" Value="A map answers the mouse by itself. Switch Interactive off and drive it with your own nodes. Here left-drag pans, the wheel zooms, two bangs step a level.">
+          <Pad Id="DJ8pJkXZNgMFlAk0kMVpul" Bounds="60,90,520,226" ShowValueBox="true" isIOBox="true" Value="A map answers the mouse by itself. Switch Interactive off and drive it with your own nodes. Here left-drag pans, the wheel zooms, two bangs step a level. Interactive is off: left on, a drag would pan twice.&#xD;&#xA;&#xD;&#xA;MouseState reads this window's mouse through Console, grouped with the map layer. Drag pans while Dragging is true, here Left Pressed. Wheel State accumulates; FrameDifference gives the change per frame, which ZoomByWheel wants, and it zooms around the pixel under the cursor (Notch Size 1 is what VL reports per notch). ZoomIn and ZoomOut step one level on a trigger.&#xD;&#xA;&#xD;&#xA;The map goes through the chain and comes out moved: Drag, ZoomByWheel, ZoomIn, ZoomOut, ToSkiaLayer.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -34,7 +34,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,190,110,19" Id="DRy1haYVYlXfTKKN1ATqPi">
+          <Node Bounds="60,354,110,19" Id="DRy1haYVYlXfTKKN1ATqPi">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Graticule" />
@@ -47,7 +47,7 @@
             <Pin Id="NNDSWMXxhyGqQoONG0pIJa" Name="Result" Kind="OutputPin" />
             <Pin Id="LCmmDMB1NlaTdJPBg6VpBA" Name="Lines Built" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,240,39,19" Id="Opx0eF9X0yED4DmqRgzJLJ">
+          <Node Bounds="60,404,39,19" Id="Opx0eF9X0yED4DmqRgzJLJ">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -56,7 +56,7 @@
             <Pin Id="Akuf48DTeBmjctDPDa6mPi" Name="Input" Kind="InputPin" />
             <Pin Id="I4xvrMxA0urM3edwNgI8wd" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,290,110,19" Id="Vmi94tyeWFUZWqCDbHbmrt">
+          <Node Bounds="60,454,110,19" Id="Vmi94tyeWFUZWqCDbHbmrt">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Map" />
@@ -72,7 +72,7 @@
             </Pin>
             <Pin Id="LZqdiLv5m2niwTisIpumX3" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="LFgWjuQcUVCPFMeVitvkiZ" Comment="Interactive" Bounds="200,572,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="LFgWjuQcUVCPFMeVitvkiZ" Comment="Interactive" Bounds="200,736,35,35" ShowValueBox="true" isIOBox="true" Value="False">
               <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
                 <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
               </p:TypeAnnotation>
@@ -80,16 +80,7 @@
                 <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
               </p:ValueBoxSettings>
             </Pad>
-            <Pad Id="JaLSd7uMy7ldtmaBcjryRF" Bounds="310,577,300,44" ShowValueBox="true" isIOBox="true" Value="&lt; Interactive off: this patch drives the map itself. Left on, a drag would pan twice.">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="String" />
-              </p:TypeAnnotation>
-              <p:ValueBoxSettings>
-                <p:fontsize p:Type="Int32">9</p:fontsize>
-                <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-              </p:ValueBoxSettings>
-            </Pad>
-          <Node Bounds="60,610,130,19" Id="OSnX7UWuRR2WM5aOrnHztz">
+          <Node Bounds="60,774,130,19" Id="OSnX7UWuRR2WM5aOrnHztz">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ToSkiaLayer" />
@@ -100,7 +91,7 @@
             <Pin Id="GmaAXb1qcgYwkbb9jOClPn" Name="Diagnostics" Kind="InputPin" />
             <Pin Id="Dm1pl2HPl9A40xFiIHBQ1h" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="310,610,70,19" Id="LH811d9GNDV0ox6BVQ5iZX">
+          <Node Bounds="310,774,70,19" Id="LH811d9GNDV0ox6BVQ5iZX">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Console" />
@@ -113,7 +104,7 @@
             <Pin Id="G48kKiNBDGbePa1ViAURee" Name="Notifications" Kind="OutputPin" />
             <Pin Id="VegbNXQmk15LGce34HyDKD" Name="Node Context" Kind="InputPin" IsHidden="true" />
           </Node>
-          <Node Bounds="60,660,60,19" Id="NArb64YOFSmThgEYcT1w2W">
+          <Node Bounds="60,824,60,19" Id="NArb64YOFSmThgEYcT1w2W">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Group" />
@@ -126,7 +117,7 @@
             <Pin Id="AlzOkNFDb64MMwQIyjJCAJ" Name="Debug" Kind="InputPin" />
             <Pin Id="O9kuCfagFcpMWoaDr2QD2Y" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Node Bounds="20,710,185,19" Id="Ru9mGYVQLv2SL296uq8GYO">
+          <Node Bounds="20,874,185,19" Id="Ru9mGYVQLv2SL296uq8GYO">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Renderer" />
@@ -164,7 +155,7 @@
             <Pin Id="JDLiamWDlwMNDzy5KYAtiT" Name="ClientBounds" Kind="OutputPin" />
             <Pin Id="P3cMNirVDyZPORrUvmMErO" Name="Render Time" Kind="OutputPin" />
           </Node>
-          <Node Bounds="440,190,80,19" Id="OYY91dx7xOqWd1Y13sLvrt">
+          <Node Bounds="440,354,80,19" Id="OYY91dx7xOqWd1Y13sLvrt">
             <p:NodeReference LastCategoryFullName="IO.Mouse" LastDependency="CoreLibBasics.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MouseState" />
@@ -182,7 +173,7 @@
             <Pin Id="Mj2OLCLto5QP2Vbdz6Rmeu" Name="Client Area" Kind="OutputPin" />
             <Pin Id="DdBodDeMpyhPVMap3sV6kR" Name="Sender" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,350,110,19" Id="IJkrzVEdHtrCrB7SDg3Xb2">
+          <Node Bounds="60,514,110,19" Id="IJkrzVEdHtrCrB7SDg3Xb2">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Drag" />
@@ -193,7 +184,7 @@
             <Pin Id="OtxwvJcQkXikBw6XGRxQqx" Name="Dragging" Kind="InputPin" />
             <Pin Id="MOer4yEra0Xeuds3TXYki1" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="440,300,100,19" Id="Vfb3PoLlilP9ZuZd7uszFe">
+          <Node Bounds="440,464,100,19" Id="Vfb3PoLlilP9ZuZd7uszFe">
             <p:NodeReference LastCategoryFullName="Animation.FrameBased" LastDependency="CoreLibBasics.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="FrameDifference" />
@@ -202,7 +193,7 @@
             <Pin Id="DNrYCI5riIhKDt3jKpPRpt" Name="Value" Kind="InputPin" />
             <Pin Id="O7YAMEnWaxpVk1oXWteAWG" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,420,110,19" Id="GTVcBTqrmKeuWslwAQYx5r">
+          <Node Bounds="60,584,110,19" Id="GTVcBTqrmKeuWslwAQYx5r">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ZoomByWheel" />
@@ -214,7 +205,7 @@
             <Pin Id="DBJ5OedMq5RP3KnNLmutGX" Name="Notch Size" Kind="InputPin" />
             <Pin Id="AWvoD7chIe5dEJkHzoaNDc" Name="Output" Kind="OutputPin" />
           </Node>
-          <Pad Id="FRoYY11IDYygFkNlRohjhx" Comment="Zoom In" Bounds="200,470,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="FRoYY11IDYygFkNlRohjhx" Comment="Zoom In" Bounds="200,634,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -222,7 +213,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,490,110,19" Id="Ra84TqwmXbwJYAkl5uIPkm">
+          <Node Bounds="60,654,110,19" Id="Ra84TqwmXbwJYAkl5uIPkm">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ZoomIn" />
@@ -232,7 +223,7 @@
             <Pin Id="ULzNIfeT0nLIAd8g0nZVN5" Name="Trigger" Kind="InputPin" />
             <Pin Id="Aa9DLRikF6qCUV1H9WvCCX" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="CTDySJqe0bZZs126QJu16w" Comment="Zoom Out" Bounds="200,530,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="CTDySJqe0bZZs126QJu16w" Comment="Zoom Out" Bounds="200,694,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -240,7 +231,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,550,110,19" Id="FpiT3vD0H9grRL8AblZTyY">
+          <Node Bounds="60,714,110,19" Id="FpiT3vD0H9grRL8AblZTyY">
             <p:NodeReference LastCategoryFullName="Mapsui.Navigate" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ZoomOut" />
@@ -250,60 +241,6 @@
             <Pin Id="CNPLoR1fBo00VvrTPLNW9K" Name="Trigger" Kind="InputPin" />
             <Pin Id="L67HKdSNuZbjbjOwlbH3FI" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="C03OGKNZORCSrSfQX7cl2u" Bounds="640,190,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; MouseState reads this window&apos;s mouse through Console, grouped with the map layer.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="GTGpJhFKgUZcPzNhtbjB87" Bounds="640,300,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Wheel State accumulates; FrameDifference gives the change per frame, which ZoomByWheel wants.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="BnsroGbfGpePuClcSCsdqe" Bounds="640,388,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Drag pans while Dragging is true. Here Dragging is Left Pressed.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="G4UT3OlL4qvIl0iA6Yqtis" Bounds="640,458,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Zooms around the pixel under the cursor. Notch Size 1 is what VL reports per notch.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="C1udmhYrTbjVeTUreNjRBj" Bounds="640,546,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; ZoomIn and ZoomOut step one level on a trigger.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="SvYTdVY3bMtZI8GPM85Tw0" Bounds="640,616,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The map goes through the chain and comes out moved: Drag, ZoomByWheel, ZoomIn, ZoomOut, ToSkiaLayer.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
         </Canvas>
         <Patch Id="JmnIaGi8hjGqrM0JL7NYNn" Name="Create" />
         <Patch Id="LSeXFpOKxY6svDpqkCG0p4" Name="Update" />

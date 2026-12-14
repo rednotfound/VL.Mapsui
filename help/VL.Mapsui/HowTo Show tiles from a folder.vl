@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="IuiWmVjs8KwtkIgmW4nmwX" Bounds="60,80,480,44" ShowValueBox="true" isIOBox="true" Value="Tiles from disk instead of a server: a map offline, or a big picture cut into tiles. TileFolder reads {z}/{x}/{y} files and fetches nothing.">
+          <Pad Id="IuiWmVjs8KwtkIgmW4nmwX" Bounds="60,80,480,208" ShowValueBox="true" isIOBox="true" Value="Tiles from disk instead of a server: a map offline, or a big picture cut into tiles. TileFolder reads {z}/{x}/{y} files and fetches nothing.&#xD;&#xA;&#xD;&#xA;plan tiles, next to this patch, is plan.png cut into zooms 14 to 16. gdal2tiles counts rows from the bottom, so TMS is on; off, the plan is gone. Min and Max Zoom Level, wired into MapWindow's own optional pins, keep the view where there are tiles. A graticule lies underneath, for something to see offline.&#xD;&#xA;&#xD;&#xA;Never fill a folder by downloading OpenStreetMap tiles in bulk: its policy forbids it. Cut your own pictures.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -34,12 +34,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="DoBN8XYNwy10KRaQnOrhHI" Comment="Folder" Bounds="60,170,90,15" ShowValueBox="true" isIOBox="true" Value="plan tiles">
+          <Pad Id="DoBN8XYNwy10KRaQnOrhHI" Comment="Folder" Bounds="60,334,90,15" ShowValueBox="true" isIOBox="true" Value="plan tiles">
             <p:TypeAnnotation LastCategoryFullName="IO" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Path" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="SDl53i9XdmjQqF6lU7xkpu" Comment="TMS" Bounds="270,190,35,35" ShowValueBox="true" isIOBox="true" Value="True">
+          <Pad Id="SDl53i9XdmjQqF6lU7xkpu" Comment="TMS" Bounds="270,354,35,35" ShowValueBox="true" isIOBox="true" Value="True">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -47,7 +47,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,250,250,19" Id="NkM8Cbh1UtN1afFriNvUGs">
+          <Node Bounds="60,414,250,19" Id="NkM8Cbh1UtN1afFriNvUGs">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="TileFolder" />
@@ -65,35 +65,8 @@
             <Pin Id="BDBkIlN7HcQPDI58znNALr" Name="Success" Kind="OutputPin" />
             <Pin Id="K8LYLaalydzBun9uqJCnHj" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="KOoJICHyGojtXHThtnds87" Comment="Max Zoom Level" Bounds="254,310,31,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="MRiwN2mn6882LIx6OiDMN7" Bounds="560,165,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; plan tiles, next to this patch: plan.png cut into zooms 14 to 16.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="DKqeMsNjMUOnmFbx3HVMR3" Bounds="560,235,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; gdal2tiles counts rows from the bottom, so TMS is on. Off, the plan is gone.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="JcdudSrdqhkV7jL3LQXOuR" Bounds="560,305,330,62" ShowValueBox="true" isIOBox="true" Value="&lt; Min and Max Zoom Level, wired into MapWindow&apos;s own optional pins, keep the view where there are tiles.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,330,110,19" Id="KGbxUifo0vKUJxaihOB7gP">
+          <Pad Id="KOoJICHyGojtXHThtnds87" Comment="Max Zoom Level" Bounds="254,474,31,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,494,110,19" Id="KGbxUifo0vKUJxaihOB7gP">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Graticule" />
@@ -112,7 +85,7 @@
             <Pin Id="AXKF9sLEoYBM0lOfzogXM6" Name="Success" Kind="OutputPin" />
             <Pin Id="MqZU0jkzpqwPXEfxRFAM0Q" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,370,60,19" Id="UT7SEc88sp70yBlAl9MpuU">
+          <Node Bounds="60,534,60,19" Id="UT7SEc88sp70yBlAl9MpuU">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -122,7 +95,7 @@
             <Pin Id="TdBUIC1X3DNZqZzwDZkfWQ" Name="Input 2" Kind="InputPin" />
             <Pin Id="RPNEhSJkp2gxbgF1cskr7x" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="140,390,80,19" Id="N8PdGeOyZDd7EmBFp6kkwd">
+          <Node Bounds="140,554,80,19" Id="N8PdGeOyZDd7EmBFp6kkwd">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Coordinate" />
@@ -142,7 +115,7 @@
             </Pin>
             <Pin Id="SeUsUxpqK4WsVf2RtT7txj" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,420,300,19" Id="O0X1PTIf4EDQDg5g4c8oMK">
+          <Node Bounds="60,584,300,19" Id="O0X1PTIf4EDQDg5g4c8oMK">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MapWindow" />
@@ -180,24 +153,6 @@
             <Pin Id="M2jAmc8GbFcQExR4p76Woy" Name="Interactive" Kind="InputPin" />
             <Pin Id="TDxFqgatkKSM3Ux5Y79qvS" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="HCvOZ2ZYmbKwF1SqynGtrd" Bounds="560,379,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; A graticule underneath, for something to see offline.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="Tp1J1XcwBkpdy4nPOZFHVQ" Bounds="560,427,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Never fill a folder by downloading OpenStreetMap tiles in bulk: its policy forbids it. Cut your own pictures.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
         </Canvas>
         <Patch Id="Dzj6kTx2sH2KeNz5XZECvQ" Name="Create" />
         <Patch Id="SeVTRNkMT0ndgDrVBIYXnH" Name="Update" />
