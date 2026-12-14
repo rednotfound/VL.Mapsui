@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="ErGnACRQ924CGWM8eKO5Qi" Bounds="60,90,520,44" ShowValueBox="true" isIOBox="true" Value="Where the map looks, set from the patch. Navigate nodes chain; CenterOn and ZoomToLevel act on their Trigger, so the mouse is free in between.">
+          <Pad Id="ErGnACRQ924CGWM8eKO5Qi" Bounds="60,90,520,44" ShowValueBox="true" isIOBox="true" Value="Where the map looks, set from the patch. These nodes chain between Map and ToSkiaLayer; CenterOn and ZoomToLevel act on their Trigger, so the mouse is free in between.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -204,7 +204,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="DKO7k32mO0bGqz8liMVqIN" Bounds="456,300,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Map, then the Navigate nodes, then ToSkiaLayer.">
+          <Pad Id="DKO7k32mO0bGqz8liMVqIN" Bounds="456,300,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Map, then CenterOn and ZoomToLevel, then ToSkiaLayer.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -291,7 +291,7 @@
             </Pin>
             <Pin Id="C7htsTX7b2ihkBo2iAqvOu" Name="Input" Kind="InputPin" />
           </Node>
-          <Pad Id="AuSzGICKDG6S46sHw27e5m" Bounds="520,959,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Map, then the Navigate nodes, then ToSkiaLayer.">
+          <Pad Id="AuSzGICKDG6S46sHw27e5m" Bounds="520,959,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Map, then CenterOn, ZoomToLevel and FlyTo, then ToSkiaLayer.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

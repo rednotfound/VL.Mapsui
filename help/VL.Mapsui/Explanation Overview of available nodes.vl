@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Fg0HGyra5AuGSOVLWtFEte" Bounds="60,90,558,80" ShowValueBox="true" isIOBox="true" Value="Mapsui is a map engine: it owns its tiles, styles, labels and viewport, and draws itself. Wire layers into a MapWindow and it is on screen, moved by the mouse. Or take the parts: a Map, the Navigate nodes, ToSkiaLayer into any Renderer. The mouse works by itself; switch Interactive off to drive it with the Navigate nodes.">
+          <Pad Id="Fg0HGyra5AuGSOVLWtFEte" Bounds="60,90,558,80" ShowValueBox="true" isIOBox="true" Value="Mapsui is a map engine: it owns its tiles, styles, labels and viewport, and draws itself. Wire layers into a MapWindow and it is on screen, moved by the mouse. Or take the parts: a Map, nodes such as CenterOn and ZoomToLayer, ToSkiaLayer into any Renderer. The mouse works by itself; switch Interactive off to drive it with Drag, ZoomByWheel and Click.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

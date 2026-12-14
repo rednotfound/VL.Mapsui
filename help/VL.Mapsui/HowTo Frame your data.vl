@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="OneTJyJGMH2S73eqFeyutB" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="AER2AM5L2Na8opbR2ABEBK" Location="VL.CoreLib" Version="2026.8.0" />
-  <NugetDependency Id="Rkxm8XJXVD69URhTff579v" Location="VL.Skia" Version="2026.8.0" />
+  <NugetDependency Id="AER2AM5L2Na8opbR2ABEBK" Location="VL.CoreLib" />
+  <NugetDependency Id="Rkxm8XJXVD69URhTff579v" Location="VL.Skia" />
   <NugetDependency Id="JXtUPd6zsDSFwSzimHOISH" Location="VL.NetTopologySuite" Version="0.0.8-alpha" />
   <Patch Id="BnrHHo13pM3ANOnp7sp3n0">
     <Canvas Id="Jb52BCRMJiONYclHpeyc6Z" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
@@ -49,6 +49,7 @@
             <Pin Id="PiymMquzvb1ap10Qco2ljN" Name="Factory" Kind="InputPin" />
             <Pin Id="VzX39cU7YacnKhnOypAXOl" Name="Result" Kind="OutputPin" />
             <Pin Id="IfdhJUML58dhFp9ENrAaKI" Name="Success" Kind="OutputPin" />
+            <Pin Id="OGPhRyO6pliN1VXODOjIdF" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,280,39,19" Id="BaeeAysXz5J6ID4wpGeTuz">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -71,6 +72,12 @@
             <Pin Id="O3IRNQ1hxuUzmvoleg0Bra" Name="Line Width" Kind="InputPin" />
             <Pin Id="NgrZIN0hk3OKQoiglzubkU" Name="Result" Kind="OutputPin" />
             <Pin Id="EWLhbNCMwlrSC516oAMGNz" Name="Layers Built" Kind="OutputPin" />
+            <Pin Id="D6WIbEnqJgANOxJvH2RdkD" Name="Point Size" Kind="InputPin" IsHidden="true" />
+            <Pin Id="QFLXUu1fj8fOOoXHYNsOsj" Name="Opacity" Kind="InputPin" />
+            <Pin Id="NAgiaKiXICLPV7UbBh0lN7" Name="Name" Kind="InputPin" />
+            <Pin Id="VsvcTOe9IZpOlQ7nmdpWs6" Name="Enabled" Kind="InputPin" />
+            <Pin Id="OvPfDG5izrYPf4uaLZO2CE" Name="Success" Kind="OutputPin" />
+            <Pin Id="LbsKeVR1RXxLuoOtt5Sa4N" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Pad Id="UjQqGSpokZeMu8ZFJro8Kv" Comment="Tokyo" Bounds="480,190,340,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((139.70 35.65, 139.80 35.65, 139.80 35.72, 139.70 35.72, 139.70 35.65))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
@@ -86,6 +93,7 @@
             <Pin Id="VM7y8edzdCsXYTG63dnqHk" Name="Factory" Kind="InputPin" />
             <Pin Id="UPMKzpuCMzRboXheGmx3yU" Name="Result" Kind="OutputPin" />
             <Pin Id="BlPmyuFfuACjhv3WVRZULc" Name="Success" Kind="OutputPin" />
+            <Pin Id="Ck101B6VhbfOhElKK97f0p" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="480,280,39,19" Id="KbSxlN7c1RKVCmDSCv1sjW">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -108,6 +116,12 @@
             <Pin Id="AnIXgGyN7kNRo7V4NyrfuF" Name="Line Width" Kind="InputPin" />
             <Pin Id="IXaEM4oVNgPGN2WjqsfnH5" Name="Result" Kind="OutputPin" />
             <Pin Id="Awikq5JtB0E4gsvEvyyCs2" Name="Layers Built" Kind="OutputPin" />
+            <Pin Id="MGzWiJGGoZON11937xZ0ie" Name="Point Size" Kind="InputPin" IsHidden="true" />
+            <Pin Id="A9TtX3BMxeyO2zso6XC5EK" Name="Opacity" Kind="InputPin" />
+            <Pin Id="AUl2bTi00OvLdy7iBi7dUP" Name="Name" Kind="InputPin" />
+            <Pin Id="RMLmbzH6EAyNpqPbGL286f" Name="Enabled" Kind="InputPin" />
+            <Pin Id="QRc6HkQydZTNjLgj6ZdY9n" Name="Success" Kind="OutputPin" />
+            <Pin Id="Bd1eocto5JmMpwpAEanZYo" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,390,39,19" Id="Ukti6MqAzph86CFaDicoed">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
@@ -119,7 +133,7 @@
             <Pin Id="UlbwJcm4DG32S9Y0XhLNup" Name="Input 2" Kind="InputPin" />
             <Pin Id="Gdp0sgBEZJB21q2XKoPaiA" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="140,410,80,19" Id="NYGdmefl4I2ovJNO3be0fC">
+          <Node Bounds="112,410,80,19" Id="NYGdmefl4I2ovJNO3be0fC">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Coordinate" />
@@ -154,6 +168,12 @@
               </p:TypeAnnotation>
             </Pin>
             <Pin Id="BHA22PME7NWGh135YRHRAm" Name="Result" Kind="OutputPin" />
+            <Pin Id="GlIIePkz9ENO6YNkztT48U" Name="SRID" Kind="InputPin" IsHidden="true" />
+            <Pin Id="QR2FNTKMErwQTRbMKChZ3t" Name="Min Zoom Level" Kind="InputPin" IsHidden="true" />
+            <Pin Id="S8mhkZO8F5NMrCcAGql0eX" Name="Max Zoom Level" Kind="InputPin" IsHidden="true" />
+            <Pin Id="E1dT9A7NHZRNTsp7VERyGd" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
+            <Pin Id="AC8HP0LT6vgLKSR90wcEOZ" Name="Success" Kind="OutputPin" />
+            <Pin Id="AbmX6qaQH2xQBkgHxwMAnB" Name="Error Message" Kind="OutputPin" />
           </Node>
           <Node Bounds="60,610,130,19" Id="HKpT8xaEpODRdpdTwKCIV8">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
@@ -164,6 +184,7 @@
             <Pin Id="JmAO1TMs4nWa7PoLnUosfq" Name="Map" Kind="InputPin" />
             <Pin Id="R5vsdJIaUDkMYzpGLl0u94" Name="Diagnostics" Kind="InputPin" />
             <Pin Id="FDEFveN7B39ZmZSU7zUv9h" Name="Result" Kind="OutputPin" />
+            <Pin Id="F4testQKPACL91XQcakfSU" Name="Interactive" Kind="InputPin" />
           </Node>
           <Node Bounds="20,660,185,19" Id="CaRKeIc4tOECClAOlHgGiR">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
@@ -203,7 +224,7 @@
             <Pin Id="QSPip1D1IxnOJ1tlhHzv5J" Name="ClientBounds" Kind="OutputPin" />
             <Pin Id="EjEAQNWchUNOgONsLXBEdO" Name="Render Time" Kind="OutputPin" />
           </Node>
-          <Pad Id="V3dgJU9UCG9aGqSzgD2c7O" Comment="Frame Tokyo" Bounds="200,460,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="V3dgJU9UCG9aGqSzgD2c7O" Comment="Frame Tokyo" Bounds="281,460,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -211,7 +232,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="HyVZJjaM5VPMKA8uX6XFUl" Comment="Margin" Bounds="340,470,40,15" ShowValueBox="true" isIOBox="true" Value="0.1">
+          <Pad Id="HyVZJjaM5VPMKA8uX6XFUl" Comment="Margin" Bounds="132,480,40,15" ShowValueBox="true" isIOBox="true" Value="0.1">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float32" />
             </p:TypeAnnotation>
@@ -224,11 +245,11 @@
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
             <Pin Id="MaNUMSfzgWmxivHgvkeh4m" Name="Map" Kind="InputPin" />
             <Pin Id="CKiM877oWqvmeUm9bwhDnE" Name="Layer" Kind="InputPin" />
-            <Pin Id="UHyg7cIc0MzaGIXk1dtnWa" Name="Trigger" Kind="InputPin" />
             <Pin Id="Vq4tAANnIEuEwAzlpnry7K" Name="Margin" Kind="InputPin" />
             <Pin Id="LL9GFAZJaWwpt4Cs2Cjq9Q" Name="Result" Kind="OutputPin" />
+            <Pin Id="UHyg7cIc0MzaGIXk1dtnWa" Name="Trigger" Kind="InputPin" />
           </Node>
-          <Pad Id="EZpUPrOJMKV5ljh4Y9QKps" Comment="Frame everything" Bounds="200,520,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="EZpUPrOJMKV5ljh4Y9QKps" Comment="Frame everything" Bounds="281,520,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -243,11 +264,11 @@
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
             <Pin Id="UMJ1z43tjQ8fqEUML2B0kF" Name="Map" Kind="InputPin" />
-            <Pin Id="ILzDRcrGcVJSWEj49HSkog" Name="Trigger" Kind="InputPin" />
             <Pin Id="SRYzzgAGsFQfLAiQPZY78c" Name="Margin" Kind="InputPin" />
             <Pin Id="A7rcmspN5j22tqCsElwdVG" Name="Result" Kind="OutputPin" />
+            <Pin Id="ILzDRcrGcVJSWEj49HSkog" Name="Trigger" Kind="InputPin" />
           </Node>
-          <Pad Id="FtWpoL6JvkcvTtQCyKDBIu" Bounds="860,190,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Any layer with an extent can be framed; an empty one has none.">
+          <Pad Id="IvWGZo0PFiNjGZP2GYuuhD" Bounds="420,460,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Press Frame Tokyo: the view jumps to the Tokyo layer. Margin 0.1 leaves a tenth of its size on each side.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -256,25 +277,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="IvWGZo0PFiNjGZP2GYuuhD" Bounds="860,460,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Press Frame Tokyo: the view jumps to that layer. Margin is the room left around it.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="BKBLDHxgnH7Ahsr9bTwYMG" Bounds="860,530,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Frame everything: both squares at once. With a world-wide tile layer, the world.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="L458JQsmZcSj2qXDxuPPmA" Bounds="860,618,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Navigate nodes chain: Map, ZoomToLayer, ZoomToLayers, ToSkiaLayer.">
+          <Pad Id="BKBLDHxgnH7Ahsr9bTwYMG" Bounds="420,525,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Frame everything: both squares at once. With a world-wide tile layer, the world.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -311,5 +314,5 @@
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="V1lBdNHrLhphq83oCLjcsM" Location="VL.Mapsui" Version="0.0.0" />
+  <NugetDependency Id="V1lBdNHrLhphq83oCLjcsM" Location="VL.Mapsui" />
 </Document>

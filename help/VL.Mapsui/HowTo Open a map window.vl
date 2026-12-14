@@ -144,7 +144,7 @@
           </Node>
           <Pad Id="UZZl2B2VqcJOEP87hXhtED" Comment="Center Longitude" Bounds="62,466,70,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="KSgw8FnKjG5Y2XdRnY4Y0W" Comment="Center Latitude" Bounds="84,496,70,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="VRFTttj39jBmOw2plnpwKI" Bounds="300,418,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The Map output is for ViewportInfo, Pick and the Navigate nodes. Drag the map and watch the centre.">
+          <Pad Id="VRFTttj39jBmOw2plnpwKI" Bounds="300,418,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The Map output is for ViewportInfo, Pick, CenterOn and the like. Drag the map and watch the centre.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
