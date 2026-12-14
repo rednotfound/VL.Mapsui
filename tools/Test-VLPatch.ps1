@@ -455,6 +455,80 @@ if (-not $Path) {
     $lowCount = 0; foreach ($v in $low.Values) { $lowCount += @($v).Count }
     Write-Host "  ok    $covered of $($ourNodes.Count) nodes open a help patch on F1; $lowCount Low flags list patches under Node Info" -ForegroundColor DarkGray
 }
+# ── Names in the notes must exist ──
+# 2026-12-14: five notes and intros sent the reader to "the Navigate nodes" - Navigate is a
+# NodeBrowser category, no node has that name - and the maintainer went looking for one ("没有
+# Navigate node啊"). A note is read beside the patch, so every node or pin it names must be one
+# the reader can find. Checked: CamelCase words (ZoomToLayer, ToSkiaLayer) and a capitalised word
+# right before "node"/"nodes". Known: node names declared in src\ and VL.Mapsui.vl, every node and
+# pin used in a help patch, every pad label, and a short list of proper names.
+$helpDocs = @(Get-ChildItem (Join-Path $RepoRoot 'help') -Filter *.vl -Recurse -File)
+[array]$noteTargets = if ($Path) { @($targets | Where-Object { $_.FullName -like '*\help\*' }) } else { $helpDocs }
+if ($noteTargets.Count -gt 0) {
+    Write-Host "`nvalidating names in notes" -ForegroundColor Cyan
+    $known = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($cs in Get-ChildItem (Join-Path $RepoRoot 'src') -Filter *.cs -Recurse -File) {
+        # [Name] on a CLASS is a category segment (NavigateNodes is [Name("Navigate")]), not a node:
+        # reading it as one is what let "the Navigate nodes" pass the first version of this check.
+        foreach ($m in [regex]::Matches([IO.File]::ReadAllText($cs.FullName), '(?:ProcessNode\(Name = "([^"]+)"|\[Name\("([^"]+)"\)\](?!\s*(?:\[[^\]]*\]\s*)*(?:public |internal )?(?:static )?(?:sealed )?(?:partial )?class\b))')) {
+            $name = if ($m.Groups[1].Success) { $m.Groups[1].Value } else { $m.Groups[2].Value }
+            foreach ($w in $name -split '[ ()]+') { if ($w) { [void]$known.Add($w) } }
+        }
+    }
+    foreach ($doc in @($helpDocs) + @(Get-Item (Join-Path $RepoRoot 'VL.Mapsui.vl'))) {
+        $text = [IO.File]::ReadAllText($doc.FullName)
+        foreach ($m in [regex]::Matches($text, '<Choice Kind="\w+" Name="([^"]+)"')) { [void]$known.Add($m.Groups[1].Value) }
+        foreach ($m in [regex]::Matches($text, '<(?:Pin|Slot|Node|Patch|Definition)\b[^>]*\sName="([^"]+)"')) {
+            [void]$known.Add($m.Groups[1].Value)
+            foreach ($w in $m.Groups[1].Value -split ' ') { [void]$known.Add($w) }
+        }
+        foreach ($m in [regex]::Matches($text, '\sComment="([^"]+)"')) {
+            foreach ($w in $m.Groups[1].Value -split '[ ,]+') { [void]$known.Add($w) }
+        }
+    }
+    # Proper names a note may use that are not nodes. Add one here only when it truly is a name.
+    foreach ($w in 'MapLibre', 'OpenStreetMap', 'OpenLayers', 'OpenTopoMap', 'GeoJSON', 'NetTopologySuite',
+                   'GetCapabilities', 'GetMap', 'JavaScript', 'SkiaSharp', 'PowerShell', 'ImGui', 'GitHub',
+                   'HowTo') { [void]$known.Add($w) }
+    # Enum values a note may name: our own enums in src\, every one-word pad value (an enum IOBox
+    # saves its value that way), and vvvv's tweener modes, which no patch here sets by value.
+    foreach ($cs in Get-ChildItem (Join-Path $RepoRoot 'src') -Filter *.cs -Recurse -File) {
+        foreach ($m in [regex]::Matches([IO.File]::ReadAllText($cs.FullName), 'enum \w+\s*\{([^}]*)\}')) {
+            foreach ($w in [regex]::Matches($m.Groups[1].Value, '\b[A-Z]\w*\b')) { [void]$known.Add($w.Value) }
+        }
+    }
+    foreach ($doc in $helpDocs) {
+        foreach ($m in [regex]::Matches([IO.File]::ReadAllText($doc.FullName), '\sValue="([A-Z][A-Za-z0-9]+)"')) { [void]$known.Add($m.Groups[1].Value) }
+    }
+    foreach ($w in 'In', 'Out', 'InOut', 'OutIn') { [void]$known.Add($w) }
+    # Words that start a sentence before "nodes" without naming one.
+    $plainWords = 'These', 'The', 'Those', 'All', 'Both', 'Other', 'Some', 'Any', 'Such', 'Your', 'Its', 'Their', 'Several', 'Many', 'Two', 'Three'
+    # A plural of a known name (FeatureLayers) names it too.
+    $isKnown = { param($w) $known.Contains($w) -or ($w.EndsWith('s') -and $known.Contains($w.Substring(0, $w.Length - 1))) }
+
+    $noteProblems = 0
+    foreach ($doc in $noteTargets) {
+        $text = [IO.File]::ReadAllText($doc.FullName)
+        $bad = [System.Collections.Generic.List[string]]::new()
+        # A note or intro is a pad holding text with no label of its own.
+        foreach ($m in [regex]::Matches($text, '<Pad Id="[^"]+"(?![^>]*\sComment=")[^>]*\sValue="([^"]*[A-Za-z][^"]*)"')) {
+            $note = [Net.WebUtility]::HtmlDecode($m.Groups[1].Value)
+            foreach ($w in [regex]::Matches($note, '\b[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+\b')) {
+                if (-not (& $isKnown $w.Value)) { $bad.Add("'$($w.Value)'") }
+            }
+            foreach ($w in [regex]::Matches($note, '\b([A-Z][A-Za-z0-9]*) nodes?\b')) {
+                if ($plainWords -notcontains $w.Groups[1].Value -and -not (& $isKnown $w.Groups[1].Value)) { $bad.Add("'$($w.Groups[1].Value) node(s)'") }
+            }
+        }
+        if ($bad.Count) {
+            Write-Host "  FAIL  $($doc.Name): a note names something that is no node, pin or label here: $((@($bad) | Sort-Object -Unique) -join ', ')" -ForegroundColor Red
+            $noteProblems += $bad.Count
+        }
+    }
+    if ($noteProblems -gt 0) { $totalProblems += $noteProblems }
+    else { Write-Host "  ok    every node or pin a note names exists ($($noteTargets.Count) documents, $($known.Count) known names)" -ForegroundColor DarkGray }
+}
+
 Write-Host ''
 if ($totalProblems -gt 0) {
     Write-Host "FAIL - $totalProblems problem(s) across $($targets.Count) document(s)." -ForegroundColor Red
