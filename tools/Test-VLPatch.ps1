@@ -502,7 +502,7 @@ if ($noteTargets.Count -gt 0) {
     }
     foreach ($w in 'In', 'Out', 'InOut', 'OutIn') { [void]$known.Add($w) }
     # Words that start a sentence before "nodes" without naming one.
-    $plainWords = 'These', 'The', 'Those', 'All', 'Both', 'Other', 'Some', 'Any', 'Such', 'Your', 'Its', 'Their', 'Several', 'Many', 'Two', 'Three'
+    $plainWords = 'These', 'The', 'Those', 'All', 'Both', 'Other', 'Some', 'Any', 'Such', 'Your', 'Its', 'Their', 'Several', 'Many', 'Two', 'Three', 'Each', 'Every', 'One', 'This', 'That', 'Which', 'No'
     # A plural of a known name (FeatureLayers) names it too.
     $isKnown = { param($w) $known.Contains($w) -or ($w.EndsWith('s') -and $known.Contains($w.Substring(0, $w.Length - 1))) }
 
