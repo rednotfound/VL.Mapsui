@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Ki4IMtiCn6qrN3JRnVRjn0" Bounds="60,90,520,62" ShowValueBox="true" isIOBox="true" Value="The parts MapWindow is made of: a tile layer, a Map, and ToSkiaLayer to draw it into any Renderer. Enabled ships OFF - read the note beside the switch first.">
+          <Pad Id="Ki4IMtiCn6qrN3JRnVRjn0" Bounds="60,90,520,226" ShowValueBox="true" isIOBox="true" Value="The parts MapWindow is made of: a tile layer, a Map, and ToSkiaLayer to draw it into any Renderer.&#xD;&#xA;&#xD;&#xA;OpenStreetMap runs on donated servers: this package sends a User-Agent naming itself and keeps only tiles that were drawn. Cache unconnected is the default disk cache; HowTo Cache tiles has the node that owns it. Layers Built must reach 1 and stay there - if it climbs frame after frame, close vvvv.&#xD;&#xA;&#xD;&#xA;Initial Center and Initial Zoom Level are where the window opens. ViewportInfo reads back where the map looks: degrees at the centre, map units per pixel, size. Diagnostics on prints an overlay of viewport, layers, cache and last press; its first line goes red on a per-frame rebuild.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -34,7 +34,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="C34N3DvgyZxzRD4K5lXvfe" Comment="Enabled" Bounds="167,161,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="C34N3DvgyZxzRD4K5lXvfe" Comment="Enabled" Bounds="167,325,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -42,7 +42,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,250,110,19" Id="Ahb89ozB97yTQrcF6B4hOz">
+          <Node Bounds="60,414,110,19" Id="Ahb89ozB97yTQrcF6B4hOz">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="OpenStreetMap" />
@@ -56,9 +56,9 @@
             <Pin Id="JVwvo5Ebko6Nig1dNkjZDk" Name="Error Message" Kind="OutputPin" />
             <Pin Id="UCq2nfX8ndDgz4nHHmYjzL" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="K2urXzHUi8TvAVi84yZkkG" Comment="Layers Built" Bounds="114,370,40,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="JKSePl9En70NtUtfgLmflc" Comment="Error Message" Bounds="167,301,204,42" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="60,460,39,19" Id="CDl17bv6hin8V7ibGvoXq6">
+          <Pad Id="K2urXzHUi8TvAVi84yZkkG" Comment="Layers Built" Bounds="114,534,40,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="JKSePl9En70NtUtfgLmflc" Comment="Error Message" Bounds="167,465,204,42" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,624,39,19" Id="CDl17bv6hin8V7ibGvoXq6">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -67,7 +67,7 @@
             <Pin Id="SP0cCuJBKr5xIjpyPzNmC8" Name="Input" Kind="InputPin" />
             <Pin Id="NB1JYIwQRdeJVcP5DyDJ9z" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,510,110,19" Id="C67enwFSVuX7SFEea72Hc4">
+          <Node Bounds="60,674,110,19" Id="C67enwFSVuX7SFEea72Hc4">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Map" />
@@ -88,7 +88,7 @@
             <Pin Id="GdOKJa3EOf6OGLB2BXXhzo" Name="Max Bounds" Kind="InputPin" IsHidden="true" />
             <Pin Id="GcEkedgooxvLJuPScYrKC4" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,830,130,19" Id="JrlTesMElENbfQKTqWCOmd">
+          <Node Bounds="60,994,130,19" Id="JrlTesMElENbfQKTqWCOmd">
             <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ToSkiaLayer" />
@@ -104,7 +104,7 @@
             <Pin Id="RcXS635i9NUHllOZOQAXPc" Name="Result" Kind="OutputPin" />
             <Pin Id="Ggwlt1GvUH4NeV9GcfguI8" Name="Interactive" Kind="InputPin" />
           </Node>
-          <Node Bounds="20,910,185,19" Id="UGy2DaiAHoiBn9nh4mJjXA">
+          <Node Bounds="20,1074,185,19" Id="UGy2DaiAHoiBn9nh4mJjXA">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Renderer" />
@@ -142,7 +142,7 @@
             <Pin Id="UyEdYgHLeJHMRSgMWBxRbc" Name="ClientBounds" Kind="OutputPin" />
             <Pin Id="UQTs7buaEsYOHCv6qUO95s" Name="Render Time" Kind="OutputPin" />
           </Node>
-          <Node Bounds="267,606,65,19" Id="NlPDPAcnhulvzUDhZNAzgy">
+          <Node Bounds="267,770,65,19" Id="NlPDPAcnhulvzUDhZNAzgy">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Split" />
@@ -153,7 +153,7 @@
             <Pin Id="ExbdkEJKnm4icTBGmF70li" Name="Y" Kind="OutputPin" />
             <Pin Id="LX1ZSM8Q5W48HzM23PTuBD" Name="Z" Kind="OutputPin" />
           </Node>
-          <Node Bounds="267,580,110,19" Id="Q4rW1lZ6t5oxOMJdOHESeD">
+          <Node Bounds="267,744,110,19" Id="Q4rW1lZ6t5oxOMJdOHESeD">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ViewportInfo" />
@@ -165,10 +165,10 @@
             <Pin Id="AOmmC7tlxj4umbbPjX6Pla" Name="Width" Kind="OutputPin" />
             <Pin Id="FsyXzRIS2e1jrA7yzP3dIo" Name="Height" Kind="OutputPin" />
           </Node>
-          <Pad Id="Olb4YkU32wASRMzTvU7dU5" Comment="Center Longitude" Bounds="269,711,29,16" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="B9EAV3VqNLmLOn4s6Rvmwz" Comment="Center Latitude" Bounds="295,671,29,16" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="M6wCHve7t8EWDdgCwwhpxI" Comment="Resolution" Bounds="321,631,29,16" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="LYkyhjDtV0iRE1wMozep7f" Bounds="507,190,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Switch on to fetch tiles. OpenStreetMap runs on donated servers: this package sends a User-Agent naming itself and keeps only tiles that were drawn.">
+          <Pad Id="Olb4YkU32wASRMzTvU7dU5" Comment="Center Longitude" Bounds="269,875,29,16" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="B9EAV3VqNLmLOn4s6Rvmwz" Comment="Center Latitude" Bounds="295,835,29,16" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="M6wCHve7t8EWDdgCwwhpxI" Comment="Resolution" Bounds="321,795,29,16" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="OejScpElXYiL3YgUfDaP2x" Bounds="258,332,255,22" ShowValueBox="true" isIOBox="true" Value="&lt;----  Switch on to fetch tiles">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -177,61 +177,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="H9kZTu0zQDUH3N5ybvbDkR" Bounds="507,361,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Layers Built must reach 1 and stay there. If it climbs frame after frame, close vvvv - that once took a home network down.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="OxpRcchAcjW3ASEWa7XSrt" Bounds="507,295,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Cache unconnected = the default disk cache. HowTo Cache tiles has the node that owns it.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="In3MPr0otcgwHoL1tHGbH5" Bounds="507,511,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Initial Center and Initial Zoom Level are where the window opens.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="IjFS6SQZkbUUSoZp6sVqzU" Bounds="507,793,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Diagnostics ON: the overlay prints viewport, layers, cache and last press. Its first line goes red on a per-frame rebuild.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="BkBqoTJ9g26KkznMxuXhgk" Bounds="507,581,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; ViewportInfo reads back where the map looks: degrees at the centre, map units per pixel, size.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="OejScpElXYiL3YgUfDaP2x" Bounds="258,168,255,22" ShowValueBox="true" isIOBox="true" Value="&lt;----  Switch on to see the source map">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="IpERwpIAJmLMQRWW9sTTcK" Comment="Diagnostics" Bounds="187,790,35,35" ShowValueBox="true" isIOBox="true" Value="True">
+          <Pad Id="IpERwpIAJmLMQRWW9sTTcK" Comment="Diagnostics" Bounds="187,954,35,35" ShowValueBox="true" isIOBox="true" Value="True">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>

@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Nb7gwZRj59pK2AWurF7dwF" Bounds="60,90,560,44" ShowValueBox="true" isIOBox="true" Value="A map in one node: connect layers and the window answers the mouse. Enabled ships off - switch it on to fetch OpenStreetMap.">
+          <Pad Id="Nb7gwZRj59pK2AWurF7dwF" Bounds="60,90,560,136" ShowValueBox="true" isIOBox="true" Value="A map in one node: connect layers and the window answers the mouse. OpenStreetMap is a layer like any other; whatever you connect is drawn, bottom first. Initial Center and Initial Zoom Level are where the window opens.&#xD;&#xA;&#xD;&#xA;The Map output is for ViewportInfo, Pick, CenterOn and the like: drag the map and watch the centre. To draw anything else in the same window, use the parts instead: HowTo Show a map.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -34,7 +34,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="LSZhWC2nOoaiMUrWiWzzsf" Comment="Enabled" Bounds="167,190,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="LSZhWC2nOoaiMUrWiWzzsf" Comment="Enabled" Bounds="167,282,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -42,7 +42,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OvIhyVNYemrPgzEU05CfHz" Bounds="300,180,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Switch on to fetch tiles. Help patches ship switched off.">
+          <Pad Id="OvIhyVNYemrPgzEU05CfHz" Bounds="300,272,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Switch on to fetch tiles.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -51,7 +51,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,240,110,19" Id="KHZK4djjtkyea9i0hdyKt9">
+          <Node Bounds="60,332,110,19" Id="KHZK4djjtkyea9i0hdyKt9">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="OpenStreetMap" />
@@ -65,16 +65,7 @@
             <Pin Id="U5ye9VwHGTxNdYwYhqZVFf" Name="Layers Built" Kind="OutputPin" />
             <Pin Id="MoDtdSa5NTcMDzzfVu1pNM" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="HDbUPtD8hdTORMjcuo8O0f" Bounds="300,250,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; OpenStreetMap is a layer like any other. Whatever you connect is drawn, bottom first.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,290,39,19" Id="CEbWqHs6HcKq9gxVj3zQL5">
+          <Node Bounds="60,382,39,19" Id="CEbWqHs6HcKq9gxVj3zQL5">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -83,7 +74,7 @@
             <Pin Id="NJpSaFpiOopEc5anSGgNlS" Name="Input" Kind="InputPin" />
             <Pin Id="OMKgdzhnJk9PiyecsRgVrK" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,345,145,19" Id="OGCJpgsURlYIQG7vPtRqey">
+          <Node Bounds="60,437,145,19" Id="OGCJpgsURlYIQG7vPtRqey">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MapWindow" />
@@ -110,16 +101,7 @@
             <Pin Id="Mtc3COnIWrUPdODGGWz4yD" Name="Enabled" Kind="InputPin" />
             <Pin Id="LckIFs1VGkIPoj8yxQf6Ss" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="SzJHfAxton67O40ROsmxTP" Bounds="300,330,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Window, map and mouse in one node. Initial Center and Zoom Level are where it opens.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,436,65,19" Id="LiGXYBpIbm9H1RGlnuSQ8L">
+          <Node Bounds="60,528,65,19" Id="LiGXYBpIbm9H1RGlnuSQ8L">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Split" />
@@ -130,7 +112,7 @@
             <Pin Id="GWv2MjVn48LdR6qH0hxdmh" Name="Y" Kind="OutputPin" />
             <Pin Id="O3zp3LiWiOITHzSE0aa5IY" Name="Z" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,410,110,19" Id="L90TzlB5khFcc1wGIlljUr">
+          <Node Bounds="60,502,110,19" Id="L90TzlB5khFcc1wGIlljUr">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ViewportInfo" />
@@ -142,26 +124,8 @@
             <Pin Id="NTNFqUyIR4SLNXbSaX9dof" Name="Width" Kind="OutputPin" />
             <Pin Id="F3ZuGJMBSQBPybHepzYXsx" Name="Height" Kind="OutputPin" />
           </Node>
-          <Pad Id="UZZl2B2VqcJOEP87hXhtED" Comment="Center Longitude" Bounds="62,466,70,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="KSgw8FnKjG5Y2XdRnY4Y0W" Comment="Center Latitude" Bounds="84,496,70,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="VRFTttj39jBmOw2plnpwKI" Bounds="300,418,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The Map output is for ViewportInfo, Pick, CenterOn and the like. Drag the map and watch the centre.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="S3HOTmYlEguFUaCweCByNw" Bounds="300,488,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; To draw anything else in the same window, use the parts instead: HowTo Show a map.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
+          <Pad Id="UZZl2B2VqcJOEP87hXhtED" Comment="Center Longitude" Bounds="62,558,70,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="KSgw8FnKjG5Y2XdRnY4Y0W" Comment="Center Latitude" Bounds="84,588,70,15" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="DFh6QswCJjgbiBVWjvQoad" Name="Create" />
         <Patch Id="EpoufaSi21fD3agLsrrhkJ" Name="Update" />

@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="KWo6A1itLwd0CMG7FJS4M4" Bounds="60,90,520,62" ShowValueBox="true" isIOBox="true" Value="Tiles that were drawn are kept on disk for 7 days, so the next session over the same place fetches nothing. TileCache owns the cache; a tile layer uses it.">
+          <Pad Id="KWo6A1itLwd0CMG7FJS4M4" Bounds="60,90,520,226" ShowValueBox="true" isIOBox="true" Value="Tiles that were drawn are kept on disk for 7 days, so the next session over the same place fetches nothing. TileCache owns the cache; a tile layer uses it.&#xD;&#xA;&#xD;&#xA;TileCache is on by default: a cache uses no network. Folder unconnected is %LOCALAPPDATA%\VL.Mapsui\tiles; to move it, connect an ABSOLUTE path - never an empty Path box, which is this patch's own folder. Folder In Use is where tiles go; a folder that cannot be used is named in Error Message.&#xD;&#xA;&#xD;&#xA;It reads the disk only, so Tiles and Size MB are right even with the layer off. Switch the layer on: Tiles rises by exactly what was drawn, nothing is fetched ahead. Delete the folder to start over. The graticule keeps the window from being blank while the tiles are off.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -34,7 +34,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="D5SJ02YPIxY4sQs0rJCUvQ" Comment="Cache Enabled" Bounds="227,191,35,35" ShowValueBox="true" isIOBox="true" Value="True">
+          <Pad Id="D5SJ02YPIxY4sQs0rJCUvQ" Comment="Cache Enabled" Bounds="227,355,35,35" ShowValueBox="true" isIOBox="true" Value="True">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -42,7 +42,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="120,260,110,19" Id="U5LizV98V8ufbJLqZTVujR">
+          <Node Bounds="120,424,110,19" Id="U5LizV98V8ufbJLqZTVujR">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="TileCache" />
@@ -56,10 +56,10 @@
             <Pin Id="OZHdF1jyNPwmeVc77lkipB" Name="Enabled" Kind="InputPin" />
             <Pin Id="H9xZKqd9IpwD6JhJd0cuFf" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="BGJYeCEyjbPsit1g1lq19U" Comment="Tiles" Bounds="157,350,40,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="SzEgtlszu8qUzmsmAlNMUf" Comment="Size MB" Bounds="192,320,50,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="DoyV9GimM0WEQGzIygjNMf" Comment="Folder In Use" Bounds="227,391,340,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="TvspEyqGgWCBymk2xZeCxe" Comment="Enabled" Bounds="157,470,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="BGJYeCEyjbPsit1g1lq19U" Comment="Tiles" Bounds="157,514,40,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="SzEgtlszu8qUzmsmAlNMUf" Comment="Size MB" Bounds="192,484,50,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="DoyV9GimM0WEQGzIygjNMf" Comment="Folder In Use" Bounds="227,555,340,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="TvspEyqGgWCBymk2xZeCxe" Comment="Enabled" Bounds="157,634,35,35" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -67,7 +67,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="50,539,110,19" Id="OCC3uaYSAwecTTR0dGhEB4">
+          <Node Bounds="50,703,110,19" Id="OCC3uaYSAwecTTR0dGhEB4">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="OpenStreetMap" />
@@ -81,8 +81,8 @@
             <Pin Id="IGoUU2l1YzqisLma3id0vi" Name="Error Message" Kind="OutputPin" />
             <Pin Id="U66ycgZQ8JXMKE5Geuv3FW" Name="Enabled" Kind="InputPin" />
           </Node>
-          <Pad Id="DVhJsdFPkfctZZgVPnNJcP" Comment="Error Message" Bounds="157,579,340,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="84,620,110,19" Id="HZGsgvGUtCwuZk24XyrJ3R">
+          <Pad Id="DVhJsdFPkfctZZgVPnNJcP" Comment="Error Message" Bounds="157,743,340,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="84,784,110,19" Id="HZGsgvGUtCwuZk24XyrJ3R">
             <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Graticule" />
@@ -99,7 +99,7 @@
             <Pin Id="AAxzYsO3EQxOdt1yRpcsNQ" Name="Enabled" Kind="InputPin" />
             <Pin Id="KSc6bOyv0gSMahewxXOGtL" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="50,660,39,19" Id="I5lnwnvkTo6zgDe4FtQZa0">
+          <Node Bounds="50,824,39,19" Id="I5lnwnvkTo6zgDe4FtQZa0">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -109,7 +109,7 @@
             <Pin Id="N0row59DaAgG5HOzqiGO5s" Name="Input 2" Kind="InputPin" />
             <Pin Id="RtfUpYDqJWZ2qa0hk3CRBJ" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="50,690,80,19" Id="R8Ox03OFlFsexMfro4wUXJ">
+          <Node Bounds="50,854,80,19" Id="R8Ox03OFlFsexMfro4wUXJ">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Coordinate" />
@@ -129,7 +129,7 @@
             </Pin>
             <Pin Id="SczWmHyJmDjqWeKeSbwgWL" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="50,720,110,19" Id="A2RmE7obycTfeCsHSsD371">
+          <Node Bounds="50,884,110,19" Id="A2RmE7obycTfeCsHSsD371">
             <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="MapWindow" />
@@ -166,61 +166,7 @@
             <Pin Id="VUqXBi54gvXPvLakoDjln5" Name="Enabled" Kind="InputPin" />
             <Pin Id="CT4CSuIdDxKLBokhENFzAp" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="DSoq5GDNdbNHHO1ieJvHV3" Bounds="879,174,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Enabled is ON by default: a cache uses no network. Off, every restart fetches the same tiles again.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="LmQKdC76lZdS5x8b8Re199" Bounds="879,267,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Folder unconnected = %LOCALAPPDATA%\VL.Mapsui\tiles. To move it, connect an ABSOLUTE path - never an empty Path box: that is this patch&apos;s folder.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="LL1DzB1k9ap96PoWjjsxO5" Bounds="879,363,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Reads the disk only: Tiles and Size MB are right even with the layer off. Delete the folder to start over.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="T1G4lEBdP5jAi8zG9ohfsg" Bounds="879,444,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Switch the layer on: Tiles rises by exactly what was drawn. Nothing is fetched ahead.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="IBSciNasmGhH9NMr59RkLy" Bounds="879,560,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Folder In Use is where tiles go. A folder that cannot be used is named in Error Message.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="KL8B9XN92Hs0lL1S42IGID" Bounds="879,629,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The graticule keeps the window from being blank while the tiles are off.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="JBWPhTaRxUzMMXNaLeSdHo" Bounds="273,475,255,22" ShowValueBox="true" isIOBox="true" Value="&lt;----  Switch on to see the source map">
+          <Pad Id="JBWPhTaRxUzMMXNaLeSdHo" Bounds="273,639,255,22" ShowValueBox="true" isIOBox="true" Value="&lt;----  Switch on to fetch tiles">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
