@@ -258,7 +258,9 @@ decided or left unseen without them; each line says where to look.
   cannot take. Help `HowTo Draw the map in another CRS`, laid out by script - please arrange it.
   Seen in vvvv.
 
-## The maintainer's walk through the help, 2026-12-09 to 12-14 (reached 21 of 30; #21 Stack several layers removed 12-14, 29 patches now)
+## The maintainer's walk through the help, 2026-12-09 to 12-15 (reached #24 Set the view; #21 Stack several layers removed 12-14, 29 HowTos now)
+
+**2026-12-14/15: #22 to #24 seen; then every HowTo lost its notes.** #22 Show a layer only at some zooms: ZoomToLevel -> FlyTo back to the square. #23 Frame your data: "Navigate nodes" removed (no such node). #24 Set the view rebuilt as one map, one window, a button per node, approved ("这个help patch似乎问题不大", e03b5a3). Then the maintainer's rule "一段总介绍，尽可能不写注释，顶多保留osm的enable边上的那个" applied to all 28 other HowTos (57ddd62, bd86a7c; HELP-PATCH-STYLE.md top). **Resume at #25 `Drive the map with the mouse` (Help.xml order)** - and the 21 patches of bd86a7c have not been opened in vvvv yet (a sibling session's vvvv ran); look at each as the walk reaches it. Help pictures not retaken.
 
 **2026-12-11, later: #18 seen, resume at 19.** #18's notes now sit beside their nodes and name the link to cut (the maintainer could not tell which). Then every note in 29 HowTos was trimmed (the maintainer: too detailed, does anyone write this much?): 123 / 209 characters p50 / p90 down to 87 / 147, none beside a node over 150 (HELP-PATCH-STYLE.md, 2026-12-11). Only text and box heights changed.
 

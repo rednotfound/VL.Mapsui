@@ -27,6 +27,27 @@ Across the 1480 annotation boxes in the three core packs: median box **210 × 32
 Trimmed the same day to 87 / 147, none beside a node over 150: a note says what a pin is or what to try; the why
 goes to NOTES.md or docs. `Measure-Notes` is the appendix's PowerShell restricted to 9pt boxes.
 
+## This repository's rule since 2026-12-14: one introduction, no notes
+
+**Overrides points 2 and 4 below for VL.Mapsui.** The maintainer: "尽可能不写注释，help patch写一大段
+总介绍" and "对所有的patch 都走尽可能少的注释的路线，顶多保留osm的 enable边上的那个". Notes beside nodes
+failed four ways in two days (far from their node, naming a node that does not exist, a step left
+out, a claim from memory - NOTES 2026-12-14/15); a block under the heading cannot be misplaced and is
+read against the wiring in one pass.
+
+- Heading as below. Under it ONE introduction, 9pt, as many short paragraphs as it needs: what the
+  patch shows, then what each pin, button or readout does and what to try, naming them exactly as
+  the patch does (Test-VLPatch fails a name that is not there).
+- No `<` notes. The one exception: `<----  Switch on to fetch tiles` beside the `Enabled` of a
+  layer that fetches (it ships off, rule 2).
+- Every sentence is checked against the links and the source before it is written: a button
+  name, a value, "0 jumps". "As <library>" only with that library's source quoted.
+- One map, one window per patch where possible, with a background that shows a move (OSM, off by
+  default, plus a graticule), and targets far enough apart that a press is visible.
+- `tools\Set-HelpIntro.ps1` folds notes into the introduction in place and moves the rest down.
+
+The community's measurements below stay as they were measured; this is where we deliberately differ.
+
 ## The shape of a HowTo
 
 1. **A heading box, top-left, one line, 14–20pt.** 235 of 389 annotated core HowTos have one, 219 of

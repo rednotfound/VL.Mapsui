@@ -5,6 +5,43 @@ them do not belong here.
 
 ---
 
+## 2026-12-14/15 — the help gives up notes: one introduction per patch (walk #22-#24, then all)
+
+**What happened.** Notes beside nodes cost round after round and still failed in four ways seen by
+the maintainer in two days: placed far from their node ("注释也完全对不齐"), naming a thing that does
+not exist ("没有Navigate node啊" - Navigate is a NodeBrowser category), leaving out a step ("Edit
+either and the view moves" - it needs Trigger), and claims written from memory ("Duration 0 = auto,
+as MapLibre" - MapLibre jumps on 0). The maintainer: "既然我们实在不太好排注释，我们就尽可能不写注释，
+help patch写一大段总介绍" and "对所有的patch 都走尽可能少的注释的路线，顶多保留osm的 enable边上的那个".
+
+**What was done.**
+- `HowTo Set the view` rebuilt (e03b5a3): one Map -> CenterOn -> ZoomToLevel -> FlyTo -> ToSkiaLayer ->
+  one Renderer titled "Set the view", OSM (off) + Graticule, a button per node (Go: Kyoto, 0 s; Zoom:
+  15, 1 s; Fly: London, 3 s). The old one had two maps in two windows both titled "Skia", a CenterOn
+  target one degree from a start where a screen spans thirty, and only a grid to see it against: a
+  press looked like nothing ("这谁知道呢").
+- Every other HowTo (57ddd62, bd86a7c): the notes' content is now the introduction under the
+  heading, no new claim; notes deleted; everything below an introduction moved down by what it
+  gained, keeping the maintainer's layout. Kept: the arrow "<----  Switch on to fetch tiles" beside
+  each Enabled of a fetching layer (6 patches). The Overview is untouched: its lines are a catalogue.
+  `tools\Set-HelpIntro.ps1 -Name -Intros @{id=text} -Keep @{id=text}` does it in place.
+- `FlyTo` Duration 0 jumps (6569656); no automatic duration - "0就是0". The audit of "as <library>"
+  claims in src: 3 wrong, 6 partly wrong (fixed b50e44d), 8 unverifiable (left).
+- `Test-VLPatch` fails a note naming a node or pin that does not exist (b3783f3). Its first false
+  alarm: "Each node acts" - "Each", "Every", "One"... before "node" are plain words now.
+
+**Traps met on the way.**
+- `HelpPatchGen.ps1`'s `MapWindow` helper still writes the pre-12-12 `Initial Center Longitude` /
+  `Latitude` pins: build Map / ToSkiaLayer / Renderer with `Node` instead.
+- A wrong pin name in a scaffolded `Node -In` links to nothing and compiles: read the generated C#
+  (`Compile-HelpPatches -Patch '*name*' -KeepOutput`; `-Name` is not a parameter and compiled all 29).
+- `Capture-Renderer -Title ''` right after a launch photographs the splash screen; `vvvv-dev\tools\
+  Shoot-Patch.ps1` waits for the patch.
+- The sibling session's vvvv (Zeroset, `--allowmultiple`) ran most of the night: 21 of the 27
+  rewritten patches are not yet seen in vvvv, only compiled, run one frame (Test-Patches 59 + 3) and
+  checked for elements under an introduction.
+
+Not yet: the help pictures (`Test-HelpPictures -Update`) after all of this.
 ## 2026-12-14 — HowTo Stack several layers removed (walk #21)
 
 The maintainer, seeing it: the example is dull, and "the last in the Cons draws on top" is how every
