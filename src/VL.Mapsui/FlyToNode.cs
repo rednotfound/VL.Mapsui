@@ -23,8 +23,11 @@ namespace VL.Mapsui;
 // clock is DateTime.Now and its centre eases separately from its zoom (FlyToAnimation, decompiled).
 //
 // The time is eased by vvvv's tweener curves, optional pins as CenterOn's, Sine InOut when unset.
-// Duration 0 picks one by the distance, as MapLibre: S / 1.2 seconds (its speed, 1.2 "screenfuls" a
-// second), at most 10. A drag, the wheel or another node on the way ends the flight where it is.
+// Duration 0 is a jump, as CenterOn's and ZoomToLevel's, and as MapLibre, Cesium and OpenLayers read
+// a duration of 0. Until 2026-12-14 it chose a time by the distance (S / 1.2 seconds, at most 10),
+// wrongly credited to MapLibre: MapLibre does that only when no duration is given at all. The
+// maintainer: "0 就是 0", and no automatic time. A drag, the wheel or another node on the way ends
+// the flight where it is.
 
 /// <summary>
 /// Flies to a place each time Trigger turns on: up, across and down, as MapLibre's flyTo.
@@ -61,7 +64,7 @@ public class FlyToNode
     /// <param name="flying">True while on the way.</param>
     /// <param name="center">Longitude (X) and latitude (Y) to arrive at, WGS84. Unconnected: Trigger does nothing.</param>
     /// <param name="zoomLevel">The zoom level to arrive at, as ZoomToLevel's.</param>
-    /// <param name="duration">Seconds the flight takes. 0 chooses by the distance, as MapLibre.</param>
+    /// <param name="duration">Seconds the flight takes. 0 jumps there.</param>
     /// <param name="transition">The curve of the flight's time, as on a Tweener.</param>
     /// <param name="mode">Where the curve eases: at the start (In), the end (Out) or both.</param>
     /// <param name="trigger">Starts a flight when this turns on.</param>
@@ -158,7 +161,7 @@ public class FlyToNode
                 s = (r1 - _r0) / Rho;
             }
             S = double.IsFinite(s) ? s : 0;
-            Duration = seconds > 0 ? seconds : Math.Min(10, S / 1.2);
+            Duration = Math.Max(0, seconds);
         }
 
         /// <summary>The centre and resolution at a share k (0 to 1) of the way.</summary>

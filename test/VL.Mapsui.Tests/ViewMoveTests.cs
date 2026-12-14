@@ -266,17 +266,18 @@ public class FlyToTests
     }
 
     [Fact]
-    public void Duration_zero_chooses_by_the_distance_as_MapLibre()
+    public void Duration_zero_jumps_there_in_the_same_frame()
     {
+        // 0 is 0 (the maintainer, 2026-12-14): no time chosen by the distance, however far.
         var map = SizedMap();
-        var near = new FlyToNode(() => _t);
-        near.Update(map, out _, new Coordinate(139.8, 35.7), 12, trigger: true);
-        var far = new FlyToNode(() => _t);
-        far.Update(SizedMap(), out _, new Coordinate(-0.12, 51.5), 12, trigger: true);
+        var node = new FlyToNode(() => _t);
+        node.Update(map, out var flying, new Coordinate(-0.12, 51.5), 11, duration: 0, trigger: true);
 
-        Assert.Equal(Math.Min(10, near.Current!.S / 1.2), near.Current.Duration, 9);
-        Assert.InRange(near.Current.Duration, 0.1, far.Current!.Duration - 1);
-        Assert.InRange(far.Current.Duration, 2, 10);
+        Assert.False(flying);
+        var (x, y) = SphericalMercator.FromLonLat(-0.12, 51.5);
+        Assert.Equal(x, map.Navigator.Viewport.CenterX, 3);
+        Assert.Equal(y, map.Navigator.Viewport.CenterY, 3);
+        Assert.Equal(11, Level(map), 6);
     }
 
     [Fact]

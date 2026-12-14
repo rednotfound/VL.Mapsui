@@ -430,7 +430,7 @@
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="KZYpZhxqV1aT8FnWY5lMJ9" Comment="Duration" Bounds="310,1374,40,15" ShowValueBox="true" isIOBox="true" Value="0">
+          <Pad Id="KZYpZhxqV1aT8FnWY5lMJ9" Comment="Duration" Bounds="310,1374,40,15" ShowValueBox="true" isIOBox="true" Value="3">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float32" />
             </p:TypeAnnotation>
@@ -477,7 +477,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="D6uu494CPRSpOpzJ5OgJEZ" Bounds="520,1374,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Duration 0 picks the time by the distance. Transition and Mode are optional pins here too.">
+          <Pad Id="D6uu494CPRSpOpzJ5OgJEZ" Bounds="520,1374,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Duration 0 jumps, as on CenterOn. Transition and Mode are optional pins here too.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
