@@ -55,9 +55,10 @@ Also before 0.1.0:
 
 - ~~**The maintainer reviews phase 2 as a whole**~~ - done: the maintainer walked every help patch
   in vvvv, 2026-12-09 to 12-20, and the help pictures were retaken after it.
-- **VL.Overworld moves to the new pins** (one Coordinate for a position, the Trigger on CenterOn /
-  ZoomToLevel, Success + Error Message, Interactive off where it wires Drag): put aside by
-  the maintainer (2026-12-09), still open - its patches open red against 0.1.0 otherwise.
+- ~~VL.Overworld moves to the new pins~~ - not a condition for 0.1.0 (the maintainer, 2026-12-20:
+  leave VL.Overworld aside entirely). Its patches open red against 0.1.0 until it is migrated.
+- **VL.NetTopologySuite 0.0.11-alpha (its vvvv 8.0 version) is on nuget.org first**, and the nuspec
+  depends on it instead of 0.0.10-alpha, the 7.x build.
 - ~~A label's clearance above an image marker~~ - settled 2026-12-09 by the maintainer: the 32 px
   default stays, LabelStyle's Offset adjusts it.
 - The release only after the maintainer has tested everything (2026-12-09); the help walk was that
