@@ -177,7 +177,7 @@
             <Pin Id="OVrgZ78Xk9JLHEpSq9LBUx" Name="Success" Kind="OutputPin" />
             <Pin Id="QwRVDaVyCKWOdmPG8Qg02C" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="V1j9B68MRjPDQEYhtdF0Nw" Bounds="252,454,150,22" ShowValueBox="true" isIOBox="true" Value="&lt;----  Switch on to fetch tiles">
+          <Pad Id="V1j9B68MRjPDQEYhtdF0Nw" Bounds="252,454,255,22" ShowValueBox="true" isIOBox="true" Value="&lt;----  Switch on to fetch tiles">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

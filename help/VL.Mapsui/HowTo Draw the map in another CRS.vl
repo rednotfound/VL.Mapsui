@@ -17,7 +17,7 @@
       </p:NodeReference>
       <Patch Id="KwxY1MlNS4tuMwxqv377bi">
         <Canvas Id="VMIJ0b71lIFw8QDPPIYdqG" CanvasType="Group">
-          <Pad Id="BNUzkhrRt6y77ELOeupD1G" Bounds="60,40,435,41" ShowValueBox="true" isIOBox="true" Value="Draw the map in another CRS">
+          <Pad Id="BNUzkhrRt6y77ELOeupD1G" Bounds="60,40,285,41" ShowValueBox="true" isIOBox="true" Value="Use the SRID pin!">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="HIP01EQAN6tthdHDN47W1X" Bounds="60,80,480,244" ShowValueBox="true" isIOBox="true" Value="Tiles are cut in Web Mercator (EPSG:3857). SRID draws the map in another projected CRS, a national grid or a UTM zone. Geometry in another CRS on a usual map: HowTo Draw geometry in another CRS.&#xD;&#xA;&#xD;&#xA;Here the map's SRID is 6677. A square kilometre around Tokyo station, in metres of EPSG:6677, is drawn as it is. Tokyo station in degrees is not drawn, and Error Message says so; Reproject (VL.PROJ) brings it to 6677.&#xD;&#xA;&#xD;&#xA;SRID is an optional pin (right-click, Configure). Initial Center is in degrees, so it is unused here: the map frames its layers. Tile layers are cut in Web Mercator and draw nothing on this map; WMS asks its server for the map's CRS. A metre on screen is a metre on the ground here, and the scale bar says so.">
+          <Pad Id="HIP01EQAN6tthdHDN47W1X" Bounds="60,90,480,244" ShowValueBox="true" isIOBox="true" Value="Tiles are cut in Web Mercator (EPSG:3857). SRID draws the map in another projected CRS, a national grid or a UTM zone. Geometry in another CRS on a usual map: HowTo Draw geometry in another CRS.&#xD;&#xA;&#xD;&#xA;Here the map's SRID is 6677. A square kilometre around Tokyo station, in metres of EPSG:6677, is drawn as it is. Tokyo station in degrees is not drawn, and Error Message says so; Reproject (VL.PROJ) brings it to 6677.&#xD;&#xA;&#xD;&#xA;SRID is an optional pin (right-click, Configure). Initial Center is in degrees, so it is unused here: the map frames its layers. Tile layers are cut in Web Mercator and draw nothing on this map; WMS asks its server for the map's CRS. A metre on screen is a metre on the ground here, and the scale bar says so.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

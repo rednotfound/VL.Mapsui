@@ -17,7 +17,7 @@
       </p:NodeReference>
       <Patch Id="AiIJY5yC7PMmvOFh0K462J">
         <Canvas Id="OXIKk4GWASyFmYdrhFBHYa" CanvasType="Group">
-          <Pad Id="PIGjdRwzPNt9pm9iVf8iiw" Bounds="60,40,435,41" ShowValueBox="true" isIOBox="true" Value="Keep the map inside an area">
+          <Pad Id="PIGjdRwzPNt9pm9iVf8iiw" Bounds="60,40,375,41" ShowValueBox="true" isIOBox="true" Value="Use MapWindow's limits!">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

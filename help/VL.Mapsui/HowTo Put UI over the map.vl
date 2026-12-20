@@ -17,7 +17,7 @@
       </p:NodeReference>
       <Patch Id="EQAqzhRBXWjOmhmliBgkJS">
         <Canvas Id="CIsXqTyFEPCm98TvUb954c" CanvasType="Group">
-          <Pad Id="Tk3gjRyr6kGUoox9c5GWpJ" Bounds="60,40,330,41" ShowValueBox="true" isIOBox="true" Value="Put UI over the map!">
+          <Pad Id="Tk3gjRyr6kGUoox9c5GWpJ" Bounds="60,40,435,41" ShowValueBox="true" isIOBox="true" Value="Use ToSkiaLayer in a Group!">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

@@ -16,7 +16,7 @@
       </p:NodeReference>
       <Patch Id="CHZnV9Q2FpjJTfhpYUrf6V">
         <Canvas Id="EZsxo9LT73dNMU9zIr1O30" CanvasType="Group">
-          <Pad Id="Qj8sDPLDjgHYMymZZH3eEr" Bounds="60,40,390,41" ShowValueBox="true" isIOBox="true" Value="Show tiles from a folder">
+          <Pad Id="Qj8sDPLDjgHYMymZZH3eEr" Bounds="60,40,255,41" ShowValueBox="true" isIOBox="true" Value="Use TileFolder!">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -25,7 +25,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="IuiWmVjs8KwtkIgmW4nmwX" Bounds="60,80,480,208" ShowValueBox="true" isIOBox="true" Value="Tiles from disk instead of a server: a map offline, or a big picture cut into tiles. TileFolder reads {z}/{x}/{y} files and fetches nothing.&#xD;&#xA;&#xD;&#xA;plan tiles, next to this patch, is plan.png cut into zooms 14 to 16. gdal2tiles counts rows from the bottom, so TMS is on; off, the plan is gone. Min and Max Zoom Level, wired into MapWindow's own optional pins, keep the view where there are tiles. A graticule lies underneath, for something to see offline.&#xD;&#xA;&#xD;&#xA;Never fill a folder by downloading OpenStreetMap tiles in bulk: its policy forbids it. Cut your own pictures.">
+          <Pad Id="IuiWmVjs8KwtkIgmW4nmwX" Bounds="60,90,480,208" ShowValueBox="true" isIOBox="true" Value="Tiles from disk instead of a server: a map offline, or a big picture cut into tiles. TileFolder reads {z}/{x}/{y} files and fetches nothing.&#xD;&#xA;&#xD;&#xA;plan tiles, next to this patch, is plan.png cut into zooms 14 to 16. gdal2tiles counts rows from the bottom, so TMS is on; off, the plan is gone. Min and Max Zoom Level, wired into MapWindow's own optional pins, keep the view where there are tiles. A graticule lies underneath, for something to see offline.&#xD;&#xA;&#xD;&#xA;Never fill a folder by downloading OpenStreetMap tiles in bulk: its policy forbids it. Cut your own pictures.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

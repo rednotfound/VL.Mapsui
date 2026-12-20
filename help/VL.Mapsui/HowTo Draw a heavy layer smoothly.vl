@@ -17,7 +17,7 @@
       </p:NodeReference>
       <Patch Id="PNtDdJpbJTRtN7LVjN50rb">
         <Canvas Id="L50DVVebMdUty7RvkExp2v" CanvasType="Group">
-          <Pad Id="BHXxxsdzauEkHvnoDEyrcO" Bounds="60,40,435,41" ShowValueBox="true" isIOBox="true" Value="Draw a heavy layer smoothly">
+          <Pad Id="BHXxxsdzauEkHvnoDEyrcO" Bounds="60,40,240,41" ShowValueBox="true" isIOBox="true" Value="Use Rasterize!">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -26,7 +26,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="JTtBgs9CexKFaWgBp7Mcct" Bounds="60,80,480,208" ShowValueBox="true" isIOBox="true" Value="Ten thousand points drawn on every frame make a drag stutter. Rasterize draws a layer once into tiles; a frame then only lays the tiles down.&#xD;&#xA;&#xD;&#xA;The points are made once, in the Cache; Point Size (an optional pin) draws each 4 pixels across. While Rasterize is off they are drawn directly, every point, every frame. Switch Rasterize on and drag the map: the same points, now as tiles, drawn in the background and again only when data or style changes.&#xD;&#xA;&#xD;&#xA;It is for data that stays still: a layer that changes every frame gains nothing.">
+          <Pad Id="JTtBgs9CexKFaWgBp7Mcct" Bounds="60,90,480,208" ShowValueBox="true" isIOBox="true" Value="Ten thousand points drawn on every frame make a drag stutter. Rasterize draws a layer once into tiles; a frame then only lays the tiles down.&#xD;&#xA;&#xD;&#xA;The points are made once, in the Cache; Point Size (an optional pin) draws each 4 pixels across. While Rasterize is off they are drawn directly, every point, every frame. Switch Rasterize on and drag the map: the same points, now as tiles, drawn in the background and again only when data or style changes.&#xD;&#xA;&#xD;&#xA;It is for data that stays still: a layer that changes every frame gains nothing.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

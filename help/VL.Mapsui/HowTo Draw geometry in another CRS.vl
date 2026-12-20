@@ -2,7 +2,7 @@
 <Document xmlns:p="property" xmlns:r="reflection" Id="MEEa6lRaqpGs3Tymj57P6z" LanguageVersion="2026.8.0" Version="0.128">
   <NugetDependency Id="E4MlXrLRxHT9SWn3SRsv0n" Location="VL.CoreLib" />
   <NugetDependency Id="IWr9UcVzswAcjLtvNAwIYB" Location="VL.Skia" />
-  <NugetDependency Id="MUZJkPEzR74JF3nOnFn7S2" Location="VL.NetTopologySuite" Version="0.0.8-alpha" />
+  <NugetDependency Id="MUZJkPEzR74JF3nOnFn7S2" Location="VL.NetTopologySuite" />
   <Patch Id="E4fuZcuQHQS70lPJuHOeVY">
     <Canvas Id="JDrintqznCTAAkROw50qQp" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -17,7 +17,7 @@
       </p:NodeReference>
       <Patch Id="VL4M0j2k8puEDbCCbkeLIA">
         <Canvas Id="KrNeedlnIQ2ZB1A1w63jJP" CanvasType="Group">
-          <Pad Id="RsU4QKunsvFF5MAmmGjUM2" Bounds="60,40,240,41" ShowValueBox="true" isIOBox="true" Value="Mind the SRID!">
+          <Pad Id="RsU4QKunsvFF5MAmmGjUM2" Bounds="60,40,210,41" ShowValueBox="true" isIOBox="true" Value="Use SetSRID!">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -35,7 +35,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Overlay Id="Pbiej7msqt2B8lgVITtdJl" Name="SRID 4326 (or 0)" Bounds="40,160,320,445" />
+          <Overlay Id="Pbiej7msqt2B8lgVITtdJl" Name="SRID 4326 (or 0)" Bounds="40,280,320,325" />
           <Pad Id="G6e01XK9UmStDUIF6VY9wP" Comment="WKT" Bounds="62,380,214,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((135.7551 34.9834, 135.7611 34.9834, 135.7611 34.9884, 135.7551 34.9884, 135.7551 34.9834))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
@@ -98,7 +98,7 @@
             <Pin Id="D3kpbabnSSvQPnOcEoJmHq" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="DRiKKSNVruBP4M6qVyE26U" Comment="Error Message" Bounds="182,660,94,15" ShowValueBox="true" isIOBox="true" />
-          <Overlay Id="OCuSUZDWHot4QyJwYTjbo6" Name="SRID 3857" Bounds="360,160,320,445" />
+          <Overlay Id="OCuSUZDWHot4QyJwYTjbo6" Name="SRID 3857" Bounds="360,280,320,325" />
           <Pad Id="FtWPyw3w8zppZEKNMQSqTq" Comment="WKT" Bounds="382,380,214,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((15113079 4161626, 15113747 4161626, 15113747 4162305, 15113079 4162305, 15113079 4161626))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
@@ -161,7 +161,7 @@
             <Pin Id="Qxp3pgRGCGzNZWWXFJfjWF" Name="Enabled" Kind="InputPin" />
           </Node>
           <Pad Id="AozgxyDO2ZgNXjnuh8rxs8" Comment="Error Message" Bounds="502,660,94,15" ShowValueBox="true" isIOBox="true" />
-          <Overlay Id="K7ox9STP5gOSfru6w2YTIk" Name="Any other SRID" Bounds="680,160,320,445" />
+          <Overlay Id="K7ox9STP5gOSfru6w2YTIk" Name="Any other SRID" Bounds="680,280,320,325" />
           <Pad Id="FD2uYLkIzPG2HqqhmHv1jw" Comment="WKT" Bounds="702,380,214,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((85000 446300, 85130 446300, 85130 446450, 85000 446450, 85000 446300))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />

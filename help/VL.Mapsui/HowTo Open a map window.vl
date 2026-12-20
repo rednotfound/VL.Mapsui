@@ -42,7 +42,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OvIhyVNYemrPgzEU05CfHz" Bounds="300,272,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Switch on to fetch tiles.">
+          <Pad Id="OvIhyVNYemrPgzEU05CfHz" Bounds="283,287,255,22" ShowValueBox="true" isIOBox="true" Value="&lt;----  Switch on to fetch tiles">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

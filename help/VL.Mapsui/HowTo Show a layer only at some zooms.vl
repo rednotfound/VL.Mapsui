@@ -2,7 +2,7 @@
 <Document xmlns:p="property" xmlns:r="reflection" Id="HJDzfn0aHLYpGNxR2l8gDY" LanguageVersion="2026.8.0" Version="0.128">
   <NugetDependency Id="GiryhXwP8KbKP3MvV8pMiu" Location="VL.CoreLib" />
   <NugetDependency Id="KxGk10RsN6k7enxOO2Z8d3" Location="VL.Skia" />
-  <NugetDependency Id="UtK2ofcItXbCxU1CXGJho1" Location="VL.NetTopologySuite" Version="0.0.8-alpha" />
+  <NugetDependency Id="UtK2ofcItXbCxU1CXGJho1" Location="VL.NetTopologySuite" />
   <Patch Id="DOWTzXepZde8d9EZ6O4Kpy">
     <Canvas Id="So21hEtcjV1JyJvNC4Z8EI" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--

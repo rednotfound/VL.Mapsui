@@ -17,7 +17,7 @@
       </p:NodeReference>
       <Patch Id="Vxz5OgVklkEZek2mOL1zgI">
         <Canvas Id="GIrzAnJePWklHI5SECJBA4" CanvasType="Group">
-          <Pad Id="QbtIvvIGsZiF3OFfWJ459s" Bounds="60,40,330,41" ShowValueBox="true" isIOBox="true" Value="Move points smoothly">
+          <Pad Id="QbtIvvIGsZiF3OFfWJ459s" Bounds="60,40,285,41" ShowValueBox="true" isIOBox="true" Value="Use MovingPoints!">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
