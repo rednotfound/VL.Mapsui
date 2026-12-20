@@ -5,6 +5,24 @@ them do not belong here.
 
 ---
 
+## 2026-12-20 — the help walk finished; the reference pictures leave the repository
+
+- **Walk #25-#30 done with the maintainer**, so every help patch has been seen in vvvv after the
+  one-introduction rewrite. Two were rebuilt at their word: *Drive the map with the mouse* in two
+  blocks (the map's own mouse beside one driven by nodes with Interactive off: a lone Interactive
+  toggle over a bare grid showed nothing), and *Put UI over the map*, whose slider drove nothing -
+  now ImGui buttons fire ZoomIn/ZoomOut and two `Slider (Float)` set Opacity, each through a
+  `Channel` so it starts at 1 (an ImGui slider starts at 0 and has no default pin; VL.ImGui's own
+  help binds a slider this way). A slider's Label is drawn to its right, outside a narrow panel, so
+  the names went into Format (`Grid opacity %.2f`).
+- **All 61 help pictures retaken and looked at**; then, the maintainer: "我们的仓库要好好地做成开源项目的
+  仓库，你把测试的图放进去是不行的". They are screenshots of one machine - window sizes, fonts,
+  and the Cache tiles editor showed this user's own tile folder. `test\VL.Mapsui.PatchTests\Pictures`
+  is now in `.gitignore` and untracked (kept on disk); a new machine makes its own with `-Update`.
+  `-Update` now also drops a patch's pictures of windows that no longer open (three were stale
+  after Drive and Set the view named their windows). The pictures already in the history stay there
+  (the maintainer: "历史可以忽视").
+
 ## 2026-12-14/15 — the help gives up notes: one introduction per patch (walk #22-#24, then all)
 
 **What happened.** Notes beside nodes cost round after round and still failed in four ways seen by

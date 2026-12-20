@@ -60,7 +60,7 @@ the commit to be released, every one green before the next:
 | `.\build.ps1` → `tools\Test-VLPackage.ps1` → `tools\Test-VLPatch.ps1` | the package and every `.vl` are well formed, F1 everywhere | ~1 min |
 | `tools\Test-Patches.ps1` | every help patch compiles and runs a frame in vvvv 8's runtime; the negatives fail | ~1 min |
 | `.\pack.ps1` → `tools\Compile-HelpPatches.ps1` | every node resolves against the **packed** nupkg, process nodes built in `Create` | ~5 min |
-| `tools\Test-HelpPictures.ps1` | every help patch draws what its reference picture shows | ~30 min |
+| `tools\Test-HelpPictures.ps1` | every help patch draws what its reference picture (local, not in git) shows | ~30 min |
 | `tools\Test-Install.ps1 -FromNuGetOrg` | dependencies from nuget.org itself, the installed help compiles | ~5 min |
 | the maintainer in vvvv 8.0 | the mouse, live tiles with Enabled on, the patches read right | theirs |
 | publish, tag, GitHub release, bump | as above - the maintainer's steps | theirs |

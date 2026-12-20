@@ -178,12 +178,13 @@ Four layers, each catching what the one before cannot (2026-12-09; NOTES.md has 
 |---|---|---|
 | `dotnet test` | a node computes the right thing, builds once, and **every input pin is wired** | xunit, frame loops, no vvvv. `PinCoverageTests` reads all 177 input pins from the assembly and fails for one without a case; `PinSensitivityTests` changes each from its default and requires the picture (Mapsui's renderer, offscreen), the view, an Error Message or an output to change |
 | `Test-Patches.ps1` | every help patch **starts** in vvvv 8 without an error | VL.TestFramework (vvvv's own NUnit harness): its compiler, then one frame of its runtime. Three negative tests must fail with their own message |
-| `Test-HelpPictures.ps1` | every help patch **draws** what it drew before | vvvv opened, map window and editor photographed, compared with `test\VL.Mapsui.PatchTests\Pictures` (fail above 0.2 % of pixels) |
+| `Test-HelpPictures.ps1` | every help patch **draws** what it drew before | vvvv opened, map window and editor photographed, compared with reference pictures kept on this machine only (fail above 0.2 % of pixels) |
 | a person in vvvv | the mouse, live tiles, how it feels | the help patches, with Enabled switched on |
 
 Every check was negative-tested: something broken on purpose, and the check went red for it. A
 change meant to show on screen updates its picture: `Test-HelpPictures.ps1 -Name <patch> -Update`,
-look at it, commit it with the change.
+then look at it. The pictures stay out of the repository (`.gitignore`): they are screenshots of one
+machine, so a new machine makes its own with `-Update` first.
 
 ## Reading
 

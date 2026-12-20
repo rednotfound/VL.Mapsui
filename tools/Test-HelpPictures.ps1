@@ -3,6 +3,10 @@
     Every help patch opened in vvvv, its windows photographed and compared with the pictures kept in
     test\VL.Mapsui.PatchTests\Pictures. PASS or FAIL; a FAIL writes a difference picture to look at.
 
+    The pictures are LOCAL: git ignores that folder (the maintainer, 2026-12-20 - screenshots of this
+    machine, its window sizes, fonts and the user's own folders, do not belong in an open-source
+    repository). On a new machine, or after a change meant to show, run -Update and look at them.
+
 .DESCRIPTION
     The third check, after the xunit suite (what a node computes) and Test-Patches.ps1 (a patch
     starts in vvvv's runtime): what a patch DRAWS, and what its editor shows - Status readouts,
@@ -21,7 +25,8 @@
     About 60 s a patch. Run .\build.ps1 first: vvvv loads VL.Mapsui from dist\.
 
 .PARAMETER Update
-    Write the pictures taken as the new reference instead of comparing. Look at them before committing.
+    Write the pictures taken as the new reference instead of comparing, and drop a patch's pictures of
+    windows that no longer open. Look at them: they are the reference from then on.
 
 .EXAMPLE
     .\tools\Test-HelpPictures.ps1
@@ -124,7 +129,7 @@ try {
                 Write-Host ("  saved {0}" -f $label) -ForegroundColor DarkGray
                 continue
             }
-            if (-not (Test-Path $reference)) { $failures++; Write-Host ("  FAIL  {0}: no reference picture (run with -Update, then look at it)" -f $label) -ForegroundColor Red; continue }
+            if (-not (Test-Path $reference)) { $failures++; Write-Host ("  FAIL  {0}: no reference picture on this machine (run with -Update, then look at it)" -f $label) -ForegroundColor Red; continue }
             New-Item -ItemType Directory -Force $failDir | Out-Null
             $diff = Join-Path $failDir "$label - difference.png"
             $share = [HelpPictureDiff]::Compare($reference, $shot, $Threshold, $diff)
@@ -140,7 +145,12 @@ try {
             }
         }
         # A window in the reference that did not open this time (a slow start, or a renderer gone).
-        if (-not $Update) {
+        # -Update drops it instead: the window was renamed or removed on purpose.
+        if ($Update) {
+            foreach ($r in Get-ChildItem $pictures -Filter "$($patch.BaseName) - *.png" | Where-Object { $seen -notcontains $_.Name }) {
+                Remove-Item $r.FullName; Write-Host ("  removed {0} (window gone)" -f $r.BaseName) -ForegroundColor DarkGray
+            }
+        } else {
             foreach ($r in Get-ChildItem $pictures -Filter "$($patch.BaseName) - *.png" | Where-Object { $seen -notcontains $_.Name }) {
                 $failures++; Write-Host ("  FAIL  {0}: this window did not open" -f $r.BaseName) -ForegroundColor Red
             }
@@ -152,7 +162,7 @@ try {
 }
 
 Write-Host ''
-if ($Update) { Write-Host "UPDATED - $taken picture(s) from $($patches.Count) patch(es) in $pictures. Look at them before committing."; exit 0 }
+if ($Update) { Write-Host "UPDATED - $taken picture(s) from $($patches.Count) patch(es) in $pictures (local, git ignores it). Look at them."; exit 0 }
 if ($failures) { Write-Host "FAIL - $failures problem(s); pictures in $failDir" -ForegroundColor Red; exit 1 }
 Write-Host "PASS - $taken picture(s) from $($patches.Count) patch(es) match their reference." -ForegroundColor Green
 exit 0

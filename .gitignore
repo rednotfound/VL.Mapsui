@@ -38,6 +38,10 @@ deps/
 # which is one pack.ps1 away from shipping them inside the package. The bug that writes them is
 # still open; this stops it contaminating the repository meanwhile.
 **/[0-9]*/[0-9]*/[0-9]*.png
+# Test-HelpPictures' reference pictures are this machine's screenshots (window sizes, fonts, the user's
+# own folders in the editor): local only, never in an open-source repository (the maintainer, 2026-12-20).
+# A new machine makes its own with -Update.
+test/VL.Mapsui.PatchTests/Pictures/
 test/VL.Mapsui.PatchTests/Pictures-failed/
 
 # Claude's working notes for this machine - kept locally, not in the public repository (the maintainer, 2026-12-10)
