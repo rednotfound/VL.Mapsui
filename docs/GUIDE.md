@@ -14,7 +14,7 @@ that draws the map into VL.Skia.
 > The MIT licence lets you use it for anything, commercial work included; it comes as is, with no
 > warranty and no support promise.
 
-`0.1.0-alpha` has everything [the roadmap](ROADMAP.md) set for 0.1, and is still a **prerelease**, like
+`0.1.0-alpha` (on nuget.org since 2026-12-20) has everything [the roadmap](ROADMAP.md) set for 0.1, and is still a **prerelease**, like
 every version before it. It requires vvvv gamma 8.0 and VL.NetTopologySuite `0.0.11-alpha`. How a release gets to nuget.org, and what
 each check before and after that proves, is in [docs/RELEASE.md](RELEASE.md). It works — a map renders in vvvv
 gamma 8.0, pans, zooms, draws geometry from any NetTopologySuite source and tells you which feature is

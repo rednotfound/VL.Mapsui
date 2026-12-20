@@ -219,3 +219,16 @@ Test-VLPackage, Test-VLPatch (33 of 33 on F1), Compile-HelpPatches 22 of 22, Tes
 -FromNuGetOrg (VL.NetTopologySuite 0.0.10-alpha signed). **Nothing was opened in vvvv this round.**
 The maintainer uploaded in the browser; `Test-Install -Published -Version 0.0.5-alpha` green (both
 packages signed). Working version `0.0.6-alpha`, released as `0.1.0-alpha`.
+
+## `0.1.0-alpha` — 2026-12-20
+
+Everything the roadmap set for 0.1: the node reshape, phases 2 to 4, vvvv gamma 8.0 (.NET 10). The
+unpublished `0.0.6-alpha` renumbered (the maintainer, who wanted a more formal version; still a
+prerelease, like the family). VL.Overworld's migration was dropped as a condition the same day.
+VL.NetTopologySuite `0.0.11-alpha`, its first 8.0 build, went up first; then the nuspec and both
+csproj moved to it (`05a1f6a`). Gate: build, 650 tests, pack, Test-VLPackage, Test-VLPatch,
+Compile-HelpPatches 29 of 29, `Test-Install -FromNuGetOrg` (VL.NetTopologySuite 0.0.11-alpha signed).
+The help walk with the maintainer (30 of 30) and Test-HelpPictures were done the same week.
+`main` and tag `v0.1.0-alpha` pushed at the maintainer's word; the maintainer uploaded in the
+browser; `Test-Install -Published -Version 0.1.0-alpha` green (both packages signed, 29 of 29
+compile); GitHub release created as a prerelease. Working version `0.1.1-alpha`.

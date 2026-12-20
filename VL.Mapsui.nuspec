@@ -2,12 +2,12 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>VL.Mapsui</id>
-    <!-- The WORKING version: always one ahead of what is on nuget.org (0.0.5-alpha, 2026-11-18), so a
+    <!-- The WORKING version: always one ahead of what is on nuget.org (0.1.0-alpha, 2026-12-20), so a
          local repack can never be mistaken for the published package in a NuGet cache. 0.0.6-alpha
          was never published: it became 0.1.0-alpha (the maintainer, 2026-12-20). The dependency below
          is the oldest PUBLISHED version of VL.NetTopologySuite this package works with, never its
          working version: 0.0.11-alpha, its first for vvvv 8.0 (.NET 10); 0.0.10-alpha is the 7.x build. -->
-    <version>0.1.0-alpha</version>
+    <version>0.1.1-alpha</version>
     <title>VL.Mapsui — Mapsui map engine nodes for vvvv gamma</title>
     <authors>red</authors>
     <owners>red</owners>
@@ -21,6 +21,8 @@
     <description>Maps in VL, built on Mapsui: OpenStreetMap or any tile service, with your own geometry and features on top.</description>
     <summary>Maps in VL, built on Mapsui: OpenStreetMap or any tile service, with your own geometry and features on top.</summary>
     <releaseNotes>
+      0.1.1-alpha - In development, not published.
+
       0.1.0-alpha (2026-12-20) - Everything the roadmap set for 0.1. Requires vvvv gamma 8.0 or newer (.NET 10)
       and VL.NetTopologySuite 0.0.11-alpha: from this version on the package targets net10.0 and no
       longer loads in vvvv 7.x (stay on 0.0.5-alpha there). Saved patches need relinking: pins were renamed and reshaped. Every layer has Opacity, Name and
