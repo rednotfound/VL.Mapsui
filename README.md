@@ -6,7 +6,8 @@ Maps for vvvv gamma, built on [Mapsui](https://mapsui.com):
 * A picture laid over a place: a scanned plan, an old map, a drone photo
 * Your own geometry and features on top of the map, with a lat/lon graticule
 * Styles by geometry type or by a value, colour ramps, dashed lines, picture markers, labels with a halo, layers shown only at some zooms
-* Navigation: center, zoom, drag and wheel, framing your data
+* Navigation: center, zoom, fly, drag and wheel, framing your data, limits on zoom and area
+* Points that slide to each new position, a heavy layer drawn once into tiles, tiles from a folder on disk, a map in another projected coordinate system
 * Picking what is under the mouse - the topmost feature or all of them - and converting between screen pixels and degrees
 * Widgets: scale bar, zoom buttons
 * A map in one node, `MapWindow`, that answers the mouse; or the map as a VL.Skia layer, to draw with your own
@@ -24,7 +25,7 @@ For use with vvvv, the visual live-programming environment for .NET: http://vvvv
 - What comes next, and what this package will not do: [the roadmap](https://github.com/rednotfound/VL.Mapsui/blob/main/docs/ROADMAP.md)
 
 ## Map tiles
-- Tiles are fetched from the internet as soon as a tile layer is drawn; **Enabled** switches a layer off. The help patches ship with it off: switch it on.
+- A tile layer (OpenStreetMap, XYZ, TMS, WMS) fetches nothing until its **Enabled** is switched on: it is off by default, and the help patches ship with it off.
 - Drawn tiles are cached under `%LOCALAPPDATA%\VL.Mapsui\tiles` for 7 days; delete the folder to reset.
 - Each tile service sets its own terms. The credit prints on the map by itself; for an `XYZ`, `TMS` or `WMS` layer, fill in its `Attribution` pin.
 

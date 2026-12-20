@@ -14,10 +14,8 @@ that draws the map into VL.Skia.
 > The MIT licence lets you use it for anything, commercial work included; it comes as is, with no
 > warranty and no support promise.
 
-`0.0.2-alpha` is a **prerelease**, like `0.0.1-alpha` before it. It requires VL.NetTopologySuite
-`0.0.6-alpha`, which renamed `Read WKT` / `Write WKT` to `FromWKT` / `ToWKT`: the help here uses the
-new names, and a patch of yours made before shows `Read WKT` unresolved - put `FromWKT` in its place.
-How a release gets to nuget.org, and what
+`0.0.6-alpha`, in development, is a **prerelease** like every version before it. It requires vvvv gamma
+8.0 and VL.NetTopologySuite `0.0.10-alpha`. How a release gets to nuget.org, and what
 each check before and after that proves, is in [docs/RELEASE.md](RELEASE.md). It works — a map renders in vvvv
 gamma 8.0, pans, zooms, draws geometry from any NetTopologySuite source and tells you which feature is
 under the mouse — but the node surface can still change between versions, and Mapsui is far larger
@@ -27,8 +25,8 @@ than what is wrapped (51 of its 306 public types, measured 2026-12-05; see
 | | |
 |---|---|
 | ✅ | 41 nodes: a map in one node with its window (`MapWindow`), tile layers (OpenStreetMap, XYZ, TMS, WMS, a folder of tiles), a disk cache, geometry and feature layers, moving points, a picture over a place (`ImageLayer`), rasterizing a heavy layer, a lat/lon graticule, six styles (picture markers among them), navigation with glides and flights, zoom and area limits, picking (the topmost feature or all under the point), pixel↔degree conversion, widgets; every layer has Opacity, Name and Enabled |
-| ✅ | 30 help patches, every node opens one on F1 |
-| ✅ | Three test suites (see *Testing* below): 648 C# tests with a test for every input pin; every help patch compiled and run in vvvv 8's own runtime; every help patch photographed in vvvv and compared with a reference picture |
+| ✅ | 29 help patches (an overview and 28 HowTos), every node opens one on F1 |
+| ✅ | Three test suites (see *Testing* below): 650 C# tests with a test for every input pin; every help patch compiled and run in vvvv 8's own runtime; every help patch photographed in vvvv and compared with a reference picture |
 | ⚠️ | Requires vvvv gamma 8.0 (.NET 10) from 0.0.6-alpha on; 0.0.5-alpha and older are for 7.x |
 | ⚠️ | Mapsui 4.1.9, not 5.x: Mapsui 5 needs SkiaSharp 3 and vvvv 8.0 still ships 2.88 |
 | 🧭 | What comes next and what 0.1.0 needs: [ROADMAP.md](ROADMAP.md) |
@@ -82,9 +80,10 @@ and uninstalling VL.GIS does not remove it. The symptom is a `TypeLoadException`
 
 ```
 Mapsui              MapWindow  Map  ViewportInfo  LayerInfo  Pick
-Mapsui.Layers       OpenStreetMap  XYZ  TileCache  Geometry  FeatureLayer  Graticule  VisibleRange
-Mapsui.Styles       VectorStyle  SymbolStyle  LabelStyle  StyleByGeometry  StyleByValue
-Mapsui.Navigate     CenterOn  ZoomToLevel  ZoomByWheel  DragBetween  Drag  ZoomIn  ZoomOut
+Mapsui.Layers       OpenStreetMap  XYZ  TMS  WMS  TileFolder  TileCache  Geometry  FeatureLayer
+                    ImageLayer  MovingPoints  Rasterize  Graticule  VisibleRange
+Mapsui.Styles       VectorStyle  SymbolStyle  SymbolStyle (Image)  LabelStyle  StyleByGeometry  StyleByValue
+Mapsui.Navigate     CenterOn  ZoomToLevel  FlyTo  ZoomByWheel  DragBetween  Drag  ZoomIn  ZoomOut
                     ZoomToLayer  ZoomToLayers
 Mapsui.Project      ScreenToWorld  WorldToScreen
 Mapsui.Widgets      ScaleBar  ZoomButtons  Click
@@ -94,8 +93,8 @@ Mapsui.Debug        DiagnosticsLayer
 
 A single all-in-one map node would have been less to wire, and it is deliberately not what this
 is. **The mouse works out of the box since 0.0.4-alpha, and it is still yours to take:** switch
-`Interactive` off, or wire a `Drag`, `ZoomByWheel` or `Click` node and that gesture is the patch's.
-Read the mouse with VL.Skia's `MouseState`, or drive the map from an LFO, an OSC message, a keyboard
+`Interactive` off (on `MapWindow` or `ToSkiaLayer`, the one switch for the built-in mouse) and drive the
+map with `Drag`, `ZoomByWheel`, `ZoomIn`/`ZoomOut` and `Click` (`HowTo Drive the map with the mouse`). Read the mouse with VL.Skia's `MouseState`, or drive the map from an LFO, an OSC message, a keyboard
 or a timeline instead. Composing that is the reason to reach for a patching environment.
 
 `Explanation Overview of available nodes` is the front door; `HowTo Open a map window` is the
@@ -109,9 +108,9 @@ them. `HowTo Draw many features` builds two hundred from a record of your own.
 
 ## Manners
 
-`Enabled` is **on** by default since 0.0.4-alpha: a tile layer placed in a patch means "show me
-these tiles". This package's own help patches still ship with the toggle wired and off, so browsing
-the help fetches nothing until you switch it on.
+`Enabled` is **off** by default on every layer that fetches (`OpenStreetMap`, `XYZ`, `TMS`, `WMS`), as
+vvvv's own fetching nodes are; layers that fetch nothing are on. The help patches ship with the toggle
+wired and off, an arrow beside it, so browsing the help fetches nothing until you switch it on.
 
 Tiles that were drawn are cached under `%LOCALAPPDATA%\VL.Mapsui\tiles` for 7 days — a session
 over one city at zoom 12 measured 16 tiles, 736 KB; delete the folder to reset. That is what
@@ -146,6 +145,7 @@ library they share rather than a dependency on each other:
 |---|---|
 | [VL.NetTopologySuite](https://github.com/rednotfound/VL.NetTopologySuite) | geometry: points, lines, polygons, operations |
 | [VL.NetTopologySuite.GeoJSON](https://github.com/rednotfound/VL.NetTopologySuite.GeoJSON) | reads and writes the format data arrives in |
+| [VL.PROJ](https://github.com/rednotfound/VL.PROJ) | moves coordinates from one coordinate system to another |
 | [VL.Overworld](https://github.com/rednotfound/VL.Overworld) | the course: no nodes, every patch that needs more than one package |
 
 [VL.GIS](https://github.com/rednotfound/vvvv-gis) was the first attempt at all of this in one
@@ -154,7 +154,7 @@ package and is retired.
 ## Building
 
 ```powershell
-dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj   # 648 tests, ~14 s, no network
+dotnet test test\VL.Mapsui.Tests\VL.Mapsui.Tests.csproj   # 650 tests, ~14 s, no network
 .\build.ps1                                                # build + stage dist\
 .\tools\Test-Patches.ps1                                   # every help patch run one frame in vvvv 8's runtime, ~1 min
 .\tools\Test-HelpPictures.ps1                              # every help patch photographed and compared, ~30 min
@@ -170,13 +170,17 @@ vvvv must be closed while building: a running one holds the staged assemblies op
 `Open-HelpPatch.ps1` (or double-click `Open-HelpPatch.cmd`), never by hand — it needs three package
 repository folders, and a missing one fails with an error naming something else.
 
+The tools expect the sibling repositories checked out beside this one, in one parent folder:
+`..\vl-nettopologysuite` (Open-HelpPatch, Compile-HelpPatches and Test-Install; or pass `-NtsRepo`)
+and `..\vvvv-dev` (Test-HelpPictures uses its `tools\Shoot-Patch.ps1`).
+
 ## Testing
 
 Four layers, each catching what the one before cannot (2026-12-09; NOTES.md has the measurements):
 
 | | what it proves | how |
 |---|---|---|
-| `dotnet test` | a node computes the right thing, builds once, and **every input pin is wired** | xunit, frame loops, no vvvv. `PinCoverageTests` reads all 177 input pins from the assembly and fails for one without a case; `PinSensitivityTests` changes each from its default and requires the picture (Mapsui's renderer, offscreen), the view, an Error Message or an output to change |
+| `dotnet test` | a node computes the right thing, builds once, and **every input pin is wired** | xunit, frame loops, no vvvv. `PinCoverageTests` reads every input pin from the assembly and fails for one without a case; `PinSensitivityTests` changes each from its default and requires the picture (Mapsui's renderer, offscreen), the view, an Error Message or an output to change |
 | `Test-Patches.ps1` | every help patch **starts** in vvvv 8 without an error | VL.TestFramework (vvvv's own NUnit harness): its compiler, then one frame of its runtime. Three negative tests must fail with their own message |
 | `Test-HelpPictures.ps1` | every help patch **draws** what it drew before | vvvv opened, map window and editor photographed, compared with reference pictures kept on this machine only (fail above 0.2 % of pixels) |
 | a person in vvvv | the mouse, live tiles, how it feels | the help patches, with Enabled switched on |
@@ -196,7 +200,6 @@ machine, so a new machine makes its own with `-Update` first.
 - [docs/RELEASE.md](RELEASE.md) — the release checklist, what each step proves
 - [docs/READING-GUIDE.zh.md](READING-GUIDE.zh.md) — 读懂指南（中文）: the project for a reader who knows some JavaScript and no C#
 - [docs/NODE-READING.zh.html](NODE-READING.zh.html) — 节点逐行精读（中文）: seven nodes read line by line, the sequel to the guide above; open the file in a browser
-- [CLAUDE.md](../CLAUDE.md) — the rules that matter in this repository
 
 ## Licence
 

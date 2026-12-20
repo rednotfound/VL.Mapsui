@@ -67,11 +67,11 @@ transitive closure.
 10. **A node pointing at free public infrastructure asks for no more than is looked at.** A disk
     cache, a User-Agent naming the package, one connection pool however often the layer is
     rebuilt, only the tiles that are drawn, and an on-screen count of what has been built -
-    OpenStreetMap's tile policy forbids bulk downloading. *Until 2026-11-15 this rule also said
-    "off by default: zero requests on open".* The maintainer reversed that half for
-    `OpenStreetMap` and `XYZ`: a tile layer placed in a patch means "show me these tiles", and
-    every map library fetches when a layer is added. A package's own help patches still ship
-    with the toggle wired and off, so reading help fetches nothing.
+    OpenStreetMap's tile policy forbids bulk downloading. **And off by default: zero requests on
+    open** - anything that fetches (`OpenStreetMap`, `XYZ`, `TMS`, `WMS`) has `Enabled` false,
+    renderers are on, as in vvvv's own packs. *From 2026-11-15 to 12-05 OpenStreetMap and XYZ
+    fetched by default; the maintainer set it back on 2026-12-05 for the whole family.* Help patches
+    ship with the toggle wired and off.
 11. **Never leave vvvv running unattended, and never start it in the background.** Launch, read
     the value, close. Leaks accumulate across sessions.
 12. **When a node rebuilds, do not rebuild what you cannot release.** Rule 8 stops the rebuild

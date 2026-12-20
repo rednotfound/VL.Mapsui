@@ -18,8 +18,8 @@ NTS Geometry ──► Feature ──┐           ├──► Map ──► To
                            ├──► FeatureLayer                              ▲
             VectorStyle ───┘                                              │
                                                                           │
-        Console ──► MouseState ──► Drag · ZoomByWheel · Click · ZoomIn ────┘
-                                   (what the mouse means is decided here)
+   the mouse: the map answers it itself (left drag, wheel, widgets) ──────┘
+   or, with Interactive off: Console ──► MouseState ──► Drag · ZoomByWheel · Click · ZoomIn
 ```
 
 `Geometry` still exists as the shortcut for "some shapes, one colour, on the map"; inside, it is a
@@ -116,7 +116,8 @@ compiles them all as a standing integration test.
 
 **Coordinates crossing in are WGS84 longitude and latitude, x first** — what GeoJSON carries and
 what VL.NetTopologySuite and VL.NetTopologySuite.GeoJSON produce. Mapsui draws in spherical mercator, so the adapter projects on the way in, on
-a copy. Which projection an engine happens to draw in is not a decision anyone wants to take.
+a copy - unless `Map`'s optional `SRID` puts the map in another projected CRS; then only geometry in
+that SRID is drawn. Which projection an engine happens to draw in is not a decision anyone wants to take.
 
 **The CRS travels on the geometry, as its SRID, and the layers read it** (since 2026-11-15; the
 family's rule, set by `SetSRID` in VL.NetTopologySuite and `Reproject` in VL.PROJ):
@@ -126,10 +127,12 @@ family's rule, set by `SetSRID` in VL.NetTopologySuite and `Reproject` in VL.PRO
 | 0 (unset) or 4326 | longitude and latitude: projected, as always |
 | 3857 | already the map's own system: copied as it is |
 | anything else | **not drawn**, and `Error Message` names the code (`not drawn: EPSG:28992`); the help says to `Reproject` to 4326 |
+| the map's own SRID, on a map whose `SRID` is not 3857 | drawn as it is; everything else on that map is not drawn |
 
 Nothing is reprojected here. That takes PROJ, which is VL.PROJ's, one node upstream; this package
 does not depend on it and will not, because a map engine has no business requiring a native
-library. What is handed back out (`Pick`) is always longitude and latitude and is labelled 4326.
+library. What is handed back out (`Pick`) is longitude and latitude, labelled 4326, on a Web Mercator map;
+on a map in another SRID it is in that SRID.
 
 No universal CRS object is invented here: an SRID is an integer, and Mapsui's own identifier is the
 string `"EPSG:3857"`.
@@ -150,10 +153,10 @@ Three reasons, and the first is the expensive one:
 3. **It needs the previous frame.** `Drag`, `Click`, `ZoomIn`, `ZoomOut` — a gesture is a
    difference, and making every patch wire a `FrameDelay` for it would be noise.
 
-Everything else is a plain operation: `CenterOn`, `ZoomToLevel`, `ViewportInfo`.
+Everything else is a plain operation: `ViewportInfo`, `LayerInfo`, `ScreenToWorld`, `DragBetween`.
 
-**Every stateful node reports how often it has rebuilt** — `Layers Built`, `Styles Built`,
-`Caches Built`. Those pins are not decoration: a number that climbs frame after frame is the
+**Every layer node reports how often it has rebuilt** — `Layers Built` (`Graticule`: `Lines Built`);
+styles count theirs internally, for the tests. Those pins are not decoration: a number that climbs frame after frame is the
 signature of the failure above, and it is the first thing to look at when a map misbehaves.
 
 ### A rebuild is not all-or-nothing
@@ -262,11 +265,14 @@ and the tests do — except `MapNodes`, which became `DebugNodes` to match its c
 | ToSkiaLayer | Mapsui.Skia | process | `ToSkiaLayerNode` | `ToSkiaLayerNode.cs` |
 | DiagnosticsLayer | Mapsui.Debug | static | `DebugNodes` | `DebugNodes.cs` |
 
-22 process nodes and 10 static ones. The other files hold what the nodes hand out or use:
+32 process nodes, 8 static ones, and `MapWindow`, patched in `VL.Mapsui.vl`: 41. The other files hold what the nodes hand out or use:
 `TileDiskCache` (the cache value), `TileCache` (its helpers), `GeometryTheme` and `ValueTheme`
 (the styles the two theme nodes build), `GraticuleLayer`, `Styles` and `Colors`, `WidgetSlot` and
 `WidgetInput`, `MapsuiLayer` (what `ToSkiaLayer` hands the renderer), `DiagnosticsLayer`,
-`PixelSpace`, `ZoomLadder`, `FeatureHelper`.
+`PixelSpace`, `ZoomLadder`, `FeatureHelper`; `MapCrs` and `CrsTileLayer` (a map in another SRID),
+`UrlTileLayer` (what XYZ, TMS and WMS share), `MapInteraction` (the built-in mouse), `ViewMove`,
+`ViewLedger` and `ViewTrigger` (glides, flights and triggers on the frame clock), `Outcome`
+(`Success` + `Error Message`), `OsmBasemap` and `Initializer` (OpenStreetMap under VL.NetTopologySuite's GeometryEditor).
 
 ---
 
@@ -278,7 +284,7 @@ and the tests do — except `MapNodes`, which became `DebugNodes` to match its c
 | moving geometry between coordinate reference systems | **VL.PROJ** (`Reproject`, `CRS`). The layers here read the SRID and refuse what they cannot take; they never transform it |
 | file formats — GeoJSON, GeoParquet, Shapefile | focused packages of their own |
 | the UI host | **vvvv itself.** `Mapsui.UI.*` — the WPF, Avalonia, MAUI and Blazor MapControls — are not wrapped and will not be. `ToSkiaLayer` plus VL.Skia's `Renderer` is the whole of that bridge, and it is what "MapControl" means here |
-| what the mouse means | **a default, then the patch** (2026-11-15). The map answers left drag, wheel and widget presses itself (`MapInteraction`, reached through the Skia layer's `Notify`); `ToSkiaLayer`'s `Interactive` pin switches that off, and a wired `Drag` / `ZoomByWheel` / `Click` takes its gesture over. Every interaction node still takes a position and a gate |
+| what the mouse means | **a default, then the patch** (2026-11-15). The map answers left drag, wheel and widget presses itself (`MapInteraction`, reached through the Skia layer's `Notify`); `Interactive` on `ToSkiaLayer` and `MapWindow` is the one switch (since 2026-12-12 a wired node no longer takes a gesture over by itself); with it off, `Drag` / `ZoomByWheel` / `ZoomIn` / `ZoomOut` / `Click` drive the map. Every interaction node still takes a position and a gate |
 
 ---
 

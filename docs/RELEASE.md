@@ -10,9 +10,9 @@ documentation.
 version on nuget.org can be unlisted, never deleted or replaced.
 
 Order across the family: **VL.NetTopologySuite ✅ (2026-09-26) → VL.Mapsui → VL.Overworld**, with
-VL.NetTopologySuite.GeoJSON (formerly VL.GeoJSON) free to go any time after VL.NetTopologySuite 0.0.3-alpha, which it needs. This package declares `VL.NetTopologySuite 0.0.1-alpha`, which
-resolves from nuget.org since 2026-09-26 — before that, publishing this one would have produced a
-package nobody could install.
+VL.NetTopologySuite.GeoJSON (formerly VL.GeoJSON) free to go any time after VL.NetTopologySuite 0.0.3-alpha, which it needs. This package declared `VL.NetTopologySuite 0.0.1-alpha` then (`0.0.10-alpha`
+now), which resolves from nuget.org since 2026-09-26 — before that, publishing this one would have
+produced a package nobody could install. The rule stays: the dependency is published first.
 
 ---
 
@@ -60,7 +60,7 @@ the commit to be released, every one green before the next:
 | `.\build.ps1` → `tools\Test-VLPackage.ps1` → `tools\Test-VLPatch.ps1` | the package and every `.vl` are well formed, F1 everywhere | ~1 min |
 | `tools\Test-Patches.ps1` | every help patch compiles and runs a frame in vvvv 8's runtime; the negatives fail | ~1 min |
 | `.\pack.ps1` → `tools\Compile-HelpPatches.ps1` | every node resolves against the **packed** nupkg, process nodes built in `Create` | ~5 min |
-| `tools\Test-HelpPictures.ps1` | every help patch draws what its reference picture (local, not in git) shows | ~30 min |
+| `tools\Test-HelpPictures.ps1` | every help patch draws what its reference picture shows. The pictures are local, not in git: a new machine runs it once with `-Update` and looks at them; it needs `..\vvvv-dev\tools\Shoot-Patch.ps1` | ~30 min |
 | `tools\Test-Install.ps1 -FromNuGetOrg` | dependencies from nuget.org itself, the installed help compiles | ~5 min |
 | the maintainer in vvvv 8.0 | the mouse, live tiles with Enabled on, the patches read right | theirs |
 | publish, tag, GitHub release, bump | as above - the maintainer's steps | theirs |
@@ -78,8 +78,8 @@ does): a 7.x user who updates gets a package that does not load.
   `<version>`, `OpenStreetMapLayerNode.UserAgent` (what OSM's tile servers see, since their policy asks to
   identify the application), and — from the second release on — the nuspec's dependency on
   `VL.NetTopologySuite`, which follows that package's version.
-- **Right after publishing, the working version becomes `0.0.2-alpha`,** with a comment in the
-  nuspec saying so, as VL.NetTopologySuite's already does. The dev loop repacks the same version all
+- **Right after publishing, the working version becomes the next one** (after `0.0.5-alpha`:
+  `0.0.6-alpha`, unpublished), with a comment in the nuspec saying so, as VL.NetTopologySuite's already does. The dev loop repacks the same version all
   day, and NuGet uses any cached copy whose version matches without looking at the feed.
 - The help patches pin `Version="0.0.0"` and never change (`tools\Normalize-HelpPatches.ps1`).
 
@@ -116,13 +116,16 @@ checked 2026-09-26. The same post points CI at Trusted Publishing (OIDC, launche
 - **B. A 30-day API key and `nuget push`** — still works, but a key per release month is the chore
   the next option removes. Fallback only.
 - **C. Trusted Publishing from GitHub Actions** — an OIDC token traded for a one-hour key, nothing
-  stored. The shape for `0.0.2-alpha` across the family, one policy per package on nuget.org. A
+  stored. Planned across the family, one policy per package on nuget.org; every release so far went by
+  way A. A
   GitHub runner has no vvvv, so the gate below stays local and must be green before the tag.
 
 ---
 
 ## The steps, in order
 
+As written for `0.0.1-alpha`: put the version being released in its place, and from 0.0.6-alpha
+step 1 is the whole gate above (`git fetch`, `Test-Patches`, `Test-HelpPictures` included).
 Every step separate; a validator never runs in the same command as a commit or a push.
 
 ```powershell
@@ -161,7 +164,7 @@ git push origin v0.0.1-alpha
 
 - VL.Overworld can declare VL.Mapsui like any other package instead of reaching it through
   `--package-repositories`.
-- The next release goes out with way C, written once for the family.
+- Way C, written once for the family, is still the plan; 0.0.2- to 0.0.5-alpha went by way A.
 
 ## `0.0.3-alpha` — 2026-11-15
 

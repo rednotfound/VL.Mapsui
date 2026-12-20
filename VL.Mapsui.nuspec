@@ -5,7 +5,8 @@
     <!-- The WORKING version: always one ahead of what is on nuget.org (0.0.5-alpha, 2026-11-18), so a
          local repack can never be mistaken for the published package in a NuGet cache. Managed in
          step with VL.NetTopologySuite; the dependency below is the oldest PUBLISHED version of it
-         that this package's help works with (0.0.8-alpha: SetSRID, which the help uses since 2026-11-15; FromWKT came in 0.0.6), never its working version. -->
+         that this package needs (0.0.10-alpha since 0.0.5-alpha: the GeometryEditor's basemap hook;
+         SetSRID came in 0.0.8, FromWKT in 0.0.6), never its working version. -->
     <version>0.0.6-alpha</version>
     <title>VL.Mapsui — Mapsui map engine nodes for vvvv gamma</title>
     <authors>red</authors>
@@ -21,6 +22,15 @@
     <summary>Maps in VL, built on Mapsui: OpenStreetMap or any tile service, with your own geometry and features on top.</summary>
     <releaseNotes>
       0.0.6-alpha - In development, not published. Requires vvvv gamma 8.0 or newer (.NET 10): from this version on the package targets net10.0 and no longer loads in vvvv 7.x.
+      Saved patches need relinking: pins were renamed and reshaped. Every layer has Opacity, Name and
+      Enabled last; OpenStreetMap, XYZ, TMS and WMS are off by default again (nothing is fetched until
+      Enabled is on). Status outputs became Success and Error Message. Positions are one Coordinate or
+      Vector2 pin instead of two numbers; CenterOn and ZoomToLevel act on a Trigger and can glide over a
+      Duration. Interactive is the mouse's one switch. New nodes: TMS, WMS, TileFolder, ImageLayer,
+      MovingPoints, Rasterize, FlyTo, SymbolStyle (Image). New on old nodes: StyleByValue's Colors,
+      VectorStyle's line dash, cap and join, LabelStyle's halo, background and offset, Pick's Features
+      and Layers, Map's Min/Max Zoom Level, Max Bounds and SRID (a map in another projected CRS).
+      41 nodes; the help is an overview and 28 HowTos, each with one introduction.
 
       0.0.5-alpha (2026-11-18) - No node changed. With this package installed,
       VL.NetTopologySuite's GeometryEditor window draws OpenStreetMap under the drawing when the

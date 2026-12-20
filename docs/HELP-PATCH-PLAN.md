@@ -11,6 +11,9 @@ below is either "done" with a date or a to-do; nothing in it is a measurement.
 > them, and Attribution on 2026-09-26 after the user saw the credit drawn without it), every one hand-arranged by the user in the GUI, then compiled, validated, opened in vvvv
 > and photographed maximized. The section below is the starting point this plan was written
 > against, kept as it was.
+>
+> **Now (2026-12-20): 29 patches (an overview and 28 HowTos) for 41 nodes**, listed in
+> `help\VL.Mapsui\Help.xml`; every one walked by the maintainer in vvvv 8.0 between 2026-12-09 and 12-20.
 
 ## Where we are
 
@@ -64,7 +67,8 @@ Carried verbatim, because they are measurements of the community and of vvvv, no
 
 1. **The style** — `docs/HELP-PATCH-STYLE.md` (copy, with the appendix so it can be re-measured).
    Heading 20pt one line → optional 9pt intro under 260 characters → wired nodes → `< notes` under
-   150 characters beside the thing they describe. No "One idea:", no design paragraphs; those go to
+   150 characters beside the thing they describe. *(Superseded 2026-12-14: one introduction and no
+   notes; HELP-PATCH-STYLE.md, top.)* No "One idea:", no design paragraphs; those go to
    `docs/ARCHITECTURE.md` and `docs/MAPSUI-SURFACE.md`, which already hold them.
 2. **Help flags** — one `High` per node across the library, `Low` where it is merely used. F1 works
    through nothing else.
@@ -208,9 +212,9 @@ Written down before starting, so the finding can be compared with the prediction
 - **Carry the two `Test-VLPatch` fixes to `vl-nettopologysuite`** (`(?<![A-Za-z])Id="` and the
   `PinReference` allowance in the flag audit). Its session ended before it could be told; nothing
   there is wrong today because it has no records and no pin defaults.
-- The `Camera`-style mouse node question, in `docs/RULES.md`'s bundling bullet.
-- `HowTo Draw many features` keeps its 2026-08-16 layout (restyled in place). If it is ever rebuilt,
-  the scaffold needs a Record helper first.
+- ~~The `Camera`-style mouse node question~~ - decided 2026-11-15: the map reads the mouse itself, `Interactive` is the one switch (RULES.md).
+- `HowTo Draw many features` was rearranged by the maintainer during the 2026-12 walk. If it is ever
+  rebuilt, the scaffold needs a Record helper first.
 
 One patch per commit. The step-1 patches also tell us whether `HelpPatchGen` needs anything a map
 patch has and a geometry patch did not (a `Renderer` node, a `Group`, a `Skia` dependency line) —

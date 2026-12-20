@@ -73,6 +73,14 @@ out to be sitting in a Mapsui dependency we already ship.
 | `VisibleRange` | `Mapsui.Layers` | the zoom levels a layer is drawn at — the only thing that reduces a busy map |
 | `Pick`, `ScreenToWorld`, `WorldToScreen` | `Mapsui` | asking the map what is under a coordinate, and back |
 | `ToSkiaLayer` | `Mapsui.Skia` | the bridge into VL.Skia's scene graph, including the press a widget gets |
+| `TileFolder` | `Mapsui.Layers` | tiles from a folder on disk, `{z}/{x}/{y}` through BruTile's `FileCache`, with a provider of our own that answers a missing tile with nothing (`FileTileProvider` throws); TMS rows for gdal2tiles |
+| `MovingPoints` | `Mapsui.Layers` | points that slide to each new position over a Duration on vvvv's frame clock, matched by an ID - ours, not Mapsui's `AnimatedPointLayer` |
+| `Rasterize` | `Mapsui.Layers` | any layer drawn once into tiles, Mapsui's `RasterizingTileLayer` |
+| `Graticule` | `Mapsui.Layers` | a longitude/latitude grid, ours (see below) |
+| `SymbolStyle (Image)`, `StyleByValue` | `Mapsui.Styles` | a PNG or JPG marker; one style per value between two ends (the choropleth) |
+| `FlyTo` | `Mapsui.Navigate` | the view flies out and back in (van Wijk's path), on a trigger |
+| `Click` | `Mapsui.Widgets` | hands a press to the widgets, for a map whose `Interactive` is off |
+| `DiagnosticsLayer` | `Mapsui.Debug` | an overlay: viewport, layers, cache, last press, and the rebuild alarm |
 
 **`ToFeatures` was removed on 2026-09-25**, before anything was published. It read a patch's own
 record by reflection - one property of type `Geometry` became the shape, every other property an
@@ -176,9 +184,9 @@ not**, so wrapping it means registering a renderer by hand as well.
 
 Not wrapped, with the reason each is not merely "next":
 
-- **`MouseCoordinatesWidget`** needs the host to feed the map a mouse position. This package
-  deliberately routes the mouse to `Navigate` nodes in the patch instead, so wiring it quietly
-  would re-make the "the node decides what the mouse means" mistake.
+- **`MouseCoordinatesWidget`** needs the host to feed the map a mouse position. The map does read
+  the mouse itself (`Interactive`), but a coordinates readout is the patch's: `ScreenToWorld` and a
+  text, as `HowTo Convert screen and world` shows.
 - **`PerformanceWidget`** needs the renderer registered by hand *and* render timings fed in from
   `MapsuiLayer` — the only one of the ten that touches the render loop.
 - `TextBox`, `ButtonWidget`, `BoxWidget`, `MapInfoWidget`, `EditingWidget`. `MapInfoWidget` is the
@@ -188,7 +196,8 @@ Not wrapped, with the reason each is not merely "next":
 to be a `[ProcessNode]`: enqueue once, then drive it through `Enabled` and its properties. A static
 method would enqueue a fresh widget sixty times a second, and nothing could ever take them out.
 
-**Clicks are wired, not swallowed.** `Click [Mapsui.Widgets]` takes `Map, X, Y, Pressed` — the same
+**Clicks are wired, not swallowed.** With `Interactive` on, the map presses its own widgets (since
+0.0.4-alpha). With it off, `Click [Mapsui.Widgets]` takes `Map, Position, Pressed` — the same
 shape as `Drag` — and reports `Handled`, so the patch can gate dragging with `Left Pressed AND NOT
 Handled` and pressing a button does not also start a pan. A first version did this inside
 `MapsuiLayer.Notify`, which quietly decided that a left press is what clicking a widget means; see
@@ -422,8 +431,9 @@ per view from a provider) is not. `RasterizingTileLayer` is wrapped by `Rasteriz
 - **`Mapsui.Providers.Wfs`** — WFS, the vector equivalent (22 types of query-building machinery).
 - `MemoryProvider`, `ProjectingProvider`, `FilteringProvider`, `StackedLabelProvider`.
 
-Three tile sources are wrapped now — `OpenStreetMap`, the general `XYZ` template, which covers
-most public raster services, and `TMS` (2026-12-05), the same template with the Y axis flipped.
+Five tile sources are wrapped now — `OpenStreetMap`, the general `XYZ` template, which covers
+most public raster services, `TMS` (2026-12-05), the same template with the Y axis flipped, `WMS`,
+and `TileFolder`, tiles from disk.
 `TMS` does not use `TmsTileSourceBuilder`, which reads the service's TileMap document first: a
 second request and a wait for an extent and zoom range a Web Mercator map does not need. And `WMS`
 (2026-12-05), a WMS service asked per tile through BruTile's `WmscRequest`, so it shares the cache
@@ -463,7 +473,8 @@ else, so wrapping it would give a second, weaker `Reproject`.
 
 What this package does with a CRS is read it: `Geometry` and `FeatureLayer` look at each
 geometry's SRID, project 0 and 4326, take 3857 as it is, and leave anything else off the layer
-with `Status` saying which code and what to do. See `docs/ARCHITECTURE.md`, "The CRS travels on
+with `Success` false and `Error Message` naming the code. On a map whose optional `SRID` is
+another projected CRS, only geometry in that SRID is drawn. See `docs/ARCHITECTURE.md`, "The CRS travels on
 the geometry".
 
 ### Animation, fetching, rendering internals

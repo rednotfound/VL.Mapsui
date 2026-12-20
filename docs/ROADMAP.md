@@ -40,30 +40,28 @@ Judged from each sample's code, not run. Re-measure when an item lands.
 
 ## What 0.1.0 needs
 
-Phase 1 (every node's shape) and phase 2 items 2.1-2.6, 2.8 and 2.9 are done and on `main`; 2.10
-(limits; rotation dropped) too.
+Phase 1 (every node's shape), phase 2 (2.1-2.6, 2.8-2.10, 2.12, 2.14-2.16; rotation and 2.17 dropped),
+phase 3's small version and phase 4 (Success + Error Message on every node) are done and on main.
 
-| # | item | what the user gets | samples |
+| # | item | what the user gets | done |
 |---|---|---|---|
-| 2.12 | moving points | vehicles, trails, things that move between updates | 2 |
-| 2.14 | view animation | `CenterOn` and `ZoomToLevel` glide over a `Duration` instead of jumping | 5 |
-| 2.15 | rasterizing | many features drawn once into a picture, for speed | 9 |
-| 2.16 | `TileFolder` | tiles from a folder: maps offline, a big picture cut into tiles | 1 |
-| phase 3 | a map in another CRS | national grids (Japan's plane rectangular zones), the poles; the patch projects with VL.PROJ, the map draws | 2 |
-
-Order: as listed. 2.12 is next. Each item goes: Mapsui fact test -> node with frame-loop tests ->
-help patch -> compile -> a look in vvvv -> NOTES -> commit. Phase 3 starts by measuring Mapsui on a
-non-3857 map before any node changes.
+| 2.12 | moving points | vehicles, trails, things that move between updates | ✅ 2026-12-06, MovingPoints |
+| 2.14 | view animation | CenterOn and ZoomToLevel glide over a Duration; FlyTo | ✅ 2026-12-06 |
+| 2.15 | rasterizing | many features drawn once into tiles, for speed | ✅ 2026-12-06, Rasterize |
+| 2.16 | TileFolder | tiles from a folder: maps offline, a big picture cut into tiles | ✅ 2026-12-06 |
+| phase 3 | a map in another CRS | national grids, the poles: Map's optional SRID; the patch projects with VL.PROJ | ✅ small version 2026-12-06; degrees on such a map need a transform service across repositories - later |
 
 Also before 0.1.0:
 
-- **The maintainer reviews phase 2 as a whole** (agreed when the plan was written).
-- **VL.Overworld moves to the new pins** (`Position`, the Trigger on `CenterOn` / `ZoomToLevel`,
-  `Status` become `Success` + `Error Message` in phase 4); put aside for now by the maintainer, but its patches open red against 0.1.0 otherwise.
+- ~~**The maintainer reviews phase 2 as a whole**~~ - done: the maintainer walked every help patch
+  in vvvv, 2026-12-09 to 12-20, and the help pictures were retaken after it.
+- **VL.Overworld moves to the new pins** (one Coordinate for a position, the Trigger on CenterOn /
+  ZoomToLevel, Success + Error Message, Interactive off where it wires Drag): put aside by
+  the maintainer (2026-12-09), still open - its patches open red against 0.1.0 otherwise.
 - ~~A label's clearance above an image marker~~ - settled 2026-12-09 by the maintainer: the 32 px
-  default stays, `LabelStyle`'s `Offset` adjusts it.
-- VL.Overworld's migration stays put aside (the maintainer, 2026-12-09).
-- The release only after the maintainer has tested everything (2026-12-09).
+  default stays, LabelStyle's Offset adjusts it.
+- The release only after the maintainer has tested everything (2026-12-09); the help walk was that
+  test for the help, 2026-12-20.
 - **The release itself** follows the `vvvv-package-release` skill and [RELEASE.md](RELEASE.md): the
   gate, the install-back from nuget.org, the maintainer's upload. Whether 0.1.0 drops the `-alpha`
   suffix is the maintainer's call at release time (the family has been prerelease-only so far;

@@ -38,7 +38,7 @@
     Link $d $sp $g.DegreesSpacing
     $c  = Node $d 'Cons' 'Collections.Spread' '60,260,39,19' -Dependency VL.CoreLib.vl -Spread -In 'Input' -Out 'Result'
     Link $d $g.Result $c.Input
-    $w  = MapWindow $d 60 310 -Layers $c.Result -Longitude 139.7 -Latitude 35.68 -Zoom 2
+    $w  = MapWindow $d 60 310 -Layers $c.Result -Zoom 2
     Note $d 300 210 'Turn Degrees Spacing: 10 is the school atlas, 1 is a mesh. 0 picks one for the zoom.'
     Save-Doc $d '.\help\VL.Mapsui\HowTo Draw a graticule.vl'
     # then: add it to Help.xml, Test-VLPatch, pack + Compile-HelpPatches (read the C#), open it in vvvv.
@@ -321,13 +321,14 @@ function Link($d, [string]$From, [string]$To) {
     $d.Links.Add("        <Link Id=`"$(New-Id)`" Ids=`"$From,$To`" />")
 }
 
-# The three nodes every map patch ends in, wired: Map (Layers in, Initial Center/Zoom as pin
-# defaults) -> ToSkiaLayer -> Renderer (900x560, bound to the document, so closing the patch closes
+# The three nodes every map patch ends in, wired: Map (Layers in, Initial Zoom Level as a pin
+# default; Initial Center is one Coordinate since 2026-12-12 - unconnected it opens over Tokyo, or
+# link a Coordinate node into .InitialCenter) -> ToSkiaLayer -> Renderer (900x560, bound to the document, so closing the patch closes
 # the window). Returns the Map node's pins plus .ToSkiaLayer and .Renderer, so a patch can wire a
 # Navigate node onto .Result or feed the Renderer a Group instead. Laid out down one column from
 # X,Y in 60 px steps, the shape all the shipped patches here share.
 function MapWindow($d, [int]$X, [int]$Y, [string]$Layers,
-                   [double]$Longitude = 139.7, [double]$Latitude = 35.68, [int]$Zoom = 12,
+                   [int]$Zoom = 12,
                    [switch]$Diagnostics,
                    # -Detached leaves Map.Result -> ToSkiaLayer.Map unwired, for a patch that puts
                    # Navigate nodes between them; -Gap is the vertical room it gets (Map at Y,
@@ -339,8 +340,8 @@ function MapWindow($d, [int]$X, [int]$Y, [string]$Layers,
                    # pin feeds a MouseState in the patch. Returned as .Console and .Group.
                    [switch]$WithConsole) {
     $map = Node $d 'Map' 'Mapsui' "$X,$Y,110,19" -Kind ProcessAppFlag `
-        -In 'Layers','Initial Center Longitude','Initial Center Latitude','Initial Zoom Level' -Out 'Result' `
-        -Defaults @{ 'Initial Center Longitude' = "$Longitude|Float64"; 'Initial Center Latitude' = "$Latitude|Float64"; 'Initial Zoom Level' = "$Zoom|Integer32" }
+        -In 'Layers','Initial Center','Initial Zoom Level' -Out 'Result' `
+        -Defaults @{ 'Initial Zoom Level' = "$Zoom|Integer32" }
     if ($Layers) { Link $d $Layers $map.Layers }
     $skiaDefaults = @{}
     if ($Diagnostics) { $skiaDefaults['Diagnostics'] = 'True|Boolean' }

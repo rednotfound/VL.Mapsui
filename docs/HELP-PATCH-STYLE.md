@@ -93,10 +93,10 @@ High, twice: Low, three times: cleared). In the `.vl` it is one element right af
 
 Measured on 2026-09-24: **511 of the 689 help patches shipped with vvvv 7.4 carry flags** — 1059
 High, 77 Low; Explanation patches carry them too (125 High). Our first fifteen carried none, which
-is why F1 found nothing. Now every one of the 39 nodes has exactly one High flag (a HowTo where one
+is why F1 found nothing. Now every one of the 41 nodes has exactly one High flag (a HowTo where one
 is dedicated to it, the Explanation otherwise), `tools\Test-VLPatch.ps1` audits that, and
 `tools\HelpPatchGen.ps1` writes them from one `Set-HelpFlags` line per patch. Verified end to end:
-F1 on a Buffer node in a scratch document opened `HowTo Buffer a geometry` with the bubble on Buffer.
+In VL.NetTopologySuite, whose flags are written the same way, F1 on a Buffer node in a scratch document opened `HowTo Buffer a geometry` with the bubble on Buffer.
 
 Two more things F1 needs: the patches must be **inside the package's `help\` folder as vvvv sees the
 package** — `dist\VL.Mapsui\help\` when launched through `tools\Open-HelpPatch.ps1`, so `build.ps1`
@@ -164,7 +164,8 @@ never be bundled"), and the survey does not settle it — it records that vvvv's
 *driving a view* is a node with defaults, and that the wiring form lives one patch over as an
 Explanation. The tension is written down in `docs/HELP-PATCH-PLAN.md` as something the rewrite of
 `HowTo Drive the map with the mouse` must measure (how many nodes the wiring takes) before the
-package decides.
+package decides. **Decided 2026-11-15:** the map reads the mouse itself, like the cameras, and
+`Interactive` is the one switch; the help shows both forms side by side (RULES.md).
 
 **Subpatches inside a HowTo are rare** (VL.Skia 6 of 48, VL.ImGui 4 of 78, VL.Stride 17 of 71,
 VL.CoreLib 12 of 184) and used for a helper the topic is not about, not to hide the host.
@@ -186,8 +187,9 @@ A Pad's `Comment` label renders to the right of the box at ~6.5 px per character
 
 ## What this repository does with it
 
-- Every HowTo: heading (instruction or topic) → optional one-paragraph intro → wired nodes → `<` notes
-  beside nodes, 9pt, under 150 characters each, at most one longer warning line.
+- Every HowTo: heading `Use X!` → one 9pt introduction → wired nodes, grouped by Overlay boxes where
+  there are several. No `<` notes, except `<----  Switch on to fetch tiles` beside a fetching layer's
+  Enabled (2026-12-14, top of this file).
 - No "One idea:" openers, no 900-pixel boxes, no paragraphs about design decisions — those live in
   `docs/ARCHITECTURE.md` and `docs/MAPSUI-SURFACE.md`, which a help patch may name in one line if
   it must.
@@ -218,5 +220,5 @@ Get-ChildItem <folder> -Recurse -Filter *.vl | ForEach-Object {
 }
 ```
 
-Shipped packs: `C:\Program Files\vvvv\vvvv_gamma_7.4-win-x64\packs\*\help`. Community packs:
+Shipped packs: vvvv 7.4 kept them in `C:\Program Files\vvvv\vvvv_gamma_7.4-win-x64\packs\*\help`; vvvv 8.0 restores them as NuGet packages, `%USERPROFILE%\.nuget\packages\vl.*\2026.8.0\help`. Community packs:
 `%USERPROFILE%\.nuget\packages\vl.*\<version>\help`.
