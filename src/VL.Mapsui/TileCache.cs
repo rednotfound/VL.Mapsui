@@ -189,10 +189,12 @@ static class TileCache
                 bytes += f.Length;
             }
         }
-        catch (Exception e) when (e is DirectoryNotFoundException or UnauthorizedAccessException)
+        // IOException, not only DirectoryNotFoundException: a disconnected network drive throws
+        // "the network path was not found" (seen 2026-12-20 with a mapped Z: whose share was off).
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            // Nothing cached yet, or not readable. Neither is an error worth throwing into a
-            // frame; the numbers stay at zero and the folder appears on the first write.
+            // Nothing cached yet, not readable, or not reachable. None is an error worth throwing
+            // into a frame; the numbers stay at zero and the folder appears on the first write.
         }
 
         Remembered[path] = (now, tiles, bytes);
