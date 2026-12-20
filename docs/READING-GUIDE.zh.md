@@ -1,7 +1,7 @@
 # VL.Mapsui 读懂指南
 
 写给懂一点 JavaScript、不会 C# 的人：先讲整体，再讲一条数据怎么流到屏幕上，最后带你读真正的代码，每段
-C# 旁边都附了 JS 写法。写于 2026-10-17；**2026-12-20 按工作版本 0.0.6-alpha（vvvv gamma 8.0）更新了
+C# 旁边都附了 JS 写法。写于 2026-10-17；**2026-12-20 按版本 0.1.0-alpha（vvvv gamma 8.0）更新了
 数字、节点表、第 3 节的鼠标、第 7 节的代码和第 11-13 节**。节点的形状以 `docs/PLAN-NODES.md` 为准。
 
 默认地图中心 139.7°E, 35.68°N（东京）· 缩放级别 12 · 瓦片路径 `{zoom}/{x}/{y}.png`
@@ -163,7 +163,7 @@ setInterval(() => osm.update(/*...*/), 16);   // Update：每秒 60 次
 [ProcessNode(Name = "OpenStreetMap", Category = "Mapsui.Layers")]
 public class OpenStreetMapLayerNode : IDisposable
 {
-    internal const string UserAgent = "VL.Mapsui/0.0.6-alpha (+https://github.com/rednotfound/VL.Mapsui)";
+    internal const string UserAgent = "VL.Mapsui/0.1.0-alpha (+https://github.com/rednotfound/VL.Mapsui)";
 
     TileLayer? _layer;
     TileDiskCache? _attached;
@@ -174,7 +174,7 @@ public class OpenStreetMapLayerNode : IDisposable
 ```js
 // 在 vvvv 的 Mapsui.Layers 分类里叫 OpenStreetMap
 export class OpenStreetMapLayerNode {
-  static UserAgent = "VL.Mapsui/0.0.6-alpha (+https://...)";
+  static UserAgent = "VL.Mapsui/0.1.0-alpha (+https://...)";
   #layer = null;     // 当前的瓦片图层
   #attached = null;  // 它用的是哪个缓存
   #source = null;    // 瓦片源，只建一次
@@ -372,7 +372,7 @@ flowchart LR
 | `Test-Install.ps1` | 新建空文件夹，像用户一样 `nuget install`，再编译装进来的帮助 | 不加 `-FromNuGetOrg` 时，曾经从本机缓存拿到本地构建，假装通过了 |
 | `Capture-Renderer.ps1` | 给 vvvv 窗口截图 | “编译通过”不等于“画出来对” |
 
-**版本号写在三个地方：**nuspec 的 `<version>`、`OpenStreetMapLayerNode.cs` 的 `UserAgent`、nuspec 里对 VL.NetTopologySuite 的依赖版本。发布完立刻改成下一个版本（现在是 0.0.6-alpha），这样本地打的包永远不可能被误认成已经发布的那个。
+**版本号写在三个地方：**nuspec 的 `<version>`、`OpenStreetMapLayerNode.cs` 的 `UserAgent`、nuspec 里对 VL.NetTopologySuite 的依赖版本。发布完立刻改成下一个版本（现在是 0.1.0-alpha），这样本地打的包永远不可能被误认成已经发布的那个。
 
 ## 13. 文档：读哪篇、按什么顺序
 

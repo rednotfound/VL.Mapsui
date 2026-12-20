@@ -14,8 +14,8 @@ that draws the map into VL.Skia.
 > The MIT licence lets you use it for anything, commercial work included; it comes as is, with no
 > warranty and no support promise.
 
-`0.0.6-alpha`, in development, is a **prerelease** like every version before it. It requires vvvv gamma
-8.0 and VL.NetTopologySuite `0.0.10-alpha`. How a release gets to nuget.org, and what
+`0.1.0-alpha` has everything [the roadmap](ROADMAP.md) set for 0.1, and is still a **prerelease**, like
+every version before it. It requires vvvv gamma 8.0 and VL.NetTopologySuite `0.0.11-alpha`. How a release gets to nuget.org, and what
 each check before and after that proves, is in [docs/RELEASE.md](RELEASE.md). It works — a map renders in vvvv
 gamma 8.0, pans, zooms, draws geometry from any NetTopologySuite source and tells you which feature is
 under the mouse — but the node surface can still change between versions, and Mapsui is far larger
@@ -27,16 +27,16 @@ than what is wrapped (51 of its 306 public types, measured 2026-12-05; see
 | ✅ | 41 nodes: a map in one node with its window (`MapWindow`), tile layers (OpenStreetMap, XYZ, TMS, WMS, a folder of tiles), a disk cache, geometry and feature layers, moving points, a picture over a place (`ImageLayer`), rasterizing a heavy layer, a lat/lon graticule, six styles (picture markers among them), navigation with glides and flights, zoom and area limits, picking (the topmost feature or all under the point), pixel↔degree conversion, widgets; every layer has Opacity, Name and Enabled |
 | ✅ | 29 help patches (an overview and 28 HowTos), every node opens one on F1 |
 | ✅ | Three test suites (see *Testing* below): 650 C# tests with a test for every input pin; every help patch compiled and run in vvvv 8's own runtime; every help patch photographed in vvvv and compared with a reference picture |
-| ⚠️ | Requires vvvv gamma 8.0 (.NET 10) from 0.0.6-alpha on; 0.0.5-alpha and older are for 7.x |
+| ⚠️ | Requires vvvv gamma 8.0 (.NET 10) from 0.1.0-alpha on; 0.0.5-alpha and older are for 7.x |
 | ⚠️ | Mapsui 4.1.9, not 5.x: Mapsui 5 needs SkiaSharp 3 and vvvv 8.0 still ships 2.88 |
-| 🧭 | What comes next and what 0.1.0 needs: [ROADMAP.md](ROADMAP.md) |
+| 🧭 | What 0.1 set out to do and what it will not do: [ROADMAP.md](ROADMAP.md) |
 | ❌ | Not wrapped yet: editing geometry on the map, WFS, rotation, most widgets. A map in another projected CRS takes geometry in that CRS only; reprojection is VL.PROJ's |
 
 ## Install and your first map
 
 VL.Mapsui is listed at [vvvv.org/packs](https://vvvv.org/packs) and on
 [nuget.org](https://www.nuget.org/packages/VL.Mapsui). Requires vvvv gamma **8.0** or newer
-(0.0.6-alpha on; for vvvv 7.x stay on 0.0.5-alpha).
+(0.1.0-alpha on; for vvvv 7.x stay on 0.0.5-alpha).
 
 **1. Install.** With **Packman** (Ctrl+F3: Browse → the pack → Add, which installs and references
 it in one step), or on the command line: Quad menu → **Manage Nugets → Commandline**, then

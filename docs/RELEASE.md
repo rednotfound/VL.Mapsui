@@ -10,8 +10,8 @@ documentation.
 version on nuget.org can be unlisted, never deleted or replaced.
 
 Order across the family: **VL.NetTopologySuite ✅ (2026-09-26) → VL.Mapsui → VL.Overworld**, with
-VL.NetTopologySuite.GeoJSON (formerly VL.GeoJSON) free to go any time after VL.NetTopologySuite 0.0.3-alpha, which it needs. This package declared `VL.NetTopologySuite 0.0.1-alpha` then (`0.0.10-alpha`
-now), which resolves from nuget.org since 2026-09-26 — before that, publishing this one would have
+VL.NetTopologySuite.GeoJSON (formerly VL.GeoJSON) free to go any time after VL.NetTopologySuite 0.0.3-alpha, which it needs. This package declared `VL.NetTopologySuite 0.0.1-alpha` then (`0.0.11-alpha`
+for 0.1.0-alpha), which resolves from nuget.org since 2026-09-26 — before that, publishing this one would have
 produced a package nobody could install. The rule stays: the dependency is published first.
 
 ---
@@ -47,9 +47,9 @@ without `.signature.p7s`.
 
 ---
 
-## The gate from 0.0.6-alpha on (vvvv gamma 8.0, written 2026-12-09)
+## The gate from 0.1.0-alpha on (vvvv gamma 8.0, written 2026-12-09)
 
-The table above is the first release as it happened. From 0.0.6-alpha the package targets .NET 10
+The table above is the first release as it happened. From 0.1.0-alpha (the unpublished 0.0.6-alpha, renumbered) the package targets .NET 10
 and vvvv 8.0, and the gate is longer by two suites that did not exist then. In this order, each on
 the commit to be released, every one green before the next:
 
@@ -65,7 +65,7 @@ the commit to be released, every one green before the next:
 | the maintainer in vvvv 8.0 | the mouse, live tiles with Enabled on, the patches read right | theirs |
 | publish, tag, GitHub release, bump | as above - the maintainer's steps | theirs |
 
-**Release notes for 0.0.6-alpha must say first that it needs vvvv gamma 8.0** (the nuspec already
+**Release notes for 0.1.0-alpha must say first that it needs vvvv gamma 8.0** (the nuspec already
 does): a 7.x user who updates gets a package that does not load.
 
 ---
@@ -79,7 +79,7 @@ does): a 7.x user who updates gets a package that does not load.
   identify the application), and — from the second release on — the nuspec's dependency on
   `VL.NetTopologySuite`, which follows that package's version.
 - **Right after publishing, the working version becomes the next one** (after `0.0.5-alpha`:
-  `0.0.6-alpha`, unpublished), with a comment in the nuspec saying so, as VL.NetTopologySuite's already does. The dev loop repacks the same version all
+  `0.0.6-alpha`, never published - it became `0.1.0-alpha`), with a comment in the nuspec saying so, as VL.NetTopologySuite's already does. The dev loop repacks the same version all
   day, and NuGet uses any cached copy whose version matches without looking at the feed.
 - The help patches pin `Version="0.0.0"` and never change (`tools\Normalize-HelpPatches.ps1`).
 
@@ -124,7 +124,7 @@ checked 2026-09-26. The same post points CI at Trusted Publishing (OIDC, launche
 
 ## The steps, in order
 
-As written for `0.0.1-alpha`: put the version being released in its place, and from 0.0.6-alpha
+As written for `0.0.1-alpha`: put the version being released in its place, and from 0.1.0-alpha
 step 1 is the whole gate above (`git fetch`, `Test-Patches`, `Test-HelpPictures` included).
 Every step separate; a validator never runs in the same command as a commit or a push.
 
@@ -218,4 +218,4 @@ was listed, the temporary local feed left NuGet.config and the gate ran: build, 
 Test-VLPackage, Test-VLPatch (33 of 33 on F1), Compile-HelpPatches 22 of 22, Test-Install
 -FromNuGetOrg (VL.NetTopologySuite 0.0.10-alpha signed). **Nothing was opened in vvvv this round.**
 The maintainer uploaded in the browser; `Test-Install -Published -Version 0.0.5-alpha` green (both
-packages signed). Working version `0.0.6-alpha`.
+packages signed). Working version `0.0.6-alpha`, released as `0.1.0-alpha`.

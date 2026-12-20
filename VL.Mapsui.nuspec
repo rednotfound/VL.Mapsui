@@ -3,11 +3,11 @@
   <metadata>
     <id>VL.Mapsui</id>
     <!-- The WORKING version: always one ahead of what is on nuget.org (0.0.5-alpha, 2026-11-18), so a
-         local repack can never be mistaken for the published package in a NuGet cache. Managed in
-         step with VL.NetTopologySuite; the dependency below is the oldest PUBLISHED version of it
-         that this package needs (0.0.10-alpha since 0.0.5-alpha: the GeometryEditor's basemap hook;
-         SetSRID came in 0.0.8, FromWKT in 0.0.6), never its working version. -->
-    <version>0.0.6-alpha</version>
+         local repack can never be mistaken for the published package in a NuGet cache. 0.0.6-alpha
+         was never published: it became 0.1.0-alpha (the maintainer, 2026-12-20). The dependency below
+         is the oldest PUBLISHED version of VL.NetTopologySuite this package works with, never its
+         working version: 0.0.11-alpha, its first for vvvv 8.0 (.NET 10); 0.0.10-alpha is the 7.x build. -->
+    <version>0.1.0-alpha</version>
     <title>VL.Mapsui — Mapsui map engine nodes for vvvv gamma</title>
     <authors>red</authors>
     <owners>red</owners>
@@ -21,8 +21,9 @@
     <description>Maps in VL, built on Mapsui: OpenStreetMap or any tile service, with your own geometry and features on top.</description>
     <summary>Maps in VL, built on Mapsui: OpenStreetMap or any tile service, with your own geometry and features on top.</summary>
     <releaseNotes>
-      0.0.6-alpha - In development, not published. Requires vvvv gamma 8.0 or newer (.NET 10): from this version on the package targets net10.0 and no longer loads in vvvv 7.x.
-      Saved patches need relinking: pins were renamed and reshaped. Every layer has Opacity, Name and
+      0.1.0-alpha - Everything the roadmap set for 0.1. Requires vvvv gamma 8.0 or newer (.NET 10)
+      and VL.NetTopologySuite 0.0.11-alpha: from this version on the package targets net10.0 and no
+      longer loads in vvvv 7.x (stay on 0.0.5-alpha there). Saved patches need relinking: pins were renamed and reshaped. Every layer has Opacity, Name and
       Enabled last; OpenStreetMap, XYZ, TMS and WMS are off by default again (nothing is fetched until
       Enabled is on). Status outputs became Success and Error Message. Positions are one Coordinate or
       Vector2 pin instead of two numbers; CenterOn and ZoomToLevel act on a Trigger and can glide over a
@@ -104,7 +105,7 @@
           VL dependency at all and its help uses VL.Stride) because everything there ships inside
           vvvv and is therefore always present. Nothing guarantees that for us.
         -->
-        <dependency id="VL.NetTopologySuite"   version="0.0.10-alpha" />
+        <dependency id="VL.NetTopologySuite"   version="0.0.11-alpha" />
         <dependency id="Mapsui.Rendering.Skia" version="4.1.9" />
       </group>
     </dependencies>
