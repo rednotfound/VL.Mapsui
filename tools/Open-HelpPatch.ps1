@@ -45,9 +45,13 @@ param(
     # Any .vl, help patch or not - the scratchpad probes take this route.
     [string]$Path,
 
-    # vvvv writes its log to Documentsvvv\gamma (--log), as VL.Globe's launcher does; what
-    # vvvv-dev	ools\Shoot-Patch.ps1 reads after a look.
-    [switch]$Log
+    # vvvv writes its log to Documents\vvvv\gamma (--log), as VL.Globe's launcher does; what
+    # vvvv-dev\tools\Shoot-Patch.ps1 reads after a look.
+    [switch]$Log,
+
+    # The sibling checkout of VL.NetTopologySuite, by default the folder vl-nettopologysuite next to
+    # this repository (clone both into one parent folder).
+    [string]$NtsRepo = ''
 )
 
 Set-StrictMode -Version Latest
@@ -55,7 +59,7 @@ $ErrorActionPreference = 'Stop'
 
 $RepoRoot = Split-Path $PSScriptRoot -Parent
 $Vvvv     = & (Join-Path $PSScriptRoot 'Find-Vvvv.ps1')
-$NtsRepo  = 'D:\2026_Projects\vl-nettopologysuite'
+if (-not $NtsRepo) { $NtsRepo = Join-Path (Split-Path $RepoRoot -Parent) 'vl-nettopologysuite' }
 
 if (-not (Test-Path $Vvvv)) {
     Write-Host "vvvv not found at $Vvvv" -ForegroundColor Red

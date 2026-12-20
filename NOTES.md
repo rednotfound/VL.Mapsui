@@ -1245,7 +1245,7 @@ sibling feed holds only `0.0.2-alpha`, so it looked like proof that nuget.org se
 | size | 138,710 B | 125,625 B |
 | `lib\net8.0\VL.NetTopologySuite.dll` sha256 | `ca0c903b…` | `ca0c903b…` |
 | `.signature.p7s` | present | **absent** |
-| origin | — | `%USERPROFILE%\.nuget\packages\vl.nettopologysuite\0.0.1-alpha\.nupkg.metadata`: `"source": "D:\\2026_Projects\\vl-nettopologysuite\\dist\\feed"`, dated 2026-09-25 23:52 — before the upload |
+| origin | — | `%USERPROFILE%\.nuget\packages\vl.nettopologysuite\0.0.1-alpha\.nupkg.metadata`: `"source": "<projects>\\vl-nettopologysuite\\dist\\feed"`, dated 2026-09-25 23:52 — before the upload |
 
 nuget.exe read the global packages folder before any source. The mechanism by which the check could
 have gone red — a dependency nuget.org does not serve — was never exercised, because the cache
@@ -1282,7 +1282,7 @@ What had gone stale, all fixed in the same commit:
 - **CLAUDE.md** said 186 tests, listed `FeatureNodes.cs` (Feature is VL.NetTopologySuite's) and a
   `Build-SpikePatch.ps1` that no longer exists, and kept "no public node may mention a Mapsui type"
   as a live rule — true for the spike, false since the `.vl` declared Mapsui.
-- **`D:\2026_Projects\vvvv-gis` is gone locally.** RULES.md linked into it by relative path; the
+- **`<projects>\vvvv-gis` is gone locally.** RULES.md linked into it by relative path; the
   links now point at GitHub.
 
 All five GitHub repositories (the four and vvvv-gis) answer the anonymous API as `public`. One
@@ -3095,8 +3095,8 @@ reasoned out**. Three values from the patch that produced them:
 
 | read | what it says |
 |---|---|
-| `Cache Folder` IOBox showed `D:\2026_Projects\vvvv-gis\examples` | the "empty" Path IOBox was not handing the node an empty value |
-| `Cache Status` showed `D:\2026_Projects\vvvv-gis\examples — 1 tiles, 0.0 MB` | the node was using it, and counting the `.vl` itself as a tile |
+| `Cache Folder` IOBox showed `<projects>\vvvv-gis\examples` | the "empty" Path IOBox was not handing the node an empty value |
+| `Cache Status` showed `<projects>\vvvv-gis\examples — 1 tiles, 0.0 MB` | the node was using it, and counting the `.vl` itself as a tile |
 | the `CacheFolder` node showed `%LOCALAPPDATA%\VL.Mapsui\tiles`, 1165 tiles | its input was **unconnected**, so C# got `null` and the default applied |
 
 Same `Resolve`, two results, and the difference is only how the pin was reached.
@@ -3163,7 +3163,7 @@ document's folder — the two coincided in both earlier incidents and had never 
 | `%LOCALAPPDATA%\VL.Mapsui\tiles` | 1165 tiles | **1184** |
 
 `Layers Built` stayed at 1. Both status pins read
-`C:\Users\laval\AppData\Local\VL.Mapsui\tiles — 1184 tiles, 25.2 MB`, and they cannot disagree
+`%USERPROFILE%\AppData\Local\VL.Mapsui\tiles — 1184 tiles, 25.2 MB`, and they cannot disagree
 because there is one cache object behind both.
 
 ### Two guards, both made to go red first

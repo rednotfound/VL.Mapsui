@@ -58,7 +58,10 @@ param(
     [string]$OutputDirectory,
     [string]$Version,
     [switch]$FromNuGetOrg,
-    [switch]$Published
+    [switch]$Published,
+    # The sibling checkout of VL.NetTopologySuite, by default the folder vl-nettopologysuite next to
+    # this repository (clone both into one parent folder).
+    [string]$NtsRepo = ''
 )
 if ($Published) { $FromNuGetOrg = $true }
 
@@ -69,7 +72,8 @@ $RepoRoot = Split-Path $PSScriptRoot -Parent
 $Vvvvc    = & (Join-Path $PSScriptRoot 'Find-Vvvv.ps1') -Compiler
 $Vvvv     = Split-Path $Vvvvc -Parent
 $NuGet    = & (Join-Path $PSScriptRoot 'Find-Vvvv.ps1') -NuGet   # 8.0 ships none
-$SiblingFeed = 'D:\2026_Projects\vl-nettopologysuite\dist\feed'
+if (-not $NtsRepo) { $NtsRepo = Join-Path (Split-Path $RepoRoot -Parent) 'vl-nettopologysuite' }
+$SiblingFeed = Join-Path $NtsRepo 'dist\feed'
 
 foreach ($tool in @($NuGet, $Vvvvc)) {
     if (-not (Test-Path $tool)) { Write-Host "not found: $tool" -ForegroundColor Red; exit 1 }

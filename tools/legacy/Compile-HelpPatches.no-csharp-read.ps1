@@ -36,7 +36,7 @@
 .EXAMPLE
     .\pack.ps1 ; .\tools\Compile-HelpPatches.ps1
 .EXAMPLE
-    .\tools\Compile-HelpPatches.ps1 -Patch "*Label*" -OutputDirectory D:\tmp\compile
+    .\tools\Compile-HelpPatches.ps1 -Patch "*Label*" -OutputDirectory $env:TEMP\compile
 #>
 param(
     [string]$OutputDirectory,
@@ -50,7 +50,7 @@ $RepoRoot = Split-Path $PSScriptRoot -Parent
 $Vvvvc    = 'C:\Program Files\vvvv\vvvv_gamma_7.4-win-x64\vvvvc.exe'
 
 # The sibling package that MAKES geometry. Help patches here consume it; this one draws.
-$NtsRepo  = 'D:\2026_Projects\vl-nettopologysuite'
+$NtsRepo  = Join-Path (Split-Path $RepoRoot -Parent) 'vl-nettopologysuite'
 
 
 if (-not (Test-Path $Vvvvc)) {

@@ -61,7 +61,10 @@
 param(
     [string]$OutputDirectory = '',
     [string]$Patch = '*',
-    [switch]$KeepOutput
+    [switch]$KeepOutput,
+    # The sibling checkout of VL.NetTopologySuite, by default the folder vl-nettopologysuite next to
+    # this repository (clone both into one parent folder).
+    [string]$NtsRepo = ''
 )
 
 Set-StrictMode -Version Latest
@@ -98,7 +101,7 @@ New-Item -ItemType Directory $OutputDirectory -Force | Out-Null
 
 # The sibling package that MAKES geometry. Help patches here may consume it (this package's nuspec
 # depends on it); its dist\feed carries the nupkg restore needs and its dist\ the folder vvvv needs.
-$NtsRepo = 'D:\2026_Projects\vl-nettopologysuite'
+if (-not $NtsRepo) { $NtsRepo = Join-Path (Split-Path $RepoRoot -Parent) 'vl-nettopologysuite' }
 
 # (2): restore walks up from the generated .csproj and finds this. nuget.org is listed as well
 # because the generated project also references Mapsui and NetTopologySuite themselves, which our

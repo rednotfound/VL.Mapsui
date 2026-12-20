@@ -222,7 +222,7 @@ Measured across the 45 packs shipped with vvvv 7.4 and 17 community packages.
   (VL.Globe's ground halo, 2026-11-28; half of it rework). Iterate on one test class
   (`dotnet test --filter "FullyQualifiedName~X"`) and, where the library can draw offscreen, on that
   (VL.Globe: `tools\Probe-View.ps1`, a view and its baseline in 28 s). vvvv is for the final look:
-  `D:\2026_Projects\vvvv-dev\tools\Shoot-Patch.ps1 -Repo <vl-*> -Path <scratch .vl> -Out <dir>` opens,
+  `..\vvvv-dev\tools\Shoot-Patch.ps1 -Repo <vl-*> -Path <scratch .vl> -Out <dir>` opens,
   captures, prints the log and closes its own vvvv in one call.
 - **"It shows" is a count against a baseline of the same build.** Give the change a switch (an
   environment variable the code reads), capture with and without, and run
