@@ -50,7 +50,7 @@
     <PackageReference Include="VL.Core.Skia" Version="2026.8.0" />
     <PackageReference Include="VL.CoreLib" Version="2026.8.0" />
     <!-- The basemap (OsmBasemap) implements VL.NetTopologySuite's IBasemap: the src project takes it compile-time only, a test run needs the assembly. -->
-    <PackageReference Include="VL.NetTopologySuite" Version="0.0.10-alpha" />
+    <PackageReference Include="VL.NetTopologySuite" Version="0.0.11-alpha" />
   </ItemGroup>
 
   <ItemGroup>

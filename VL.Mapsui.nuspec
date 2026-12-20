@@ -21,7 +21,7 @@
     <description>Maps in VL, built on Mapsui: OpenStreetMap or any tile service, with your own geometry and features on top.</description>
     <summary>Maps in VL, built on Mapsui: OpenStreetMap or any tile service, with your own geometry and features on top.</summary>
     <releaseNotes>
-      0.1.0-alpha - Everything the roadmap set for 0.1. Requires vvvv gamma 8.0 or newer (.NET 10)
+      0.1.0-alpha (2026-12-20) - Everything the roadmap set for 0.1. Requires vvvv gamma 8.0 or newer (.NET 10)
       and VL.NetTopologySuite 0.0.11-alpha: from this version on the package targets net10.0 and no
       longer loads in vvvv 7.x (stay on 0.0.5-alpha there). Saved patches need relinking: pins were renamed and reshaped. Every layer has Opacity, Name and
       Enabled last; OpenStreetMap, XYZ, TMS and WMS are off by default again (nothing is fetched until
